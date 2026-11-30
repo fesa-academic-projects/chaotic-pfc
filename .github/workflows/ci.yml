@@ -51,8 +51,7 @@ jobs:
 
       - name: Install build tools
         run: |
-          python -m pip install --upgrade pip
-          pip install build
+          python -m pip install --require-hashes -r requirements-tools.txt
 
       - name: Build wheel and sdist
         run: python -m build
@@ -88,7 +87,6 @@ jobs:
 
       - name: Generate the CycloneDX SBOM
         run: |
-          python -m pip install "cyclonedx-bom>=4.0"
           pip install "$(ls dist/*.whl)"
           cyclonedx-py environment --output-file sbom.json
 
@@ -125,7 +123,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install Ruff
-        run: pip install "ruff>=0.6"
+        run: python -m pip install --require-hashes -r requirements-tools.txt
 
       - name: Ruff check
         run: ruff check .
@@ -161,7 +159,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Run mypy
@@ -199,7 +196,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast,viz3d,test]"
 
       - name: Cache Numba JIT artefacts
@@ -267,7 +263,6 @@ jobs:
 
       - name: Install the SPEC 0 minimum versions
         run: |
-          python -m pip install --upgrade pip
           pip install "numpy==2.2.*" "scipy==1.15.*" "matplotlib==3.11.*" "numba==0.61.2"
           pip install --find-links dist "chaotic-pfc[dev,fast]"
           python -c "import numpy, scipy, matplotlib, numba; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'matplotlib', matplotlib.__version__, 'numba', numba.__version__)"
@@ -296,8 +291,7 @@ jobs:
 
       - name: Install uv
         run: |
-          python -m pip install --upgrade pip
-          pip install "uv>=0.9"
+          python -m pip install --require-hashes -r requirements-tools.txt
 
       - name: Run the incident-based rules
         run: uvx semgrep==1.181.0 --config .semgrep --error .
@@ -335,7 +329,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Run the contract and kernel suites without JIT
@@ -380,7 +373,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast,test]"
 
       - name: Run the fast suite with RuntimeWarning as an error
@@ -418,7 +410,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Cache Numba JIT artefacts
@@ -466,7 +457,6 @@ jobs:
 
       - name: Install without the Numba extra
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev]"
 
       - name: Run the pure-Python fallback tests
@@ -502,7 +492,6 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Cache Numba JIT artefacts
@@ -548,7 +537,6 @@ jobs:
 
       - name: Install the package and dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[fast,docs]"
 
       - name: Cache Numba JIT artefacts
@@ -603,7 +591,6 @@ jobs:
 
       - name: Install the package and dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[fast,dev]"
 
       - name: Cache Numba JIT artefacts
@@ -678,8 +665,7 @@ jobs:
 
       - name: Install REUSE
         run: |
-          python -m pip install --upgrade pip
-          pip install "reuse[charset-normalizer]"
+          python -m pip install --require-hashes -r requirements-tools.txt
 
       - name: Run reuse lint
         run: reuse lint
@@ -714,7 +700,6 @@ jobs:
 
       - name: Install the package
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist chaotic-pfc
 
       - name: Audit the manuscript
@@ -848,7 +833,6 @@ jobs:
 
       - name: Install the package and docs dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install --find-links dist "chaotic-pfc[docs]"
 
       - name: Install gettext (provides msgfmt and msgcat)
@@ -891,7 +875,6 @@ jobs:
 
       - name: Install with --require-hashes
         run: |
-          python -m pip install --upgrade pip
           pip install --require-hashes -r requirements-lock.txt
           pip check
 
@@ -916,8 +899,7 @@ jobs:
 
       - name: Audit the hashed lock file
         run: |
-          python -m pip install --upgrade pip
-          pip install "pip-audit>=2.7"
+          python -m pip install --require-hashes -r requirements-tools.txt
           pip-audit -r requirements-lock.txt
 
   # ───────────────────────────────────────────────────────────────────────
@@ -941,8 +923,7 @@ jobs:
 
       - name: Install zizmor
         run: |
-          python -m pip install --upgrade pip
-          pip install "zizmor>=1.5"
+          python -m pip install --require-hashes -r requirements-tools.txt
 
       - name: Audit the workflows
         run: zizmor --format plain .github/workflows
