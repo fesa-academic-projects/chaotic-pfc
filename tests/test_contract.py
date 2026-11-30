@@ -39,6 +39,7 @@ from chaotic_pfc import (
     henon_order_n,
     henon_standard,
     ideal_channel,
+    kaiser_beta_global,
     kaiser_beta_optimal,
     lmax_statistics,
     lyapunov_henon2d,
@@ -189,6 +190,17 @@ def _baselines() -> dict[str, dict[str, Any]]:
     coeffs = np.array([0.5, 0.3, 0.15, 0.05])
     sweep = _sweep()
     results = {("lowpass", "hamming"): sweep}
+    kaiser = SweepResult(
+        h=np.array([[0.1, -0.2], [0.3, np.nan]]),
+        h_std=np.array([[0.01, 0.02], [0.03, 0.04]]),
+        num_taps_grid=np.array([3, 5]),
+        cutoff_grid=np.array([0.2, 0.8]),
+        window="kaiser",
+        filter_type="lowpass",
+        n_iters_used=np.array([[100.0, 100.0], [100.0, np.nan]]),
+        metadata={"Nitera": 10, "Nmap": 100, "n_initial": 5, "kaiser_beta": 5.0},
+    )
+    kaiser_results = {("lowpass", "kaiser_5.00"): kaiser}
     return {
         "area_summary": {"sweep_result": sweep},
         "awgn": {"sig": sig, "snr_db": 10.0},
@@ -205,6 +217,7 @@ def _baselines() -> dict[str, dict[str, Any]]:
         "henon_order_n": {"steps": 8, "fir_coeffs": coeffs},
         "henon_standard": {"steps": 8},
         "ideal_channel": {"s": sig},
+        "kaiser_beta_global": {"sweep_results": kaiser_results},
         "kaiser_beta_optimal": {"sweep_results": results},
         "lmax_statistics": {"sweep_result": sweep, "n_bootstrap": 20},
         "lyapunov_henon2d": {"Nitera": 20, "Ndiscard": 10},

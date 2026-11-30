@@ -32,6 +32,7 @@ autocompletion and mypy can statically verify the result shape:
    consolidate_kaiser
    correlation_matrix
    export_summary_json
+   kaiser_beta_global
    kaiser_beta_optimal
    lmax_distribution
    lmax_statistics
@@ -53,6 +54,8 @@ autocompletion and mypy can statically verify the result shape:
    CorrelationMatrix
    FilterTypeAggregate
    KaiserBetaOptimal
+   KaiserBetaFilterInfo
+   KaiserBetaGlobal
    LmaxDistribution
    LmaxStats
    OptimalParams
@@ -80,6 +83,8 @@ __all__ = [  # noqa: RUF022
     "ConfigRank",
     "SweetSpot",
     "KaiserBetaOptimal",
+    "KaiserBetaFilterInfo",
+    "KaiserBetaGlobal",
     "summary_table",
     "area_summary",
     "lmax_statistics",
@@ -88,6 +93,7 @@ __all__ = [  # noqa: RUF022
     "top_k_per_filter",
     "consolidate_kaiser",
     "kaiser_beta_optimal",
+    "kaiser_beta_global",
     "sweet_spot_per_filter",
     "best_chaos_preserving",
     "compare_filter_types",
@@ -110,6 +116,9 @@ from chaotic_pfc.analysis.stats._ranking import (
 )
 from chaotic_pfc.analysis.stats._ranking import (
     consolidate_kaiser as consolidate_kaiser,
+)
+from chaotic_pfc.analysis.stats._ranking import (
+    kaiser_beta_global as kaiser_beta_global,
 )
 from chaotic_pfc.analysis.stats._ranking import (
     kaiser_beta_optimal as kaiser_beta_optimal,
@@ -179,6 +188,12 @@ from chaotic_pfc.analysis.stats._types import (
 )
 from chaotic_pfc.analysis.stats._types import (
     FilterTypeAggregate as FilterTypeAggregate,
+)
+from chaotic_pfc.analysis.stats._types import (
+    KaiserBetaFilterInfo as KaiserBetaFilterInfo,
+)
+from chaotic_pfc.analysis.stats._types import (
+    KaiserBetaGlobal as KaiserBetaGlobal,
 )
 from chaotic_pfc.analysis.stats._types import (
     KaiserBetaOptimal as KaiserBetaOptimal,

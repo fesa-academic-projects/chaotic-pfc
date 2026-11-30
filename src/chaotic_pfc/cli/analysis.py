@@ -8,6 +8,7 @@ from typing import Any
 
 from chaotic_pfc.analysis.stats import SummaryRow
 from chaotic_pfc.analysis.sweep import FILTER_TYPES
+from chaotic_pfc.errors import InvalidParameterError
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
@@ -132,6 +133,7 @@ def _run_export_tables(args: argparse.Namespace) -> int:
     )
     from chaotic_pfc.analysis.stats import (
         consolidate_kaiser,
+        kaiser_beta_global,
         kaiser_beta_optimal,
         load_all_sweeps,
         rank_configurations,
@@ -152,6 +154,10 @@ def _run_export_tables(args: argparse.Namespace) -> int:
     print(f"Loading sweeps from {sweep_dir} ...")
     sweeps = load_all_sweeps(sweep_dir)
     print(f"  {len(sweeps)} sweeps loaded")
+    try:
+        beta_global: float | None = kaiser_beta_global(sweeps)["beta"]
+    except InvalidParameterError:
+        beta_global = None
 
     # Compute structures once
     top_k = top_k_per_filter(sweeps, k=3, bootstrap_seed=args.bootstrap_seed)
@@ -176,7 +182,7 @@ def _run_export_tables(args: argparse.Namespace) -> int:
             print(f"  {p.name:<30} {lines:>5} lines  {size:>7} bytes")
 
         # ── Consolidated (Kaiser best-β only) ──────────────────────────
-        consolidated = consolidate_kaiser(sweeps)
+        consolidated = consolidate_kaiser(sweeps, kaiser_beta=beta_global)
         cons_top_k = top_k_per_filter(consolidated, k=3, bootstrap_seed=args.bootstrap_seed)
         cons_ranking = rank_configurations(consolidated, bootstrap_seed=args.bootstrap_seed)
         beta_opt = kaiser_beta_optimal(sweeps, bootstrap_seed=args.bootstrap_seed)

@@ -43,7 +43,9 @@ def test_compute_covers_every_section(sweeps_tree: Path) -> None:
         "SP.lowpass",
         "TOT.chaotic",
         "MAP.lowpass.max_wc_by_Nz",
+        "MAP_PER_FILTER.lowpass.max_wc_by_Nz",
         "DEN.max_global",
+        "DEN_FULL.max_global",
         "CON.lowpass.pooled_Nz_le10",
         "KAI.lowpass.all",
         "ROB.all.pct_mean_above_2se",
@@ -52,11 +54,12 @@ def test_compute_covers_every_section(sweeps_tree: Path) -> None:
         "GAIN.highpass.Nz_x_wc",
     ):
         assert key in out, f"missing label {key}"
-    # 485 core labels for the synthetic 124-configuration layout, plus
-    # ``COST.regen_wall_seconds`` when the local regeneration cache
-    # (``.cache/paper/regen_seconds.txt``) is present. A clean clone has none.
-    assert len(set(out) - {"COST.regen_wall_seconds"}) == 485
-    assert len(out) in (485, 486)
+    # 505 core labels for the synthetic 172-configuration layout: the original
+    # 485, plus 9 per-filter map labels and 11 full-density labels used by the
+    # PFC. ``COST.regen_wall_seconds`` is added when the local regeneration
+    # cache (``.cache/paper/regen_seconds.txt``) is present.
+    assert len(set(out) - {"COST.regen_wall_seconds"}) == 505
+    assert len(out) in (505, 506)
     assert len(load_all(sweeps_tree)) == 172
 
 
@@ -137,7 +140,7 @@ def test_run_paper_figures_cli(sweeps_tree: Path, tmp_path: Path) -> None:
     assert rc == 0
     assert (tmp_path / "simac" / "simac_fig1a_hamming_highpass.svg").is_file()
     assert (tmp_path / "simac" / "simac_fig1_legenda.svg").is_file()
-    assert (tmp_path / "jcis" / "kaiser_b17p0_lowpass_classification_interleaved.svg").is_file()
+    assert (tmp_path / "jcis" / "kaiser_b2p0_lowpass_classification_interleaved.svg").is_file()
     assert (tmp_path / "jcis" / "fig_chaotic_density.svg").is_file()
 
 

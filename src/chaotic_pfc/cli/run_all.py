@@ -60,6 +60,7 @@ from chaotic_pfc.analysis.sweep import (
 )
 from chaotic_pfc.cli.sweep import beta_values
 from chaotic_pfc.config import DEFAULT_CONFIG as cfg
+from chaotic_pfc.errors import InvalidParameterError
 
 from . import attractors, comm_fir, comm_ideal, comm_order_n, lyapunov, sensitivity
 from . import sweep as sweep_mod
@@ -383,6 +384,7 @@ def run(args: argparse.Namespace) -> int:
     )
     from chaotic_pfc.analysis.stats import (
         consolidate_kaiser,
+        kaiser_beta_global,
         kaiser_beta_optimal,
         load_all_sweeps,
         rank_configurations,
@@ -391,10 +393,14 @@ def run(args: argparse.Namespace) -> int:
     )
 
     sweeps = load_all_sweeps("data/sweeps")
+    try:
+        beta_global: float | None = kaiser_beta_global(sweeps)["beta"]
+    except InvalidParameterError:
+        beta_global = None
     top_k = top_k_per_filter(sweeps)
     ranking = rank_configurations(sweeps)
     sweet = sweet_spot_per_filter(sweeps)
-    consolidated = consolidate_kaiser(sweeps)
+    consolidated = consolidate_kaiser(sweeps, kaiser_beta=beta_global)
     cons_top_k = top_k_per_filter(consolidated)
     cons_ranking = rank_configurations(consolidated)
     beta_opt = kaiser_beta_optimal(sweeps)

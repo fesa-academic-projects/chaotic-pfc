@@ -18,11 +18,11 @@ def numbers() -> dict[str, str]:
 
 
 def test_threshold_sensitivity(numbers: dict[str, str]) -> None:
-    assert numbers["ROB.threshold_1e-2.lowpass_drop_pct"] == "2.9"
-    assert numbers["ROB.threshold_1e-2.highpass_drop_pct"] == "15.7"
-    assert numbers["ROB.threshold_1e-2.bandpass_drop_pct"] == "2.3"
+    assert numbers["ROB.threshold_1e-2.lowpass_drop_pct"] == "2.6"
+    assert numbers["ROB.threshold_1e-2.highpass_drop_pct"] == "11.5"
+    assert numbers["ROB.threshold_1e-2.bandpass_drop_pct"] == "4.9"
     assert numbers["ROB.threshold_1e-2.bandstop_drop_pct"] == "2.5"
-    assert numbers["ROB.threshold_1e-3.lowpass_gain_pct"] == "17"
+    assert numbers["ROB.threshold_1e-3.lowpass_gain_pct"] == "18"
 
 
 def test_disagreement_and_attenuation(numbers: dict[str, str]) -> None:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import warnings
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -267,6 +268,7 @@ def chaotic_density_norm_table(
     sweep_dir: str | Path = "data/sweeps",
     *,
     strict: bool = True,
+    sweeps: Iterable[SweepResult] | None = None,
 ) -> tuple[NDArray[np.int64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     """Percentage of the sweeps that contain each grid point and find it chaotic.
 
@@ -278,7 +280,15 @@ def chaotic_density_norm_table(
     Parameters
     ----------
     sweep_dir
-        Root directory with the sweep ``.npz`` checkpoints.
+        Root directory with the sweep ``.npz`` checkpoints. Ignored when
+        *sweeps* is given.
+    strict
+        Propagate unreadable checkpoints when ``True`` (default). Ignored
+        when *sweeps* is given.
+    sweeps
+        Optional pre-loaded sweeps. When given, exactly these sweeps are
+        counted instead of reading *sweep_dir*. This is how the
+        representative set is passed.
 
     Returns
     -------
@@ -290,19 +300,24 @@ def chaotic_density_norm_table(
     """
     sweep_dir = Path(sweep_dir)
     raw: list[SweepResult] = []
-    for npz_path in sorted(sweep_dir.rglob("variables_lyapunov.npz")):
-        try:
-            raw.append(load_sweep(npz_path))
-        except Exception as exc:  # fatal unless explicitly relaxed
-            if strict:
-                raise
-            warnings.warn(
-                f"skipping unreadable checkpoint {npz_path}: {exc}",
-                RuntimeWarning,
-                stacklevel=2,
-            )
-    if not raw:
-        raise FileNotFoundError(f"No sweeps found under {sweep_dir}.")
+    if sweeps is None:
+        for npz_path in sorted(sweep_dir.rglob("variables_lyapunov.npz")):
+            try:
+                raw.append(load_sweep(npz_path))
+            except Exception as exc:  # fatal unless explicitly relaxed
+                if strict:
+                    raise
+                warnings.warn(
+                    f"skipping unreadable checkpoint {npz_path}: {exc}",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+        if not raw:
+            raise FileNotFoundError(f"No sweeps found under {sweep_dir}.")
+    else:
+        raw = list(sweeps)
+        if not raw:
+            raise FileNotFoundError("No sweeps were provided.")
 
     cutoff_grid = np.asarray(raw[0].cutoff_grid, dtype=np.float64)
     for sr in raw:
@@ -345,6 +360,7 @@ def plot_chaotic_density_norm(
     ytick_step: float = 0.1,
     xtick_step: int = 5,
     strict: bool = True,
+    sweeps: Iterable[SweepResult] | None = None,
 ) -> Figure:
     """Normalised density map: chaotic percentage over the containing sweeps.
 
@@ -373,13 +389,17 @@ def plot_chaotic_density_norm(
         Size of the maximum marker.
     ytick_step, xtick_step
         Axis tick spacing.
+    sweeps
+        Optional pre-loaded sweeps, counted instead of *sweep_dir*.
 
     Returns
     -------
     Figure
         The matplotlib figure.
     """
-    Nz, cutoff_grid, percent, _ = chaotic_density_norm_table(sweep_dir, strict=strict)
+    Nz, cutoff_grid, percent, _ = chaotic_density_norm_table(
+        sweep_dir, strict=strict, sweeps=sweeps
+    )
 
     h_expanded = _interleaved_expand(percent, data_slots, gap_slots)
     x_exp = np.arange(h_expanded.shape[0])

@@ -23,6 +23,11 @@ import numpy as np
 from scipy.signal import firwin
 
 from chaotic_pfc._rounding import round_decimal
+from chaotic_pfc.analysis.stats import (
+    consolidate_kaiser,
+    kaiser_beta_global,
+    load_all_sweeps,
+)
 from chaotic_pfc.analysis.stats._common import pct as pct
 from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, run_sweep
 from chaotic_pfc.analysis.sweep_plotting import (
@@ -93,12 +98,30 @@ JCIS_FIG: _PanelOptions = dict(
     lang="en",
 )
 
-JCIS_FIGURES: tuple[tuple[str, str], ...] = (
-    ("kaiser/lowpass/beta_17.00", "kaiser_b17p0_lowpass_classification_interleaved"),
-    ("kaiser/highpass/beta_15.50", "kaiser_b15p5_highpass_classification_interleaved"),
-    ("kaiser/bandpass/beta_15.50", "kaiser_b15p5_bandpass_classification_interleaved"),
-    ("Rectangular (bandstop)", "rectangular_bandstop_classification_interleaved"),
-)
+
+def _beta_stem(beta: float) -> str:
+    """Return the file-name fragment used for a Kaiser β."""
+    return f"{beta:.1f}".replace(".", "p")
+
+
+def jcis_figures(kaiser_beta: float) -> tuple[tuple[str, str], ...]:
+    """Return the four JCIS classification panels at the chosen Kaiser β."""
+    tag = f"b{_beta_stem(kaiser_beta)}"
+    return (
+        (
+            f"kaiser/lowpass/beta_{kaiser_beta:.2f}",
+            f"kaiser_{tag}_lowpass_classification_interleaved",
+        ),
+        (
+            f"kaiser/highpass/beta_{kaiser_beta:.2f}",
+            f"kaiser_{tag}_highpass_classification_interleaved",
+        ),
+        (
+            f"kaiser/bandpass/beta_{kaiser_beta:.2f}",
+            f"kaiser_{tag}_bandpass_classification_interleaved",
+        ),
+        ("Rectangular (bandstop)", "rectangular_bandstop_classification_interleaved"),
+    )
 
 
 def _save(fig: Any, path: Path) -> None:
@@ -333,8 +356,13 @@ def fig_kaiser_beta(out_dir: Path) -> None:
 
 
 def fig_chaotic_density_norm(out_dir: Path) -> None:
-    """Write the normalised chaotic-density map."""
-    Nz, cutoff_grid, percent, n_containing = chaotic_density_norm_table(DATA_DIR, strict=True)
+    """Write the normalised chaotic-density map for the representatives."""
+    sweeps = load_all_sweeps(DATA_DIR)
+    kaiser_beta = kaiser_beta_global(sweeps)["beta"]
+    consolidated = consolidate_kaiser(sweeps, kaiser_beta=kaiser_beta)
+    Nz, cutoff_grid, percent, n_containing = chaotic_density_norm_table(
+        DATA_DIR, strict=True, sweeps=consolidated.values()
+    )
     for parity, mask in (("odd", Nz % 2 == 1), ("even", Nz % 2 == 0)):
         sub = np.where(mask[:, None], percent, -np.inf)
         k, j = np.unravel_index(np.argmax(sub), sub.shape)
@@ -357,6 +385,7 @@ def fig_chaotic_density_norm(out_dir: Path) -> None:
         ytick_step=0.2,
         xtick_step=10,
         strict=True,
+        sweeps=consolidated.values(),
     )
     _save(fig, out_dir / "fig_chaotic_density_norm.svg")
 
@@ -427,7 +456,8 @@ def fig_classification(out_dir: Path) -> None:
     """Write the four JCIS classification maps."""
     from chaotic_pfc.analysis.sweep_plotting import plot_classification_interleaved
 
-    for k, (name, stem) in enumerate(JCIS_FIGURES):
+    kaiser_beta = kaiser_beta_global(load_all_sweeps(DATA_DIR))["beta"]
+    for k, (name, stem) in enumerate(jcis_figures(kaiser_beta)):
         sr = load_sweep(DATA_DIR / name / "variables_lyapunov.npz")
         opts: _PanelOptions = {**JCIS_FIG, "legend": k == 0}
         fig = plot_classification_interleaved(sr, **opts)

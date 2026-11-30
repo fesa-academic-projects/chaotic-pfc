@@ -17,12 +17,19 @@ from chaotic_pfc.analysis.stats._summary import (
 from chaotic_pfc.analysis.stats._types import (
     ConfigRank,
     FilterTypeAggregate,
+    KaiserBetaFilterInfo,
+    KaiserBetaGlobal,
     KaiserBetaOptimal,
     OptimalParams,
     SummaryRow,
     SweetSpot,
 )
-from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS, SweepResult
+from chaotic_pfc.analysis.sweep import (
+    FILTER_TYPES,
+    LAMBDA_CHAOS_THRESHOLD,
+    WINDOWS,
+    SweepResult,
+)
 from chaotic_pfc.errors import InvalidParameterError
 
 
@@ -133,33 +140,64 @@ def top_k_per_filter(
 
 def consolidate_kaiser(
     sweep_results: dict[tuple[str, str], SweepResult],
+    kaiser_beta: float | None = None,
 ) -> dict[tuple[str, str], SweepResult]:
-    """Keep only the best Kaiser β per filter type, by chaotic point count.
+    """Keep one Kaiser β per filter type, or a single chosen β.
 
-    Non-Kaiser windows are passed through unchanged. This produces a
-    balanced dataset where each window family appears once per filter
-    type, making window-to-window comparisons fair.
+    Non-Kaiser windows are passed through unchanged. Without
+    ``kaiser_beta`` this keeps the best Kaiser β per filter type by
+    chaotic point count, as before. With ``kaiser_beta`` it keeps that
+    numeric β for every filter type, producing one representative per
+    window family.
 
     Parameters
     ----------
     sweep_results
         Mapping from :func:`load_all_sweeps`.
+    kaiser_beta
+        When given, keep this βK for every filter type instead of the
+        per-filter best. The β must exist for all four filter types.
 
     Returns
     -------
     dict
-        Same shape as *sweep_results*, but with at most one Kaiser
-        entry per ``filter_type`` (the β with the most chaotic points).
+        Same shape as *sweep_results*, with one Kaiser entry per
+        ``filter_type``.
 
     Raises
     ------
     InvalidParameterError
-        If *sweep_results* is not a dict.
+        If *sweep_results* is not a dict, *kaiser_beta* is not finite,
+        or the requested β is missing for a filter type.
     """
     if not isinstance(sweep_results, dict):
         raise InvalidParameterError(
             f"sweep_results must be a dict, got {type(sweep_results).__name__}"
         )
+    if kaiser_beta is not None:
+        try:
+            target = float(kaiser_beta)
+        except (TypeError, ValueError) as exc:
+            raise InvalidParameterError("kaiser_beta must be a finite number") from exc
+        if not np.isfinite(target):
+            raise InvalidParameterError("kaiser_beta must be a finite number")
+        selected: dict[tuple[str, str], SweepResult] = {}
+        seen: set[str] = set()
+        for (ft, win), result in sweep_results.items():
+            if result.window == "kaiser":
+                beta = round(float(result.metadata.get("kaiser_beta", 0.0)), 2)
+                if abs(beta - target) < 1e-9:
+                    selected[(ft, win)] = result
+                    seen.add(ft)
+            else:
+                selected[(ft, win)] = result
+        missing = [ft for ft in FILTER_TYPES if ft not in seen]
+        if missing:
+            raise InvalidParameterError(
+                f"no Kaiser sweep with beta {target:g} for filter types {missing}"
+            )
+        return selected
+
     consolidated: dict[tuple[str, str], SweepResult] = {}
     best_kaiser: dict[str, tuple[str, int]] = {}
 
@@ -222,6 +260,110 @@ def kaiser_beta_optimal(
                 "lmax_max": lmax["max"],
             }
     return out
+
+
+def kaiser_beta_global(
+    sweep_results: dict[tuple[str, str], SweepResult],
+    *,
+    chaos_threshold: float = LAMBDA_CHAOS_THRESHOLD,
+) -> KaiserBetaGlobal:
+    """Choose one Kaiser β across the four filter-type grids.
+
+    For each β, the score is the number of chaotic cells summed over the
+    four filter types divided by the total number of cells in those grids.
+    Chaotic means ``isfinite(h) & (h > chaos_threshold)``. Ties go to the
+    lower numeric β. The best β of each filter type is reported as
+    information under ``per_filter``.
+
+    Parameters
+    ----------
+    sweep_results
+        Mapping from :func:`load_all_sweeps`.
+    chaos_threshold
+        Classification threshold for ``h``. Defaults to
+        ``LAMBDA_CHAOS_THRESHOLD``.
+
+    Returns
+    -------
+    KaiserBetaGlobal
+        The global β, its counts and fraction, and the per-filter bests.
+
+    Raises
+    ------
+    InvalidParameterError
+        If *sweep_results* is not a dict, *chaos_threshold* is not finite,
+        or there are no Kaiser sweeps.
+    """
+    if not isinstance(sweep_results, dict):
+        raise InvalidParameterError(
+            f"sweep_results must be a dict, got {type(sweep_results).__name__}"
+        )
+    try:
+        threshold = float(chaos_threshold)
+    except (TypeError, ValueError) as exc:
+        raise InvalidParameterError("chaos_threshold must be a finite number") from exc
+    if not np.isfinite(threshold):
+        raise InvalidParameterError("chaos_threshold must be a finite number")
+
+    per_beta: dict[float, dict[str, tuple[int, int, int]]] = {}
+    for (ft, _win), result in sweep_results.items():
+        if result.window != "kaiser":
+            continue
+        beta = round(float(result.metadata.get("kaiser_beta", 0.0)), 2)
+        h = np.asarray(result.h, dtype=np.float64)
+        finite = np.isfinite(h)
+        per_beta.setdefault(beta, {})[ft] = (
+            int(np.count_nonzero(finite & (h > threshold))),
+            int(np.count_nonzero(finite)),
+            int(h.size),
+        )
+
+    if not per_beta:
+        raise InvalidParameterError("sweep_results contains no Kaiser sweeps")
+
+    per_filter: dict[str, KaiserBetaFilterInfo] = {}
+    for ft in FILTER_TYPES:
+        candidates = [(b, per_beta[b][ft]) for b in sorted(per_beta) if ft in per_beta[b]]
+        if not candidates:
+            continue
+        best_b, (best_n, best_finite, best_total) = max(
+            candidates, key=lambda item: (item[1][0], -item[0])
+        )
+        per_filter[ft] = {
+            "beta": best_b,
+            "n_chaotic": best_n,
+            "n_total": best_total,
+            "pct_chaotic": 100.0 * best_n / best_total if best_total else 0.0,
+            "pct_chaotic_finite": 100.0 * best_n / best_finite if best_finite else 0.0,
+        }
+
+    best_beta: float | None = None
+    best_n = -1
+    best_total = 1
+    for beta in sorted(per_beta):
+        n_chaotic = sum(value[0] for value in per_beta[beta].values())
+        n_total = sum(value[2] for value in per_beta[beta].values())
+        if n_total <= 0:
+            continue
+        if (
+            best_beta is None
+            or n_chaotic * best_total > best_n * n_total
+            or (n_chaotic * best_total == best_n * n_total and beta < best_beta)
+        ):
+            best_beta = beta
+            best_n = n_chaotic
+            best_total = n_total
+
+    if best_beta is None:
+        raise InvalidParameterError("no Kaiser sweep has a positive grid")
+
+    return {
+        "beta": best_beta,
+        "n_chaotic": best_n,
+        "n_total": best_total,
+        "pct_chaotic": 100.0 * best_n / best_total,
+        "per_filter": per_filter,
+    }
 
 
 def sweet_spot_per_filter(

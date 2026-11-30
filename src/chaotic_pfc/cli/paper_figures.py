@@ -24,7 +24,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from chaotic_pfc.paper.figures import JCIS_FIG, JCIS_FIGURES, JCIS_W, _PanelOptions
+from chaotic_pfc.paper.figures import JCIS_FIG, JCIS_W, _PanelOptions, jcis_figures
 
 # ── SIMAC: 0.48\linewidth of an 18 cm text block ────────────────────────────
 SIMAC_W = 3.40
@@ -91,6 +91,7 @@ def run(args: argparse.Namespace) -> int:
     """Execute the ``paper-figures`` experiment."""
     import matplotlib.pyplot as plt
 
+    from chaotic_pfc.analysis.stats import kaiser_beta_global, load_all_sweeps
     from chaotic_pfc.analysis.sweep import load_sweep
     from chaotic_pfc.analysis.sweep_plotting import (
         make_classification_legend,
@@ -136,7 +137,8 @@ def run(args: argparse.Namespace) -> int:
 
     if args.only in ("all", "jcis"):
         out_dir = out / "jcis"
-        for sweep_name, stem in JCIS_FIGURES:
+        kaiser_beta = kaiser_beta_global(load_all_sweeps(data_dir))["beta"]
+        for sweep_name, stem in jcis_figures(kaiser_beta):
             fig = plot_classification_interleaved(_sweep(sweep_name), **JCIS_FIG)
             _emit(fig, out_dir, stem)
 

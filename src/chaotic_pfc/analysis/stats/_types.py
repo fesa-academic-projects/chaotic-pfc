@@ -151,6 +151,32 @@ class KaiserBetaOptimal(TypedDict):
     lmax_max: float
 
 
+class KaiserBetaFilterInfo(TypedDict):
+    """Best Kaiser β for one filter type, reported as information.
+
+    Produced inside :func:`kaiser_beta_global`.
+    """
+
+    beta: float
+    n_chaotic: int
+    n_total: int
+    pct_chaotic: float
+    pct_chaotic_finite: float
+
+
+class KaiserBetaGlobal(TypedDict):
+    """Kaiser β chosen across the four filter-type grids.
+
+    Returned by :func:`kaiser_beta_global`.
+    """
+
+    beta: float
+    n_chaotic: int
+    n_total: int
+    pct_chaotic: float
+    per_filter: dict[str, KaiserBetaFilterInfo]
+
+
 class BetaPoint(TypedDict):
     r"""Per-:math:`\beta_K` statistics inside :func:`beta_summary`.
 

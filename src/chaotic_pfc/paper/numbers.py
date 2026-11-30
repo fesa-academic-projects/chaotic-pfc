@@ -34,7 +34,12 @@ import numpy as np
 from chaotic_pfc._output import progress
 from chaotic_pfc._rounding import pct as pct
 from chaotic_pfc._rounding import round_decimal, round_fraction
-from chaotic_pfc.analysis.stats import lmax_statistics
+from chaotic_pfc.analysis.stats import (
+    consolidate_kaiser,
+    kaiser_beta_global,
+    lmax_statistics,
+    load_all_sweeps,
+)
 from chaotic_pfc.analysis.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     load_sweep,
@@ -146,18 +151,42 @@ def best_kaiser(recs: Any, ft: str) -> Any:
     return max(cands, key=lambda r: (counts(r)["nc"], -float(r.metadata["kaiser_beta"])))
 
 
+def kaiser_at_beta(recs: Any, ft: str, beta: float) -> Any:
+    """Return the Kaiser sweep at a numeric β for a filter type."""
+    target = float(beta)
+    cands = [
+        r
+        for r in recs
+        if r.filter_type == ft
+        and is_kaiser(r)
+        and abs(float(r.metadata.get("kaiser_beta", 0.0)) - target) < 1e-9
+    ]
+    if len(cands) != 1:
+        raise ValueError(f"expected one Kaiser β={target:g} for {ft}, found {len(cands)}")
+    return cands[0]
+
+
+def kaiser_map(recs: Any) -> dict[tuple[str, str], Any]:
+    """Return the Kaiser sweeps keyed by filter type and numeric β."""
+    return {
+        (r.filter_type, f"kaiser_{float(r.metadata['kaiser_beta']):.2f}"): r
+        for r in recs
+        if is_kaiser(r)
+    }
+
+
 def kaiser_label(sr: Any) -> str:
     """Format the Kaiser-β label used in the tables."""
     return f"Kaiser ($\\beta_K={float(sr.metadata['kaiser_beta']):.1f}$)"
 
 
-def candidates(recs: Any, ft: str) -> list[Any]:
-    """Six fixed windows plus the best Kaiser beta: the 7 rows per type."""
+def candidates(recs: Any, ft: str, kaiser_beta: float) -> list[Any]:
+    """Six fixed windows plus the chosen Kaiser beta: the 7 rows per type."""
     fx = fixed_of(recs, ft)
     rows = []
     for w, name, db in FIXED:
         rows.append({"name": name, "sr": fx[w], "db": db})
-    kb = best_kaiser(recs, ft)
+    kb = kaiser_at_beta(recs, ft, kaiser_beta)
     rows.append({"name": kaiser_label(kb), "sr": kb, "db": None})
     for row in rows:
         row["nc"] = counts(row["sr"])["nc"]
@@ -225,10 +254,11 @@ def section_recalc(recs: Any, out: dict[str, Any]) -> None:
 
 def section_table2_table3(recs: Any, out: dict[str, Any]) -> dict[str, Any]:
     """Fill the ``T2.*``/``T3.*`` labels and return the best rows."""
+    kaiser_beta = kaiser_beta_global(kaiser_map(recs))["beta"]
     best = {}
     all_rows: list[Any] = []
     for ft in TYPES:
-        rows = sorted(candidates(recs, ft), key=lambda r: (-r["nc"], r["name"]))
+        rows = sorted(candidates(recs, ft, kaiser_beta), key=lambda r: (-r["nc"], r["name"]))
         best[ft] = rows
         for k, row in enumerate(rows[:2], 1):
             t = table2_row(row)
@@ -341,9 +371,9 @@ def section_totals(recs: Any, out: dict[str, Any]) -> None:
     out["TOT.divergent"] = str(tot_d)
 
 
-def section_maps(best: dict[str, Any], out: dict[str, Any]) -> None:
-    """Fill the ``MAPS.*`` labels."""
-    out["MAP.sqrt_beta"] = fmt(math.sqrt(DEFAULT_CONFIG.comm.henon.beta), 3)
+def section_maps(best: dict[str, Any], out: dict[str, Any], *, prefix: str = "MAP.") -> None:
+    """Fill one set of map labels with the given best rows."""
+    out[f"{prefix}sqrt_beta"] = fmt(math.sqrt(DEFAULT_CONFIG.comm.henon.beta), 3)
     lp = best["lowpass"][0]["sr"]
     h = np.asarray(lp.h, dtype=np.float64)
     wc = np.asarray(lp.cutoff_grid, dtype=np.float64)  # already omega_c / pi
@@ -355,8 +385,8 @@ def section_maps(best: dict[str, Any], out: dict[str, Any]) -> None:
             entries.append(f"{z}:{fmt(wc[np.flatnonzero(mask).max()], 2)}")
         else:
             none.append(str(z))
-    out["MAP.lowpass.max_wc_by_Nz"] = ", ".join(entries)
-    out["MAP.lowpass.Nz_without_chaos"] = ", ".join(none) if none else "none"
+    out[f"{prefix}lowpass.max_wc_by_Nz"] = ", ".join(entries)
+    out[f"{prefix}lowpass.Nz_without_chaos"] = ", ".join(none) if none else "none"
 
     hp = best["highpass"][0]["sr"]
     h = np.asarray(hp.h, dtype=np.float64)
@@ -369,33 +399,37 @@ def section_maps(best: dict[str, Any], out: dict[str, Any]) -> None:
             ge6.append(
                 f"{z}:{fmt(wc[np.flatnonzero(mask).max()], 2)}" if mask.any() else f"{z}:none"
             )
-    out["MAP.highpass.max_wc_Nz_ge6"] = ", ".join(ge6)
+    out[f"{prefix}highpass.max_wc_Nz_ge6"] = ", ".join(ge6)
     i4 = int(np.flatnonzero(nz == 4)[0])
     cols4 = np.flatnonzero(h[i4] > LAMBDA_CHAOS_THRESHOLD)
-    out["MAP.highpass.Nz4_band"] = (
+    out[f"{prefix}highpass.Nz4_band"] = (
         f"[{fmt(wc[cols4.min()], 2)}, {fmt(wc[cols4.max()], 2)}]" if cols4.size else "none"
     )
     hm = np.nanmax(h)
     ii, jj = np.unravel_index(np.nanargmax(h), h.shape)
-    out["MAP.highpass.lambda_max"] = f"{fmt(hm, 4)} at Nz={nz[ii]}, wc/pi={fmt(wc[jj], 5)}"
+    out[f"{prefix}highpass.lambda_max"] = f"{fmt(hm, 4)} at Nz={nz[ii]}, wc/pi={fmt(wc[jj], 5)}"
 
     bp = best["bandpass"][0]["sr"]
-    out["MAP.bandpass.lambda_max"] = fmt(np.nanmax(np.asarray(bp.h, dtype=np.float64)), 4)
+    out[f"{prefix}bandpass.lambda_max"] = fmt(np.nanmax(np.asarray(bp.h, dtype=np.float64)), 4)
 
     bs = best["bandstop"][0]["sr"]
     h = np.asarray(bs.h, dtype=np.float64)
     nz = np.asarray(bs.num_taps_grid, dtype=np.int64) - 1
     no_div = [str(z) for i, z in enumerate(nz) if not np.isnan(h[i]).any()]
     all_div = [str(z) for i, z in enumerate(nz) if np.isnan(h[i]).all()]
-    out["MAP.bandstop.Nz_without_divergent"] = ", ".join(no_div) if no_div else "none"
-    out["MAP.bandstop.Nz_all_divergent"] = ", ".join(all_div) if all_div else "none"
+    out[f"{prefix}bandstop.Nz_without_divergent"] = ", ".join(no_div) if no_div else "none"
+    out[f"{prefix}bandstop.Nz_all_divergent"] = ", ".join(all_div) if all_div else "none"
 
 
-def section_density(root: Path, out: dict[str, Any]) -> None:
-    """Fill the ``DENSITY.*`` labels from the density table."""
-    from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
-
-    nz, wc, percent, n_cont = chaotic_density_norm_table(root, strict=True)
+def _fill_density(
+    out: dict[str, Any],
+    prefix: str,
+    nz: np.ndarray,
+    wc: np.ndarray,
+    percent: np.ndarray,
+    n_cont: np.ndarray,
+) -> None:
+    """Fill one set of density labels with the given table."""
     counts = np.rint(percent * n_cont[:, None] / 100.0).astype(np.int64)
 
     def band_mean(rows: np.ndarray, cols: np.ndarray) -> str:
@@ -419,10 +453,10 @@ def section_density(root: Path, out: dict[str, Any]) -> None:
     ge8 = nz >= 8
     le7 = nz <= 7
     for label, cols in bands.items():
-        out[f"DEN.Nz_ge8.wc_{label}"] = band_mean(ge8, cols)
-        out[f"DEN.Nz_le7.wc_{label}"] = band_mean(le7, cols)
-    le7_vals = [Decimal(out[f"DEN.Nz_le7.wc_{label}"]) for label in bands]
-    out["DEN.Nz_le7_band_range"] = f"[{min(le7_vals)}, {max(le7_vals)}]"
+        out[f"{prefix}Nz_ge8.wc_{label}"] = band_mean(ge8, cols)
+        out[f"{prefix}Nz_le7.wc_{label}"] = band_mean(le7, cols)
+    le7_vals = [Decimal(out[f"{prefix}Nz_le7.wc_{label}"]) for label in bands]
+    out[f"{prefix}Nz_le7_band_range"] = f"[{min(le7_vals)}, {max(le7_vals)}]"
 
     def point(kk: Any, jj: Any) -> str:
         n = int(n_cont[kk])
@@ -430,10 +464,29 @@ def section_density(root: Path, out: dict[str, Any]) -> None:
         return f"Nz={nz[kk]}, wc/pi={fmt(wc[jj], 4)}, {pct(count, n, 1)}%, k={count} of n={n}"
 
     kk, jj = np.unravel_index(np.nanargmax(percent), percent.shape)
-    out["DEN.max_global"] = point(kk, jj)
+    out[f"{prefix}max_global"] = point(kk, jj)
     even = np.where((nz % 2 == 0)[:, None], percent, -np.inf)
     kk, jj = np.unravel_index(np.argmax(even), even.shape)
-    out["DEN.max_even_Nz"] = point(kk, jj)
+    out[f"{prefix}max_even_Nz"] = point(kk, jj)
+
+
+def section_density(root: Path, out: dict[str, Any]) -> None:
+    """Fill the representative and full density labels."""
+    from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
+
+    sweeps = load_all_sweeps(root)
+    kaiser_beta = kaiser_beta_global(sweeps)["beta"]
+    consolidated = consolidate_kaiser(sweeps, kaiser_beta=kaiser_beta)
+    nz, wc, percent, n_cont = chaotic_density_norm_table(
+        root, strict=True, sweeps=consolidated.values()
+    )
+    _fill_density(out, "DEN.", nz, wc, percent, n_cont)
+
+    # The PFC figure and text use the full 184-configuration density, while
+    # the JCIS uses the 28 representative configurations. Keep both sets of
+    # labels so the two manuscripts can be checked against the same run.
+    nz_full, wc_full, percent_full, n_cont_full = chaotic_density_norm_table(root, strict=True)
+    _fill_density(out, "DEN_FULL.", nz_full, wc_full, percent_full, n_cont_full)
 
 
 def section_concordance(recs: Any, out: dict[str, Any]) -> None:
@@ -1124,6 +1177,7 @@ def machine() -> str:
 
 def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
     """Labels for the numerical statements added in the final revision."""
+    kaiser_beta = kaiser_beta_global(kaiser_map(recs))["beta"]
     all_h = np.concatenate([np.asarray(r.h, dtype=np.float64).ravel() for r in recs])
     positive = np.isfinite(all_h) & (all_h > 0.0)
     bins = (
@@ -1157,7 +1211,7 @@ def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
             for r in recs
             if r.filter_type == "bandpass"
             and r.window == "kaiser"
-            and float(r.metadata.get("kaiser_beta", 0.0)) == 15.5
+            and abs(float(r.metadata.get("kaiser_beta", 0.0)) - kaiser_beta) < 1e-9
         ),
         None,
     )
@@ -1238,9 +1292,17 @@ def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
     out: dict[str, Any] = {}
     section_recalc(recs, out)
     best = section_table2_table3(recs, out)
+    best_per_filter = {
+        ft: sorted(
+            candidates(recs, ft, float(best_kaiser(recs, ft).metadata["kaiser_beta"])),
+            key=lambda r: (-r["nc"], r["name"]),
+        )
+        for ft in TYPES
+    }
     section_spearman(recs, out)
     section_totals(recs, out)
     section_maps(best, out)
+    section_maps(best_per_filter, out, prefix="MAP_PER_FILTER.")
     section_density(root, out)
     section_concordance(recs, out)
     section_kaiser(recs, out)
