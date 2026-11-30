@@ -159,7 +159,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Run mypy
         run: mypy --strict src/chaotic_pfc
@@ -196,7 +197,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast,viz3d,test]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast,viz3d,test]"
 
       - name: Cache Numba JIT artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -263,8 +265,8 @@ jobs:
 
       - name: Install the SPEC 0 minimum versions
         run: |
-          pip install "numpy==2.2.*" "scipy==1.15.*" "matplotlib==3.11.*" "numba==0.61.2"
-          pip install --find-links dist "chaotic-pfc[dev,fast]"
+          python -m pip install --require-hashes -r .github/requirements-spec0.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast]"
           python -c "import numpy, scipy, matplotlib, numba; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'matplotlib', matplotlib.__version__, 'numba', numba.__version__)"
 
       - name: Run the suite on the minimum versions
@@ -329,7 +331,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Run the contract and kernel suites without JIT
         env:
@@ -373,7 +376,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast,test]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast,test]"
 
       - name: Run the fast suite with RuntimeWarning as an error
         env:
@@ -410,7 +414,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Cache Numba JIT artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -428,8 +433,9 @@ jobs:
 
   # ───────────────────────────────────────────────────────────────────────
   # Pure-Python fallback: the package must import and the kernels must run
-  # without Numba. Installs without the [fast] extra and forces Numba's JIT
-  # off, then exercises the compatibility layer and the sweep kernel paths.
+  # without Numba. Installs the hashed CI lock, removes the Numba extra and
+  # forces Numba's JIT off, then exercises the compatibility layer and the
+  # sweep kernel paths.
   # ───────────────────────────────────────────────────────────────────────
   no-numba:
     name: Pure-Python fallback (no Numba)
@@ -455,9 +461,11 @@ jobs:
           name: dist
           path: dist
 
-      - name: Install without the Numba extra
+      - name: Install the hashed lock and remove Numba
         run: |
-          pip install --find-links dist "chaotic-pfc[dev]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev]"
+          pip uninstall -y numba llvmlite
 
       - name: Run the pure-Python fallback tests
         run: NUMBA_DISABLE_JIT=1 pytest -q tests/test_compat.py tests/test_kernel_paths.py
@@ -492,7 +500,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[dev,fast]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[dev,fast]"
 
       - name: Cache Numba JIT artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -537,7 +546,8 @@ jobs:
 
       - name: Install the package and dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[fast,docs]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[fast,docs]"
 
       - name: Cache Numba JIT artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -591,7 +601,8 @@ jobs:
 
       - name: Install the package and dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[fast,dev]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[fast,dev]"
 
       - name: Cache Numba JIT artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -700,7 +711,8 @@ jobs:
 
       - name: Install the package
         run: |
-          pip install --find-links dist chaotic-pfc
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist chaotic-pfc
 
       - name: Audit the manuscript
         run: make check-paper PYTHON=python
@@ -833,7 +845,8 @@ jobs:
 
       - name: Install the package and docs dependencies
         run: |
-          pip install --find-links dist "chaotic-pfc[docs]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps --find-links dist "chaotic-pfc[docs]"
 
       - name: Install gettext (provides msgfmt and msgcat)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq gettext

@@ -39,7 +39,8 @@ jobs:
 
       - name: Install the package and dev dependencies
         run: |
-          pip install -e ".[dev,fast]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps -e .
 
       - name: Run the deep contract profile
         env:

@@ -36,7 +36,8 @@ jobs:
 
       - name: Install the package and docs dependencies
         run: |
-          pip install -e ".[docs]"
+          python -m pip install --require-hashes -r requirements-ci.txt
+          pip install --no-deps -e .
 
       - name: Check the external links
         run: sphinx-build -b linkcheck docs docs/_build/linkcheck
