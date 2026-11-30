@@ -5,18 +5,22 @@ version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/"
+    # Dependabot scans the requirements*.txt at the repository root. The SPEC 0
+    # minimum lock lives under .github/ and is bumped by hand.
     schedule:
       interval: "weekly"
     groups:
-      scientific-core:
-        # numpy, scipy and numba must move together: their ABI/API coupling
-        # means a single grouped PR is the only way to review the change, and a
-        # baseline failure here is expected when the bits change (see
-        # CONTRIBUTING/RELEASING).
+      numeric-stack:
+        # numba, numpy, scipy, llvmlite and matplotlib must move together:
+        # they share ABI/API coupling, and any change requires regenerating
+        # data/sweeps/ with `make regen-sweeps` and committing the new
+        # ENVIRONMENT.json before merge.
         patterns:
           - "numpy"
           - "scipy"
           - "numba"
+          - "llvmlite"
+          - "matplotlib"
       dev-deps:
         patterns:
           - "pytest*"
