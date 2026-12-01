@@ -648,17 +648,19 @@ non-finite. Points with non-finite filter coefficients
 
 
 The threshold $\theta=5\times10^{-3}$ in (\ref{eq:criterio}) separates two
-populations of finite-time estimates. Over the 184 sweeps, 13{,}068 of
-the 54{,}470 grid points with a positive estimate lie in $(0,10^{-3}]$,
-whereas bins of width $10^{-3}$ between $5\times10^{-3}$ and $2\times10^{-2}$
-hold between 400 and 516 points each. In the four bins between $10^{-3}$ and
-$5\times10^{-3}$, the counts fall to 4,732, 1,870, 683, and 498, so the
-marginal population reaches the level of the plateau at $5\times10^{-3}$, which
-sets $\theta$. The first population
+populations of finite-time estimates. The counts below use the 28
+representative configurations (six fixed windows and the Kaiser representative
+$\beta_K=16$ for each filter type), so the 40 values of $\beta_K$ do not weight
+the population. Over these configurations, 1{,}993 of the 7{,}653 grid points
+with a positive estimate lie in $(0,10^{-3}]$, whereas bins of width
+$10^{-3}$ between $5\times10^{-3}$ and $2\times10^{-2}$ hold between 53 and
+86 points each. In the four bins between $10^{-3}$ and $5\times10^{-3}$, the
+counts fall to 712, 253, 91, and 69, so the marginal population reaches the
+level of the plateau at $5\times10^{-3}$, which sets $\theta$. The first population
 is consistent with quasi-periodic orbits, whose exponent is zero but whose
 finite-time estimate decays as $1/N$ with the number $N$ of iterations: for 30
 lowpass points with $N_z=3$, $0<\lambda_1\le\theta$, and
-$\omega_c/\pi\ge0.05$, one from each fixed window and from the best Kaiser
+$\omega_c/\pi\ge0.05$, one from each fixed window and from the per-filter best Kaiser
 window and the others drawn at random, recomputed with
 $N=3\times10^3$, $3\times10^4$, and $3\times10^5$, 18 kept a positive estimate
 at all horizons, with a median log--log slope of $-0.95$, and the other 12
@@ -686,9 +688,10 @@ $\lambda_1$ over its $N_c$ chaotic points; thus $\sigma_{\lambda_1}$ measures
 how homogeneous $\lambda_1$ is across the chaotic region, not the estimation
 noise at one point. The classification is checked in three ways: the
 sensitivity of $N_c$ to the threshold, with $10^{-3}$ and $10^{-2}$ in place of
-$\theta$; the repetition of the best Kaiser and the best fixed window of each
-filter type, and, for the lowpass filter, of the neighboring value
-$\beta_K=16$, with ten seeds of the initial-condition generator (1 to 9 and 42);
+$\theta$; the repetition of the per-filter best Kaiser ($\beta_K=17$, 15.5, 15.5, 0.5)
+and the best fixed window of each filter type, and, for the lowpass filter,
+of the neighboring value $\beta_K=16$, with ten seeds of the
+initial-condition generator (1 to 9 and 42);
 and a long-horizon test, in which 400 chaotic points per filter type, drawn at
 random from all its configurations, are recomputed with $3\times10^5$
 iterations and no early stopping from
@@ -717,25 +720,30 @@ the reference, which is enough to separate the classes of (\ref{eq:criterio}).
 
 % ---- IV-B ----
 \subsection{Configurations With Largest Chaotic Coverage}\label{sub:classification}
-Table~\ref{tab:ranking} ranks the six fixed windows and the best Kaiser window
-of each filter type by $\rho_c^\text{abs}$. The Kaiser window gives the largest
-$N_c$ for the lowpass ($\beta_K=17$, $\rho_c^\text{abs}=16.4\%$), highpass
-($\beta_K=15.5$, 5.1\%), and bandpass ($\beta_K=15.5$, 7.8\%) filters, and the
-rectangular window for the bandstop filter (5.9\%). Four of the first five
-positions are lowpass filters, which confirms this type as the one of largest
-absolute chaotic coverage, whereas highpass and bandstop filters occupy mostly
-the lower half of the table. Repeating the best Kaiser and the best fixed
-window of each type with ten seeds gives, as mean $\pm$ standard deviation,
+Table~\ref{tab:ranking} ranks the six fixed windows and the Kaiser
+representative ($\beta_K=16$) for each filter type by $\rho_c^\text{abs}$.
+The Kaiser representative gives the largest $N_c$ for the lowpass (648,
+16.2\%), highpass (96, 4.8\%), and bandpass (305, 7.6\%) filters; the
+rectangular window gives the largest bandstop coverage (118, 5.9\%), while the
+Kaiser representative at $\beta_K=16$ has $N_c=40$ (2.0\%), the last bandstop
+row. Four of the first five positions are lowpass filters, which confirms this
+type as the one of largest absolute chaotic coverage, whereas highpass and
+bandstop filters occupy mostly the lower half of the table.
+
+The ten-seed check repeated the per-filter best Kaiser ($\beta_K=17$, 15.5,
+15.5, 0.5) and the best fixed window of each type, not the global
+$\beta_K=16$ representative. It gives, as mean $\pm$ standard deviation,
 $N_c=651.1\pm2.6$ and $570.4\pm2.6$ (lowpass), $101.6\pm1.3$ and
 $73.8\pm1.8$ (highpass), $309.0\pm0.9$ and $270.4\pm1.7$ (bandpass), and,
 for the bandstop filter, $116.0\pm1.8$ for the rectangular window and
-$106.7\pm1.7$ for the Kaiser window with $\beta_K=0.5$. The two
-configurations of each type differ by about 5 (bandstop) to 30 (lowpass and
-bandpass) standard deviations, with the same order for all ten seeds, so the
-order within each pair is not a seed effect. The comparison must
-still be read with caution, because each fixed window is a single
-configuration, whereas the Kaiser window was evaluated at 40 values of
-$\beta_K$ and the best one was selected
+$106.7\pm1.7$ for the Kaiser window with $\beta_K=0.5$. These values refer to
+the per-filter best, not to the $\beta_K=16$ row of
+Table~\ref{tab:ranking}, which was not repeated with ten seeds. The per-filter
+pairs differ by about 5 (bandstop) to 30 (lowpass and bandpass) standard
+deviations, with the same order for all ten seeds, so the order within each
+pair is not a seed effect. The per-filter comparison must still be read with
+caution, because each fixed window is a single configuration, whereas the
+per-filter Kaiser best was selected from 40 values of $\beta_K$
 (Section~\ref{sub:beta}).
 
 Among the fixed windows, Blackman--Harris gives the largest $N_c$ for the
@@ -759,38 +767,38 @@ width and of the bandpass side-lobe level remain significant at the Bonferroni
 level $0.05/4=0.0125$, applied to both properties.
 
 \begin{table*}[!t]
-\caption{Ranking of the Window--Filter Combinations (Fixed Windows and Best Kaiser per Filter Type), by $\rho_c^{\mathrm{abs}}$\label{tab:ranking}}
+\caption{Ranking of the Window--Filter Combinations (Fixed Windows and the Kaiser Representative, $\beta_K=16$), by $\rho_c^{\mathrm{abs}}$\label{tab:ranking}}
 \centering
 \begin{tabular}{rlrrrrrr}
 \toprule
 Rank & Filter & Window & $N_c$ & $\rho_c^{\mathrm{abs}}$ (\%) & $\rho_c^{\mathrm{cond}}$ (\%) & $\bar{\lambda}_1$ & $\sigma_{\lambda_1}$ \\
 \midrule
-1 & Lowpass & Kaiser ($\beta_K=17.0$) & 654 & 16.4 & 55.3 & 0.0423 & 0.0186 \\
+1 & Lowpass & Kaiser ($\beta_K=16.0$) & 648 & 16.2 & 53.5 & 0.0406 & 0.0187 \\
 2 & Lowpass & Blackman--Harris & 572 & 14.3 & 44.5 & 0.0347 & 0.0211 \\
 3 & Lowpass & Blackman & 359 & 9.0 & 27.7 & 0.0381 & 0.0227 \\
-4 & Bandpass & Kaiser ($\beta_K=15.5$) & 310 & 7.8 & 9.5 & 0.0435 & 0.0272 \\
+4 & Bandpass & Kaiser ($\beta_K=16.0$) & 305 & 7.6 & 9.4 & 0.0449 & 0.0279 \\
 5 & Lowpass & Hann & 273 & 6.8 & 23.1 & 0.0411 & 0.0223 \\
 6 & Bandpass & Blackman--Harris & 271 & 6.8 & 8.0 & 0.0388 & 0.0293 \\
 7 & Lowpass & Hamming & 252 & 6.3 & 20.1 & 0.0466 & 0.0229 \\
 8 & Bandstop & Rectangular & 118 & 5.9 & 65.2 & 0.0707 & 0.0492 \\
-9 & Bandstop & Kaiser ($\beta_K=0.5$) & 108 & 5.4 & 62.4 & 0.0729 & 0.0433 \\
-10 & Bandpass & Blackman & 213 & 5.3 & 6.0 & 0.0457 & 0.0348 \\
-11 & Highpass & Kaiser ($\beta_K=15.5$) & 102 & 5.1 & 5.7 & 0.0406 & 0.0284 \\
-12 & Lowpass & Bartlett & 194 & 4.9 & 17.5 & 0.0454 & 0.0246 \\
-13 & Bandpass & Hamming & 167 & 4.2 & 4.5 & 0.0481 & 0.0333 \\
-14 & Bandpass & Hann & 155 & 3.9 & 4.3 & 0.0487 & 0.0336 \\
-15 & Highpass & Blackman--Harris & 75 & 3.8 & 4.1 & 0.0352 & 0.0292 \\
-16 & Bandpass & Bartlett & 139 & 3.5 & 3.8 & 0.0518 & 0.0341 \\
-17 & Lowpass & Rectangular & 139 & 3.5 & 13.3 & 0.0515 & 0.0270 \\
-18 & Highpass & Bartlett & 56 & 2.8 & 3.0 & 0.0356 & 0.0285 \\
-19 & Bandstop & Hamming & 55 & 2.8 & 35.5 & 0.0870 & 0.0071 \\
-20 & Highpass & Blackman & 55 & 2.8 & 3.0 & 0.0371 & 0.0287 \\
-21 & Bandstop & Hann & 51 & 2.6 & 33.8 & 0.0879 & 0.0064 \\
-22 & Bandstop & Blackman & 50 & 2.5 & 33.3 & 0.0888 & 0.0086 \\
-23 & Highpass & Hann & 49 & 2.5 & 2.6 & 0.0366 & 0.0290 \\
-24 & Bandstop & Blackman--Harris & 48 & 2.4 & 32.4 & 0.0933 & 0.0062 \\
-25 & Highpass & Hamming & 47 & 2.4 & 2.5 & 0.0350 & 0.0288 \\
-26 & Bandstop & Bartlett & 42 & 2.1 & 29.6 & 0.0890 & 0.0057 \\
+9 & Bandpass & Blackman & 213 & 5.3 & 6.0 & 0.0457 & 0.0348 \\
+10 & Lowpass & Bartlett & 194 & 4.9 & 17.5 & 0.0454 & 0.0246 \\
+11 & Highpass & Kaiser ($\beta_K=16.0$) & 96 & 4.8 & 5.4 & 0.0456 & 0.0320 \\
+12 & Bandpass & Hamming & 167 & 4.2 & 4.5 & 0.0481 & 0.0333 \\
+13 & Bandpass & Hann & 155 & 3.9 & 4.3 & 0.0487 & 0.0336 \\
+14 & Highpass & Blackman--Harris & 75 & 3.8 & 4.1 & 0.0352 & 0.0292 \\
+15 & Bandpass & Bartlett & 139 & 3.5 & 3.8 & 0.0518 & 0.0341 \\
+16 & Lowpass & Rectangular & 139 & 3.5 & 13.3 & 0.0515 & 0.0270 \\
+17 & Highpass & Bartlett & 56 & 2.8 & 3.0 & 0.0356 & 0.0285 \\
+18 & Bandstop & Hamming & 55 & 2.8 & 35.5 & 0.0870 & 0.0071 \\
+19 & Highpass & Blackman & 55 & 2.8 & 3.0 & 0.0371 & 0.0287 \\
+20 & Bandstop & Hann & 51 & 2.6 & 33.8 & 0.0879 & 0.0064 \\
+21 & Bandstop & Blackman & 50 & 2.5 & 33.3 & 0.0888 & 0.0086 \\
+22 & Highpass & Hann & 49 & 2.5 & 2.6 & 0.0366 & 0.0290 \\
+23 & Bandstop & Blackman--Harris & 48 & 2.4 & 32.4 & 0.0933 & 0.0062 \\
+24 & Highpass & Hamming & 47 & 2.4 & 2.5 & 0.0350 & 0.0288 \\
+25 & Bandstop & Bartlett & 42 & 2.1 & 29.6 & 0.0890 & 0.0057 \\
+26 & Bandstop & Kaiser ($\beta_K=16.0$) & 40 & 2.0 & 28.6 & 0.0954 & 0.0043 \\
 27 & Bandpass & Rectangular & 47 & 1.2 & 1.2 & 0.0441 & 0.0390 \\
 28 & Highpass & Rectangular & 19 & 1.0 & 1.0 & 0.0347 & 0.0302 \\
 \bottomrule
@@ -806,17 +814,17 @@ highpass and bandstop filters.}
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
 \centering
-\includesvg[width=\linewidth]{Figures/kaiser_b17p0_lowpass_classification_interleaved}
-\caption{Lowpass filter, Kaiser window ($\beta_K = 17$). Chaos lies below a
+\includesvg[width=\linewidth]{Figures/kaiser_b16p0_lowpass_classification_interleaved}
+\caption{Lowpass filter, Kaiser window ($\beta_K = 16$). Chaos lies below a
 cutoff boundary that decreases with $N_z$, with divergence above it.}
 \label{fig:lowpass}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.48\textwidth}
 \centering
-\includesvg[width=\linewidth]{Figures/kaiser_b15p5_highpass_classification_interleaved}
-\caption{Highpass filter, Kaiser window ($\beta_K = 15.5$). Chaos occurs at
-$\omega_c/\pi \le 0.23$ for $N_z \ge 6$ and at $0.67 \le \omega_c/\pi \le 1$
+\includesvg[width=\linewidth]{Figures/kaiser_b16p0_highpass_classification_interleaved}
+\caption{Highpass filter, Kaiser window ($\beta_K = 16$). Chaos occurs at
+$\omega_c/\pi \le 0.25$ for $N_z \ge 6$ and at $0.73 \le \omega_c/\pi \le 1$
 for $N_z = 4$.}
 \label{fig:highpass}
 \end{subfigure}
@@ -824,8 +832,8 @@ for $N_z = 4$.}
 \vspace{1.5ex}
 \begin{subfigure}[t]{0.48\textwidth}
 \centering
-\includesvg[width=\linewidth]{Figures/kaiser_b15p5_bandpass_classification_interleaved}
-\caption{Bandpass filter, Kaiser window ($\beta_K = 15.5$), nominal
+\includesvg[width=\linewidth]{Figures/kaiser_b16p0_bandpass_classification_interleaved}
+\caption{Bandpass filter, Kaiser window ($\beta_K = 16$), nominal
 $\Delta\omega = 0.05\,\pi$. Chaos in narrow bands along $\omega_c$, two of
 them for $N_z\ge12$.}
 \label{fig:bandpass}
@@ -839,9 +847,11 @@ $\Delta\omega = 0.05\,\pi$. Only $N_z = 2$ has no divergent points.}
 \label{fig:bandstop}
 \end{subfigure}
 \caption{Classification maps in the $(N_z,\omega_c/\pi)$ plane for the
-configuration of largest $N_c$ of each filter type: chaotic points in red,
-non-chaotic in blue, divergent in gray. In (c) and (d), $\omega_c$ is the
-center of the band.}
+representative configurations: the Kaiser window with $\beta_K=16$ for
+lowpass, highpass, and bandpass filters, and the rectangular window for the
+bandstop filter, which has the largest $N_c$ of that type. Chaotic points in
+purple, non-chaotic in teal, divergent in light gray. In (c) and (d),
+$\omega_c$ is the center of the band.}
 \label{fig:maps}
 \end{figure*}
 
@@ -868,44 +878,45 @@ $\rho_c^\text{cond}=65.2\%$, the highest conditional fraction of
 Table~\ref{tab:ranking}, but its absolute coverage is only 5.9\%, because most
 of its grid diverges (Section~\ref{sub:maps}). The rectangular window is also
 the only fixed window whose designed filter reaches 20~dB of attenuation at the
-band center at $N_z=40$ (Section~\ref{sub:grid}), and the Kaiser window with
-$\beta_K=0.5$, the
-closest to it, is the second bandstop configuration ($N_c=108$,
-$\rho_c^\text{cond}=62.4\%$). The other five fixed windows give between 42 and
-55 chaotic points.
+band center at $N_z=40$ (Section~\ref{sub:grid}). The Kaiser representative at
+$\beta_K=16$ has $N_c=40$ ($\rho_c^\text{abs}=2.0\%$), the last bandstop row of
+Table~\ref{tab:ranking}; a low $\beta_K=0.5$ reaches 5.40\% in this filter, but
+the representative is unique for the window. The other five fixed windows give
+between 42 and 55 chaotic points.
 
 % ---- IV-C ----
 \subsection{Classification Maps}\label{sub:maps}
 Fig.~\ref{fig:maps} shows the classification maps in the $(N_z,\omega_c/\pi)$
-plane for the configuration of largest $N_c$ of each filter type. In the lowpass
+plane for the representative configurations of each filter type. In the lowpass
 map (Fig.~\ref{fig:maps}(a)), chaos lies below a boundary in $\omega_c/\pi$
 that decreases with $N_z$, and the orbits diverge above it. The largest chaotic
-$\omega_c/\pi$ is 0.66 for $N_z=4$, 0.96 for $N_z=6$, and close to 1 for $N_z=7$, and
-it falls to 0.45 for $N_z=10$, 0.11 for $N_z=20$, and 0.03 for $N_z=40$; for
+$\omega_c/\pi$ is 0.70 for $N_z=4$, 0.97 for $N_z=6$, and close to 1 for $N_z=7$, and
+it falls to 0.45 for $N_z=10$, 0.12 for $N_z=20$, and 0.04 for $N_z=40$; for
 $N_z\le3$ and $N_z=5$ no point is chaotic. In the highpass map
-(Fig.~\ref{fig:maps}(b)), chaos occurs at $\omega_c/\pi\le0.23$ for $N_z\ge6$
-and at $0.67\le\omega_c/\pi\le1$ only for $N_z=4$, where the largest
-$\lambda_1$, 0.105, also occurs. At high orders, both filters are chaotic only
+(Fig.~\ref{fig:maps}(b)), chaos occurs at $\omega_c/\pi\le0.25$ for $N_z\ge6$
+and at $0.73\le\omega_c/\pi\le1$ only for $N_z=4$, where the largest
+$\lambda_1$, 0.103, also occurs. At high orders, both filters are chaotic only
 at low cutoff frequencies. The bandpass map (Fig.~\ref{fig:maps}(c)) shows a fragmented chaotic region:
-up to six chaotic bands along $\omega_c$ at low orders and, for $N_z\ge12$, two
+up to eight chaotic bands along $\omega_c$ at low orders and, for $N_z\ge12$, two
 bands, one next to $\omega_c=0$ and another whose center moves from about
-$0.28\pi$ to $0.10\pi$ as $N_z$ grows. In the bandstop map
+$0.04\pi$ to $0.10\pi$ as $N_z$ grows. In the bandstop map
 (Fig.~\ref{fig:maps}(d)), chaos appears in isolated bands and divergence
 dominates the grid: only $N_z=2$ has no divergent points, and for $N_z=4$, 8,
 12, and 16 the whole row diverges.
 
-Pooling the 184 sweeps, chaos is limited mainly by divergence in lowpass and
-bandstop filters, in which 69.7\% and 92.6\% of the grid points diverge, and
-mainly by non-chaotic orbits in highpass and bandpass filters, in which 89.0\%
-and 82.3\% of the points are non-chaotic.
+Pooling the 28 representative configurations, chaos is limited mainly by
+divergence in lowpass and bandstop filters, in which 70.1\% and 92.4\% of the
+grid points diverge, and mainly by non-chaotic orbits in highpass and bandpass
+filters, in which 90.3\% and 84.5\% of the points are non-chaotic. These
+aggregates use the same 28 representative configurations as the density map.
 
 This grouping follows the DC gain $G$ of the filters, which sets the fixed point
 (\ref{eq:pfixo}). Lowpass and bandstop filters have $G=1$ at every grid point with finite
 coefficients,
 whereas highpass and bandpass filters have $G\approx0$ except at low orders and
 at cutoffs close to $\omega=0$, where the designed filter does not remove the DC
-component. None of the 182,892 grid points with $|G|<0.1$ is chaotic, and all
-2,790 chaotic points of the highpass filter have $|G|\ge0.1$. The reason is
+component. None of the 28,087 grid points with $|G|<0.1$ is chaotic, and all
+397 chaotic points of the highpass filter have $|G|\ge0.1$. The reason is
 visible in the Jacobian (\ref{eq:jacobiana}): for $G=0$, the fixed point has
 $x_3^\star=Gp=0$, the terms in $-2x_3$ vanish, the block of $(x_1,x_2)$
 decouples with eigenvalues $\pm\sqrt{\beta}\approx\pm0.548$, and the remaining
@@ -929,38 +940,43 @@ window decide the class once the DC component is preserved.
 % ---- IV-D ----
 \subsection{Aggregate Chaotic Density}\label{sub:density}
 To identify the regions of the $(N_z,\omega_c/\pi)$ plane that are chaotic
-across many designs, the chaotic points of the 184 sweeps were aggregated.
-Because highpass and bandstop filters have only even $N_z$, a grid point with
-even $N_z$ belongs to 184 configurations and one with odd $N_z$ to 92 (lowpass
-and bandpass only). Fig.~\ref{fig:density} therefore shows, at each grid point,
-the percentage of the configurations containing it in which it is chaotic.
-Because $\omega_c$ is the cutoff of lowpass and highpass filters and the band
-center of bandpass and bandstop filters, this density describes how often a
-design coordinate $(N_z,\omega_c)$ yields chaos, not the behavior of a single
-filter.
+across many designs, the chaotic points of the 28 representative configurations
+were aggregated: the six fixed windows and the Kaiser representative
+$\beta_K=16$ for each filter type. This choice avoids the 40-fold weight that
+the Kaiser sweep would have in a pool of 184 configurations. Because highpass
+and bandstop filters have only even $N_z$, a grid point with even $N_z$ belongs
+to 28 configurations and one with odd $N_z$ to 14 (lowpass and bandpass only).
+Fig.~\ref{fig:density} therefore shows, at each grid point, the percentage of
+the configurations containing it in which it is chaotic; each percentage is a
+count $k$ of $n$ configurations, with $n=28$ for even $N_z$ and $n=14$ for odd
+$N_z$. The text quotes the counts at the extrema. Because $\omega_c$ is
+the cutoff of lowpass and highpass filters and the band center of bandpass and
+bandstop filters, this density describes how often a design coordinate
+$(N_z,\omega_c)$ yields chaos, not the behavior of a single filter.
 
 \begin{figure}[!t]
 \centering
 \includesvg[width=\columnwidth]{Figures/fig_chaotic_density_norm}
-\caption{Aggregate chaotic density over the 184 sweeps: percentage of the
-configurations containing each grid point in which it is chaotic (184
-configurations for even $N_z$, 92 for odd $N_z$, which have only lowpass and
-bandpass filters). The marker ($\circ$) indicates the maximum, $56.5\%$ at
-$N_z=9$ and $\omega_c/\pi\approx0.12$.}
+\caption{Aggregate chaotic density over the 28 representative configurations:
+percentage of the configurations containing each grid point in which it is
+chaotic ($k$ of 28 for even $N_z$, $k$ of 14 for odd $N_z$, which have only
+lowpass and bandpass filters). The marker ($\circ$) indicates the maximum,
+$57.1\%$ ($8$ of 14) at $N_z=7$ and $\omega_c/\pi\approx0.63$.}
 \label{fig:density}
 \end{figure}
 
-For $N_z\ge8$, chaos is most frequent at low cutoff frequencies: on average, a
-grid point is chaotic in 23.7\% of the configurations for $\omega_c/\pi\le0.1$,
-in 12.6\% for $0.1<\omega_c/\pi\le0.2$, in 4.9\% for
-$0.2<\omega_c/\pi\le0.4$, and in 0.7\% above $\omega_c/\pi=0.4$. For
-$N_z\le7$ the trend is reversed, and the same averages are 4.8\%, 9.8\%,
-11.7\%, and 15.4\%. The maximum, 56.5\%, occurs at $N_z=9$ and
-$\omega_c/\pi\approx0.12$ (52 of 92 configurations); among even orders, it
-occurs at $N_z=6$ and $\omega_c/\pi\approx0.89$ (90 of 184, 48.9\%). Odd and
-even orders are not directly comparable, because the odd ones include only the
-lowpass and bandpass filters, which have more chaotic points; this explains the
-alternation between neighboring columns in Fig.~\ref{fig:density}.
+For $N_z\ge8$, chaos is most frequent at low cutoff frequencies: the average
+percentage is 19.0\% for $\omega_c/\pi\le0.1$, 11.7\% for
+$0.1<\omega_c/\pi\le0.2$, 4.4\% for $0.2<\omega_c/\pi\le0.4$, and 0.6\% above
+$\omega_c/\pi=0.4$. For $N_z\le7$ the trend is reversed, and the averages are
+3.6\%, 7.8\%, 12.0\%, and 14.1\%. These are averages over the grid cells; each
+cell contributes $k$ chaotic configurations out of 28 (even $N_z$) or 14 (odd
+$N_z$). The maximum is 57.1\% ($8$ of 14) at $N_z=7$ and
+$\omega_c/\pi\approx0.63$; among even orders, it is 46.4\% ($13$ of 28) at
+$N_z=6$ and $\omega_c/\pi\approx0.70$. Odd and even orders are not directly
+comparable, because the odd ones include only the lowpass and bandpass filters,
+which have more chaotic points; this explains the alternation between
+neighboring columns in Fig.~\ref{fig:density}.
 
 The choice of window matters mainly at low and moderate orders. Excluding the
 grid points whose filter coefficients are not finite, the six fixed windows
@@ -972,21 +988,18 @@ approach the ideal one as $N_z$ grows \cite{Oppenheim2009}.
 
 % ---- IV-E ----
 \subsection{Effect of the Kaiser Parameter $\beta_K$}\label{sub:beta}
-Fig.~\ref{fig:beta} shows $\rho_c^\text{abs}$ versus $\beta_K$. For the lowpass
-filter, $\rho_c^\text{abs}$ grows from 3.5\% at $\beta_K=0.5$ and 4.5\% at
-$\beta_K=2$ to 15.1\% at $\beta_K=13$, stays between 15.7\% and 16.4\% up to
-$\beta_K=17.5$, and falls to 13.4\% at $\beta_K=20$. For the bandpass filter,
-it grows from 1.3\% at $\beta_K=0.5$ to values between 7.2\% and 7.8\% for
-$13\le\beta_K\le17.5$ and falls to 6.7\% at $\beta_K=20$. For the highpass
-filter, it grows from 1.0\% at $\beta_K=0.5$ to a maximum of 5.1\% at
-$\beta_K=15.5$ and stays between 3.6\% and 4.0\% for $\beta_K\ge17$.
-The maxima, at $\beta_K=17$ (lowpass) and 15.5 (highpass and bandpass), are
-therefore interior to the sweep and, for the lowpass filter, one value inside a
-plateau: ten seeds give $N_c=651.1\pm2.6$ at $\beta_K=17$ and $645.0\pm3.3$ at
-$\beta_K=16$. Beyond the maxima, the coverage decreases while the side-lobe
-attenuation of the window keeps increasing and its main lobe keeps widening, so
-the coverage is not a monotonic function of either property, which agrees with
-the confounding discussed in Section~\ref{sub:classification}. \begin{figure}[!t]
+The Kaiser representative is chosen once for the window, not separately for
+each filter type. For each $\beta_K$, the chaotic fraction is the number of
+cells with $\lambda_1>\theta=5\times10^{-3}$ summed over the four filter-type
+grids divided by the 12{,}000 cells of those grids. The fraction has a plateau
+from $\beta_K=15$ to 16.5, between 9.00\% and 9.08\%, and the largest value is
+9.075\% at $\beta_K=16$; ties would go to the lower $\beta_K$. The
+representative is therefore $\beta_K=16$, evaluated with the same fixed
+initial conditions as the other windows. The complete 184-sweep dataset is
+archived at DOI 10.5281/zenodo.22740317. Fig.~\ref{fig:beta} shows the
+per-filter coverage, which is not the selection score.
+
+\begin{figure}[!t]
 \centering
 \includesvg[width=\columnwidth]{Figures/fig_kaiser_beta}
 \caption{Absolute chaotic coverage $\rho_c^{\text{abs}}$ versus the Kaiser
@@ -994,16 +1007,6 @@ shape parameter $\beta_K$ for the four filter types. The square marks the
 rectangular window ($\beta_K=0$).}
 \label{fig:beta}
 \end{figure}
-
-For the bandstop filter, the coverage is highest at the smallest $\beta_K$:
-5.4\% at $\beta_K=0.5$, just below the 5.9\% of the rectangular window
-($\beta_K=0$), falling to 2.5\% at $\beta_K=2$ and staying between 1.8\% and
-2.7\% for larger $\beta_K$. Over the same range, the attenuation at the center
-of the band ($N_z=40$, $\omega_c=0.5\pi$) falls from 20.1~dB for $\beta_K=0$ to
-18.7, 15.8, 13.2, and 11.2~dB for $\beta_K=0.5$, 1.0, 1.5, and 2.0, so the
-bandstop coverage decreases together with the depth of the realized notch. The
-effect of $\beta_K$ is therefore not the same for the four filter types; it
-depends on the spectral mask imposed.
 
 % ---- IV-F ----
 \begin{figure*}[!t]
@@ -1026,9 +1029,9 @@ $20\log_{10}|H(e^{j\omega})|$.}
 
 Three checks support the classification. First, $N_c$ changes little when the
 threshold is raised above $\theta$, except for the highpass filter: replacing $\theta$ by $10^{-2}$ reduces the $N_c$ of
-the best configuration of each type by 2.9\% (lowpass), 15.7\% (highpass),
-2.3\% (bandpass), and 2.5\% (bandstop), whereas lowering it to $10^{-3}$ raises
-the lowpass count by 17\%, in agreement with the population of marginal
+the largest-$N_c$ configuration of each type by 2.6\% (lowpass), 11.5\% (highpass),
+4.9\% (bandpass), and 2.5\% (bandstop), whereas lowering it to $10^{-3}$ raises
+the lowpass count by 18\%, in agreement with the population of marginal
 estimates discussed in Section~\ref{sub:metrics}. Second, the ten-seed
 repetitions of Section~\ref{sub:classification} give standard deviations of $N_c$ of at
 most 3.3 points. Third, in the long-horizon test, the share of sampled chaotic
