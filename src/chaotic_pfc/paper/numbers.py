@@ -67,6 +67,10 @@ N_BOOT = 1000
 BOOT_SEED = 42
 CACHE = Path(".cache/paper")
 SEED_LIST = (1, 2, 3, 4, 5, 6, 7, 8, 9, 42)
+# Neighbouring values compared with the global Kaiser choice in Section IV-E.
+GLOBAL_KAISER_BETAS = (15.0, 15.5, 16.0, 16.5)
+# Cells of the four filter-type grids (3,000 per configuration, four types).
+GLOBAL_KAISER_CELLS = 12000
 # The manuscript cites the radius of the initial-condition sphere used in the
 # reference work (Borges, Silva and Eisencraft, CNSNS 2024), not the half-width
 # of the cube used by this sweep.
@@ -180,13 +184,18 @@ def kaiser_label(sr: Any) -> str:
     return f"Kaiser ($\\beta_K={float(sr.metadata['kaiser_beta']):.1f}$)"
 
 
-def candidates(recs: Any, ft: str, kaiser_beta: float) -> list[Any]:
-    """Six fixed windows plus the chosen Kaiser beta: the 7 rows per type."""
+def candidates(recs: Any, ft: str, kaiser_beta: float | None = None) -> list[Any]:
+    """Six fixed windows plus a Kaiser choice: the 7 rows per type.
+
+    Without ``kaiser_beta`` the per-filter best Kaiser is kept, which is the
+    original behaviour used by the review tools. With ``kaiser_beta`` the
+    requested numeric β is used instead.
+    """
     fx = fixed_of(recs, ft)
     rows = []
     for w, name, db in FIXED:
         rows.append({"name": name, "sr": fx[w], "db": db})
-    kb = kaiser_at_beta(recs, ft, kaiser_beta)
+    kb = best_kaiser(recs, ft) if kaiser_beta is None else kaiser_at_beta(recs, ft, kaiser_beta)
     rows.append({"name": kaiser_label(kb), "sr": kb, "db": None})
     for row in rows:
         row["nc"] = counts(row["sr"])["nc"]
@@ -369,6 +378,63 @@ def section_totals(recs: Any, out: dict[str, Any]) -> None:
     out["TOT.chaotic"] = str(tot_c)
     out["TOT.non_chaotic"] = str(tot_p)
     out["TOT.divergent"] = str(tot_d)
+
+
+def section_representatives(root: Path, out: dict[str, Any]) -> None:
+    """Fill the labels computed over the 28 representative configurations."""
+    sweeps = load_all_sweeps(root)
+    beta = kaiser_beta_global(sweeps)["beta"]
+    representatives = list(consolidate_kaiser(sweeps, kaiser_beta=beta).values())
+
+    for ft in TYPES:
+        selected = [r for r in representatives if r.filter_type == ft]
+        c = c_p = c_d = n_all = 0
+        for r in selected:
+            k = counts(r)
+            c += k["nc"]
+            c_p += k["nper"]
+            c_d += k["ndiv"]
+            n_all += k["n"]
+        out[f"TOT28.{ft}.chaotic"] = str(c)
+        out[f"TOT28.{ft}.non_chaotic"] = str(c_p)
+        out[f"TOT28.{ft}.divergent"] = str(c_d)
+        out[f"TOT28.{ft}.pct_chaotic"] = pct(c, n_all, 1)
+        out[f"TOT28.{ft}.pct_non_chaotic"] = pct(c_p, n_all, 1)
+        out[f"TOT28.{ft}.pct_divergent"] = pct(c_d, n_all, 2)
+
+    n_low = n_cha_low = hp_cha_total = 0
+    for r in representatives:
+        gain = _abs_gain(r)
+        h = np.asarray(r.h, dtype=np.float64)
+        low = gain < LOW_GAIN
+        chaotic = h > LAMBDA_CHAOS_THRESHOLD
+        n_low += int(low.sum())
+        n_cha_low += int((low & chaotic).sum())
+        if r.filter_type == "highpass":
+            hp_cha_total += int(chaotic.sum())
+    out["GAIN28.n_absG_lt_0.1"] = str(n_low)
+    out["GAIN28.chaotic_count_absG_lt_0.1"] = str(n_cha_low)
+    out["GAIN28.highpass.chaotic_total"] = str(hp_cha_total)
+
+    all_h = np.concatenate([np.asarray(r.h, dtype=np.float64).ravel() for r in representatives])
+    positive = np.isfinite(all_h) & (all_h > 0.0)
+    for lo, hi, label in (
+        (1e-3, 2e-3, "POS28.bin_1_2"),
+        (2e-3, 3e-3, "POS28.bin_2_3"),
+        (3e-3, 4e-3, "POS28.bin_3_4"),
+        (4e-3, 5e-3, "POS28.bin_4_5"),
+    ):
+        out[label] = str(int(np.count_nonzero(positive & (all_h > lo) & (all_h <= hi))))
+    out["POS28.positive"] = str(int(np.count_nonzero(positive)))
+    out["POS28.marginal_le_1e-3"] = str(
+        int(np.count_nonzero(positive & (all_h > 0.0) & (all_h <= 1e-3)))
+    )
+    upper = [
+        int(np.count_nonzero(positive & (all_h > low) & (all_h <= low + 1e-3)))
+        for low in np.arange(5e-3, 2e-2, 1e-3)
+    ]
+    out["POS28.bin_5_20_min"] = str(min(upper))
+    out["POS28.bin_5_20_max"] = str(max(upper))
 
 
 def section_maps(best: dict[str, Any], out: dict[str, Any], *, prefix: str = "MAP.") -> None:
@@ -581,6 +647,12 @@ def section_kaiser(recs: Any, out: dict[str, Any]) -> None:
     lp = dict(_kaiser_pairs(recs, "lowpass"))
     out["KAI.lowpass.Nc_13.0"] = str(counts(lp[13.0])["nc"])
     out["KAI.lowpass.Nc_13.5"] = str(counts(lp[13.5])["nc"])
+
+    global_beta = kaiser_beta_global(kaiser_map(recs))
+    out["KAI.global.beta"] = fmt(global_beta["beta"], 1)
+    out["KAI.global.n_chaotic"] = str(global_beta["n_chaotic"])
+    out["KAI.global.n_total"] = str(global_beta["n_total"])
+    out["KAI.global.pct_chaotic"] = fmt(global_beta["pct_chaotic"], 3)
 
 
 def _kaiser_pairs(recs: Any, ft: str) -> list[Any]:
@@ -994,7 +1066,8 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
 
     Protocol D repeats, for every filter type, the best Kaiser configuration
     and the best fixed-window configuration by ``Nc``; the bandstop type also
-    repeats Hamming.  The ten seeds are 1 to 9 and 42.
+    repeats Hamming.  It also repeats the four global-β candidates of
+    Section IV-E.  The ten seeds are 1 to 9 and 42.
     """
     from chaotic_pfc.analysis.sweep import run_sweep
 
@@ -1037,6 +1110,19 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
                         "sr": beta16[0],
                     }
                 )
+        present = {
+            round(float(row["sr"].metadata["kaiser_beta"]), 6)
+            for row in rows
+            if is_kaiser(row["sr"])
+        }
+        for beta in GLOBAL_KAISER_BETAS:
+            if round(beta, 6) in present:
+                continue
+            try:
+                sr_beta = kaiser_at_beta(recs, ft, beta)
+            except ValueError:
+                continue
+            rows.append({"role": "global_beta", "name": kaiser_label(sr_beta), "sr": sr_beta})
         configs[ft] = rows
 
     results: dict[str, Any] = {}
@@ -1083,9 +1169,44 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
                 "label": row["name"],
                 "ncs": ncs,
                 "kaiser": is_kaiser(sr),
+                "beta": float(sr.metadata["kaiser_beta"]) if is_kaiser(sr) else None,
                 "sha256": digest,
             }
     return results
+
+
+def seed_statistics(seeds: dict[str, Any]) -> dict[str, str]:
+    """Return the seed labels for the global-β comparison of Section IV-E."""
+    by_filter_beta = {
+        (info["ft"], round(float(info["beta"]), 6)): info
+        for info in seeds.values()
+        if info.get("beta") is not None
+    }
+    out: dict[str, str] = {}
+    for beta in GLOBAL_KAISER_BETAS:
+        rows: list[dict[str, Any]] = []
+        for ft in TYPES:
+            info = by_filter_beta.get((ft, round(beta, 6)))
+            if info is None:
+                rows = []
+                break
+            rows.append(info)
+        if not rows:
+            continue
+        for ft, info in zip(TYPES, rows, strict=True):
+            values = [info["ncs"][seed] for seed in SEED_LIST]
+            out[f"SEED.{ft}.{beta:.1f}.mean"] = fmt(np.mean(values), 2)
+            out[f"SEED.{ft}.{beta:.1f}.std"] = fmt(np.std(values, ddof=1), 2)
+        totals = [sum(info["ncs"][seed] for info in rows) for seed in SEED_LIST]
+        out[f"SEED.global.{beta:.1f}.mean_cells"] = fmt(np.mean(totals), 2)
+        out[f"SEED.global.{beta:.1f}.std_cells"] = fmt(np.std(totals, ddof=1), 2)
+        out[f"SEED.global.{beta:.1f}.mean_pct"] = fmt(
+            100.0 * np.mean(totals) / GLOBAL_KAISER_CELLS, 4
+        )
+        out[f"SEED.global.{beta:.1f}.std_pct"] = fmt(
+            100.0 * np.std(totals, ddof=1) / GLOBAL_KAISER_CELLS, 4
+        )
+    return out
 
 
 def validation_ns1_exact() -> tuple[float, float]:
@@ -1312,6 +1433,7 @@ def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
     section_threshold_sensitivity(best, out)
     section_cost(recs, out)
     section_gain(recs, out)
+    section_representatives(root, out)
     section_review_metrics(out)
     section_phase_b_numbers(recs, out)
     if extras:
@@ -1331,6 +1453,7 @@ def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
                 f = fixed[0]
                 wins = sum(k["ncs"][s] > f["ncs"][s] for s in SEED_LIST)
                 out[f"SEED.kaiser_gt_fixed.{ft}"] = f"{wins}/{len(SEED_LIST)} seeds"
+        out.update(seed_statistics(seeds))
         full_mean, full_residual = validation_ns1_exact()
         single_mean = validation_single_vector()
         out["VAL.ns1"] = {

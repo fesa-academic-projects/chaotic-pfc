@@ -951,6 +951,9 @@ _TEXT_NUMBER_IGNORES: dict[str, str] = {
     "62000": "highpass grid points (sum of TOT.highpass.*)",
     "184000": "lowpass grid points (sum of TOT.lowpass.*)",
     "552000": "total grid points across the 184 sweeps (derived)",
+    "12000": "cells of the four filter-type grids (4 x 3,000; design constant)",
+    "10.5281": "DOI prefix of the archived dataset (bibliographic identifier)",
+    "22740317": "DOI suffix of the archived dataset (bibliographic identifier)",
     "8550": "CPU model in the machine description",
 }
 

@@ -73,3 +73,23 @@ def test_positive_estimates_and_bins(numbers: dict[str, str]) -> None:
     assert numbers["POS.bin_4_5"] == "498"
     assert numbers["POS.bin_5_20_min"] == "400"
     assert numbers["POS.bin_5_20_max"] == "516"
+
+
+def test_representative_aggregates(numbers: dict[str, str]) -> None:
+    assert numbers["TOT28.lowpass.pct_divergent"] == "70.06"
+    assert numbers["TOT28.bandstop.pct_divergent"] == "92.38"
+    assert numbers["TOT28.highpass.pct_non_chaotic"] == "90.3"
+    assert numbers["TOT28.bandpass.pct_non_chaotic"] == "84.5"
+    assert numbers["GAIN28.n_absG_lt_0.1"] == "28087"
+    assert numbers["GAIN28.highpass.chaotic_total"] == "397"
+    assert numbers["KAI.global.beta"] == "16.0"
+    assert numbers["KAI.global.n_total"] == "12000"
+    assert numbers["KAI.global.pct_chaotic"] == "9.075"
+    assert numbers["POS28.positive"] == "7653"
+    assert numbers["POS28.marginal_le_1e-3"] == "1993"
+    assert numbers["POS28.bin_1_2"] == "712"
+    assert numbers["POS28.bin_2_3"] == "253"
+    assert numbers["POS28.bin_3_4"] == "91"
+    assert numbers["POS28.bin_4_5"] == "69"
+    assert numbers["POS28.bin_5_20_min"] == "53"
+    assert numbers["POS28.bin_5_20_max"] == "86"

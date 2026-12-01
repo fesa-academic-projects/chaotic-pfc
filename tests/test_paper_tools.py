@@ -52,14 +52,17 @@ def test_compute_covers_every_section(sweeps_tree: Path) -> None:
         "COST.sum_n_iters_used",
         "GAIN.n_absG_lt_0.1",
         "GAIN.highpass.Nz_x_wc",
+        "TOT28.lowpass.pct_divergent",
+        "POS28.positive",
+        "KAI.global.pct_chaotic",
     ):
         assert key in out, f"missing label {key}"
-    # 505 core labels for the synthetic 172-configuration layout: the original
-    # 485, plus 9 per-filter map labels and 11 full-density labels used by the
+    # 544 core labels for the synthetic 172-configuration layout: the original
+    # 524, plus 9 per-filter map labels and 11 full-density labels used by the
     # PFC. ``COST.regen_wall_seconds`` is added when the local regeneration
     # cache (``.cache/paper/regen_seconds.txt``) is present.
-    assert len(set(out) - {"COST.regen_wall_seconds"}) == 505
-    assert len(out) in (505, 506)
+    assert len(set(out) - {"COST.regen_wall_seconds"}) == 544
+    assert len(out) in (544, 545)
     assert len(load_all(sweeps_tree)) == 172
 
 
