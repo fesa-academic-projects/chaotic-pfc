@@ -9,7 +9,7 @@ from chaotic_pfc.analysis.stats import (
     consolidate_kaiser,
     kaiser_beta_global,
 )
-from chaotic_pfc.analysis.sweep import SweepResult, save_sweep
+from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, save_sweep
 from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
 from chaotic_pfc.errors import InvalidParameterError
 
@@ -111,6 +111,31 @@ def test_consolidate_kaiser_with_a_chosen_beta() -> None:
         ]
         assert len(kaiser) == 1
         assert kaiser[0].metadata["kaiser_beta"] == 1.0
+
+
+def test_consolidate_kaiser_default_matches_the_previous_best_per_filter() -> None:
+    h = np.array([[0.01, -0.1], [-0.2, -0.3]])
+    sweeps = _with_fixed(_kaiser_map({0.5: h, 1.0: np.array([[0.01, 0.02], [-0.2, -0.3]])}))
+
+    expected: dict[tuple[str, str], SweepResult] = {}
+    best: dict[str, tuple[str, int]] = {}
+    for (ft, window), result in sweeps.items():
+        if result.window == "kaiser":
+            n_chaotic = int(
+                np.count_nonzero(np.isfinite(result.h) & (result.h > LAMBDA_CHAOS_THRESHOLD))
+            )
+            if ft not in best or n_chaotic > best[ft][1]:
+                best[ft] = (window, n_chaotic)
+        else:
+            expected[(ft, window)] = result
+    for ft, (window, _count) in best.items():
+        expected[(ft, window)] = sweeps[(ft, window)]
+
+    observed = consolidate_kaiser(sweeps)
+
+    assert set(observed) == set(expected)
+    for key in expected:
+        assert observed[key] is expected[key]
 
 
 def test_consolidate_kaiser_default_is_unchanged() -> None:
