@@ -47,7 +47,7 @@ def test_locality_and_cost(numbers: dict[str, str]) -> None:
     assert numbers["LOCALITY.n_points"] == "30"
     assert numbers["LOCALITY.kept_positive"] == "18"
     assert numbers["LOCALITY.changed_sign"] == "12"
-    assert numbers["LOCALITY.median_slope"] == "-0.95"
+    assert numbers["LOCALITY.median_slope"] == "-0.96"
     assert numbers["COST.sweeps_184_minutes"] == "10"
 
 

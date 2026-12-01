@@ -61,7 +61,10 @@ def _sample_lowpass_nz3() -> list[tuple[str, int, int, str]]:
         path.relative_to(new_root).as_posix(): load_sweep(path)
         for path in new_root.rglob("variables_lyapunov.npz")
     }
-    lowpass_rels = {_rel_for(row["sr"], old) for row in candidates(load_all(new_root), "lowpass")}
+    # The locality check uses the global Kaiser representative, β_K = 16.
+    lowpass_rels = {
+        _rel_for(row["sr"], old) for row in candidates(load_all(new_root), "lowpass", 16.0)
+    }
     rng = np.random.default_rng(SEED)
     by_rel: dict[str, list[tuple[str, int, int, str]]] = {}
     for rel, sr in new.items():
