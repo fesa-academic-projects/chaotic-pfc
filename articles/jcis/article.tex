@@ -660,10 +660,10 @@ level of the plateau at $5\times10^{-3}$, which sets $\theta$. The first populat
 is consistent with quasi-periodic orbits, whose exponent is zero but whose
 finite-time estimate decays as $1/N$ with the number $N$ of iterations: for 30
 lowpass points with $N_z=3$, $0<\lambda_1\le\theta$, and
-$\omega_c/\pi\ge0.05$, one from each fixed window and from the per-filter best Kaiser
-window and the others drawn at random, recomputed with
+$\omega_c/\pi\ge0.05$, one from each fixed window and from the Kaiser
+representative ($\beta_K=16$), and the others drawn at random, recomputed with
 $N=3\times10^3$, $3\times10^4$, and $3\times10^5$, 18 kept a positive estimate
-at all horizons, with a median log--log slope of $-0.95$, and the other 12
+at all horizons, with a median log--log slope of $-0.96$, and the other 12
 changed sign.
 
 Let $N_{\text{grid}}$ be the number of grid points of a configuration, $N_b$
@@ -688,10 +688,9 @@ $\lambda_1$ over its $N_c$ chaotic points; thus $\sigma_{\lambda_1}$ measures
 how homogeneous $\lambda_1$ is across the chaotic region, not the estimation
 noise at one point. The classification is checked in three ways: the
 sensitivity of $N_c$ to the threshold, with $10^{-3}$ and $10^{-2}$ in place of
-$\theta$; the repetition of the per-filter best Kaiser ($\beta_K=17$, 15.5, 15.5, 0.5)
-and the best fixed window of each filter type, and, for the lowpass filter,
-of the neighboring value $\beta_K=16$, with ten seeds of the
-initial-condition generator (1 to 9 and 42);
+$\theta$; the repetition of the Kaiser representative ($\beta_K=16$) for the
+four filter types and of the best fixed window of each type, with ten seeds of
+the initial-condition generator (1 to 9 and 42);
 and a long-horizon test, in which 400 chaotic points per filter type, drawn at
 random from all its configurations, are recomputed with $3\times10^5$
 iterations and no early stopping from
@@ -730,21 +729,19 @@ row. Four of the first five positions are lowpass filters, which confirms this
 type as the one of largest absolute chaotic coverage, whereas highpass and
 bandstop filters occupy mostly the lower half of the table.
 
-The ten-seed check repeated the per-filter best Kaiser ($\beta_K=17$, 15.5,
-15.5, 0.5) and the best fixed window of each type, not the global
-$\beta_K=16$ representative. It gives, as mean $\pm$ standard deviation,
-$N_c=651.1\pm2.6$ and $570.4\pm2.6$ (lowpass), $101.6\pm1.3$ and
-$73.8\pm1.8$ (highpass), $309.0\pm0.9$ and $270.4\pm1.7$ (bandpass), and,
-for the bandstop filter, $116.0\pm1.8$ for the rectangular window and
-$106.7\pm1.7$ for the Kaiser window with $\beta_K=0.5$. These values refer to
-the per-filter best, not to the $\beta_K=16$ row of
-Table~\ref{tab:ranking}, which was not repeated with ten seeds. The per-filter
-pairs differ by about 5 (bandstop) to 30 (lowpass and bandpass) standard
-deviations, with the same order for all ten seeds, so the order within each
-pair is not a seed effect. The per-filter comparison must still be read with
-caution, because each fixed window is a single configuration, whereas the
-per-filter Kaiser best was selected from 40 values of $\beta_K$
-(Section~\ref{sub:beta}).
+The ten-seed check repeated the Kaiser representative ($\beta_K=16$) and the
+best fixed window of each type. It gives, as mean $\pm$ standard deviation,
+$N_c=645.0\pm3.3$ and $570.4\pm2.6$ (lowpass), $96.4\pm1.0$ and
+$73.8\pm1.8$ (highpass), $309.0\pm3.4$ and $270.4\pm1.7$ (bandpass), and,
+for the bandstop filter, $40.2\pm1.6$ for the Kaiser representative and
+$116.0\pm1.8$ for the rectangular window. The seed means are within four cells
+of the values in Table~\ref{tab:ranking} (648, 96, 305, and 40). For all ten
+seeds the Kaiser representative exceeds the best fixed window
+in lowpass, highpass, and bandpass, and falls below the rectangular window in
+bandstop, so the order within each pair is not a seed effect. The comparison
+must still be read with caution, because each fixed window is a single
+configuration, whereas the Kaiser representative was selected from 40 values
+of $\beta_K$ (Section~\ref{sub:beta}).
 
 Among the fixed windows, Blackman--Harris gives the largest $N_c$ for the
 lowpass, highpass, and bandpass filters. Over the six fixed windows, the
@@ -991,22 +988,15 @@ approach the ideal one as $N_z$ grows \cite{Oppenheim2009}.
 The Kaiser representative is chosen once for the window, not separately for
 each filter type. For each $\beta_K$, the chaotic fraction is the number of
 cells with $\lambda_1>\theta=5\times10^{-3}$ summed over the four filter-type
-grids divided by the 12{,}000 cells of those grids. The fraction has a plateau
-from $\beta_K=15$ to 16.5, between 9.00\% and 9.08\%, and the largest value is
-9.075\% at $\beta_K=16$; ties would go to the lower $\beta_K$. The
-representative is therefore $\beta_K=16$, evaluated with the same fixed
-initial conditions as the other windows. The complete 184-sweep dataset is
-archived at DOI 10.5281/zenodo.22740317. Fig.~\ref{fig:beta} shows the
-per-filter coverage, which is not the selection score.
-
-\begin{figure}[!t]
-\centering
-\includesvg[width=\columnwidth]{Figures/fig_kaiser_beta}
-\caption{Absolute chaotic coverage $\rho_c^{\text{abs}}$ versus the Kaiser
-shape parameter $\beta_K$ for the four filter types. The square marks the
-rectangular window ($\beta_K=0$).}
-\label{fig:beta}
-\end{figure}
+grids divided by the 12{,}000 cells of those grids. Averaged over the ten
+seeds, the fraction has a plateau from $\beta_K=15$ to 16.5, between 9.01\% and
+9.09\%, and the largest value is 9.088\% $\pm$ 0.036\% at $\beta_K=16$; in the
+reference sweep, the largest value is also at $\beta_K=16$ (9.075\%). Adjacent
+values differ by less than the combined standard deviation of the two seed
+means, and ties would go to the lower $\beta_K$. The representative is therefore
+$\beta_K=16$, evaluated with the same fixed initial conditions as the other
+windows. The complete
+184-sweep dataset is archived at DOI 10.5281/zenodo.22740317.
 
 % ---- IV-F ----
 \begin{figure*}[!t]
@@ -1034,7 +1024,7 @@ the largest-$N_c$ configuration of each type by 2.6\% (lowpass), 11.5\% (highpas
 the lowpass count by 18\%, in agreement with the population of marginal
 estimates discussed in Section~\ref{sub:metrics}. Second, the ten-seed
 repetitions of Section~\ref{sub:classification} give standard deviations of $N_c$ of at
-most 3.3 points. Third, in the long-horizon test, the share of sampled chaotic
+most 3.4 points. Third, in the long-horizon test, the share of sampled chaotic
 points that keep $\lambda_1>\theta$ after $3\times10^5$ iterations is 89.0\%
 (95\% Wilson CI 85.6 to 91.7) for lowpass, 89.5\% (86.1 to 92.1) for bandpass,
 83.3\% (79.3 to 86.6) for highpass, and 69.8\% (65.1 to 74.0) for bandstop.
@@ -1115,10 +1105,10 @@ component makes the fixed point of the map locally stable for any choice of
 coefficients, and no grid point with $|G|<0.1$ was chaotic. Once the DC
 component is preserved, the order, the cutoff frequency, and the window decide
 the regime. For lowpass,
-highpass, and bandpass filters, windows of high side-lobe attenuation (Kaiser
-with $\beta_K$ between 15.5 and 17, and Blackman--Harris) give the largest
-chaotic coverage, the highest being that of the lowpass filter with the Kaiser
-window. At the orders studied, however, side-lobe attenuation and filter
+highpass, and bandpass filters, windows of high side-lobe attenuation (the
+Kaiser representative at $\beta_K=16$, inside the plateau
+$15\le\beta_K\le16.5$, and Blackman--Harris) give the largest chaotic coverage,
+the highest being that of the lowpass filter with the Kaiser window. At the orders studied, however, side-lobe attenuation and filter
 selectivity vary together, the data do not separate their effects, and the
 coverage has an interior maximum in $\beta_K$. The window matters mainly at low
 and moderate orders: the six fixed windows disagree on the class of 38\% of the
