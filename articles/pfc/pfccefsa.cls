@@ -364,7 +364,7 @@
   \par\noindent\textbf{\pfc@autores}\par
   \linhavazia}
 \newcommand{\imprimirorientador}{%
-  \par\noindent\textbf{\pfc@orientador}\par
+  \par\noindent\textbf{Orientador: \pfc@orientador}\par
   \linhavazia}
 
 \NewEnviron{resumo}{%

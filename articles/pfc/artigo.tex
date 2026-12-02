@@ -858,7 +858,7 @@ leitura sem execução de código, a validação de entradas e os testes protege
 integridade (I). A falha segura e a execução sem compilador (o código roda em
 modo interpretado se o Numba não estiver disponível) protegem a disponibilidade
 (D), e a detecção de segredos expostos protege a confidencialidade (C) do
-repositório. A regra de commits assinados (cada alteração do código é assinada
+repositório. A regra de \estr{commits} assinados (cada alteração do código é assinada
 digitalmente pelo autor), com os metadados gravados em cada varredura, protege a
 autenticidade (A) e o não repúdio (N) do histórico. No enlace de comunicação,
 confidencialidade, autenticidade e não repúdio não foram tratados
@@ -1329,7 +1329,7 @@ pontos de fronteira: no sistema de dimensão 41 a diferença passa de uma ordem 
 grandeza, e é isso que torna a grade de 184 configurações viável em um computador
 pessoal.
 
-\begin{tabela}{Otimizações do desempenho.}{Fonte: Autoria própria (2026).}
+\begin{tabela}{Otimizações do desempenho.}{Fonte: Autoria própria (2026)}
 \begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}llllc@{}}
 \hline
 \textbf{Otimização} & \textbf{Condição} & \textbf{Referência} & \textbf{Otimizado} & \textbf{Ganho} \\
@@ -1339,10 +1339,11 @@ Paralelismo & 4.000 pontos, sem parada & 7,72 s (1 \estr{thread}) & 2,94 s (8 \e
 Parada adaptativa & 4.000 pontos, 8 \estr{threads} & 2,94 s (sem) & 1,36 s (com) & $\times$ 2,2 \\
 Vetor único & $N_z=40$, 3.000 iterações, por ponto & 24,05 ms (espectro) & 0,60 ms (vetor) & $\times$ 40,1 \\
 \hline
+\multicolumn{5}{c}{\tamonze Nota: Medianas de 5 repetições no Intel Core i7-8550U (Seção~\ref{sub:implementacao}).} \\
+\hline
 \end{tabular*}
 \label{tab:desempenho_pfc}
 \end{tabela}
-\begin{center}\tamonze Nota: Medianas de 5 repetições no Intel Core i7-8550U (Seção~\ref{sub:implementacao}).\end{center}
 
 O caminho dos dados ao texto é determinístico: as classes dos 4.000 pontos de
 uma varredura são idênticas com uma, duas, quatro e oito \estr{threads}, porque as
