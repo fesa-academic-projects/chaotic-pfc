@@ -1,0 +1,16 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.bcf
+*.run.xml
+*.xdv
+
+# The FTT PDF enters version control only when the text is ready.
+artigo.pdf
