@@ -69,6 +69,15 @@ CACHE = Path(".cache/paper")
 SEED_LIST = (1, 2, 3, 4, 5, 6, 7, 8, 9, 42)
 # Neighbouring values compared with the global Kaiser choice in Section IV-E.
 GLOBAL_KAISER_BETAS = (15.0, 15.5, 16.0, 16.5)
+# Four largest reference fractions per filter, forming the local plateau.  The
+# bandstop values 4.5, 6.5 and 7.5 tie at 2.65% but are isolated from the
+# low-beta plateau, so the four contiguous low-beta values are kept.
+FILTER_KAISER_BETAS = {
+    "lowpass": (16.0, 16.5, 17.0, 17.5),
+    "highpass": (15.0, 15.5, 16.0, 16.5),
+    "bandpass": (15.0, 15.5, 16.0, 16.5),
+    "bandstop": (0.5, 1.0, 1.5, 2.0),
+}
 # Cells of the four filter-type grids (3,000 per configuration, four types).
 GLOBAL_KAISER_CELLS = 12000
 # The manuscript cites the radius of the initial-condition sphere used in the
@@ -1123,6 +1132,16 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
             except ValueError:
                 continue
             rows.append({"role": "global_beta", "name": kaiser_label(sr_beta), "sr": sr_beta})
+            present.add(round(beta, 6))
+        for beta in FILTER_KAISER_BETAS[ft]:
+            if round(beta, 6) in present:
+                continue
+            try:
+                sr_beta = kaiser_at_beta(recs, ft, beta)
+            except ValueError:
+                continue
+            rows.append({"role": "filter_beta", "name": kaiser_label(sr_beta), "sr": sr_beta})
+            present.add(round(beta, 6))
         configs[ft] = rows
 
     results: dict[str, Any] = {}
@@ -1183,6 +1202,7 @@ def seed_statistics(seeds: dict[str, Any]) -> dict[str, str]:
         if info.get("beta") is not None
     }
     out: dict[str, str] = {}
+    emitted: set[tuple[str, float]] = set()
     for beta in GLOBAL_KAISER_BETAS:
         rows: list[dict[str, Any]] = []
         for ft in TYPES:
@@ -1197,6 +1217,7 @@ def seed_statistics(seeds: dict[str, Any]) -> dict[str, str]:
             values = [info["ncs"][seed] for seed in SEED_LIST]
             out[f"SEED.{ft}.{beta:.1f}.mean"] = fmt(np.mean(values), 2)
             out[f"SEED.{ft}.{beta:.1f}.std"] = fmt(np.std(values, ddof=1), 2)
+            emitted.add((ft, round(beta, 6)))
         totals = [sum(info["ncs"][seed] for info in rows) for seed in SEED_LIST]
         out[f"SEED.global.{beta:.1f}.mean_cells"] = fmt(np.mean(totals), 2)
         out[f"SEED.global.{beta:.1f}.std_cells"] = fmt(np.std(totals, ddof=1), 2)
@@ -1206,6 +1227,24 @@ def seed_statistics(seeds: dict[str, Any]) -> dict[str, str]:
         out[f"SEED.global.{beta:.1f}.std_pct"] = fmt(
             100.0 * np.std(totals, ddof=1) / GLOBAL_KAISER_CELLS, 4
         )
+    for ft, betas in FILTER_KAISER_BETAS.items():
+        for beta in betas:
+            key = (ft, round(beta, 6))
+            if key in emitted:
+                continue
+            info = by_filter_beta.get(key)
+            if info is None:
+                continue
+            values = [info["ncs"][seed] for seed in SEED_LIST]
+            out[f"SEED.{ft}.{beta:.1f}.mean"] = fmt(np.mean(values), 2)
+            out[f"SEED.{ft}.{beta:.1f}.std"] = fmt(np.std(values, ddof=1), 2)
+            emitted.add(key)
+    for info in seeds.values():
+        if info["ft"] == "bandstop" and info["role"] == "best_fixed":
+            values = [info["ncs"][seed] for seed in SEED_LIST]
+            out["SEED.bandstop.rectangular.mean"] = fmt(np.mean(values), 2)
+            out["SEED.bandstop.rectangular.std"] = fmt(np.std(values, ddof=1), 2)
+            break
     return out
 
 

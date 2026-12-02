@@ -37,10 +37,32 @@ NC = {
     },
 }
 
+# Extra per-filter plateau values that are not part of the global comparison.
+NC_FILTER = {
+    0.5: {
+        "bandstop": [108, 105, 105, 109, 107, 105, 106, 109, 105, 108],
+    },
+    1.0: {
+        "bandstop": [78, 83, 80, 80, 82, 82, 86, 79, 79, 79],
+    },
+    1.5: {
+        "bandstop": [62, 63, 61, 63, 61, 61, 66, 61, 62, 63],
+    },
+    2.0: {
+        "bandstop": [48, 50, 49, 46, 47, 46, 49, 51, 48, 50],
+    },
+    17.0: {
+        "lowpass": [649, 655, 648, 650, 647, 651, 653, 651, 653, 654],
+    },
+    17.5: {
+        "lowpass": [636, 636, 634, 638, 634, 638, 635, 633, 636, 640],
+    },
+}
+
 
 def _seeds() -> dict[str, dict[str, object]]:
     out: dict[str, dict[str, object]] = {}
-    for beta, filters in NC.items():
+    for beta, filters in {**NC, **NC_FILTER}.items():
         for filter_type, values in filters.items():
             out[f"{filter_type}.kaiser.{beta:g}"] = {
                 "ft": filter_type,
@@ -51,6 +73,17 @@ def _seeds() -> dict[str, dict[str, object]]:
                 "beta": beta,
                 "sha256": "0" * 64,
             }
+    out["bandstop.boxcar"] = {
+        "ft": "bandstop",
+        "role": "best_fixed",
+        "label": "Rectangular",
+        "ncs": dict(
+            zip(SEED_LIST, [117, 112, 115, 117, 117, 116, 114, 117, 117, 118], strict=True)
+        ),
+        "kaiser": False,
+        "beta": None,
+        "sha256": "0" * 64,
+    }
     return out
 
 
@@ -92,3 +125,29 @@ def test_beta_16_is_the_seed_mean_maximum() -> None:
 
     assert max(means, key=means.__getitem__) == 16.0
     assert means[16.0] > means[15.0] > means[15.5] > means[16.5]
+
+
+def test_filter_plateau_labels_and_previous_jcis_values() -> None:
+    labels = seed_statistics(_seeds())
+
+    assert labels["SEED.lowpass.17.0.mean"] == "651.10"
+    assert labels["SEED.lowpass.17.0.std"] == "2.64"
+    assert labels["SEED.lowpass.17.5.mean"] == "636.00"
+    assert labels["SEED.lowpass.17.5.std"] == "2.16"
+
+    assert labels["SEED.bandstop.0.5.mean"] == "106.70"
+    assert labels["SEED.bandstop.0.5.std"] == "1.70"
+    assert labels["SEED.bandstop.1.0.mean"] == "80.80"
+    assert labels["SEED.bandstop.1.0.std"] == "2.44"
+    assert labels["SEED.bandstop.1.5.mean"] == "62.30"
+    assert labels["SEED.bandstop.1.5.std"] == "1.57"
+    assert labels["SEED.bandstop.2.0.mean"] == "48.40"
+    assert labels["SEED.bandstop.2.0.std"] == "1.71"
+
+    # The per-filter values used by the JCIS seed check remain available.
+    assert labels["SEED.lowpass.17.0.mean"] == "651.10"
+    assert labels["SEED.highpass.15.5.mean"] == "101.60"
+    assert labels["SEED.bandpass.15.5.mean"] == "309.00"
+    assert labels["SEED.bandstop.0.5.mean"] == "106.70"
+    assert labels["SEED.bandstop.rectangular.mean"] == "116.00"
+    assert labels["SEED.bandstop.rectangular.std"] == "1.83"
