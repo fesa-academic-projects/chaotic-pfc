@@ -79,14 +79,14 @@ Arena, Centro Educacional da Fundação Salvador Arena, Estrada dos Alvarengas,
 \imprimirorientador
 
 \begin{resumo}
-A inserção de um filtro de resposta ao impulso finita (FIR) na realimentação de um gerador caótico limita a banda do sinal transmitido e permite a comunicação em canais de banda limitada, mas pode destruir o comportamento caótico do gerador. Este trabalho investiga, por meio de uma pesquisa quantitativa e experimental com simulações numéricas, quais filtros preservam o caos no mapa de Hénon, considerando quatro tipos de filtro (passa-baixas, passa-altas, passa-faixa e rejeita-faixa) e sete janelas de projeto. Para cada filtro, a ordem e a frequência de corte são variadas, formando uma grade, e cada combinação (ponto da grade) é classificada como caótica, não caótica ou divergente pelo maior expoente de Lyapunov, calculado por uma ferramenta de código aberto desenvolvida neste trabalho. Os resultados mostram que o passa-baixas apresenta a maior região caótica e que a preservação do caos precisa ser verificada para cada filtro projetado. Em simulação, um filtro escolhido nessa região permite recuperar a mensagem em um canal no qual o sistema sem filtro perde a sincronização. A solução é uma prova de conceito, no nível 3 de maturidade tecnológica (TRL 3).
+A inserção de um filtro de resposta ao impulso finita (FIR) na realimentação de um gerador caótico limita a banda do sinal transmitido e permite a comunicação em canais de banda limitada, mas pode destruir o comportamento caótico do gerador. Este trabalho investiga, por meio de uma pesquisa quantitativa e experimental com simulações numéricas, quais filtros preservam o caos no mapa de Hénon, considerando quatro tipos de filtro (passa-baixas, passa-altas, passa-faixa e rejeita-faixa) e sete janelas de projeto. Para cada filtro, a ordem e a frequência de corte são variadas, formando uma grade, e cada combinação (ponto da grade) é classificada como caótica, não caótica ou divergente pelo maior expoente de Lyapunov, calculado por uma ferramenta de código aberto desenvolvida neste trabalho. Os resultados mostram que o passa-baixas apresenta a maior região caótica e que a preservação do caos precisa ser verificada para cada filtro projetado. Nas ordens usadas, o rejeita-faixa quase não rejeita e o passa-faixa sai mais largo que o projetado, de modo que o efeito atribuído ao tipo de filtro pode vir do ganho DC, que é $G=1$ nos passa-baixas e rejeita-faixa e $G\approx0$ nos passa-altas e passa-faixa. Em simulação, um filtro escolhido nessa região permite recuperar a mensagem em um canal no qual o sistema sem filtro perde a sincronização. A solução é uma prova de conceito, no nível 3 de maturidade tecnológica (TRL 3).
 \end{resumo}
 
 \palavraschave{Comunicação baseada em caos. Mapa de Hénon. Filtros FIR. Expoente
 de Lyapunov. Engenharia de software científico.}
 
 \begin{abstract}
-Inserting a finite impulse response (FIR) filter in the feedback loop of a chaotic generator limits the bandwidth of the transmitted signal and enables communication over band-limited channels, but it may destroy the chaotic behaviour of the generator. This work investigates, through a quantitative experimental study based on numerical simulations, which filters preserve chaos in the Hénon map, considering four filter types (lowpass, highpass, bandpass and bandstop) and seven design windows. For each filter, the order and the cutoff frequency are varied, forming a grid, and each combination (grid point) is classified as chaotic, non-chaotic or divergent by the largest Lyapunov exponent, calculated by an open-source tool developed in this work. The results show that the lowpass filter has the largest chaotic region and that chaos preservation must be verified for each designed filter. In simulation, a filter chosen in this region recovers the message over a channel in which the unfiltered system loses synchronisation. The solution is a proof of concept at technology readiness level 3 (TRL 3).
+Inserting a finite impulse response (FIR) filter in the feedback loop of a chaotic generator limits the bandwidth of the transmitted signal and enables communication over band-limited channels, but it may destroy the chaotic behaviour of the generator. This work investigates, through a quantitative experimental study based on numerical simulations, which filters preserve chaos in the Hénon map, considering four filter types (lowpass, highpass, bandpass and bandstop) and seven design windows. For each filter, the order and the cutoff frequency are varied, forming a grid, and each combination (grid point) is classified as chaotic, non-chaotic or divergent by the largest Lyapunov exponent, calculated by an open-source tool developed in this work. The results show that the lowpass filter has the largest chaotic region and that chaos preservation must be verified for each designed filter. In the orders used, the bandstop filter barely rejects and the bandpass filter is wider than designed, so the effect attributed to filter type may come from the DC gain, $G=1$ for lowpass and bandstop and $G\approx0$ for highpass and bandpass. In simulation, a filter chosen in this region recovers the message over a channel in which the unfiltered system loses synchronisation. The solution is a proof of concept at technology readiness level 3 (TRL 3).
 \end{abstract}
 
 \keywords{Chaos-based communication. Hénon map. FIR filters. Lyapunov exponent.
@@ -1162,7 +1162,10 @@ média, definida na Seção~\ref{sub:modelagem}, vai de 2,5\% no rejeita-faixa a
 10,3\% no passa-baixas, e o modo de falha
 muda com o tipo: nos passa-baixas e rejeita-faixa, 69,7\% e 92,6\% dos pontos
 divergem, enquanto nos passa-altas e passa-faixa, 89,0\% e 82,3\% dos pontos são
-não caóticos.
+não caóticos. Nas ordens usadas, o rejeita-faixa quase não rejeita e o
+passa-faixa sai mais largo que o projetado. O efeito atribuído ao tipo pode, por
+isso, vir em parte do ganho DC, que é $G=1$ nos passa-baixas e rejeita-faixa e
+$G\approx0$ nos passa-altas e passa-faixa.
 
 A Figura~\ref{fig:densidade_pfc} reúne, de forma agregada, os pontos caóticos
 das 184 configurações: em cada ponto do plano, mostra a porcentagem de
@@ -1401,7 +1404,9 @@ TRL 3, como prova de conceito em simulação.
 
 A leitura do regime depende do limiar $\theta$ aplicado a uma estimativa de
 horizonte finito, e a grade cobre ordens até 40, com uma única largura de banda
-nominal nos passa-faixa e rejeita-faixa. O filtro do
+nominal nos passa-faixa e rejeita-faixa. Nas ordens usadas, o rejeita-faixa
+quase não rejeita e o passa-faixa sai mais largo que o projetado, de modo que
+parte do efeito atribuído ao tipo pode vir do ganho DC. O filtro do
 enlace fica perto da borda da região caótica, com pouca folga para variações de
 projeto. As simulações não
 incluíram ruído nem validação em hardware, e o esquema não tem garantia
