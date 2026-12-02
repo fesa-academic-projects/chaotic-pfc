@@ -1,4 +1,4 @@
-.PHONY: help setup install test test-fast lint format format-check typecheck check-all check-paper regen-sweeps jcis-figures pfc-pdf pfc-check paper-pdf paper-pdf-build paper-pdf-local paper-diff docs docs-strict docs-i18n-check docs-pt docs-all docs-pdf docs-pdf-pt docs-epub docs-epub-pt benchmark clean pre-commit check-venv notebook
+.PHONY: help setup install test test-fast lint format format-check typecheck check-all check-paper check-paper-ftt regen-sweeps jcis-figures ftt-figures pfc-pdf pfc-check paper-pdf paper-pdf-build paper-pdf-local paper-diff docs docs-strict docs-i18n-check docs-pt docs-all docs-pdf docs-pdf-pt docs-epub docs-epub-pt benchmark clean pre-commit check-venv notebook
 
 # The test and tooling targets run inside the project virtualenv, where the
 # package and its dev dependencies (pytest, ruff, mypy, numba, …) live.
@@ -73,6 +73,9 @@ PAPER_TEX_OLD ?= $(PAPER_DIR_OLD)/article.tex
 PAPER_BIB_OLD ?= $(PAPER_DIR_OLD)/references.bib
 PAPER_STEM ?= article
 
+FTT_DIR ?= articles/ftt
+FTT_FIGURES_OUT ?= $(FTT_DIR)/Figures
+
 # Reproducibility stamp: the author date of the last commit that *changed the
 # content* of the manuscript sources, ignoring pure renames (the jcis/ ->
 # articles/jcis/ move is an add/delete under a pathspec). Both the old and the
@@ -124,6 +127,9 @@ pfc-check: check-venv  ## Recompute and check the PFC numbers and diagrams
 check-paper: check-venv  ## Audit the JCIS manuscript sources against the repository
 	$(PYTHON) -m chaotic_pfc paper audit --tex $(PAPER_TEX) --bib $(PAPER_BIB) --figures $(PAPER_DIR)/Figures --all-figures --sweeps data/sweeps
 
+check-paper-ftt: check-venv  ## Audit the FTT numbers against the paper labels (C8 only)
+	$(PYTHON) -m chaotic_pfc.paper.ftt_audit --tex $(FTT_DIR)/artigo.tex --sweeps data/sweeps
+
 SWEEP_SCRATCH ?= /tmp/chaotic-pfc-sweeps
 regen-sweeps: check-venv  ## Recompute data/sweeps in a scratch tree and compare it
 	rm -rf $(SWEEP_SCRATCH)
@@ -132,6 +138,9 @@ regen-sweeps: check-venv  ## Recompute data/sweeps in a scratch tree and compare
 
 jcis-figures: check-venv  ## Regenerate the JCIS figures not produced by other commands
 	$(PYTHON) -m chaotic_pfc paper figures --out-dir $(PAPER_FIGURES_OUT)
+
+ftt-figures: check-venv  ## Regenerate the FTT figures from the versioned sweeps
+	$(PYTHON) -m chaotic_pfc.paper.ftt_figures --data-dir data/sweeps --out-dir $(FTT_FIGURES_OUT)
 
 # Canonical manuscript build: the PDF is compiled inside the pinned TeX Live
 # image, so the versioned artefact is reproducible and matches the CI job. Other
