@@ -700,9 +700,10 @@ de 0,5, para os quatro tipos, o que acrescenta 160 configurações. O total é d
 \subsection{Implementação computacional}
 \label{sub:implementacao}
 
-A ferramenta é o pacote de software livre
-\texttt{chaotic-pfc} \cite{chaoticPFC2026}, organizado nos componentes da
-Figura~\ref{fig:arquitetura_pfc}. O laço que estima o expoente em cada ponto é compilado com Numba
+A ferramenta é o pacote de software livre \texttt{chaotic-pfc}, versão de
+desenvolvimento posterior à 0.8.0, commit b7c50e6, disponível no Zenodo
+(DOI 10.5281/zenodo.22740317) \cite{chaoticPFC2026}, organizado nos componentes
+da Figura~\ref{fig:arquitetura_pfc}. O laço que estima o expoente em cada ponto é compilado com Numba
 \cite{Lam2015}, isto é, traduzido para código de máquina na primeira execução, o
 que o torna muito mais rápido. Esse laço é executado em paralelo sobre os pontos
 da grade, e as demais operações usam NumPy e SciPy
@@ -715,8 +716,9 @@ ao mesmo tempo em núcleos diferentes do processador), as perturbações das
 condições
 iniciais são geradas antes do trecho paralelo, com semente fixa igual a 42.
 
-As simulações usam Python 3.14, com NumPy 2.5.4, SciPy 1.18.1 e Numba 0.68.0,
-versões fixadas em \texttt{requirements-lock.txt}. As medições de desempenho
+As simulações usam Python 3.14.10, com NumPy 2.5.5, SciPy 1.18.1 e Numba 0.68.1,
+versões fixadas em \texttt{requirements-lock.txt}. As varreduras regeneradas
+com Numba 0.68.1 são idênticas, byte a byte, às geradas com 0.68.0. As medições de desempenho
 foram feitas em um Intel Core i7-8550U, com quatro núcleos físicos, oito \estr{threads}
 e 31,1~GiB de memória. O código e os dados estão disponíveis no repositório da ferramenta
 \cite{chaoticPFC2026}.

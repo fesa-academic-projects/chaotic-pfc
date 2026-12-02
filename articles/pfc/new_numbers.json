@@ -264,6 +264,18 @@
         58.8,
         75.9
       ]
+    },
+    "ferramenta": {
+      "source": "CHAOTIC.cff, data/sweeps/ENVIRONMENT.json e texto da Seção 3.3; 0.8.0+b7c50e6 é a versão de desenvolvimento dos resultados",
+      "values": [
+        0.8,
+        0.68,
+        1.18,
+        2.5,
+        3.14,
+        50,
+        2026
+      ]
     }
   },
   "citation_years": [
