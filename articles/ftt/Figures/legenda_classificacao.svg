@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="217.732109pt" height="21.374473pt" viewBox="0 0 217.732109 21.374473" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 21.374473 
+L 217.732109 21.374473 
+L 217.732109 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="legend_1">
+   <g id="patch_2">
+    <path d="M 1.44 19.934473 
+L 216.292109 19.934473 
+L 216.292109 1.44 
+L 1.44 1.44 
+z
+" style="fill: #ffffff; stroke: #808080; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 6.54 13.595 
+L 18.44 13.595 
+L 18.44 6.54 
+L 6.54 6.54 
+z
+" style="fill: #21918c; stroke: #808080; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.5px; font-family: 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="25.24" y="13" transform="rotate(-0 25.24 13)">Não-caóticas</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 86.606016 13.595 
+L 98.506016 13.595 
+L 98.506016 6.54 
+L 86.606016 6.54 
+z
+" style="fill: #440154; stroke: #808080; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.5px; font-family: 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="105.306016" y="13" transform="rotate(-0 105.306016 13)">Caóticas</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 151.576562 13.595 
+L 163.476562 13.595 
+L 163.476562 6.54 
+L 151.576562 6.54 
+z
+" style="fill: #d9d9d9; stroke: #808080; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'Liberation Serif', 'DejaVu Serif', serif; text-anchor: start" x="170.276562" y="13" transform="rotate(-0 170.276562 13)">Divergentes</text>
+   </g>
+  </g>
+ </g>
+</svg>
