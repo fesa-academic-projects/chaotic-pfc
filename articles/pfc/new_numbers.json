@@ -222,7 +222,7 @@
       ]
     },
     "hierarquia": {
-      "source": "articles/pfc/revisao/scripts/hierarquia_balanceada.py (desenho balanceado; 24 janelas fixas e 160 da Kaiser)",
+      "source": "articles/pfc/revisao/scripts/hierarquia_balanceada.py (desenho balanceado; 24 janelas fixas e 160 da Kaiser); eta2 classico = SS_efeito/SS_total",
       "values": [
         0.588,
         0.759,
@@ -231,7 +231,12 @@
         32.7,
         4,
         7,
-        40
+        40,
+        46.7,
+        61.4,
+        20.6,
+        19.1,
+        100
       ]
     },
     "bordas": {

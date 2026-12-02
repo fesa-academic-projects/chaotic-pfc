@@ -652,9 +652,11 @@ comparada na Seção~\ref{sub:caos_pfc}. No delineamento balanceado das janelas 
 os fatores são o tipo (quatro níveis) e a janela (seis níveis), sem a Kaiser.
 Na Kaiser, o fator $\beta_K$ (40 níveis) é avaliado com o tipo como bloco, sobre
 as ordens pares (o suporte comum aos quatro tipos, Seção~\ref{sub:varredura}). Usa-se o $\eta^2$ parcial ($\eta^2_{\mathrm{p}}$), medida descritiva do tamanho
-do efeito, sem teste de significância \cite{Richardson2011}. Ele dá a fração da variação de $\rho_c$
-explicada por um fator quando os demais são mantidos fixos, de 0 (o fator não
-altera $\rho_c$) a 1 (explica toda a variação):
+do efeito, sem teste de significância \cite{Richardson2011}. Ele mede a variação
+atribuída a um fator quando os demais são mantidos fixos, em uma escala de 0 (o
+fator não altera $\rho_c$) a 1 (o fator acompanha toda a variação dentro do
+modelo). O $\eta^2_{\mathrm{p}}$ não é uma fração da variação total, e os
+valores dos fatores não somam 1:
 $\eta^2_{\mathrm{p}}=SS_{\text{fator}}/(SS_{\text{fator}}+SS_{\text{erro}})$,
 em que $SS$ (do inglês \textit{sum of squares}) indica soma de quadrados.
 $SS_{\text{fator}}$ é a soma entre níveis do fator, com as
@@ -1143,15 +1145,16 @@ Rejeita-faixa & Retangular & 118 & 5,9 \\
 \label{tab:melhores_pfc}
 \end{tabela}
 
-O tipo de filtro tem $\eta^2_{\mathrm{p}}=0{,}588$ nas 24 configurações de
-janelas fixas e $0{,}759$ nas 160 da Kaiser, isto é, explica 58,8\% e 75,9\% da
-variação de $\rho_c$. Nesses dois delineamentos, o $\beta_K$ dentro da Kaiser vem
-em seguida, com $\eta^2_{\mathrm{p}}=0{,}495$, e a janela, com
-$\eta^2_{\mathrm{p}}=0{,}387$. Como
-os valores vêm de delineamentos diferentes, a comparação é de ordem, não de valor. No
+O tipo de filtro explica 46,7\% da variação de $\rho_c$ nas 24 configurações
+de janelas fixas e 61,4\% nas 160 da Kaiser ($\eta^2$ clássico;
+$\eta^2_{\mathrm{p}}=0{,}588$ e $0{,}759$). A janela explica 20,6\% da
+variação nas janelas fixas ($\eta^2$ clássico; $\eta^2_{\mathrm{p}}=0{,}387$),
+e o $\beta_K$ explica 19,1\% nas configurações da Kaiser
+($\eta^2$ clássico; $\eta^2_{\mathrm{p}}=0{,}495$). A janela e o $\beta_K$
+vêm de delineamentos diferentes, e os dois valores não são comparados. No
 delineamento das janelas fixas, $32{,}7\%$ da variação não é explicada pelo modelo
 aditivo e corresponde à interação entre tipo e janela, que muda de sinal no
-rejeita-faixa. A cobertura
+rejeita-faixa. As três parcelas clássicas, tipo, janela e interação, somam 100\%. A cobertura
 média, definida na Seção~\ref{sub:modelagem}, vai de 2,5\% no rejeita-faixa a
 10,3\% no passa-baixas, e o modo de falha
 muda com o tipo: nos passa-baixas e rejeita-faixa, 69,7\% e 92,6\% dos pontos
