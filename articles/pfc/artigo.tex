@@ -1131,17 +1131,18 @@ $\omega_c/\pi$ é a frequência central.}{Fonte: Autoria própria (2026)}
 \end{minipage}
 \end{figure}
 
-\begin{tabela}{Maior cobertura caótica de cada tipo de filtro: $N_c$ (contagem) e
-$\rho_c$ (fração, usada nas comparações).}{Fonte: Autoria própria
+\begin{tabela}{Maior cobertura caótica de cada tipo de filtro: $N_c$, cobertura
+máxima $\rho_c$, fração de pontos que se mantém caótica após $3\times10^5$
+iterações e estimativa da cobertura corrigida.}{Fonte: Autoria própria
 (2026)}
-\begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}lccc@{}}
+\begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}lccccc@{}}
 \hline
-\textbf{Tipo} & \textbf{Janela} & \textbf{$N_c$} & \textbf{$\rho_c$ (\%)} \\
+\textbf{Tipo} & \textbf{Janela} & \textbf{$N_c$} & \textbf{$\rho_c$ (\%)} & \textbf{Mantidos (\%)} & \textbf{$\rho_c$ corrigida (\%)} \\
 \hline
-Passa-baixas & Kaiser, $\beta_K=17{,}0$ & 654 & 16,4 \\
-Passa-altas & Kaiser, $\beta_K=15{,}5$ & 102 & 5,1 \\
-Passa-faixa & Kaiser, $\beta_K=15{,}5$ & 310 & 7,8 \\
-Rejeita-faixa & Retangular & 118 & 5,9 \\
+Passa-baixas & Kaiser, $\beta_K=17{,}0$ & 654 & 16,4 & 89,0 & 14,6 \\
+Passa-altas & Kaiser, $\beta_K=15{,}5$ & 102 & 5,1 & 83,3 & 4,2 \\
+Passa-faixa & Kaiser, $\beta_K=15{,}5$ & 310 & 7,8 & 89,5 & 7,0 \\
+Rejeita-faixa & Retangular & 118 & 5,9 & 69,8 & 4,1 \\
 \hline
 \end{tabular*}
 \label{tab:melhores_pfc}
@@ -1234,16 +1235,22 @@ estados.
 \subsection{Estabilidade da classificação}
 \label{sub:robustez_pfc}
 
-A classificação muda pouco com o procedimento. Repetidas com dez sementes, as
+A classificação muda pouco com o procedimento no passa-baixas e no passa-faixa.
+Repetidas com dez sementes, as
 melhores configurações tiveram desvio padrão de no máximo 3,3 pontos na contagem
 de pontos caóticos. O maior desvio ocorre no passa-baixas com janela de Kaiser
 em $\beta_K=16$, cuja contagem média é 645 pontos em 4.000, e 3,3 pontos
 correspondem a 0,5\% dessa contagem. Elevar $\theta$ para $10^{-2}$ reduz
 essa contagem em 2,9\% no passa-baixas, 15,7\% no passa-altas, 2,3\% no
-passa-faixa e 2,5\% no rejeita-faixa. No teste de horizonte longo, com $3\times10^5$ iterações
-(Seção~\ref{sub:cenarios}), 89,0\% dos pontos caóticos amostrados do passa-baixas
-mantiveram $\bar\lambda_1>\theta$, contra 83,3\% do passa-altas, 89,5\% do
-passa-faixa e 69,8\% do rejeita-faixa. Os transitórios caóticos (órbitas que
+passa-faixa e 2,5\% no rejeita-faixa. O teste de horizonte longo usa 400 pontos por tipo, sorteados de todas as
+configurações daquele tipo, com semente 42, $3\times10^5$ iterações, sem parada
+antecipada e a primeira condição inicial do ensemble
+(Seção~\ref{sub:cenarios}). Nessa amostra, 89,0\% dos pontos caóticos do
+passa-baixas mantiveram $\bar\lambda_1>\theta$, contra 83,3\% do passa-altas,
+89,5\% do passa-faixa e 69,8\% do rejeita-faixa. Com a fração que se mantém
+caótica, a estimativa da cobertura cai para 14,6\% no passa-baixas, 4,2\% no
+passa-altas, 7,0\% no passa-faixa e 4,1\% no rejeita-faixa. A ordem entre
+passa-altas e rejeita-faixa se inverte em relação à Tabela~\ref{tab:melhores_pfc}. Os transitórios caóticos (órbitas que
 parecem caóticas durante um tempo e depois convergem para outro comportamento,
 conforme \textcite{Grebogi1983})
 mais longos que o horizonte da varredura foram 3,0\%, 11,3\%, 3,0\% e 26,0\%,

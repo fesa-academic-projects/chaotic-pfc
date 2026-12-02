@@ -276,6 +276,25 @@
         50,
         2026
       ]
+    },
+    "horizonte_longo": {
+      "source": "tools/review/long_horizon_test.py e data/analysis_output/review/long_horizon_summary.json; 400 pontos por tipo, semente 42, 300000 iterações, sem parada antecipada; cobertura corrigida = cobertura máxima x fração mantida",
+      "values": [
+        400,
+        42,
+        300000,
+        89.0,
+        83.3,
+        89.5,
+        69.8,
+        14.6,
+        4.2,
+        7.0,
+        4.1,
+        3.0,
+        11.3,
+        26.0
+      ]
     }
   },
   "citation_years": [
