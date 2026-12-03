@@ -1339,8 +1339,45 @@ do canal, em $0{,}99\pi$.}{Fonte: Autoria própria (2026)}
 \end{figura}
 
 % ----------------------------------------------------------------------------
-\subsection{Segurança de código e boas práticas}
+\subsection{Segurança de código e ameaças ao enlace}
 \label{sub:seguranca}
+
+No enlace simulado, quatro ameaças precisam ser consideradas: a interceptação
+por um receptor não autorizado, a estimação dos parâmetros do gerador e do
+filtro a partir do sinal observado, a interferência intencional (\estr{jamming})
+que degrada a sincronização e a falsificação de sinais ou mensagens. O trabalho
+não mede a resistência a essas ameaças; ele verifica apenas a dinâmica e a
+recuperação da mensagem em canal simulado. A Figura~\ref{fig:status_pfc}
+resume o que está implementado, previsto e fora do escopo imediato.
+
+\begin{figura}{Arquitetura do enlace e status de cada bloco: verde,
+implementado; amarelo, previsto; vermelho, futuro.}{Fonte: Autoria própria
+(2026)}
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\tikzset{status/.style={bloco, text width=34mm, minimum height=10mm}}
+\node[status, fill=green!20] (tx) {Transmissor e filtro};
+\node[status, fill=green!20, right=of tx] (rx) {Receptor};
+\node[status, fill=green!20, below=of tx] (cls) {Classificação e mapas};
+\node[status, fill=yellow!30, below=of rx] (noise) {Canal com ruído};
+\node[status, fill=yellow!30, below=of cls] (quant) {Quantização dos coeficientes};
+\node[status, fill=red!20, below=of noise] (hw) {Hardware e canal físico};
+\node[status, fill=red!20, below=of quant] (auth) {Autenticação e gestão de chaves};
+\draw[seta] (tx) -- (rx);
+\draw[seta] (tx) -- (cls);
+\draw[seta] (rx) -- (noise);
+\draw[seta] (cls) -- (quant);
+\draw[seta] (noise) -- (hw);
+\draw[seta] (quant) -- (auth);
+\node[draw, fill=green!20, minimum width=6mm, minimum height=4mm] (lg) at (-6.0,-6.4) {};
+\node[right=1mm of lg] {implementado};
+\node[draw, fill=yellow!30, minimum width=6mm, minimum height=4mm] (ly) at (0.0,-6.4) {};
+\node[right=1mm of ly] {previsto};
+\node[draw, fill=red!20, minimum width=6mm, minimum height=4mm] (lr) at (4.6,-6.4) {};
+\node[right=1mm of lr] {futuro};
+\end{tikzpicture}
+\label{fig:status_pfc}
+\end{figura}
 
 Como os resultados são a fonte de todos os números publicados, eles
 são gravados no formato \texttt{.npz}, com os metadados em texto, e lidos com a
