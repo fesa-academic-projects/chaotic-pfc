@@ -1,0 +1,3736 @@
+{
+  "Bartlett (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3616,
+    "N_fallback_cells": 251,
+    "N_fallback_conditions": 3322,
+    "N_comparable": 3368,
+    "N_bitwise_equal": 3368,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->1": 3
+    },
+    "counts_total": [
+      87021,
+      3495,
+      9484
+    ]
+  },
+  "Bartlett (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 142,
+    "N_fallback_cells": 8,
+    "N_fallback_conditions": 9,
+    "N_comparable": 137,
+    "N_bitwise_equal": 137,
+    "N_mismatched": 0,
+    "N_changed_class": 9,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 9
+    },
+    "counts_total": [
+      2559,
+      1277,
+      46164
+    ]
+  },
+  "Bartlett (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1875,
+    "N_fallback_cells": 85,
+    "N_fallback_conditions": 1088,
+    "N_comparable": 1796,
+    "N_bitwise_equal": 1796,
+    "N_mismatched": 0,
+    "N_changed_class": 16,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 15
+    },
+    "counts_total": [
+      45526,
+      1745,
+      2729
+    ]
+  },
+  "Bartlett (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1108,
+    "N_fallback_cells": 469,
+    "N_fallback_conditions": 6905,
+    "N_comparable": 652,
+    "N_bitwise_equal": 652,
+    "N_mismatched": 0,
+    "N_changed_class": 31,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 5,
+      "2->1": 24,
+      "2->3": 1
+    },
+    "counts_total": [
+      22974,
+      5552,
+      71474
+    ]
+  },
+  "Blackman (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3557,
+    "N_fallback_cells": 369,
+    "N_fallback_conditions": 5354,
+    "N_comparable": 3188,
+    "N_bitwise_equal": 3188,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 7,
+      "2->0": 2,
+      "2->1": 5
+    },
+    "counts_total": [
+      83794,
+      5330,
+      10876
+    ]
+  },
+  "Blackman (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 7,
+    "N_fallback_conditions": 8,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 3
+    },
+    "counts_total": [
+      2586,
+      1271,
+      46143
+    ]
+  },
+  "Blackman (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1854,
+    "N_fallback_cells": 101,
+    "N_fallback_conditions": 1368,
+    "N_comparable": 1758,
+    "N_bitwise_equal": 1758,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 14
+    },
+    "counts_total": [
+      44994,
+      1809,
+      3197
+    ]
+  },
+  "Blackman (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1297,
+    "N_fallback_cells": 742,
+    "N_fallback_conditions": 11356,
+    "N_comparable": 568,
+    "N_bitwise_equal": 568,
+    "N_mismatched": 0,
+    "N_changed_class": 25,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 8,
+      "2->0": 2,
+      "2->1": 14,
+      "2->3": 1
+    },
+    "counts_total": [
+      23732,
+      9234,
+      67034
+    ]
+  },
+  "Blackman-Harris (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3397,
+    "N_fallback_cells": 313,
+    "N_fallback_conditions": 4356,
+    "N_comparable": 3084,
+    "N_bitwise_equal": 3084,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 7,
+      "2->1": 8
+    },
+    "counts_total": [
+      78364,
+      6852,
+      14784
+    ]
+  },
+  "Blackman-Harris (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 148,
+    "N_fallback_cells": 6,
+    "N_fallback_conditions": 7,
+    "N_comparable": 142,
+    "N_bitwise_equal": 142,
+    "N_mismatched": 0,
+    "N_changed_class": 1,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 1
+    },
+    "counts_total": [
+      2539,
+      1217,
+      46244
+    ]
+  },
+  "Blackman-Harris (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1828,
+    "N_fallback_cells": 140,
+    "N_fallback_conditions": 2122,
+    "N_comparable": 1692,
+    "N_bitwise_equal": 1692,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->1": 14
+    },
+    "counts_total": [
+      43890,
+      2258,
+      3852
+    ]
+  },
+  "Blackman-Harris (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1284,
+    "N_fallback_cells": 620,
+    "N_fallback_conditions": 9849,
+    "N_comparable": 680,
+    "N_bitwise_equal": 680,
+    "N_mismatched": 0,
+    "N_changed_class": 31,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 17,
+      "2->1": 14
+    },
+    "counts_total": [
+      18318,
+      14359,
+      67323
+    ]
+  },
+  "Hamming (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3716,
+    "N_fallback_cells": 285,
+    "N_fallback_conditions": 3856,
+    "N_comparable": 3432,
+    "N_bitwise_equal": 3432,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5
+    },
+    "counts_total": [
+      88832,
+      4133,
+      7035
+    ]
+  },
+  "Hamming (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 155,
+    "N_fallback_cells": 23,
+    "N_fallback_conditions": 55,
+    "N_comparable": 134,
+    "N_bitwise_equal": 134,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 3
+    },
+    "counts_total": [
+      2568,
+      1393,
+      46039
+    ]
+  },
+  "Hamming (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1889,
+    "N_fallback_cells": 71,
+    "N_fallback_conditions": 963,
+    "N_comparable": 1821,
+    "N_bitwise_equal": 1821,
+    "N_mismatched": 0,
+    "N_changed_class": 9,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 9
+    },
+    "counts_total": [
+      46111,
+      1408,
+      2481
+    ]
+  },
+  "Hamming (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1255,
+    "N_fallback_cells": 487,
+    "N_fallback_conditions": 6342,
+    "N_comparable": 784,
+    "N_bitwise_equal": 784,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 4,
+      "2->0": 2,
+      "2->1": 14,
+      "2->3": 1
+    },
+    "counts_total": [
+      25251,
+      6585,
+      68164
+    ]
+  },
+  "Hann (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3582,
+    "N_fallback_cells": 300,
+    "N_fallback_conditions": 3979,
+    "N_comparable": 3287,
+    "N_bitwise_equal": 3287,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->1": 1
+    },
+    "counts_total": [
+      85797,
+      3843,
+      10360
+    ]
+  },
+  "Hann (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 151,
+    "N_fallback_cells": 10,
+    "N_fallback_conditions": 16,
+    "N_comparable": 146,
+    "N_bitwise_equal": 146,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 4
+    },
+    "counts_total": [
+      2569,
+      1338,
+      46093
+    ]
+  },
+  "Hann (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1879,
+    "N_fallback_cells": 80,
+    "N_fallback_conditions": 1069,
+    "N_comparable": 1804,
+    "N_bitwise_equal": 1804,
+    "N_mismatched": 0,
+    "N_changed_class": 16,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 1,
+      "2->0": 1,
+      "2->1": 13
+    },
+    "counts_total": [
+      45771,
+      1600,
+      2629
+    ]
+  },
+  "Hann (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1183,
+    "N_fallback_cells": 628,
+    "N_fallback_conditions": 9156,
+    "N_comparable": 577,
+    "N_bitwise_equal": 577,
+    "N_mismatched": 0,
+    "N_changed_class": 21,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 9,
+      "1->2": 1,
+      "2->1": 11
+    },
+    "counts_total": [
+      23032,
+      7000,
+      69968
+    ]
+  },
+  "Rectangular (bandpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3846,
+    "N_fallback_cells": 197,
+    "N_fallback_conditions": 2689,
+    "N_comparable": 3649,
+    "N_bitwise_equal": 3649,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->1": 3
+    },
+    "counts_total": [
+      95022,
+      1200,
+      3778
+    ]
+  },
+  "Rectangular (bandstop)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 181,
+    "N_fallback_cells": 16,
+    "N_fallback_conditions": 82,
+    "N_comparable": 167,
+    "N_bitwise_equal": 167,
+    "N_mismatched": 0,
+    "N_changed_class": 34,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->0": 1,
+      "2->1": 32
+    },
+    "counts_total": [
+      1729,
+      3730,
+      44541
+    ]
+  },
+  "Rectangular (highpass)/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1933,
+    "N_fallback_cells": 28,
+    "N_fallback_conditions": 289,
+    "N_comparable": 1906,
+    "N_bitwise_equal": 1906,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      47863,
+      589,
+      1548
+    ]
+  },
+  "Rectangular (lowpass)/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1045,
+    "N_fallback_cells": 158,
+    "N_fallback_conditions": 1981,
+    "N_comparable": 904,
+    "N_bitwise_equal": 904,
+    "N_mismatched": 0,
+    "N_changed_class": 9,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->1": 6
+    },
+    "counts_total": [
+      22823,
+      3717,
+      73460
+    ]
+  },
+  "kaiser/bandpass/beta_0.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3844,
+    "N_fallback_cells": 205,
+    "N_fallback_conditions": 2711,
+    "N_comparable": 3641,
+    "N_bitwise_equal": 3641,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->1": 3
+    },
+    "counts_total": [
+      94896,
+      1293,
+      3811
+    ]
+  },
+  "kaiser/bandpass/beta_1.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3845,
+    "N_fallback_cells": 194,
+    "N_fallback_conditions": 2740,
+    "N_comparable": 3651,
+    "N_bitwise_equal": 3651,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 2
+    },
+    "counts_total": [
+      94808,
+      1382,
+      3810
+    ]
+  },
+  "kaiser/bandpass/beta_1.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3842,
+    "N_fallback_cells": 183,
+    "N_fallback_conditions": 2455,
+    "N_comparable": 3659,
+    "N_bitwise_equal": 3659,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 6
+    },
+    "counts_total": [
+      94564,
+      1518,
+      3918
+    ]
+  },
+  "kaiser/bandpass/beta_10.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3494,
+    "N_fallback_cells": 326,
+    "N_fallback_conditions": 4731,
+    "N_comparable": 3169,
+    "N_bitwise_equal": 3169,
+    "N_mismatched": 0,
+    "N_changed_class": 27,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 11,
+      "2->0": 2,
+      "2->1": 12
+    },
+    "counts_total": [
+      81215,
+      6553,
+      12232
+    ]
+  },
+  "kaiser/bandpass/beta_10.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3467,
+    "N_fallback_cells": 322,
+    "N_fallback_conditions": 4706,
+    "N_comparable": 3145,
+    "N_bitwise_equal": 3145,
+    "N_mismatched": 0,
+    "N_changed_class": 20,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 9,
+      "2->0": 1,
+      "2->1": 10
+    },
+    "counts_total": [
+      80314,
+      6780,
+      12906
+    ]
+  },
+  "kaiser/bandpass/beta_11.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3439,
+    "N_fallback_cells": 316,
+    "N_fallback_conditions": 4245,
+    "N_comparable": 3123,
+    "N_bitwise_equal": 3123,
+    "N_mismatched": 0,
+    "N_changed_class": 24,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 10,
+      "2->0": 1,
+      "2->1": 11
+    },
+    "counts_total": [
+      79561,
+      6840,
+      13599
+    ]
+  },
+  "kaiser/bandpass/beta_11.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3410,
+    "N_fallback_cells": 301,
+    "N_fallback_conditions": 4171,
+    "N_comparable": 3109,
+    "N_bitwise_equal": 3109,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 9
+    },
+    "counts_total": [
+      78926,
+      6726,
+      14348
+    ]
+  },
+  "kaiser/bandpass/beta_12.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3396,
+    "N_fallback_cells": 304,
+    "N_fallback_conditions": 4273,
+    "N_comparable": 3092,
+    "N_bitwise_equal": 3092,
+    "N_mismatched": 0,
+    "N_changed_class": 12,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 7,
+      "2->1": 5
+    },
+    "counts_total": [
+      78255,
+      6921,
+      14824
+    ]
+  },
+  "kaiser/bandpass/beta_12.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3376,
+    "N_fallback_cells": 304,
+    "N_fallback_conditions": 4084,
+    "N_comparable": 3072,
+    "N_bitwise_equal": 3072,
+    "N_mismatched": 0,
+    "N_changed_class": 25,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 9,
+      "2->1": 16
+    },
+    "counts_total": [
+      77650,
+      7183,
+      15167
+    ]
+  },
+  "kaiser/bandpass/beta_13.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3361,
+    "N_fallback_cells": 288,
+    "N_fallback_conditions": 3883,
+    "N_comparable": 3074,
+    "N_bitwise_equal": 3074,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 11,
+      "2->3": 1
+    },
+    "counts_total": [
+      77053,
+      7342,
+      15605
+    ]
+  },
+  "kaiser/bandpass/beta_13.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3349,
+    "N_fallback_cells": 292,
+    "N_fallback_conditions": 4100,
+    "N_comparable": 3059,
+    "N_bitwise_equal": 3059,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 10
+    },
+    "counts_total": [
+      76608,
+      7439,
+      15953
+    ]
+  },
+  "kaiser/bandpass/beta_14.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3330,
+    "N_fallback_cells": 272,
+    "N_fallback_conditions": 3710,
+    "N_comparable": 3059,
+    "N_bitwise_equal": 3059,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 11
+    },
+    "counts_total": [
+      75976,
+      7619,
+      16405
+    ]
+  },
+  "kaiser/bandpass/beta_14.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3317,
+    "N_fallback_cells": 300,
+    "N_fallback_conditions": 3891,
+    "N_comparable": 3022,
+    "N_bitwise_equal": 3022,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 4,
+      "1->2": 1,
+      "2->0": 2,
+      "2->1": 10
+    },
+    "counts_total": [
+      75570,
+      7652,
+      16778
+    ]
+  },
+  "kaiser/bandpass/beta_15.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3293,
+    "N_fallback_cells": 281,
+    "N_fallback_conditions": 3615,
+    "N_comparable": 3019,
+    "N_bitwise_equal": 3019,
+    "N_mismatched": 0,
+    "N_changed_class": 22,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 14
+    },
+    "counts_total": [
+      74922,
+      7842,
+      17236
+    ]
+  },
+  "kaiser/bandpass/beta_15.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3274,
+    "N_fallback_cells": 264,
+    "N_fallback_conditions": 3494,
+    "N_comparable": 3016,
+    "N_bitwise_equal": 3016,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 12
+    },
+    "counts_total": [
+      74263,
+      8012,
+      17725
+    ]
+  },
+  "kaiser/bandpass/beta_16.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3252,
+    "N_fallback_cells": 272,
+    "N_fallback_conditions": 3485,
+    "N_comparable": 2987,
+    "N_bitwise_equal": 2987,
+    "N_mismatched": 0,
+    "N_changed_class": 21,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5,
+      "2->0": 1,
+      "2->1": 15
+    },
+    "counts_total": [
+      73878,
+      7935,
+      18187
+    ]
+  },
+  "kaiser/bandpass/beta_16.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3235,
+    "N_fallback_cells": 267,
+    "N_fallback_conditions": 3541,
+    "N_comparable": 2976,
+    "N_bitwise_equal": 2976,
+    "N_mismatched": 0,
+    "N_changed_class": 25,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 16
+    },
+    "counts_total": [
+      73427,
+      7924,
+      18649
+    ]
+  },
+  "kaiser/bandpass/beta_17.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3206,
+    "N_fallback_cells": 290,
+    "N_fallback_conditions": 3384,
+    "N_comparable": 2929,
+    "N_bitwise_equal": 2929,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->0": 1,
+      "2->1": 19
+    },
+    "counts_total": [
+      73007,
+      7770,
+      19223
+    ]
+  },
+  "kaiser/bandpass/beta_17.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3187,
+    "N_fallback_cells": 275,
+    "N_fallback_conditions": 3469,
+    "N_comparable": 2922,
+    "N_bitwise_equal": 2922,
+    "N_mismatched": 0,
+    "N_changed_class": 24,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5,
+      "2->0": 2,
+      "2->1": 17
+    },
+    "counts_total": [
+      72649,
+      7610,
+      19741
+    ]
+  },
+  "kaiser/bandpass/beta_18.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3160,
+    "N_fallback_cells": 276,
+    "N_fallback_conditions": 3375,
+    "N_comparable": 2899,
+    "N_bitwise_equal": 2899,
+    "N_mismatched": 0,
+    "N_changed_class": 21,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->1": 19
+    },
+    "counts_total": [
+      72364,
+      7305,
+      20331
+    ]
+  },
+  "kaiser/bandpass/beta_18.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3145,
+    "N_fallback_cells": 274,
+    "N_fallback_conditions": 3435,
+    "N_comparable": 2889,
+    "N_bitwise_equal": 2889,
+    "N_mismatched": 0,
+    "N_changed_class": 20,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->0": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      72019,
+      7208,
+      20773
+    ]
+  },
+  "kaiser/bandpass/beta_19.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3119,
+    "N_fallback_cells": 285,
+    "N_fallback_conditions": 3453,
+    "N_comparable": 2860,
+    "N_bitwise_equal": 2860,
+    "N_mismatched": 0,
+    "N_changed_class": 32,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 4,
+      "2->0": 6,
+      "2->1": 21,
+      "2->3": 1
+    },
+    "counts_total": [
+      71637,
+      7188,
+      21175
+    ]
+  },
+  "kaiser/bandpass/beta_19.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3106,
+    "N_fallback_cells": 276,
+    "N_fallback_conditions": 3347,
+    "N_comparable": 2848,
+    "N_bitwise_equal": 2848,
+    "N_mismatched": 0,
+    "N_changed_class": 26,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 3,
+      "1->3": 1,
+      "2->0": 6,
+      "2->1": 16
+    },
+    "counts_total": [
+      71177,
+      7165,
+      21658
+    ]
+  },
+  "kaiser/bandpass/beta_2.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3838,
+    "N_fallback_cells": 191,
+    "N_fallback_conditions": 2561,
+    "N_comparable": 3648,
+    "N_bitwise_equal": 3648,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2
+    },
+    "counts_total": [
+      94300,
+      1676,
+      4024
+    ]
+  },
+  "kaiser/bandpass/beta_2.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3836,
+    "N_fallback_cells": 232,
+    "N_fallback_conditions": 3237,
+    "N_comparable": 3610,
+    "N_bitwise_equal": 3610,
+    "N_mismatched": 0,
+    "N_changed_class": 8,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 3
+    },
+    "counts_total": [
+      94322,
+      1699,
+      3979
+    ]
+  },
+  "kaiser/bandpass/beta_20.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3085,
+    "N_fallback_cells": 257,
+    "N_fallback_conditions": 3200,
+    "N_comparable": 2848,
+    "N_bitwise_equal": 2848,
+    "N_mismatched": 0,
+    "N_changed_class": 32,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 4,
+      "2->0": 8,
+      "2->1": 18
+    },
+    "counts_total": [
+      70789,
+      7169,
+      22042
+    ]
+  },
+  "kaiser/bandpass/beta_3.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3815,
+    "N_fallback_cells": 265,
+    "N_fallback_conditions": 3645,
+    "N_comparable": 3551,
+    "N_bitwise_equal": 3551,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 3
+    },
+    "counts_total": [
+      93365,
+      2054,
+      4581
+    ]
+  },
+  "kaiser/bandpass/beta_3.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3798,
+    "N_fallback_cells": 282,
+    "N_fallback_conditions": 3616,
+    "N_comparable": 3518,
+    "N_bitwise_equal": 3518,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->1": 1
+    },
+    "counts_total": [
+      91836,
+      3182,
+      4982
+    ]
+  },
+  "kaiser/bandpass/beta_4.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3760,
+    "N_fallback_cells": 265,
+    "N_fallback_conditions": 3499,
+    "N_comparable": 3496,
+    "N_bitwise_equal": 3496,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 2
+    },
+    "counts_total": [
+      90691,
+      3440,
+      5869
+    ]
+  },
+  "kaiser/bandpass/beta_4.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3732,
+    "N_fallback_cells": 255,
+    "N_fallback_conditions": 3336,
+    "N_comparable": 3478,
+    "N_bitwise_equal": 3478,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->0": 1
+    },
+    "counts_total": [
+      89706,
+      3672,
+      6622
+    ]
+  },
+  "kaiser/bandpass/beta_5.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3699,
+    "N_fallback_cells": 264,
+    "N_fallback_conditions": 3446,
+    "N_comparable": 3437,
+    "N_bitwise_equal": 3437,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->1": 2
+    },
+    "counts_total": [
+      88849,
+      3706,
+      7445
+    ]
+  },
+  "kaiser/bandpass/beta_5.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3675,
+    "N_fallback_cells": 277,
+    "N_fallback_conditions": 3725,
+    "N_comparable": 3398,
+    "N_bitwise_equal": 3398,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->1": 2
+    },
+    "counts_total": [
+      88159,
+      3833,
+      8008
+    ]
+  },
+  "kaiser/bandpass/beta_6.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3660,
+    "N_fallback_cells": 303,
+    "N_fallback_conditions": 3914,
+    "N_comparable": 3358,
+    "N_bitwise_equal": 3358,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 4,
+      "2->1": 1
+    },
+    "counts_total": [
+      87666,
+      3923,
+      8411
+    ]
+  },
+  "kaiser/bandpass/beta_6.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3644,
+    "N_fallback_cells": 330,
+    "N_fallback_conditions": 4394,
+    "N_comparable": 3317,
+    "N_bitwise_equal": 3317,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 2,
+      "2->1": 3
+    },
+    "counts_total": [
+      86892,
+      4314,
+      8794
+    ]
+  },
+  "kaiser/bandpass/beta_7.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3617,
+    "N_fallback_cells": 356,
+    "N_fallback_conditions": 4892,
+    "N_comparable": 3261,
+    "N_bitwise_equal": 3261,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "1->2": 1,
+      "2->0": 1,
+      "2->1": 3
+    },
+    "counts_total": [
+      86158,
+      4387,
+      9455
+    ]
+  },
+  "kaiser/bandpass/beta_7.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3601,
+    "N_fallback_cells": 363,
+    "N_fallback_conditions": 5077,
+    "N_comparable": 3238,
+    "N_bitwise_equal": 3238,
+    "N_mismatched": 0,
+    "N_changed_class": 12,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 6,
+      "2->0": 1,
+      "2->1": 5
+    },
+    "counts_total": [
+      85650,
+      4536,
+      9814
+    ]
+  },
+  "kaiser/bandpass/beta_8.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3581,
+    "N_fallback_cells": 356,
+    "N_fallback_conditions": 5006,
+    "N_comparable": 3229,
+    "N_bitwise_equal": 3229,
+    "N_mismatched": 0,
+    "N_changed_class": 11,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "1->2": 1,
+      "2->0": 3,
+      "2->1": 3
+    },
+    "counts_total": [
+      84802,
+      4900,
+      10298
+    ]
+  },
+  "kaiser/bandpass/beta_8.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3561,
+    "N_fallback_cells": 352,
+    "N_fallback_conditions": 5146,
+    "N_comparable": 3211,
+    "N_bitwise_equal": 3211,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 5,
+      "2->0": 1,
+      "2->1": 3
+    },
+    "counts_total": [
+      83965,
+      5227,
+      10808
+    ]
+  },
+  "kaiser/bandpass/beta_9.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3535,
+    "N_fallback_cells": 361,
+    "N_fallback_conditions": 5238,
+    "N_comparable": 3177,
+    "N_bitwise_equal": 3177,
+    "N_mismatched": 0,
+    "N_changed_class": 21,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 5,
+      "2->0": 1,
+      "2->1": 14
+    },
+    "counts_total": [
+      83145,
+      5589,
+      11266
+    ]
+  },
+  "kaiser/bandpass/beta_9.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 3517,
+    "N_fallback_cells": 340,
+    "N_fallback_conditions": 5099,
+    "N_comparable": 3179,
+    "N_bitwise_equal": 3179,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 6,
+      "2->0": 1,
+      "2->1": 11
+    },
+    "counts_total": [
+      82159,
+      6087,
+      11754
+    ]
+  },
+  "kaiser/bandstop/beta_0.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 173,
+    "N_fallback_cells": 16,
+    "N_fallback_conditions": 48,
+    "N_comparable": 161,
+    "N_bitwise_equal": 161,
+    "N_mismatched": 0,
+    "N_changed_class": 34,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->0": 1,
+      "2->1": 33
+    },
+    "counts_total": [
+      1744,
+      3537,
+      44719
+    ]
+  },
+  "kaiser/bandstop/beta_1.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 148,
+    "N_fallback_cells": 15,
+    "N_fallback_conditions": 43,
+    "N_comparable": 141,
+    "N_bitwise_equal": 141,
+    "N_mismatched": 0,
+    "N_changed_class": 45,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->0": 1,
+      "2->1": 43
+    },
+    "counts_total": [
+      1827,
+      3041,
+      45132
+    ]
+  },
+  "kaiser/bandstop/beta_1.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 141,
+    "N_fallback_cells": 12,
+    "N_fallback_conditions": 29,
+    "N_comparable": 135,
+    "N_bitwise_equal": 135,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 1,
+      "2->0": 1,
+      "2->1": 15
+    },
+    "counts_total": [
+      2031,
+      2156,
+      45813
+    ]
+  },
+  "kaiser/bandstop/beta_10.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 5,
+    "N_fallback_conditions": 9,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 1,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 1
+    },
+    "counts_total": [
+      2561,
+      1259,
+      46180
+    ]
+  },
+  "kaiser/bandstop/beta_10.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 7,
+    "N_fallback_conditions": 8,
+    "N_comparable": 143,
+    "N_bitwise_equal": 143,
+    "N_mismatched": 0,
+    "N_changed_class": 0,
+    "N_indeterminate": 0,
+    "transitions": {},
+    "counts_total": [
+      2550,
+      1241,
+      46209
+    ]
+  },
+  "kaiser/bandstop/beta_11.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 6,
+    "N_fallback_conditions": 8,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 0,
+    "N_indeterminate": 0,
+    "transitions": {},
+    "counts_total": [
+      2541,
+      1234,
+      46225
+    ]
+  },
+  "kaiser/bandstop/beta_11.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 147,
+    "N_fallback_cells": 3,
+    "N_fallback_conditions": 3,
+    "N_comparable": 144,
+    "N_bitwise_equal": 144,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 2
+    },
+    "counts_total": [
+      2543,
+      1228,
+      46229
+    ]
+  },
+  "kaiser/bandstop/beta_12.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 146,
+    "N_fallback_cells": 4,
+    "N_fallback_conditions": 7,
+    "N_comparable": 143,
+    "N_bitwise_equal": 143,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 3
+    },
+    "counts_total": [
+      2541,
+      1206,
+      46253
+    ]
+  },
+  "kaiser/bandstop/beta_12.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 145,
+    "N_fallback_cells": 5,
+    "N_fallback_conditions": 6,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 4
+    },
+    "counts_total": [
+      2544,
+      1201,
+      46255
+    ]
+  },
+  "kaiser/bandstop/beta_13.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 145,
+    "N_fallback_cells": 4,
+    "N_fallback_conditions": 4,
+    "N_comparable": 141,
+    "N_bitwise_equal": 141,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 3
+    },
+    "counts_total": [
+      2547,
+      1195,
+      46258
+    ]
+  },
+  "kaiser/bandstop/beta_13.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 144,
+    "N_fallback_cells": 4,
+    "N_fallback_conditions": 4,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 4
+    },
+    "counts_total": [
+      2542,
+      1177,
+      46281
+    ]
+  },
+  "kaiser/bandstop/beta_14.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 145,
+    "N_fallback_cells": 1,
+    "N_fallback_conditions": 1,
+    "N_comparable": 144,
+    "N_bitwise_equal": 144,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 2
+    },
+    "counts_total": [
+      2548,
+      1168,
+      46284
+    ]
+  },
+  "kaiser/bandstop/beta_14.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 145,
+    "N_fallback_cells": 1,
+    "N_fallback_conditions": 1,
+    "N_comparable": 144,
+    "N_bitwise_equal": 144,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 2
+    },
+    "counts_total": [
+      2530,
+      1169,
+      46301
+    ]
+  },
+  "kaiser/bandstop/beta_15.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 142,
+    "N_fallback_cells": 2,
+    "N_fallback_conditions": 3,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      2535,
+      1162,
+      46303
+    ]
+  },
+  "kaiser/bandstop/beta_15.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 140,
+    "N_fallback_cells": 1,
+    "N_fallback_conditions": 1,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 6
+    },
+    "counts_total": [
+      2534,
+      1148,
+      46318
+    ]
+  },
+  "kaiser/bandstop/beta_16.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 140,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 7
+    },
+    "counts_total": [
+      2531,
+      1146,
+      46323
+    ]
+  },
+  "kaiser/bandstop/beta_16.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 138,
+    "N_fallback_cells": 2,
+    "N_fallback_conditions": 2,
+    "N_comparable": 138,
+    "N_bitwise_equal": 138,
+    "N_mismatched": 0,
+    "N_changed_class": 8,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 8
+    },
+    "counts_total": [
+      2542,
+      1122,
+      46336
+    ]
+  },
+  "kaiser/bandstop/beta_17.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 139,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 139,
+    "N_bitwise_equal": 139,
+    "N_mismatched": 0,
+    "N_changed_class": 8,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 8
+    },
+    "counts_total": [
+      2535,
+      1126,
+      46339
+    ]
+  },
+  "kaiser/bandstop/beta_17.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 138,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 138,
+    "N_bitwise_equal": 138,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 7
+    },
+    "counts_total": [
+      2535,
+      1115,
+      46350
+    ]
+  },
+  "kaiser/bandstop/beta_18.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 139,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 139,
+    "N_bitwise_equal": 139,
+    "N_mismatched": 0,
+    "N_changed_class": 6,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 6
+    },
+    "counts_total": [
+      2537,
+      1106,
+      46357
+    ]
+  },
+  "kaiser/bandstop/beta_18.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 138,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 138,
+    "N_bitwise_equal": 138,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 7
+    },
+    "counts_total": [
+      2538,
+      1091,
+      46371
+    ]
+  },
+  "kaiser/bandstop/beta_19.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 137,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 137,
+    "N_bitwise_equal": 137,
+    "N_mismatched": 0,
+    "N_changed_class": 9,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 9
+    },
+    "counts_total": [
+      2536,
+      1086,
+      46378
+    ]
+  },
+  "kaiser/bandstop/beta_19.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 140,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 140,
+    "N_bitwise_equal": 140,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 4
+    },
+    "counts_total": [
+      2538,
+      1085,
+      46377
+    ]
+  },
+  "kaiser/bandstop/beta_2.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 142,
+    "N_fallback_cells": 9,
+    "N_fallback_conditions": 36,
+    "N_comparable": 134,
+    "N_bitwise_equal": 134,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->1": 6
+    },
+    "counts_total": [
+      2448,
+      1475,
+      46077
+    ]
+  },
+  "kaiser/bandstop/beta_2.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 141,
+    "N_fallback_cells": 10,
+    "N_fallback_conditions": 33,
+    "N_comparable": 138,
+    "N_bitwise_equal": 138,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 17
+    },
+    "counts_total": [
+      2556,
+      1419,
+      46025
+    ]
+  },
+  "kaiser/bandstop/beta_20.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 135,
+    "N_fallback_cells": 0,
+    "N_fallback_conditions": 0,
+    "N_comparable": 135,
+    "N_bitwise_equal": 135,
+    "N_mismatched": 0,
+    "N_changed_class": 8,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 8
+    },
+    "counts_total": [
+      2539,
+      1068,
+      46393
+    ]
+  },
+  "kaiser/bandstop/beta_3.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 142,
+    "N_fallback_cells": 19,
+    "N_fallback_conditions": 81,
+    "N_comparable": 137,
+    "N_bitwise_equal": 137,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 19
+    },
+    "counts_total": [
+      2564,
+      1491,
+      45945
+    ]
+  },
+  "kaiser/bandstop/beta_3.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 147,
+    "N_fallback_cells": 25,
+    "N_fallback_conditions": 128,
+    "N_comparable": 131,
+    "N_bitwise_equal": 131,
+    "N_mismatched": 0,
+    "N_changed_class": 13,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 13
+    },
+    "counts_total": [
+      2574,
+      1454,
+      45972
+    ]
+  },
+  "kaiser/bandstop/beta_4.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 37,
+    "N_fallback_conditions": 207,
+    "N_comparable": 125,
+    "N_bitwise_equal": 125,
+    "N_mismatched": 0,
+    "N_changed_class": 9,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 9
+    },
+    "counts_total": [
+      2581,
+      1413,
+      46006
+    ]
+  },
+  "kaiser/bandstop/beta_4.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 153,
+    "N_fallback_cells": 13,
+    "N_fallback_conditions": 17,
+    "N_comparable": 147,
+    "N_bitwise_equal": 147,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      2574,
+      1396,
+      46030
+    ]
+  },
+  "kaiser/bandstop/beta_5.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 15,
+    "N_fallback_conditions": 22,
+    "N_comparable": 142,
+    "N_bitwise_equal": 142,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 7
+    },
+    "counts_total": [
+      2568,
+      1384,
+      46048
+    ]
+  },
+  "kaiser/bandstop/beta_5.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 151,
+    "N_fallback_cells": 12,
+    "N_fallback_conditions": 20,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      2576,
+      1360,
+      46064
+    ]
+  },
+  "kaiser/bandstop/beta_6.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 9,
+    "N_fallback_conditions": 13,
+    "N_comparable": 144,
+    "N_bitwise_equal": 144,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      2578,
+      1338,
+      46084
+    ]
+  },
+  "kaiser/bandstop/beta_6.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 153,
+    "N_fallback_cells": 13,
+    "N_fallback_conditions": 13,
+    "N_comparable": 142,
+    "N_bitwise_equal": 142,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 2
+    },
+    "counts_total": [
+      2584,
+      1330,
+      46086
+    ]
+  },
+  "kaiser/bandstop/beta_7.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 152,
+    "N_fallback_cells": 9,
+    "N_fallback_conditions": 9,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 2,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 2
+    },
+    "counts_total": [
+      2578,
+      1326,
+      46096
+    ]
+  },
+  "kaiser/bandstop/beta_7.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 153,
+    "N_fallback_cells": 11,
+    "N_fallback_conditions": 17,
+    "N_comparable": 143,
+    "N_bitwise_equal": 143,
+    "N_mismatched": 0,
+    "N_changed_class": 0,
+    "N_indeterminate": 0,
+    "transitions": {},
+    "counts_total": [
+      2584,
+      1307,
+      46109
+    ]
+  },
+  "kaiser/bandstop/beta_8.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 150,
+    "N_fallback_cells": 9,
+    "N_fallback_conditions": 12,
+    "N_comparable": 141,
+    "N_bitwise_equal": 141,
+    "N_mismatched": 0,
+    "N_changed_class": 3,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 3
+    },
+    "counts_total": [
+      2566,
+      1301,
+      46133
+    ]
+  },
+  "kaiser/bandstop/beta_8.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 151,
+    "N_fallback_cells": 7,
+    "N_fallback_conditions": 7,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 1,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 1
+    },
+    "counts_total": [
+      2566,
+      1280,
+      46154
+    ]
+  },
+  "kaiser/bandstop/beta_9.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 151,
+    "N_fallback_cells": 8,
+    "N_fallback_conditions": 10,
+    "N_comparable": 143,
+    "N_bitwise_equal": 143,
+    "N_mismatched": 0,
+    "N_changed_class": 1,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 1
+    },
+    "counts_total": [
+      2569,
+      1270,
+      46161
+    ]
+  },
+  "kaiser/bandstop/beta_9.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 151,
+    "N_fallback_cells": 6,
+    "N_fallback_conditions": 6,
+    "N_comparable": 145,
+    "N_bitwise_equal": 145,
+    "N_mismatched": 0,
+    "N_changed_class": 0,
+    "N_indeterminate": 0,
+    "transitions": {},
+    "counts_total": [
+      2552,
+      1275,
+      46173
+    ]
+  },
+  "kaiser/highpass/beta_0.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1932,
+    "N_fallback_cells": 26,
+    "N_fallback_conditions": 339,
+    "N_comparable": 1908,
+    "N_bitwise_equal": 1908,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 1,
+    "transitions": {
+      "2->1": 6,
+      "2->3": 1
+    },
+    "counts_total": [
+      47804,
+      645,
+      1551
+    ]
+  },
+  "kaiser/highpass/beta_1.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1930,
+    "N_fallback_cells": 28,
+    "N_fallback_conditions": 384,
+    "N_comparable": 1904,
+    "N_bitwise_equal": 1904,
+    "N_mismatched": 0,
+    "N_changed_class": 4,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->0": 1,
+      "2->1": 3
+    },
+    "counts_total": [
+      47682,
+      702,
+      1616
+    ]
+  },
+  "kaiser/highpass/beta_1.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1927,
+    "N_fallback_cells": 29,
+    "N_fallback_conditions": 339,
+    "N_comparable": 1899,
+    "N_bitwise_equal": 1899,
+    "N_mismatched": 0,
+    "N_changed_class": 5,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 5
+    },
+    "counts_total": [
+      47459,
+      855,
+      1686
+    ]
+  },
+  "kaiser/highpass/beta_10.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1844,
+    "N_fallback_cells": 114,
+    "N_fallback_conditions": 1629,
+    "N_comparable": 1733,
+    "N_bitwise_equal": 1733,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 14
+    },
+    "counts_total": [
+      44554,
+      1973,
+      3473
+    ]
+  },
+  "kaiser/highpass/beta_10.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1840,
+    "N_fallback_cells": 125,
+    "N_fallback_conditions": 1715,
+    "N_comparable": 1721,
+    "N_bitwise_equal": 1721,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 14
+    },
+    "counts_total": [
+      44344,
+      2080,
+      3576
+    ]
+  },
+  "kaiser/highpass/beta_11.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1835,
+    "N_fallback_cells": 139,
+    "N_fallback_conditions": 1900,
+    "N_comparable": 1703,
+    "N_bitwise_equal": 1703,
+    "N_mismatched": 0,
+    "N_changed_class": 12,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 12
+    },
+    "counts_total": [
+      44218,
+      2083,
+      3699
+    ]
+  },
+  "kaiser/highpass/beta_11.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1832,
+    "N_fallback_cells": 146,
+    "N_fallback_conditions": 2191,
+    "N_comparable": 1690,
+    "N_bitwise_equal": 1690,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 14
+    },
+    "counts_total": [
+      44041,
+      2177,
+      3782
+    ]
+  },
+  "kaiser/highpass/beta_12.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1826,
+    "N_fallback_cells": 142,
+    "N_fallback_conditions": 2165,
+    "N_comparable": 1688,
+    "N_bitwise_equal": 1688,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 15
+    },
+    "counts_total": [
+      43941,
+      2164,
+      3895
+    ]
+  },
+  "kaiser/highpass/beta_12.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1821,
+    "N_fallback_cells": 140,
+    "N_fallback_conditions": 2023,
+    "N_comparable": 1685,
+    "N_bitwise_equal": 1685,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 15
+    },
+    "counts_total": [
+      43708,
+      2265,
+      4027
+    ]
+  },
+  "kaiser/highpass/beta_13.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1814,
+    "N_fallback_cells": 137,
+    "N_fallback_conditions": 1997,
+    "N_comparable": 1682,
+    "N_bitwise_equal": 1682,
+    "N_mismatched": 0,
+    "N_changed_class": 20,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 19
+    },
+    "counts_total": [
+      43482,
+      2389,
+      4129
+    ]
+  },
+  "kaiser/highpass/beta_13.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1810,
+    "N_fallback_cells": 138,
+    "N_fallback_conditions": 1771,
+    "N_comparable": 1678,
+    "N_bitwise_equal": 1678,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 17
+    },
+    "counts_total": [
+      43262,
+      2497,
+      4241
+    ]
+  },
+  "kaiser/highpass/beta_14.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1807,
+    "N_fallback_cells": 129,
+    "N_fallback_conditions": 1680,
+    "N_comparable": 1681,
+    "N_bitwise_equal": 1681,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      43088,
+      2562,
+      4350
+    ]
+  },
+  "kaiser/highpass/beta_14.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1801,
+    "N_fallback_cells": 136,
+    "N_fallback_conditions": 1663,
+    "N_comparable": 1671,
+    "N_bitwise_equal": 1671,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 14
+    },
+    "counts_total": [
+      42855,
+      2636,
+      4509
+    ]
+  },
+  "kaiser/highpass/beta_15.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1795,
+    "N_fallback_cells": 124,
+    "N_fallback_conditions": 1457,
+    "N_comparable": 1674,
+    "N_bitwise_equal": 1674,
+    "N_mismatched": 0,
+    "N_changed_class": 16,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 16
+    },
+    "counts_total": [
+      42411,
+      2945,
+      4644
+    ]
+  },
+  "kaiser/highpass/beta_15.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1786,
+    "N_fallback_cells": 116,
+    "N_fallback_conditions": 1415,
+    "N_comparable": 1675,
+    "N_bitwise_equal": 1675,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 17
+    },
+    "counts_total": [
+      42131,
+      3054,
+      4815
+    ]
+  },
+  "kaiser/highpass/beta_16.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1778,
+    "N_fallback_cells": 116,
+    "N_fallback_conditions": 1410,
+    "N_comparable": 1666,
+    "N_bitwise_equal": 1666,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 18
+    },
+    "counts_total": [
+      42081,
+      2920,
+      4999
+    ]
+  },
+  "kaiser/highpass/beta_16.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1771,
+    "N_fallback_cells": 121,
+    "N_fallback_conditions": 1498,
+    "N_comparable": 1655,
+    "N_bitwise_equal": 1655,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      42039,
+      2726,
+      5235
+    ]
+  },
+  "kaiser/highpass/beta_17.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1750,
+    "N_fallback_cells": 125,
+    "N_fallback_conditions": 1465,
+    "N_comparable": 1630,
+    "N_bitwise_equal": 1630,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 22
+    },
+    "counts_total": [
+      41960,
+      2414,
+      5626
+    ]
+  },
+  "kaiser/highpass/beta_17.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1746,
+    "N_fallback_cells": 131,
+    "N_fallback_conditions": 1599,
+    "N_comparable": 1619,
+    "N_bitwise_equal": 1619,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 1,
+      "2->1": 18
+    },
+    "counts_total": [
+      41790,
+      2342,
+      5868
+    ]
+  },
+  "kaiser/highpass/beta_18.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1742,
+    "N_fallback_cells": 130,
+    "N_fallback_conditions": 1526,
+    "N_comparable": 1621,
+    "N_bitwise_equal": 1621,
+    "N_mismatched": 0,
+    "N_changed_class": 21,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 20
+    },
+    "counts_total": [
+      41726,
+      2378,
+      5896
+    ]
+  },
+  "kaiser/highpass/beta_18.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1740,
+    "N_fallback_cells": 132,
+    "N_fallback_conditions": 1588,
+    "N_comparable": 1616,
+    "N_bitwise_equal": 1616,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 18
+    },
+    "counts_total": [
+      41657,
+      2380,
+      5963
+    ]
+  },
+  "kaiser/highpass/beta_19.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1740,
+    "N_fallback_cells": 135,
+    "N_fallback_conditions": 1653,
+    "N_comparable": 1613,
+    "N_bitwise_equal": 1613,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 19
+    },
+    "counts_total": [
+      41635,
+      2348,
+      6017
+    ]
+  },
+  "kaiser/highpass/beta_19.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1738,
+    "N_fallback_cells": 132,
+    "N_fallback_conditions": 1572,
+    "N_comparable": 1611,
+    "N_bitwise_equal": 1611,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 17
+    },
+    "counts_total": [
+      41528,
+      2415,
+      6057
+    ]
+  },
+  "kaiser/highpass/beta_2.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1921,
+    "N_fallback_cells": 38,
+    "N_fallback_conditions": 405,
+    "N_comparable": 1884,
+    "N_bitwise_equal": 1884,
+    "N_mismatched": 0,
+    "N_changed_class": 8,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 8
+    },
+    "counts_total": [
+      47238,
+      986,
+      1776
+    ]
+  },
+  "kaiser/highpass/beta_2.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1914,
+    "N_fallback_cells": 46,
+    "N_fallback_conditions": 545,
+    "N_comparable": 1870,
+    "N_bitwise_equal": 1870,
+    "N_mismatched": 0,
+    "N_changed_class": 13,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->0": 1,
+      "2->1": 11
+    },
+    "counts_total": [
+      47044,
+      1062,
+      1894
+    ]
+  },
+  "kaiser/highpass/beta_20.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1737,
+    "N_fallback_cells": 139,
+    "N_fallback_conditions": 1631,
+    "N_comparable": 1603,
+    "N_bitwise_equal": 1603,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 15
+    },
+    "counts_total": [
+      41490,
+      2424,
+      6086
+    ]
+  },
+  "kaiser/highpass/beta_3.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1909,
+    "N_fallback_cells": 51,
+    "N_fallback_conditions": 592,
+    "N_comparable": 1863,
+    "N_bitwise_equal": 1863,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->0": 1,
+      "2->1": 9
+    },
+    "counts_total": [
+      46822,
+      1155,
+      2023
+    ]
+  },
+  "kaiser/highpass/beta_3.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1903,
+    "N_fallback_cells": 53,
+    "N_fallback_conditions": 629,
+    "N_comparable": 1853,
+    "N_bitwise_equal": 1853,
+    "N_mismatched": 0,
+    "N_changed_class": 11,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 11
+    },
+    "counts_total": [
+      46619,
+      1249,
+      2132
+    ]
+  },
+  "kaiser/highpass/beta_4.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1898,
+    "N_fallback_cells": 58,
+    "N_fallback_conditions": 776,
+    "N_comparable": 1842,
+    "N_bitwise_equal": 1842,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 10
+    },
+    "counts_total": [
+      46398,
+      1336,
+      2266
+    ]
+  },
+  "kaiser/highpass/beta_4.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1895,
+    "N_fallback_cells": 68,
+    "N_fallback_conditions": 871,
+    "N_comparable": 1829,
+    "N_bitwise_equal": 1829,
+    "N_mismatched": 0,
+    "N_changed_class": 7,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 7
+    },
+    "counts_total": [
+      46315,
+      1309,
+      2376
+    ]
+  },
+  "kaiser/highpass/beta_5.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1887,
+    "N_fallback_cells": 72,
+    "N_fallback_conditions": 917,
+    "N_comparable": 1819,
+    "N_bitwise_equal": 1819,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 10
+    },
+    "counts_total": [
+      46075,
+      1448,
+      2477
+    ]
+  },
+  "kaiser/highpass/beta_5.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1883,
+    "N_fallback_cells": 82,
+    "N_fallback_conditions": 1054,
+    "N_comparable": 1806,
+    "N_bitwise_equal": 1806,
+    "N_mismatched": 0,
+    "N_changed_class": 11,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 9,
+      "2->3": 1
+    },
+    "counts_total": [
+      45887,
+      1527,
+      2586
+    ]
+  },
+  "kaiser/highpass/beta_6.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1875,
+    "N_fallback_cells": 86,
+    "N_fallback_conditions": 1069,
+    "N_comparable": 1795,
+    "N_bitwise_equal": 1795,
+    "N_mismatched": 0,
+    "N_changed_class": 17,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      45806,
+      1530,
+      2664
+    ]
+  },
+  "kaiser/highpass/beta_6.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1873,
+    "N_fallback_cells": 89,
+    "N_fallback_conditions": 1086,
+    "N_comparable": 1788,
+    "N_bitwise_equal": 1788,
+    "N_mismatched": 0,
+    "N_changed_class": 16,
+    "N_indeterminate": 1,
+    "transitions": {
+      "2->1": 15,
+      "2->3": 1
+    },
+    "counts_total": [
+      45587,
+      1632,
+      2781
+    ]
+  },
+  "kaiser/highpass/beta_7.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1870,
+    "N_fallback_cells": 95,
+    "N_fallback_conditions": 1215,
+    "N_comparable": 1778,
+    "N_bitwise_equal": 1778,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 15
+    },
+    "counts_total": [
+      45483,
+      1651,
+      2866
+    ]
+  },
+  "kaiser/highpass/beta_7.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1864,
+    "N_fallback_cells": 122,
+    "N_fallback_conditions": 1435,
+    "N_comparable": 1746,
+    "N_bitwise_equal": 1746,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 15
+    },
+    "counts_total": [
+      45291,
+      1741,
+      2968
+    ]
+  },
+  "kaiser/highpass/beta_8.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1864,
+    "N_fallback_cells": 100,
+    "N_fallback_conditions": 1411,
+    "N_comparable": 1767,
+    "N_bitwise_equal": 1767,
+    "N_mismatched": 0,
+    "N_changed_class": 10,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "2->1": 9
+    },
+    "counts_total": [
+      45091,
+      1845,
+      3064
+    ]
+  },
+  "kaiser/highpass/beta_8.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1856,
+    "N_fallback_cells": 99,
+    "N_fallback_conditions": 1364,
+    "N_comparable": 1761,
+    "N_bitwise_equal": 1761,
+    "N_mismatched": 0,
+    "N_changed_class": 13,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 13
+    },
+    "counts_total": [
+      45013,
+      1838,
+      3149
+    ]
+  },
+  "kaiser/highpass/beta_9.00/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1855,
+    "N_fallback_cells": 108,
+    "N_fallback_conditions": 1430,
+    "N_comparable": 1753,
+    "N_bitwise_equal": 1753,
+    "N_mismatched": 0,
+    "N_changed_class": 13,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 13
+    },
+    "counts_total": [
+      44893,
+      1868,
+      3239
+    ]
+  },
+  "kaiser/highpass/beta_9.50/variables_lyapunov.npz": {
+    "N_grid": 2000,
+    "N_finite_h": 1848,
+    "N_fallback_cells": 111,
+    "N_fallback_conditions": 1499,
+    "N_comparable": 1743,
+    "N_bitwise_equal": 1743,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "2->1": 14
+    },
+    "counts_total": [
+      44704,
+      1920,
+      3376
+    ]
+  },
+  "kaiser/lowpass/beta_0.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1045,
+    "N_fallback_cells": 156,
+    "N_fallback_conditions": 1971,
+    "N_comparable": 908,
+    "N_bitwise_equal": 908,
+    "N_mismatched": 0,
+    "N_changed_class": 11,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 2,
+      "2->1": 8
+    },
+    "counts_total": [
+      22770,
+      3782,
+      73448
+    ]
+  },
+  "kaiser/lowpass/beta_1.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1063,
+    "N_fallback_cells": 163,
+    "N_fallback_conditions": 1959,
+    "N_comparable": 913,
+    "N_bitwise_equal": 913,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 5,
+      "2->1": 9
+    },
+    "counts_total": [
+      22816,
+      4224,
+      72960
+    ]
+  },
+  "kaiser/lowpass/beta_1.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1114,
+    "N_fallback_cells": 188,
+    "N_fallback_conditions": 2345,
+    "N_comparable": 938,
+    "N_bitwise_equal": 938,
+    "N_mismatched": 0,
+    "N_changed_class": 11,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 2,
+      "2->0": 1,
+      "2->1": 8
+    },
+    "counts_total": [
+      23301,
+      4920,
+      71779
+    ]
+  },
+  "kaiser/lowpass/beta_10.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1296,
+    "N_fallback_cells": 728,
+    "N_fallback_conditions": 12516,
+    "N_comparable": 582,
+    "N_bitwise_equal": 582,
+    "N_mismatched": 0,
+    "N_changed_class": 26,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 9,
+      "2->1": 16
+    },
+    "counts_total": [
+      21711,
+      11185,
+      67104
+    ]
+  },
+  "kaiser/lowpass/beta_10.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1296,
+    "N_fallback_cells": 699,
+    "N_fallback_conditions": 12244,
+    "N_comparable": 614,
+    "N_bitwise_equal": 614,
+    "N_mismatched": 0,
+    "N_changed_class": 24,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 10,
+      "2->0": 1,
+      "2->1": 12
+    },
+    "counts_total": [
+      20836,
+      12011,
+      67153
+    ]
+  },
+  "kaiser/lowpass/beta_11.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1290,
+    "N_fallback_cells": 683,
+    "N_fallback_conditions": 11198,
+    "N_comparable": 625,
+    "N_bitwise_equal": 625,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 12,
+      "2->1": 11
+    },
+    "counts_total": [
+      19533,
+      13265,
+      67202
+    ]
+  },
+  "kaiser/lowpass/beta_11.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1290,
+    "N_fallback_cells": 665,
+    "N_fallback_conditions": 10553,
+    "N_comparable": 644,
+    "N_bitwise_equal": 644,
+    "N_mismatched": 0,
+    "N_changed_class": 25,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 3,
+      "1->0": 11,
+      "2->1": 11
+    },
+    "counts_total": [
+      19112,
+      13647,
+      67241
+    ]
+  },
+  "kaiser/lowpass/beta_12.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1285,
+    "N_fallback_cells": 629,
+    "N_fallback_conditions": 9833,
+    "N_comparable": 670,
+    "N_bitwise_equal": 670,
+    "N_mismatched": 0,
+    "N_changed_class": 33,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 23,
+      "2->1": 10
+    },
+    "counts_total": [
+      18342,
+      14303,
+      67355
+    ]
+  },
+  "kaiser/lowpass/beta_12.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1276,
+    "N_fallback_cells": 620,
+    "N_fallback_conditions": 9596,
+    "N_comparable": 677,
+    "N_bitwise_equal": 677,
+    "N_mismatched": 0,
+    "N_changed_class": 36,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 20,
+      "1->2": 1,
+      "2->1": 15
+    },
+    "counts_total": [
+      17858,
+      14680,
+      67462
+    ]
+  },
+  "kaiser/lowpass/beta_13.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1270,
+    "N_fallback_cells": 568,
+    "N_fallback_conditions": 9152,
+    "N_comparable": 716,
+    "N_bitwise_equal": 716,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 10,
+      "2->1": 13
+    },
+    "counts_total": [
+      17024,
+      15312,
+      67664
+    ]
+  },
+  "kaiser/lowpass/beta_13.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1263,
+    "N_fallback_cells": 530,
+    "N_fallback_conditions": 8592,
+    "N_comparable": 747,
+    "N_bitwise_equal": 747,
+    "N_mismatched": 0,
+    "N_changed_class": 27,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 12,
+      "2->1": 15
+    },
+    "counts_total": [
+      16283,
+      15916,
+      67801
+    ]
+  },
+  "kaiser/lowpass/beta_14.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1253,
+    "N_fallback_cells": 517,
+    "N_fallback_conditions": 8156,
+    "N_comparable": 753,
+    "N_bitwise_equal": 753,
+    "N_mismatched": 0,
+    "N_changed_class": 27,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 7,
+      "2->1": 20
+    },
+    "counts_total": [
+      15878,
+      16119,
+      68003
+    ]
+  },
+  "kaiser/lowpass/beta_14.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1243,
+    "N_fallback_cells": 473,
+    "N_fallback_conditions": 7843,
+    "N_comparable": 783,
+    "N_bitwise_equal": 783,
+    "N_mismatched": 0,
+    "N_changed_class": 26,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 8,
+      "2->1": 18
+    },
+    "counts_total": [
+      15658,
+      16101,
+      68241
+    ]
+  },
+  "kaiser/lowpass/beta_15.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1234,
+    "N_fallback_cells": 430,
+    "N_fallback_conditions": 7476,
+    "N_comparable": 813,
+    "N_bitwise_equal": 813,
+    "N_mismatched": 0,
+    "N_changed_class": 27,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 9,
+      "2->1": 17
+    },
+    "counts_total": [
+      15172,
+      16398,
+      68430
+    ]
+  },
+  "kaiser/lowpass/beta_15.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1221,
+    "N_fallback_cells": 417,
+    "N_fallback_conditions": 7278,
+    "N_comparable": 813,
+    "N_bitwise_equal": 813,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 8,
+      "2->1": 15
+    },
+    "counts_total": [
+      14943,
+      16296,
+      68761
+    ]
+  },
+  "kaiser/lowpass/beta_16.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1211,
+    "N_fallback_cells": 414,
+    "N_fallback_conditions": 7321,
+    "N_comparable": 805,
+    "N_bitwise_equal": 805,
+    "N_mismatched": 0,
+    "N_changed_class": 22,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 7,
+      "2->1": 14,
+      "2->3": 1
+    },
+    "counts_total": [
+      14363,
+      16588,
+      69049
+    ]
+  },
+  "kaiser/lowpass/beta_16.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1191,
+    "N_fallback_cells": 404,
+    "N_fallback_conditions": 7201,
+    "N_comparable": 798,
+    "N_bitwise_equal": 798,
+    "N_mismatched": 0,
+    "N_changed_class": 37,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 9,
+      "2->1": 26,
+      "2->3": 1
+    },
+    "counts_total": [
+      13885,
+      16786,
+      69329
+    ]
+  },
+  "kaiser/lowpass/beta_17.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1183,
+    "N_fallback_cells": 394,
+    "N_fallback_conditions": 6765,
+    "N_comparable": 800,
+    "N_bitwise_equal": 800,
+    "N_mismatched": 0,
+    "N_changed_class": 35,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 13,
+      "2->1": 21
+    },
+    "counts_total": [
+      13638,
+      16720,
+      69642
+    ]
+  },
+  "kaiser/lowpass/beta_17.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1166,
+    "N_fallback_cells": 384,
+    "N_fallback_conditions": 6672,
+    "N_comparable": 794,
+    "N_bitwise_equal": 794,
+    "N_mismatched": 0,
+    "N_changed_class": 33,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 10,
+      "2->1": 23
+    },
+    "counts_total": [
+      13379,
+      16563,
+      70058
+    ]
+  },
+  "kaiser/lowpass/beta_18.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1139,
+    "N_fallback_cells": 352,
+    "N_fallback_conditions": 6276,
+    "N_comparable": 795,
+    "N_bitwise_equal": 795,
+    "N_mismatched": 0,
+    "N_changed_class": 33,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->1": 30
+    },
+    "counts_total": [
+      12902,
+      16577,
+      70521
+    ]
+  },
+  "kaiser/lowpass/beta_18.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1119,
+    "N_fallback_cells": 354,
+    "N_fallback_conditions": 6169,
+    "N_comparable": 771,
+    "N_bitwise_equal": 771,
+    "N_mismatched": 0,
+    "N_changed_class": 36,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 6,
+      "2->1": 29
+    },
+    "counts_total": [
+      12683,
+      16327,
+      70990
+    ]
+  },
+  "kaiser/lowpass/beta_19.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1091,
+    "N_fallback_cells": 339,
+    "N_fallback_conditions": 6144,
+    "N_comparable": 759,
+    "N_bitwise_equal": 759,
+    "N_mismatched": 0,
+    "N_changed_class": 50,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 9,
+      "2->0": 1,
+      "2->1": 40
+    },
+    "counts_total": [
+      12594,
+      15854,
+      71552
+    ]
+  },
+  "kaiser/lowpass/beta_19.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1043,
+    "N_fallback_cells": 339,
+    "N_fallback_conditions": 6160,
+    "N_comparable": 711,
+    "N_bitwise_equal": 711,
+    "N_mismatched": 0,
+    "N_changed_class": 62,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 11,
+      "2->1": 51
+    },
+    "counts_total": [
+      12555,
+      15057,
+      72388
+    ]
+  },
+  "kaiser/lowpass/beta_2.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1138,
+    "N_fallback_cells": 253,
+    "N_fallback_conditions": 3195,
+    "N_comparable": 897,
+    "N_bitwise_equal": 897,
+    "N_mismatched": 0,
+    "N_changed_class": 15,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 6,
+      "2->0": 1,
+      "2->1": 8
+    },
+    "counts_total": [
+      24198,
+      4603,
+      71199
+    ]
+  },
+  "kaiser/lowpass/beta_2.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1157,
+    "N_fallback_cells": 298,
+    "N_fallback_conditions": 3988,
+    "N_comparable": 869,
+    "N_bitwise_equal": 869,
+    "N_mismatched": 0,
+    "N_changed_class": 14,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 8
+    },
+    "counts_total": [
+      24787,
+      4500,
+      70713
+    ]
+  },
+  "kaiser/lowpass/beta_20.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1021,
+    "N_fallback_cells": 336,
+    "N_fallback_conditions": 5950,
+    "N_comparable": 694,
+    "N_bitwise_equal": 694,
+    "N_mismatched": 0,
+    "N_changed_class": 36,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 5,
+      "1->2": 1,
+      "2->1": 29,
+      "2->3": 1
+    },
+    "counts_total": [
+      12397,
+      14430,
+      73173
+    ]
+  },
+  "kaiser/lowpass/beta_3.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1188,
+    "N_fallback_cells": 367,
+    "N_fallback_conditions": 4725,
+    "N_comparable": 842,
+    "N_bitwise_equal": 842,
+    "N_mismatched": 0,
+    "N_changed_class": 18,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 4,
+      "2->1": 13,
+      "2->3": 1
+    },
+    "counts_total": [
+      24937,
+      5171,
+      69892
+    ]
+  },
+  "kaiser/lowpass/beta_3.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1200,
+    "N_fallback_cells": 478,
+    "N_fallback_conditions": 5956,
+    "N_comparable": 744,
+    "N_bitwise_equal": 744,
+    "N_mismatched": 0,
+    "N_changed_class": 20,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "1->2": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      25344,
+      5157,
+      69499
+    ]
+  },
+  "kaiser/lowpass/beta_4.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1215,
+    "N_fallback_cells": 500,
+    "N_fallback_conditions": 6114,
+    "N_comparable": 734,
+    "N_bitwise_equal": 734,
+    "N_mismatched": 0,
+    "N_changed_class": 19,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 3,
+      "2->0": 1,
+      "2->1": 15
+    },
+    "counts_total": [
+      25337,
+      5599,
+      69064
+    ]
+  },
+  "kaiser/lowpass/beta_4.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1230,
+    "N_fallback_cells": 493,
+    "N_fallback_conditions": 6361,
+    "N_comparable": 754,
+    "N_bitwise_equal": 754,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 6,
+      "2->1": 15,
+      "2->3": 1
+    },
+    "counts_total": [
+      25443,
+      5847,
+      68710
+    ]
+  },
+  "kaiser/lowpass/beta_5.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1245,
+    "N_fallback_cells": 488,
+    "N_fallback_conditions": 6472,
+    "N_comparable": 777,
+    "N_bitwise_equal": 777,
+    "N_mismatched": 0,
+    "N_changed_class": 24,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 2,
+      "1->0": 5,
+      "2->0": 1,
+      "2->1": 16
+    },
+    "counts_total": [
+      25524,
+      6173,
+      68303
+    ]
+  },
+  "kaiser/lowpass/beta_5.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1257,
+    "N_fallback_cells": 520,
+    "N_fallback_conditions": 6764,
+    "N_comparable": 762,
+    "N_bitwise_equal": 762,
+    "N_mismatched": 0,
+    "N_changed_class": 20,
+    "N_indeterminate": 1,
+    "transitions": {
+      "1->0": 2,
+      "2->0": 1,
+      "2->1": 16,
+      "2->3": 1
+    },
+    "counts_total": [
+      25381,
+      6650,
+      67969
+    ]
+  },
+  "kaiser/lowpass/beta_6.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1269,
+    "N_fallback_cells": 581,
+    "N_fallback_conditions": 7892,
+    "N_comparable": 709,
+    "N_bitwise_equal": 709,
+    "N_mismatched": 0,
+    "N_changed_class": 23,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 4,
+      "2->0": 1,
+      "2->1": 18
+    },
+    "counts_total": [
+      25254,
+      7050,
+      67696
+    ]
+  },
+  "kaiser/lowpass/beta_6.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1280,
+    "N_fallback_cells": 650,
+    "N_fallback_conditions": 8893,
+    "N_comparable": 651,
+    "N_bitwise_equal": 651,
+    "N_mismatched": 0,
+    "N_changed_class": 22,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 4,
+      "2->1": 16,
+      "2->3": 1
+    },
+    "counts_total": [
+      25162,
+      7406,
+      67432
+    ]
+  },
+  "kaiser/lowpass/beta_7.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1286,
+    "N_fallback_cells": 718,
+    "N_fallback_conditions": 9965,
+    "N_comparable": 583,
+    "N_bitwise_equal": 583,
+    "N_mismatched": 0,
+    "N_changed_class": 29,
+    "N_indeterminate": 0,
+    "transitions": {
+      "1->0": 7,
+      "2->0": 2,
+      "2->1": 20
+    },
+    "counts_total": [
+      24981,
+      7784,
+      67235
+    ]
+  },
+  "kaiser/lowpass/beta_7.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1289,
+    "N_fallback_cells": 785,
+    "N_fallback_conditions": 11110,
+    "N_comparable": 517,
+    "N_bitwise_equal": 517,
+    "N_mismatched": 0,
+    "N_changed_class": 30,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 4,
+      "2->0": 2,
+      "2->1": 23
+    },
+    "counts_total": [
+      24587,
+      8283,
+      67130
+    ]
+  },
+  "kaiser/lowpass/beta_8.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1293,
+    "N_fallback_cells": 768,
+    "N_fallback_conditions": 11329,
+    "N_comparable": 536,
+    "N_bitwise_equal": 536,
+    "N_mismatched": 0,
+    "N_changed_class": 37,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 11,
+      "1->2": 1,
+      "2->0": 3,
+      "2->1": 21
+    },
+    "counts_total": [
+      24354,
+      8595,
+      67051
+    ]
+  },
+  "kaiser/lowpass/beta_8.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1294,
+    "N_fallback_cells": 734,
+    "N_fallback_conditions": 11241,
+    "N_comparable": 572,
+    "N_bitwise_equal": 572,
+    "N_mismatched": 0,
+    "N_changed_class": 31,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 1,
+      "1->0": 6,
+      "2->0": 2,
+      "2->1": 22
+    },
+    "counts_total": [
+      23874,
+      9122,
+      67004
+    ]
+  },
+  "kaiser/lowpass/beta_9.00/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1291,
+    "N_fallback_cells": 757,
+    "N_fallback_conditions": 11670,
+    "N_comparable": 559,
+    "N_bitwise_equal": 559,
+    "N_mismatched": 0,
+    "N_changed_class": 41,
+    "N_indeterminate": 1,
+    "transitions": {
+      "0->1": 4,
+      "1->0": 12,
+      "2->0": 3,
+      "2->1": 21,
+      "2->3": 1
+    },
+    "counts_total": [
+      23307,
+      9690,
+      67003
+    ]
+  },
+  "kaiser/lowpass/beta_9.50/variables_lyapunov.npz": {
+    "N_grid": 4000,
+    "N_finite_h": 1294,
+    "N_fallback_cells": 738,
+    "N_fallback_conditions": 12500,
+    "N_comparable": 574,
+    "N_bitwise_equal": 574,
+    "N_mismatched": 0,
+    "N_changed_class": 32,
+    "N_indeterminate": 0,
+    "transitions": {
+      "0->1": 3,
+      "1->0": 10,
+      "2->0": 2,
+      "2->1": 17
+    },
+    "counts_total": [
+      22720,
+      10273,
+      67007
+    ]
+  },
+  "_total": {
+    "N_grid": 552000,
+    "N_finite_h": 308300,
+    "N_fallback_cells": 41128,
+    "N_fallback_conditions": 590811,
+    "N_comparable": 268358,
+    "N_bitwise_equal": 268358,
+    "N_mismatched": 0,
+    "N_changed_class": 2878,
+    "N_indeterminate": 17,
+    "transitions": {
+      "0->1": 57,
+      "1->0": 581,
+      "1->2": 8,
+      "1->3": 1,
+      "2->0": 91,
+      "2->1": 2124,
+      "2->3": 16
+    },
+    "counts_total": [
+      6890800,
+      888857,
+      6020343
+    ],
+    "wall_seconds": 563.097,
+    "checkpoints": 184
+  }
+}
