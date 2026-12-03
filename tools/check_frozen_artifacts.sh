@@ -2,17 +2,17 @@
 #
 # Refuse staged changes under the frozen artefact trees.
 #
-# The versioned checkpoints and the submission records are canonical: they must
-# be regenerated with the CLI (and reviewed deliberately), never edited by hand
-# as part of an unrelated change. Set CHAOTIC_PFC_ALLOW_FROZEN=1 for a commit
-# that intentionally updates them.
+# The versioned checkpoints, the per-initial-condition tree and the submission
+# records are canonical: they must be regenerated with the CLI (and reviewed
+# deliberately), never edited by hand as part of an unrelated change. Set
+# CHAOTIC_PFC_ALLOW_FROZEN=1 for a commit that intentionally updates them.
 set -euo pipefail
 
 if [ "${CHAOTIC_PFC_ALLOW_FROZEN:-0}" = "1" ]; then
     exit 0
 fi
 
-frozen_re='^(data/sweeps/|articles/simac/|articles/jcis/Figures/)'
+frozen_re='^(data/sweeps/|data/sweeps_per_ic/|articles/simac/|articles/jcis/Figures/)'
 offenders="$(git diff --cached --name-only --diff-filter=ACMRD | grep -E "$frozen_re" || true)"
 
 if [ -n "$offenders" ]; then

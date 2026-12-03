@@ -40,7 +40,11 @@ def test_frozen_hook_rejects_and_override_allows(tmp_path: Path) -> None:
     frozen = tmp_path / "data" / "sweeps" / "probe"
     frozen.mkdir(parents=True)
     (frozen / "x.npz").write_bytes(b"probe")
+    frozen_per_ic = tmp_path / "data" / "sweeps_per_ic" / "probe"
+    frozen_per_ic.mkdir(parents=True)
+    (frozen_per_ic / "x.npz").write_bytes(b"probe")
     _git("add", "data/sweeps/probe/x.npz", cwd=tmp_path)
+    _git("add", "data/sweeps_per_ic/probe/x.npz", cwd=tmp_path)
 
     blocked = subprocess.run(
         [str(FROZEN)],
@@ -53,6 +57,7 @@ def test_frozen_hook_rejects_and_override_allows(tmp_path: Path) -> None:
     assert blocked.returncode == 1
     assert "frozen artefact trees" in blocked.stderr
     assert "data/sweeps/probe/x.npz" in blocked.stderr
+    assert "data/sweeps_per_ic/probe/x.npz" in blocked.stderr
 
     allowed = subprocess.run(
         [str(FROZEN)],
