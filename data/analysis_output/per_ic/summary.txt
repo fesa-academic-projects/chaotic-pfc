@@ -1,0 +1,63 @@
+configurations: 184
+grid points: 552000
+changed cells: 2878 (0.5214%)
+agreement: 99.4786%
+indeterminate cells: 17
+transitions:
+  0->1: 57 (0.0103%)
+  1->0: 581 (0.1053%)
+  1->2: 8 (0.0014%)
+  1->3: 1 (0.0002%)
+  2->0: 91 (0.0165%)
+  2->1: 2124 (0.3848%)
+  2->3: 16 (0.0029%)
+
+per filter type:
+  lowpass   N=184000 changed= 1238 agreement=99.3272% ind=11
+    0->1:28, 1->0:358, 1->2:5, 2->0:27, 2->1:809, 2->3:11
+  highpass  N= 92000 changed=  641 agreement=99.3033% ind=3
+    0->1:9, 1->0:10, 2->0:4, 2->1:615, 2->3:3
+  bandpass  N=184000 changed=  653 agreement=99.6451% ind=3
+    0->1:18, 1->0:207, 1->2:3, 1->3:1, 2->0:56, 2->1:366, 2->3:2
+  bandstop  N= 92000 changed=  346 agreement=99.6239% ind=0
+    0->1:2, 1->0:6, 2->0:4, 2->1:334
+
+fallback cells (any condition): 41128
+fallback cells with h changed versus versioned: 4735
+top configs by changed h:
+     89  kaiser/lowpass/beta_10.50/variables_lyapunov.npz
+     83  kaiser/lowpass/beta_11.00/variables_lyapunov.npz
+     81  kaiser/lowpass/beta_11.50/variables_lyapunov.npz
+     81  kaiser/lowpass/beta_9.50/variables_lyapunov.npz
+     78  kaiser/lowpass/beta_9.00/variables_lyapunov.npz
+     67  Blackman (lowpass)/variables_lyapunov.npz
+     67  Blackman-Harris (lowpass)/variables_lyapunov.npz
+     67  kaiser/lowpass/beta_10.00/variables_lyapunov.npz
+     66  kaiser/lowpass/beta_6.50/variables_lyapunov.npz
+     65  kaiser/lowpass/beta_7.50/variables_lyapunov.npz
+wrote /tmp/opencode/per_ic_class_changes.csv
+wrote /tmp/opencode/per_ic_fallback_points.csv
+
+Table 2 configurations:
+  passa-baixas   kaiser/lowpass/beta_17.00/variables_lyapunov.npz Nc_old= 654 Nc_new= 663 delta=  +9 ind=0
+  passa-altas    kaiser/highpass/beta_15.50/variables_lyapunov.npz Nc_old= 102 Nc_new= 119 delta= +17 ind=0
+  passa-faixa    kaiser/bandpass/beta_15.50/variables_lyapunov.npz Nc_old= 310 Nc_new= 318 delta=  +8 ind=0
+  rejeita-faixa  Rectangular (bandstop)/variables_lyapunov.npz Nc_old= 118 Nc_new= 149 delta= +31 ind=0
+
+best fixed window per filter type (excluding Kaiser):
+  lowpass   best_old=Blackman-Harris (lowpass)/variables_lyapunov.npz Nc_old= 572 (new Nc= 569); best_new=Blackman-Harris (lowpass)/variables_lyapunov.npz Nc_new= 569
+  highpass  best_old=Blackman-Harris (highpass)/variables_lyapunov.npz Nc_old=  75 (new Nc=  86); best_new=Blackman-Harris (highpass)/variables_lyapunov.npz Nc_new=  86
+  bandpass  best_old=Blackman-Harris (bandpass)/variables_lyapunov.npz Nc_old= 271 (new Nc= 272); best_new=Blackman-Harris (bandpass)/variables_lyapunov.npz Nc_new= 272
+  bandstop  best_old=Rectangular (bandstop)/variables_lyapunov.npz Nc_old= 118 (new Nc= 149); best_new=Rectangular (bandstop)/variables_lyapunov.npz Nc_new= 149
+
+rank stability (Spearman Nc_old vs Nc_new, within filter type):
+  lowpass   n= 46 rho=0.9951 top1_same=False
+  highpass  n= 46 rho=0.9910 top1_same=True
+  bandpass  n= 46 rho=0.9963 top1_same=False
+  bandstop  n= 46 rho=0.7986 top1_same=True
+
+global Nc: old=33619 new=35210
+
+validation (item 6): comparable=268358 bitwise_equal=268358 mismatched=0 wall=563.1s
+old-mode fallback cells excluded: 23000
+configs with mismatches: none
