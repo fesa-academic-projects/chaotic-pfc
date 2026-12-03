@@ -619,9 +619,10 @@ como o chaveamento por deslocamento caótico \cite{Dedieu1993}, ou na correlaç�
 do mesmo sinal, como o chaveamento diferencial por deslocamento caótico
 \cite{Kolumban1996DCSK}. O chaveamento diferencial dispensa a sincronização e,
 por isso, é menos sensível às imperfeições do canal \cite{Kolumban1996DCSK,Kaddoum2016}. O desempenho desses
-esquemas costuma ser expresso pela taxa de erro de bit, a fração de bits
-recuperados incorretamente, em função da relação sinal-ruído, a razão
-entre a potência do sinal e a do ruído no canal \cite{Kaddoum2016}. O canal não tem ruído, e o enlace é avaliado pelo erro entre os estados do
+esquemas costuma ser expresso pela taxa de erro de bit (BER, do inglês
+\estr{bit error rate}), a fração de bits recuperados incorretamente, em
+função da relação sinal-ruído, a razão entre a potência do sinal e a do ruído
+no canal \cite{Kaddoum2016}. O canal não tem ruído, e o enlace é avaliado pelo erro entre os estados do
 transmissor e do receptor, não pela taxa de erro de bit.
 
 \subsection{Aplicações e contexto}
@@ -1004,8 +1005,22 @@ com os estados alinhados pelo atraso de 100 amostras do canal:
 $e(n)=|x_3(n-100)-\hat x_3(n)|$ com o filtro na realimentação e
 $e(n)=|x_1(n-100)-\hat x_1(n)|$ sem filtro. O enlace está sincronizado quando
 $e(n)$ fica abaixo de $\varepsilon_s=10^{-3}$ em todas as amostras a partir de
-$n_0=200$, o transitório de sincronização. A sensibilidade do resultado do enlace
-a $\varepsilon_s$ é avaliada na Seção~\ref{sub:com_filtro_pfc}.
+$n_0=200$, o transitório de sincronização. O limiar
+$\varepsilon_s=10^{-3}$ é o mesmo adotado na
+Seção~\ref{sub:sem_filtro_pfc} para o enlace sem filtro; ele é uma escolha de
+projeto, não um valor medido, e a sensibilidade a ele é avaliada na
+Seção~\ref{sub:com_filtro_pfc}.
+
+Na avaliação da taxa de erro de bit, a mensagem é uma sequência pseudoaleatória
+de 50.000 bits com semente 42, antipodal e sem retorno a zero, com
+$m(n)=\pm1$ e 20 amostras por bit, somada à saída do filtro, $s(n)=x_3(n)+\mu\,m(n)$, sem portadora. O mesmo
+filtro de 9 coeficientes, janela de Hamming e corte $0{,}52\pi$, é usado no
+transmissor e no receptor, e o canal de 201 coeficientes não tem ruído. Os
+cortes do canal vão de $0{,}99\pi$ a $0{,}45\pi$, e os coeficientes do filtro
+são quantizados em ponto fixo com 16, 12 e 8 bits, além do caso em ponto
+flutuante. A BER é a fração de bits cujo sinal médio nas 20 amostras difere do
+bit transmitido, descartados o transitório de 200 amostras e o atraso de 100
+amostras. O limite de resolução é $2\times10^{-5}$.
 
 
 % ============================================================================
@@ -1308,6 +1323,42 @@ depois do transitório de sincronização fica abaixo de $10^{-4}$, e a mensagem
 recuperada coincide com a enviada. A conclusão
 não depende do limiar de sincronização $\varepsilon_s$: com $\varepsilon_s$ entre $10^{-3}$ e
 $10^{-1}$, os três cenários se classificam da mesma forma.
+
+A Tabela~\ref{tab:ber_pfc} mostra a BER com e sem o filtro, para os oito
+cortes, e o erro máximo de sincronização no caso em ponto flutuante. Com o
+filtro, a BER fica abaixo de $2\times10^{-5}$ de $0{,}99\pi$ a $0{,}60\pi$; o
+erro máximo, porém, ultrapassa $10^{-3}$ já em $0{,}90\pi$, e o critério
+estrito de sincronização falha antes de a decisão por bit degradar. Em
+$0{,}55\pi$, a BER fica entre $5{,}52\times10^{-3}$ e $6{,}44\times10^{-3}$; em
+$0{,}50\pi$ e $0{,}45\pi$, entre $2{,}85\times10^{-1}$ e $3{,}67\times10^{-1}$.
+O corte de $0{,}50\pi$ fica abaixo do corte do filtro, $0{,}52\pi$. Sem o
+filtro, a BER fica entre $4{,}19\times10^{-1}$ e $5{,}01\times10^{-1}$ nos oito
+cortes, e o enlace não sincroniza em nenhum. Com 8, 12 e 16 bits, a BER não
+difere da do ponto flutuante em nenhum corte, dentro da variação esperada; a
+maior diferença absoluta é $4{,}1\times10^{-3}$.
+
+\begin{tabela}{BER do enlace com e sem filtro em função do corte do canal e da
+resolução dos coeficientes. O canal não tem ruído; a BER mede apenas a
+limitação de banda e a quantização. A coluna ``erro máx.'' é o máximo de
+$|x_3(n-100)-\hat x_3(n)|$ no caso em ponto flutuante; o critério de
+sincronização é $10^{-3}$.}{Fonte: Autoria própria (2026)}
+\small
+\begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+$\omega_c/\pi$ & sem filtro & flutuante & 16 bits & 12 bits & 8 bits & erro máx. \\
+\hline
+0,99 & $4{,}19\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $1{,}09\times10^{-4}$ \\
+0,90 & $4{,}95\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $1{,}19\times10^{-3}$ \\
+0,80 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $6{,}34\times10^{-3}$ \\
+0,70 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $2{,}65\times10^{-2}$ \\
+0,60 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $8{,}92\times10^{-2}$ \\
+0,55 & $5{,}01\times10^{-1}$ & $6{,}14\times10^{-3}$ & $5{,}86\times10^{-3}$ & $6{,}44\times10^{-3}$ & $5{,}52\times10^{-3}$ & $1{,}00\times10^{-1}$ \\
+0,50 & $5{,}01\times10^{-1}$ & $2{,}88\times10^{-1}$ & $2{,}86\times10^{-1}$ & $2{,}86\times10^{-1}$ & $2{,}85\times10^{-1}$ & $2{,}98\times10^{-1}$ \\
+0,45 & $5{,}01\times10^{-1}$ & $3{,}65\times10^{-1}$ & $3{,}63\times10^{-1}$ & $3{,}64\times10^{-1}$ & $3{,}67\times10^{-1}$ & $4{,}92\times10^{-1}$ \\
+\hline
+\end{tabular*}
+\label{tab:ber_pfc}
+\end{tabela}
 
 \begin{figura}{Mapa de classificação do passa-baixas com janela de Hamming. O
 círculo marca o filtro escolhido para o enlace, com $N_z=8$ e
