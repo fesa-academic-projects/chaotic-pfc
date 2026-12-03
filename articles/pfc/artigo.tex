@@ -1161,7 +1161,12 @@ média, definida na Seção~\ref{sub:modelagem}, vai de 2,5\% no rejeita-faixa a
 10,3\% no passa-baixas, e o modo de falha
 muda com o tipo: nos passa-baixas e rejeita-faixa, 69,7\% e 92,6\% dos pontos
 divergem, enquanto nos passa-altas e passa-faixa, 89,0\% e 82,3\% dos pontos são
-não caóticos. Nas ordens usadas, o rejeita-faixa quase não rejeita e o
+não caóticos. Em média simples entre os tipos, os filtros com $G=1$ têm 6,4\%
+de cobertura caótica, contra 4,1\% dos filtros com $G\approx0$, o que confirma a
+hipótese. A média por tipo é 10,3\% no passa-baixas, 2,5\% no rejeita-faixa,
+3,0\% no passa-altas e 5,2\% no passa-faixa. O rejeita-faixa, sozinho, fica
+abaixo do passa-altas e do passa-faixa; a confirmação depende do passa-baixas.
+Nas ordens usadas, o rejeita-faixa quase não rejeita e o
 passa-faixa sai mais largo que o projetado. O efeito atribuído ao tipo pode, por
 isso, vir em parte do ganho DC, que é $G=1$ nos passa-baixas e rejeita-faixa e
 $G\approx0$ nos passa-altas e passa-faixa.
@@ -1432,7 +1437,10 @@ cobertura média varia de 2,5\% no rejeita-faixa a 10,3\% no passa-baixas; o
 maior $N_c$ é 654, no passa-baixas, e o rejeita-faixa chega a 118 com a janela
 retangular.
 
-O objetivo geral foi atingido, e os resultados confirmam a hipótese. Quanto ao
+O objetivo geral foi atingido, e os resultados confirmam a hipótese: nas 184
+configurações, a cobertura média dos filtros com $G=1$ é 6,4\%, contra 4,1\%
+dos filtros com $G\approx0$. O passa-baixas responde pela maior parte; o
+rejeita-faixa, sozinho, fica abaixo do passa-altas e do passa-faixa. Quanto ao
 primeiro objetivo específico, os pontos caóticos foram determinados para os
 quatro tipos de filtro e as sete janelas propostas. Isso amplia o escopo dos
 trabalhos anteriores da linha, centrados em filtros de dois coeficientes, em

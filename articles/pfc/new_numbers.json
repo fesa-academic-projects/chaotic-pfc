@@ -295,6 +295,17 @@
         11.3,
         26.0
       ]
+    },
+    "hipotese": {
+      "source": "TOT.<tipo>.pct_chaotic; media simples entre os tipos com G=1 (passa-baixas e rejeita-faixa) e G=0 (passa-altas e passa-faixa)",
+      "values": [
+        10.3,
+        2.5,
+        3.0,
+        5.2,
+        6.4,
+        4.1
+      ]
     }
   },
   "citation_years": [
