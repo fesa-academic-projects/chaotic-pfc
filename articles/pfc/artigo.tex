@@ -625,6 +625,7 @@ entre a potência do sinal e a do ruído no canal \cite{Kaddoum2016}. O canal n�
 transmissor e do receptor, não pela taxa de erro de bit.
 
 \subsection{Aplicações e contexto}
+\label{sub:aplicacoes}
 
 Os SCBC foram propostos principalmente para comunicação segura e para
 espalhamento espectral em sistemas sem fio \cite{Kaddoum2016,Baptista2021}. O
@@ -1266,6 +1267,23 @@ faz a mediana, sobre os pontos da grade, do número de iterações acumuladas ca
 de 3.000 para 708, mantendo a classe em 3.992 dos 4.000 pontos. As classificações do passa-baixas e do passa-faixa são, portanto,
 as mais estáveis.
 
+Uma verificação adicional reclassificou cada ponto a partir das 25 condições
+iniciais, com a mesma regra de divergência no transitório e na acumulação: uma
+condição que diverge em qualquer fase é marcada como divergente, e as demais
+continuam. No modo atual, uma condição que diverge no transitório torna o ponto
+divergente, enquanto na acumulação apenas ela é descartada; a diferença entre as
+duas fases é uma inconsistência do critério. Com a regra conservadora, em que
+qualquer condição divergente torna o ponto divergente e, sem divergência, vale a
+maioria entre caótico e não caótico, a concordância com a classificação atual é
+de 99,77\% e o total de pontos caóticos nas 184 configurações cai 3,4\%. Nessa
+regra, o primeiro lugar de cada tipo de filtro não muda. As regras de pluralidade
+das 25 classes, com empate indeterminado, e de unanimidade, em que o ponto só é
+caótico se as 25 condições forem caóticas, delimitam o efeito. Na
+Tabela~\ref{tab:melhores_pfc}, $N_c$ fica entre 598 e 663 no passa-baixas, 88 e
+119 no passa-altas, 274 e 318 no passa-faixa e 105 e 149 no rejeita-faixa. Só
+na pluralidade o primeiro lugar do passa-faixa troca, por um ponto, com 319
+contra 318. As conclusões não dependem da regra de agregação.
+
 \subsection{Enlace com filtro}
 \label{sub:com_filtro_pfc}
 
@@ -1425,6 +1443,9 @@ experimental em simulação \cite{Mankins1995}. O TRL 4 exige a validação dos
 componentes em laboratório, o que envolve implementar o gerador e o receptor em
 hardware, transmitir por um canal físico com ruído e medir o desempenho em
 função da relação sinal-ruído.
+
+Para trabalhos futuros, a regra de divergência unificada nas duas fases, com a
+agregação conservadora, fica como padrão de referência.
 
 % ============================================================================
 \section{Considerações finais}

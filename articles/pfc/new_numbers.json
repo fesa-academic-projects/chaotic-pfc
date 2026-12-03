@@ -306,6 +306,23 @@
         6.4,
         4.1
       ]
+    },
+    "per_ic": {
+      "source": "data/analysis_output/per_ic/summary.txt e data/sweeps_per_ic/SUMMARY.json; classes por condição em data/sweeps_per_ic/; agregações A, B e C recalculadas a partir de ic_class; Nc por configuração em summary.txt",
+      "values": [
+        25,
+        99.77,
+        3.4,
+        598,
+        663,
+        88,
+        119,
+        274,
+        318,
+        105,
+        149,
+        319
+      ]
     }
   },
   "citation_years": [
