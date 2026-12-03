@@ -182,9 +182,9 @@ caracterização foi apresentada como trabalho em andamento no VIII SIMAC
 \cite{Pereira2026SIMAC}.
 
 A Seção~\ref{sec:fundamentacao} apresenta o referencial teórico. A
-Seção~\ref{sec:metodologia} descreve a metodologia, da modelagem à
-implementação computacional e aos cenários de comunicação. A
-Seção~\ref{sec:resultados} apresenta e discute os resultados, e a
+Seção~\ref{sec:metodologia} descreve o método. A
+Seção~\ref{sec:experimental} descreve a parte experimental. A
+Seção~\ref{sec:resultados} analisa os resultados, e a
 Seção~\ref{sec:conclusao} traz as considerações finais.
 
 % ============================================================================
@@ -697,6 +697,18 @@ janela de Kaiser é varrida em 40 valores de $\beta_K$ entre 0,5 e 20, com passo
 de 0,5, para os quatro tipos, o que acrescenta 160 configurações. O total é de
 184 configurações e 552.000 pontos.
 
+\subsection{Protocolo de validação}
+\label{sub:protocolo_validacao}
+
+O estimador é validado no mapa~\eqref{eq:henon_pfc} sem filtro, comparando
+$\bar\lambda_1$ com o valor de referência \cite{Sprott2003} e verificando a
+identidade $\lambda_1+\lambda_2=\ln|\beta|$. A robustez da classificação é
+avaliada repetindo as melhores configurações com dez sementes, alterando o
+limiar e recalculando amostras de pontos caóticos com $3\times10^5$ iterações.
+
+\section{Parte Experimental}
+\label{sec:experimental}
+
 \subsection{Implementação computacional}
 \label{sub:implementacao}
 
@@ -827,79 +839,8 @@ retornar código de erro. A integração contínua (a execução automática das
 verificações a cada mudança) exige cobertura de código (a fração do código
 executada pelos testes) de no mínimo 75\%.
 
-\subsection{Segurança de código e boas práticas}
-\label{sub:seguranca}
-
-Como os resultados são a fonte de todos os números publicados, eles
-são gravados no formato \texttt{.npz}, com os metadados em texto, e lidos com a
-desserialização de objetos (a reconstrução de objetos a partir do arquivo)
-desativada, de modo que o carregamento não executa código. Arquivos de versões antigas só são aceitos depois de terem a integridade
-verificada contra referências embutidas no pacote. Parâmetros inválidos geram exceções de domínio explícitas (erros próprios do
-problema, como ordem negativa ou corte fora da faixa). A interface pública da biblioteca foi projetada para dificultar o uso incorreto: os parâmetros de entrada são validados na entrada de cada
-função pública, antes de qualquer alocação ou simulação, e a hierarquia de
-exceções separa erro de parâmetro, dado não confiável e divergência. Os tipos
-das funções públicas são verificados estaticamente, e a integração contínua
-recusa a mudança que quebre essa verificação. A prática segue a programação
-defensiva de \textcite{McConnell2004}: validar os dados na entrada do
-módulo e falhar cedo, em vez de propagar um valor inválido até o
-resultado. A integração contínua executa 23 verificações a
-cada mudança. O Quadro~\ref{qua:ci_pfc} agrupa em oito categorias as 14 que conferem o
-método e o texto, com o número de verificações de cada uma entre parênteses. As
-outras 9 cuidam da distribuição, do \estr{notebook}, dos \estr{benchmarks} de
-desempenho, das licenças, da documentação, do \estr{lockfile} (a lista de versões
-exatas das dependências) e da publicação. As verificações obrigatórias impedem a
-incorporação da mudança quando falham. A auditoria de vulnerabilidades das
-dependências, por sua vez, é consultiva, porque uma vulnerabilidade nova pode
-surgir em uma dependência sem relação com a mudança avaliada.
-
-Esses mecanismos correspondem aos pilares de segurança da informação
-\cite{ISO27000}. A verificação de integridade dos arquivos de resultados, a
-leitura sem execução de código, a validação de entradas e os testes protegem a
-integridade (I). A falha segura e a execução sem compilador (o código roda em
-modo interpretado se o Numba não estiver disponível) protegem a disponibilidade
-(D), e a detecção de segredos expostos protege a confidencialidade (C) do
-repositório. A regra de \estr{commits} assinados (cada alteração do código é assinada
-digitalmente pelo autor), com os metadados gravados em cada varredura, protege a
-autenticidade (A) e o não repúdio (N) do histórico. No enlace de comunicação,
-confidencialidade, autenticidade e não repúdio não foram tratados
-(Seção~\ref{sub:limitacoes_pfc}).
-
-\begin{quadro}{Categorias de verificação da integração contínua, com o número de
-verificações de cada uma. C = confidencialidade, I = integridade,
-D = disponibilidade.}{Fonte: Autoria própria (2026)}
-\setlength{\tabcolsep}{2bp}%
-\begin{tabular}[t]{|>{\raggedright\arraybackslash}p{150bp}|>{\raggedright\arraybackslash}p{205bp}|>{\centering\arraybackslash}p{70bp}|>{\centering\arraybackslash}p{55bp}|}
-\hline
-\textbf{Verificação} & \textbf{O que impede} & \textbf{Obrigatória} & \textbf{Pilar} \\
-\hline
-Estilo e tipos (2) & código fora do padrão e tipos incompatíveis & Sim & I \\
-\hline
-Testes e contratos (3) & regressão funcional e violação de invariantes & Sim & I \\
-\hline
-Regressão dos resultados (1) & alteração não intencional dos arquivos de resultados & Sim & I \\
-\hline
-Execução sem compilador (1) & falha do caminho interpretado & Sim & D \\
-\hline
-Avisos numéricos (1) & valores não numéricos e avisos ignorados & Sim & I \\
-\hline
-Análise estática e segurança (3) & código inseguro, segredos expostos e fluxos inseguros & Sim & C, I \\
-\hline
-Auditoria e compilação do manuscrito (2) & número sem origem e documento que não compila & Sim & I \\
-\hline
-Auditoria de dependências (1) & dependências com vulnerabilidades conhecidas & Não & D, I \\
-\hline
-\end{tabular}
-\label{qua:ci_pfc}
-\end{quadro}
-
-\subsection{Validação e cenários de comunicação}
+\subsection{Cenários de comunicação}
 \label{sub:cenarios}
-
-O estimador é validado no mapa~\eqref{eq:henon_pfc} sem filtro, comparando
-$\bar\lambda_1$ com o valor de referência \cite{Sprott2003} e verificando a
-identidade $\lambda_1+\lambda_2=\ln|\beta|$. A robustez da classificação é
-avaliada repetindo as melhores configurações com dez sementes, alterando o
-limiar e recalculando amostras de pontos caóticos com $3\times10^5$ iterações.
 
 Os cenários de comunicação usam o enlace da Figura~\ref{fig:enlace_pfc}, com o
 mesmo filtro no transmissor e no receptor. Com o filtro na realimentação, a mensagem é
@@ -1010,7 +951,8 @@ a $\varepsilon_s$ é avaliada na Seção~\ref{sub:com_filtro_pfc}.
 
 
 % ============================================================================
-\section{Resultados e discussão}
+
+\section{Análise dos resultados}
 \label{sec:resultados}
 
 Os resultados seguem a ordem do sistema: a validação do estimador, o enlace sem
@@ -1313,6 +1255,71 @@ do canal, em $0{,}99\pi$.}{Fonte: Autoria própria (2026)}
 \end{figura}
 
 % ----------------------------------------------------------------------------
+\subsection{Segurança de código e boas práticas}
+\label{sub:seguranca}
+
+Como os resultados são a fonte de todos os números publicados, eles
+são gravados no formato \texttt{.npz}, com os metadados em texto, e lidos com a
+desserialização de objetos (a reconstrução de objetos a partir do arquivo)
+desativada, de modo que o carregamento não executa código. Arquivos de versões antigas só são aceitos depois de terem a integridade
+verificada contra referências embutidas no pacote. Parâmetros inválidos geram exceções de domínio explícitas (erros próprios do
+problema, como ordem negativa ou corte fora da faixa). A interface pública da biblioteca foi projetada para dificultar o uso incorreto: os parâmetros de entrada são validados na entrada de cada
+função pública, antes de qualquer alocação ou simulação, e a hierarquia de
+exceções separa erro de parâmetro, dado não confiável e divergência. Os tipos
+das funções públicas são verificados estaticamente, e a integração contínua
+recusa a mudança que quebre essa verificação. A prática segue a programação
+defensiva de \textcite{McConnell2004}: validar os dados na entrada do
+módulo e falhar cedo, em vez de propagar um valor inválido até o
+resultado. A integração contínua executa 23 verificações a
+cada mudança. O Quadro~\ref{qua:ci_pfc} agrupa em oito categorias as 14 que conferem o
+método e o texto, com o número de verificações de cada uma entre parênteses. As
+outras 9 cuidam da distribuição, do \estr{notebook}, dos \estr{benchmarks} de
+desempenho, das licenças, da documentação, do \estr{lockfile} (a lista de versões
+exatas das dependências) e da publicação. As verificações obrigatórias impedem a
+incorporação da mudança quando falham. A auditoria de vulnerabilidades das
+dependências, por sua vez, é consultiva, porque uma vulnerabilidade nova pode
+surgir em uma dependência sem relação com a mudança avaliada.
+
+Esses mecanismos correspondem aos pilares de segurança da informação
+\cite{ISO27000}. A verificação de integridade dos arquivos de resultados, a
+leitura sem execução de código, a validação de entradas e os testes protegem a
+integridade (I). A falha segura e a execução sem compilador (o código roda em
+modo interpretado se o Numba não estiver disponível) protegem a disponibilidade
+(D), e a detecção de segredos expostos protege a confidencialidade (C) do
+repositório. A regra de \estr{commits} assinados (cada alteração do código é assinada
+digitalmente pelo autor), com os metadados gravados em cada varredura, protege a
+autenticidade (A) e o não repúdio (N) do histórico. No enlace de comunicação,
+confidencialidade, autenticidade e não repúdio não foram tratados
+(Seção~\ref{sub:limitacoes_pfc}).
+
+\begin{quadro}{Categorias de verificação da integração contínua, com o número de
+verificações de cada uma. C = confidencialidade, I = integridade,
+D = disponibilidade.}{Fonte: Autoria própria (2026)}
+\setlength{\tabcolsep}{2bp}%
+\begin{tabular}[t]{|>{\raggedright\arraybackslash}p{150bp}|>{\raggedright\arraybackslash}p{205bp}|>{\centering\arraybackslash}p{70bp}|>{\centering\arraybackslash}p{55bp}|}
+\hline
+\textbf{Verificação} & \textbf{O que impede} & \textbf{Obrigatória} & \textbf{Pilar} \\
+\hline
+Estilo e tipos (2) & código fora do padrão e tipos incompatíveis & Sim & I \\
+\hline
+Testes e contratos (3) & regressão funcional e violação de invariantes & Sim & I \\
+\hline
+Regressão dos resultados (1) & alteração não intencional dos arquivos de resultados & Sim & I \\
+\hline
+Execução sem compilador (1) & falha do caminho interpretado & Sim & D \\
+\hline
+Avisos numéricos (1) & valores não numéricos e avisos ignorados & Sim & I \\
+\hline
+Análise estática e segurança (3) & código inseguro, segredos expostos e fluxos inseguros & Sim & C, I \\
+\hline
+Auditoria e compilação do manuscrito (2) & número sem origem e documento que não compila & Sim & I \\
+\hline
+Auditoria de dependências (1) & dependências com vulnerabilidades conhecidas & Não & D, I \\
+\hline
+\end{tabular}
+\label{qua:ci_pfc}
+\end{quadro}
+
 \subsection{Desempenho e engenharia}
 \label{sub:desempenho_pfc}
 
