@@ -31,6 +31,7 @@ import numpy as np
 
 from chaotic_pfc.errors import InvalidParameterError, UntrustedDataError
 
+from ._per_ic import aggregate_ic_classes
 from ._trusted_checkpoints import TRUSTED_CHECKPOINT_SHA256
 from ._types import FILTER_TYPES, WINDOW_DISPLAY_NAMES, SweepResult
 
@@ -50,11 +51,17 @@ def _load_legacy_pickled_metadata(blob: bytes, path: Path) -> dict[str, Any]:
         return {}
 
 
-def save_sweep(result: SweepResult, path: str | Path) -> Path:
+def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool = True) -> Path:
     """Save a :class:`~chaotic_pfc.analysis.sweep.SweepResult` to a compressed ``.npz``.
 
     ``metadata`` is stored as a JSON string (``dtype='<U'``) so the resulting
     archive can be loaded with ``allow_pickle=False``.
+
+    With ``per_ic=True`` results the archive also carries ``ic_class`` and
+    ``ic_fallback`` (one value per initial condition) and the aggregated
+    ``class`` and ``counts``.  ``store_ic_lambda=False`` omits the
+    ``(Ncoef, Ncut, n_initial)`` float64 exponents, which dominate the file
+    size; the classes and counts are enough to reproduce the aggregation.
 
     Raises
     ------
@@ -80,6 +87,15 @@ def save_sweep(result: SweepResult, path: str | Path) -> Path:
         payload["n_iters_used"] = result.n_iters_used
     if result.v_mean is not None:
         payload["v_mean"] = result.v_mean
+    if result.ic_lambda is not None and store_ic_lambda:
+        payload["ic_lambda"] = result.ic_lambda
+    if result.ic_class is not None:
+        payload["ic_class"] = result.ic_class
+        cell_class, counts = aggregate_ic_classes(result.ic_class)
+        payload["class"] = cell_class
+        payload["counts"] = counts
+    if result.ic_fallback is not None:
+        payload["ic_fallback"] = result.ic_fallback
     np.savez(path, **payload)  # type: ignore[arg-type]  # kwargs are arrays/scalars by construction
     return path
 
@@ -173,6 +189,9 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
 
             n_iters_used = data["n_iters_used"] if "n_iters_used" in files else None
             v_mean = data["v_mean"] if "v_mean" in files else None
+            ic_lambda = data["ic_lambda"] if "ic_lambda" in files else None
+            ic_class = data["ic_class"] if "ic_class" in files else None
+            ic_fallback = data["ic_fallback"] if "ic_fallback" in files else None
             num_taps_grid = data["num_taps_grid"] if "num_taps_grid" in files else data["coef"]
             cutoff_grid = data["cutoff_grid"] if "cutoff_grid" in files else data["wcorte"]
             h = data["h"]
@@ -237,6 +256,9 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
         filter_type=filter_type,
         n_iters_used=n_iters_used,
         v_mean=v_mean,
+        ic_lambda=ic_lambda,
+        ic_class=ic_class,
+        ic_fallback=ic_fallback,
         metadata=metadata,
     )
 

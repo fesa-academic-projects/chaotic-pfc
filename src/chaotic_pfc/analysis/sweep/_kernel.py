@@ -843,3 +843,204 @@ def _sweep_kernel(
                     n_fallback[i, j] = 1
 
     return h, h_std, n_iters_mean, n_fallback, v_mean
+
+
+@njit(cache=True, inline="always")
+def _ic_class(lam: Any) -> int:
+    """Classify one initial condition: 0 non-chaotic, 1 chaotic, 2 divergent."""
+    if not np.isfinite(lam):
+        return 2
+    if lam > LAMBDA_CHAOS_THRESHOLD:
+        return 1
+    return 0
+
+
+@njit(parallel=True, cache=True)
+def _sweep_kernel_ic(
+    num_taps_grid: NDArray[Any],
+    cutoff_grid: NDArray[Any],
+    fir_bank: NDArray[Any],
+    gains: NDArray[Any],
+    perturbations: NDArray[Any],
+    task_order: NDArray[Any],
+    Nitera: int,
+    Nmap: int,
+    Nmap_min: int,
+    tol: float,
+    n_initial: int,
+    alpha: float,
+    beta: float,
+    fallback_mode: int = 1,
+) -> tuple[
+    NDArray[Any],
+    NDArray[Any],
+    NDArray[Any],
+    NDArray[Any],
+    NDArray[Any],
+    NDArray[Any],
+]:
+    """Per-initial-condition sweep kernel.
+
+    Returns ``(h, h_std, n_iters_mean, ic_lambda, ic_class, ic_fallback)``.
+    ``ic_lambda``, ``ic_class`` and ``ic_fallback`` have shape
+    ``(Ncoef, Ncut, n_initial)``; the first three keep the shape and meaning of
+    :func:`_sweep_kernel` (``h`` is the mean over the finite per-IC values).
+
+    Every initial condition is processed independently.  A non-finite state
+    after the burn-in or during the accumulation marks only that condition as
+    divergent; the remaining conditions are still computed.  There is no
+    cell-level early exit.
+
+    The hybrid fallback is applied per condition: when the single-vector
+    estimate of a condition satisfies
+    ``|lambda - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN`` and
+    ``fallback_mode != 0``, that condition is recomputed with the
+    full-spectrum kernel and the returned exponent replaces the single-vector
+    one.  ``ic_fallback`` flags the conditions that were recomputed.
+
+    ``ic_class`` uses ``0`` for non-chaotic, ``1`` for chaotic and ``2`` for
+    divergent, with the same threshold as the default mode.
+    """
+    Ncoef = len(num_taps_grid)
+    Ncut = len(cutoff_grid)
+    Ntot = Ncoef * Ncut
+
+    h = np.full((Ncoef, Ncut), np.nan)
+    h_std = np.full((Ncoef, Ncut), np.nan)
+    n_iters_mean = np.full((Ncoef, Ncut), np.nan)
+    ic_lambda = np.full((Ncoef, Ncut, n_initial), np.nan)
+    ic_class = np.full((Ncoef, Ncut, n_initial), -1, dtype=np.int8)
+    ic_fallback = np.zeros((Ncoef, Ncut, n_initial), dtype=np.int8)
+
+    for tk in prange(Ntot):
+        flat = task_order[tk]
+        i = flat // Ncut
+        j = flat % Ncut
+
+        Ns = int(num_taps_grid[i])
+        c = fir_bank[i, j, :Ns]
+        gain = gains[i, j]
+
+        p1 = _fixed_point_positive(gain, alpha, beta)
+        p2 = p1
+        p3 = gain * p1
+
+        if Ns <= 2:
+            dim = 2
+        elif Ns == 3:
+            dim = 4
+        else:
+            dim = Ns
+
+        xx = np.empty((2, dim))
+        vv = np.empty((2, dim))
+        lyap_sum = np.empty(1)
+        ic_iters = np.zeros(n_initial, dtype=np.int64)
+
+        ww = np.empty((2, dim, dim))
+        lyap_sum_full = np.empty(dim)
+        n_use_full = 1 if fallback_mode == 2 else 0
+
+        for ci in range(n_initial):
+            noise = perturbations[i, j, ci, :Ns]
+
+            if Ns <= 2:
+                if Ns == 1:
+                    xx[0, 0] = 0.1 * noise[0] + p1
+                    xx[0, 1] = 0.0
+                else:
+                    xx[0, 0] = 0.1 * noise[0] + p1
+                    xx[0, 1] = 0.1 * noise[1] + p2
+                _burn_in_n12(xx, Nitera, alpha, beta, c)
+                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
+                    ic_class[i, j, ci] = 2
+                    ic_iters[ci] = 0
+                    continue
+                lam, n_used = _lyap_online_core_v(
+                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, 2, 0, c, alpha, beta
+                )
+            else:
+                xx[0, 0] = 0.1 * noise[0] + p1
+                xx[0, 1] = 0.1 * noise[1] + p2
+                xx[0, 2] = 0.1 * noise[2] + p3
+                for k in range(3, Ns):
+                    xx[0, k] = 0.1 * noise[k] + p1
+                _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
+                    ic_class[i, j, ci] = 2
+                    ic_iters[ci] = 0
+                    continue
+                lam, n_used = _lyap_online_core_v(
+                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, Ns, 1, c, alpha, beta
+                )
+            ic_iters[ci] = n_used
+
+            if (
+                fallback_mode != 0
+                and np.isfinite(lam)
+                and abs(lam - LAMBDA_CHAOS_THRESHOLD) < _VONLY_MARGIN
+            ):
+                if Ns <= 2:
+                    if Ns == 1:
+                        xx[0, 0] = 0.1 * noise[0] + p1
+                        xx[0, 1] = 0.0
+                    else:
+                        xx[0, 0] = 0.1 * noise[0] + p1
+                        xx[0, 1] = 0.1 * noise[1] + p2
+                    _burn_in_n12(xx, Nitera, alpha, beta, c)
+                    if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
+                        lam, n_used = _lyap_online_n12(
+                            xx,
+                            ww,
+                            lyap_sum_full,
+                            Nmap,
+                            Nmap_min,
+                            tol,
+                            2,
+                            c,
+                            alpha,
+                            beta,
+                            n_use_full,
+                        )
+                        ic_iters[ci] = n_used
+                        ic_fallback[i, j, ci] = 1
+                    else:
+                        lam = np.nan
+                        ic_fallback[i, j, ci] = 1
+                else:
+                    xx[0, 0] = 0.1 * noise[0] + p1
+                    xx[0, 1] = 0.1 * noise[1] + p2
+                    xx[0, 2] = 0.1 * noise[2] + p3
+                    for k in range(3, Ns):
+                        xx[0, k] = 0.1 * noise[k] + p1
+                    _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                    if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
+                        lam, n_used = _lyap_online_nN(
+                            xx,
+                            ww,
+                            lyap_sum_full,
+                            Nmap,
+                            Nmap_min,
+                            tol,
+                            Ns,
+                            c,
+                            alpha,
+                            beta,
+                            n_use_full,
+                        )
+                        ic_iters[ci] = n_used
+                        ic_fallback[i, j, ci] = 1
+                    else:
+                        lam = np.nan
+                        ic_fallback[i, j, ci] = 1
+
+            ic_lambda[i, j, ci] = lam
+            ic_class[i, j, ci] = _ic_class(lam)
+
+        mean, std, iters_mean = _samples_summary(ic_lambda[i, j], ic_iters, n_initial)
+        if not np.isnan(mean):
+            h[i, j] = mean
+            h_std[i, j] = std
+            n_iters_mean[i, j] = iters_mean
+
+    return h, h_std, n_iters_mean, ic_lambda, ic_class, ic_fallback

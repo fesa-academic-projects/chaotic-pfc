@@ -24,7 +24,7 @@ from chaotic_pfc._validate import (
 from chaotic_pfc.config import DEFAULT_CONFIG
 from chaotic_pfc.errors import InvalidParameterError
 
-from ._kernel import _build_task_order, _sweep_kernel
+from ._kernel import _build_task_order, _sweep_kernel, _sweep_kernel_ic
 from ._types import (
     _KAISER_BETA,
     _VONLY_MARGIN,
@@ -325,13 +325,15 @@ def _warmup_kernel(
     alpha: float,
     beta: float,
     fallback_mode: int,
+    per_ic: bool = False,
 ) -> None:
     """Run a tiny sweep to trigger the Numba JIT compilation."""
     warmup_orders = orders_arr[:2]
     ncut_w = min(3, len(cutoffs_arr))
     warmup_perturbations = _precompute_perturbations(warmup_orders, ncut_w, 2, seed=None)
     warmup_order = _build_task_order(warmup_orders, ncut_w)
-    _sweep_kernel(
+    kernel = _sweep_kernel_ic if per_ic else _sweep_kernel
+    kernel(
         warmup_orders,
         cutoffs_arr[:ncut_w],
         fir_bank[:2, :ncut_w, :],
@@ -404,6 +406,7 @@ def run_sweep(
     Nmap_min: int = 500,
     tol: float = 1e-3,
     fallback_mode: int = 1,
+    per_ic: bool = False,
     fir_bank: NDArray[np.float64] | None = None,
     fir_design: Callable[[int, float], NDArray[np.float64]] | None = None,
     on_divergence: DivergencePolicy = "nan",
@@ -455,6 +458,15 @@ def run_sweep(
         ``0`` disables recomputation, ``1`` (default) recomputes with the
         full spectrum and returns its maximum, ``2`` recomputes with the
         full spectrum but returns and adapts on column 0 only.
+    per_ic
+        When ``True``, keep the exponent and the class of every initial
+        condition.  The hybrid fallback is then applied to each condition
+        individually instead of to the cell mean, and a divergent condition
+        no longer aborts the remaining conditions.  ``SweepResult.h`` remains
+        the mean over the finite conditions, so the default mode is unchanged.
+        The per-condition arrays are ``ic_lambda``, ``ic_class`` and
+        ``ic_fallback``; :func:`aggregate_ic_classes` turns them into the
+        plurality class of each grid point.
     fir_bank
         Optional pre-computed FIR coefficient bank with shape
         ``(len(num_taps_grid), len(cutoff_grid), max(num_taps_grid))``, zero-padded on the tap
@@ -522,6 +534,8 @@ def run_sweep(
         raise InvalidParameterError(f"fallback_mode must be 0, 1 or 2, got {fallback_mode!r}")
     if not isinstance(warmup, bool):
         raise InvalidParameterError(f"warmup must be a bool, got {warmup!r}")
+    if not isinstance(per_ic, bool):
+        raise InvalidParameterError(f"per_ic must be a bool, got {per_ic!r}")
     if orders is not None:
         if num_taps_grid is not None:
             raise InvalidParameterError("pass either num_taps_grid or its deprecated alias orders")
@@ -576,30 +590,74 @@ def run_sweep(
     task_order = _build_task_order(orders_arr, len(cutoffs_arr))
 
     if warmup:
-        _warmup_kernel(orders_arr, cutoffs_arr, fir_bank, gains, alpha, beta, fallback_mode)
+        _warmup_kernel(orders_arr, cutoffs_arr, fir_bank, gains, alpha, beta, fallback_mode, per_ic)
 
-    h, h_std, n_iters_used, n_fallback, v_mean = _sweep_kernel(
-        orders_arr,
-        cutoffs_arr,
-        fir_bank,
-        gains,
-        perturbations,
-        task_order,
-        Nitera,
-        Nmap,
-        kernel_Nmap_min,
-        kernel_tol,
-        n_initial,
-        alpha,
-        beta,
-        fallback_mode,
-    )
+    ic_lambda = None
+    ic_class = None
+    ic_fallback = None
+    if per_ic:
+        h, h_std, n_iters_used, ic_lambda, ic_class, ic_fallback = _sweep_kernel_ic(
+            orders_arr,
+            cutoffs_arr,
+            fir_bank,
+            gains,
+            perturbations,
+            task_order,
+            Nitera,
+            Nmap,
+            kernel_Nmap_min,
+            kernel_tol,
+            n_initial,
+            alpha,
+            beta,
+            fallback_mode,
+        )
+        v_mean = None
+        n_fallback = ic_fallback
+    else:
+        h, h_std, n_iters_used, n_fallback, v_mean = _sweep_kernel(
+            orders_arr,
+            cutoffs_arr,
+            fir_bank,
+            gains,
+            perturbations,
+            task_order,
+            Nitera,
+            Nmap,
+            kernel_Nmap_min,
+            kernel_tol,
+            n_initial,
+            alpha,
+            beta,
+            fallback_mode,
+        )
     if policy != "nan" and np.all(np.isnan(h)):
         handle_divergence(
             policy,
             f"run_sweep(window={window!r}, filter_type={filter_type!r}, alpha={alpha}, "
             f"beta={beta}) diverged on all {h.size}/{h.size} grid cells",
         )
+
+    metadata = _sweep_metadata(
+        Nitera=Nitera,
+        Nmap=Nmap,
+        n_initial=n_initial,
+        alpha=alpha,
+        beta=beta,
+        seed=seed,
+        kaiser_beta=kaiser_beta,
+        bandwidth=bandwidth,
+        adaptive=adaptive,
+        Nmap_min=Nmap_min,
+        tol=tol,
+        fallback_mode=fallback_mode,
+        n_fallback=n_fallback,
+    )
+    if per_ic:
+        if ic_fallback is None:  # pragma: no cover - guarded by the branch above
+            raise InvalidParameterError("per_ic requested without per-condition output")
+        metadata["per_ic"] = True
+        metadata["n_fallback_cells"] = int(np.count_nonzero(np.any(ic_fallback, axis=2)))
 
     return SweepResult(
         h=h,
@@ -610,19 +668,8 @@ def run_sweep(
         filter_type=filter_type,
         n_iters_used=n_iters_used,
         v_mean=v_mean,
-        metadata=_sweep_metadata(
-            Nitera=Nitera,
-            Nmap=Nmap,
-            n_initial=n_initial,
-            alpha=alpha,
-            beta=beta,
-            seed=seed,
-            kaiser_beta=kaiser_beta,
-            bandwidth=bandwidth,
-            adaptive=adaptive,
-            Nmap_min=Nmap_min,
-            tol=tol,
-            fallback_mode=fallback_mode,
-            n_fallback=n_fallback,
-        ),
+        ic_lambda=ic_lambda,
+        ic_class=ic_class,
+        ic_fallback=ic_fallback,
+        metadata=metadata,
     )

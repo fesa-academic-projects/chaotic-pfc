@@ -120,6 +120,7 @@ def write_environment(
     *,
     checkpoints: int | None = None,
     elapsed_seconds: float | None = None,
+    description: str | None = None,
 ) -> Path:
     """Write ``ENVIRONMENT.json`` for the checkpoints under ``root``.
 
@@ -132,12 +133,14 @@ def write_environment(
     if checkpoints <= 0:
         raise FileNotFoundError(f"no checkpoints under {root}")
     commit, dirty = _git_metadata()
-    environment: dict[str, object] = {
-        "description": (
+    if description is None:
+        description = (
             f"Environment that regenerated the {checkpoints} versioned sweep "
             "checkpoints in data/sweeps/ and reproduces data/sweeps/SHA256SUMS "
             "bit for bit."
-        ),
+        )
+    environment: dict[str, object] = {
+        "description": description,
         "python": platform.python_version(),
         **_package_versions(),
         "platform": platform.platform(),

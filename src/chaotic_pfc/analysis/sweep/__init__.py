@@ -29,6 +29,7 @@ from ._orchestration import (
     quick_sweep_params,
     run_sweep,
 )
+from ._per_ic import CELL_INDETERMINATE, aggregate_ic_classes
 from ._types import (
     FILTER_TYPES,
     LAMBDA_CHAOS_THRESHOLD,
@@ -38,6 +39,7 @@ from ._types import (
 )
 
 __all__ = [
+    "CELL_INDETERMINATE",
     "FILTER_TYPES",
     "LAMBDA_CHAOS_THRESHOLD",
     "WINDOWS",
@@ -45,6 +47,7 @@ __all__ = [
     "QuickSweepConfig",
     "QuickSweepParams",
     "SweepResult",
+    "aggregate_ic_classes",
     "load_sweep",
     "precompute_fir_bank",
     "quick_sweep_params",

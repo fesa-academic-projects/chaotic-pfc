@@ -292,6 +292,18 @@ three steps, as in the article:
    remaining initial conditions.  A point whose filter coefficients are
    non-finite is also divergent.
 
+``run_sweep(per_ic=True)`` keeps the class of every initial condition.  The
+burn-in rule then applies to one condition at a time: a condition that dies
+during the burn-in is marked divergent and the remaining conditions are still
+computed, so a point is no longer discarded because a single condition died.
+The hybrid fallback is also applied per condition, on
+``|lambda - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN`` of that condition rather
+than on the mean.  :func:`~chaotic_pfc.analysis.sweep.aggregate_ic_classes`
+assigns each point the class with the strict majority of its conditions, and a
+tie at the maximum becomes *indeterminate* (class ``3``), counted separately.
+The default mode is unchanged and keeps reproducing the versioned checkpoints
+bit for bit.
+
 The original implementation used a sentinel value
 :math:`-1 \times 10^{30}` to mark those points; **Opção B** (applied in
 v0.7.0) replaces it with **NaN**, which propagates correctly through all
