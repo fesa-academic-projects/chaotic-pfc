@@ -204,7 +204,7 @@
       ]
     },
     "revisao": {
-      "source": "revisao/scripts (erro_sincronizacao.py, verificacao_canal.py, hierarquia.py, recalculo firwin); .cache/paper/seeds; data/sweeps/Hamming (lowpass); requirements-lock.txt; CITATION.cff; pytest --collect-only -q",
+      "source": "revisao/scripts (erro_sincronizacao.py, verificacao_canal.py, hierarquia.py, recalculo firwin); .cache/paper/seeds; data/sweeps/Hamming (lowpass); requirements-lock.txt; CITATION.cff; pytest --collect-only -q no commit b7c50e6 (1527 casos)",
       "values": [
         0.0001,
         0.015,
@@ -368,6 +368,38 @@
         2.98,
         4.92
       ]
+    },
+    "reprodutibilidade": {
+      "source": "COST.regen_wall_seconds e data/sweeps/ENVIRONMENT.json (Intel Core i7-8550U, 8 threads, 622,828 s)",
+      "values": [
+        622.8,
+        8550,
+        8
+      ]
+    },
+    "sementes": {
+      "source": "SEED.lowpass (dez sementes; Tabela de platôs por filtro): βK=17 com 651,10 ± 2,64 e βK=16 com 645,00 ± 3,33; Tabela 3 para Nc=654",
+      "values": [
+        651.1,
+        2.6,
+        645.0,
+        3.3,
+        654
+      ]
+    },
+    "binomial": {
+      "source": "data/analysis_output/enlace/ber.csv; p em 0,45π e 0,55π; desvio padrão sqrt(p(1-p)/N) com N=50.000",
+      "values": [
+        0.365,
+        0.006,
+        0.0022,
+        0.0029,
+        1.4,
+        0.00035,
+        0.00062,
+        1.8,
+        50000
+      ]
     }
   },
   "citation_years": [
@@ -375,15 +407,21 @@
     1976,
     1978,
     1980,
+    1982,
     1983,
     1985,
     1990,
     1993,
+    1994,
     1995,
     1996,
     1997,
+    2002,
     2003,
+    2004,
+    2005,
     2006,
+    2007,
     2008,
     2009,
     2011,
@@ -399,6 +437,7 @@
     2022,
     2023,
     2024,
+    2025,
     2026
   ],
   "structural": [
@@ -421,6 +460,7 @@
     105,
     106,
     120,
+    802.15,
     2100,
     2200,
     2300,

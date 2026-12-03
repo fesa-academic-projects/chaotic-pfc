@@ -449,7 +449,7 @@ def _comm_figure(
     message_window = message[n]
     sent_window = sent[n]
 
-    aspect = 0.68
+    aspect = 0.45
     fig, axes = st.subplots(4, 2, fraction=fraction, aspect=aspect, sharex="col")
     panel_labels = ("(a)", "(b)", "(c)", "(d)", "(e)", "(f)", "(g)", "(h)")
     rows = (

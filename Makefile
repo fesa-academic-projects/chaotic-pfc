@@ -99,6 +99,9 @@ PFC_PDF ?= $(PFC_DIR)/artigo.pdf
 PFC_NEW_NUMBERS ?= $(PFC_DIR)/new_numbers.json
 PFC_CHECK_NUMBERS ?= $(PFC_DIR)/tools/check_pfc_numbers.py
 PFC_CHECK_DIAGRAMS ?= $(PFC_DIR)/tools/check_pfc_diagrams.py
+PFC_CHECK_ABSTRACT ?= $(PFC_DIR)/tools/check_pfc_abstract.py
+PFC_CHECK_CITATIONS ?= $(PFC_DIR)/tools/check_pfc_citations.py
+PFC_CHECK_ELEMENTS ?= $(PFC_DIR)/tools/check_pfc_elements.py
 PFC_SOURCES = $(PFC_DIR)/$(PFC_TEX) $(PFC_DIR)/referencias.bib $(PFC_DIR)/figures
 # Freeze the PDF timestamp at the last source commit, as the JCIS target does.
 PFC_SOURCE_DATE_EPOCH := $(SOURCE_DATE_EPOCH)
@@ -114,6 +117,9 @@ pfc-check: check-venv  ## Recompute and check the PFC numbers and diagrams
 	$(PYTHON) -m chaotic_pfc paper numbers --sweeps $(PFC_SWEEPS) --json $(PFC_NUMBERS)
 	$(PYTHON) $(PFC_CHECK_NUMBERS) --pdf $(PFC_PDF) --numbers $(PFC_NUMBERS) --new $(PFC_NEW_NUMBERS)
 	$(PYTHON) $(PFC_CHECK_DIAGRAMS)
+	$(PYTHON) $(PFC_CHECK_ABSTRACT) --pdf $(PFC_PDF)
+	$(PYTHON) $(PFC_CHECK_CITATIONS) --tex $(PFC_DIR)/$(PFC_TEX) --bib $(PFC_DIR)/referencias.bib
+	$(PYTHON) $(PFC_CHECK_ELEMENTS) --tex $(PFC_DIR)/$(PFC_TEX)
 
 check-paper: check-venv  ## Audit the JCIS manuscript sources against the repository
 	$(PYTHON) -m chaotic_pfc paper audit --tex $(PAPER_TEX) --bib $(PAPER_BIB) --figures $(PAPER_DIR)/Figures --all-figures --sweeps data/sweeps
