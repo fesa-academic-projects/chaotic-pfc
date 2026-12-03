@@ -155,16 +155,22 @@ de projeto, nem uma ferramenta que o produza de forma rápida, reprodutível e
 confiável. A contribuição é um estudo numérico que acrescenta esse mapa à linha
 existente, não uma proposta de sistema pronto.
 
+\subsection{Hipótese}
+\label{sub:hipotese}
+
+A hipótese é quantitativa e falseável: nas 184 configurações, a cobertura
+caótica média dos filtros com $G=1$, passa-baixas e rejeita-faixa, supera a dos
+filtros com $G\approx0$, passa-altas e passa-faixa. Se a diferença não aparecer,
+ou aparecer no sentido oposto, a hipótese é rejeitada.
+
 \subsection{Objetivos}
 
-O trabalho investiga quais parâmetros do filtro FIR preservam o caos do gerador
-e permitem a sincronização no canal de banda limitada. A hipótese é que o efeito
-do filtro sobre o caos depende do tipo e da janela e que existem filtros que
-preservam o caos e permitem essa sincronização.
-
-\needspace{10\baselineskip}
-O objetivo geral é determinar esses parâmetros e demonstrar o uso do resultado
-em um enlace de comunicação em canal de banda limitada. Os objetivos específicos são:
+O objetivo geral é determinar, para os quatro tipos de filtro e as sete janelas
+de projeto, como a ordem, a frequência de corte e o parâmetro $\beta_K$ afetam a
+preservação do caos no mapa de Hénon filtrado, construir uma ferramenta
+reprodutível para essa verificação e avaliar, em simulação, um enlace de
+comunicação em canal de banda limitada com um filtro escolhido a partir dessa
+caracterização. Os objetivos específicos são:
 \begin{enumerate}
 \item caracterizar o regime dinâmico do mapa de Hénon filtrado para quatro
 tipos de filtro e sete janelas de projeto, no plano formado pela ordem e pela
@@ -172,9 +178,8 @@ frequência de corte;
 \item desenvolver uma ferramenta computacional que estime, nesse plano, o maior
 expoente de Lyapunov, que mede a taxa média de afastamento de órbitas próximas,
 com desempenho, determinismo e tolerância a falhas adequados;
-\item avaliar um enlace em canal de banda limitada, sem filtro e
-com um filtro escolhido a partir da caracterização;
-\item situar a solução na escala de maturidade tecnológica.
+\item avaliar, em simulação, um enlace em canal de banda limitada, sem filtro e
+com um filtro escolhido a partir da caracterização.
 \end{enumerate}
 
 \subsection{Contribuições e organização do artigo}
