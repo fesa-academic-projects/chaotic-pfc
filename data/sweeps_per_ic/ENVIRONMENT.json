@@ -1,11 +1,11 @@
 {
     "description": "Environment that regenerated the per-initial-condition sweep checkpoints in data/sweeps_per_ic/ from data/sweeps/ with run_sweep(per_ic=True). The float64 per-condition exponents are not stored; ic_class, ic_fallback, class and counts are, and SUMMARY.json records the comparison against the versioned mean-based checkpoints.",
     "python": "3.14.10",
-    "numpy": "2.5.2",
-    "scipy": "1.18.0",
-    "numba": "0.67.0",
-    "llvmlite": "0.49.0",
-    "matplotlib": "3.11.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "matplotlib": "3.11.2",
     "platform": "Linux-7.3.6_1-x86_64-with-glibc2.41",
     "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
     "cpu_count": 8,
@@ -14,7 +14,7 @@
     "regeneration_date": "2026-12-02",
     "checkpoints": 184,
     "git_commit": "6beacb8dd98fda50b45d0bcdcbb4883f73a811d0",
-    "git_dirty": true,
-    "verification": "Generated with the virtualenv present in the checkout on 2026-12-02 (Python 3.14.10, NumPy 2.5.2, SciPy 1.18.0, Numba 0.67.0). The default-mode golden baseline (tests/test_sweep_regressions.py with CHAOTIC_PFC_RUN_BASELINE=1) reproduces the four frozen fixtures bit for bit in this environment. SUMMARY.json records the point-by-point validation against data/sweeps.",
-    "regeneration_wall_seconds": 563.097
+    "git_dirty": false,
+    "verification": "SUMMARY.json records the point-by-point comparison against data/sweeps/: 268,358 points with a comparable mean, all bitwise equal, and 0 mismatches. The 184 .npz files are byte-identical to the versioned tree and pinned by SHA256SUMS.",
+    "regeneration_wall_seconds": 533.449
 }
