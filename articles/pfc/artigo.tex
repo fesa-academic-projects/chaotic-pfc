@@ -216,18 +216,46 @@ de Lyapunov usados na classificação. Também apresenta a comunicação baseada
 caos e a segurança na camada física, a sincronização, as métricas de comunicação,
 o contexto de aplicação e a escala de maturidade usados na avaliação do enlace.
 
-\subsection{Comunicação baseada em caos e segurança na camada física}
+\subsection{Comunicação baseada em caos}
 \label{sub:seguranca_caos}
 
-A segurança na camada física procura impedir que um receptor não autorizado
-extraia a informação do sinal, explorando propriedades do próprio sinal e do
-canal \cite{Mukherjee2014,Chorti2022}. Nos SCBC, a informação é transportada por um
-sinal caótico, cujo espectro de banda larga e cuja aparência de ruído dificultam
-a detecção e a interceptação \cite{Baptista2021}. Os SCBC se dividem em
-coerentes, nos quais o receptor reconstrói uma cópia sincronizada da portadora
-caótica para extrair a mensagem, e não coerentes, nos quais a mensagem é
-recuperada a partir de propriedades do sinal recebido, sem sincronização
-\cite{Kaddoum2016}. O esquema analisado é coerente.
+Nos SCBC, a informação é transportada por um sinal caótico, cujo espectro de
+banda larga e cuja aparência de ruído dificultam a detecção e a interceptação
+\cite{Baptista2021}. Os SCBC se dividem em coerentes, nos quais o receptor
+reconstrói uma cópia sincronizada da portadora caótica para extrair a mensagem,
+e não coerentes, nos quais a mensagem é recuperada a partir de propriedades do
+sinal recebido, sem sincronização \cite{Kaddoum2016}. O esquema analisado é
+coerente.
+
+\subsection{Segurança na camada física}
+\label{sub:pls}
+
+A segurança na camada física (PLS, do inglês physical layer security) procura
+impedir que um receptor não autorizado extraia a informação do sinal, explorando
+propriedades do próprio sinal e do canal \cite{Mukherjee2014,Chorti2022}. A
+Tabela~\ref{tab:pls_pfc} situa as principais famílias de técnicas e a posição
+dos esquemas caóticos entre elas.
+
+\begin{tabela}{Famílias de técnicas de segurança na camada física e relação com
+os esquemas caóticos.}{Fonte: Adaptada de \textcite{Mukherjee2014}}
+\begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{70bp}>{\raggedright\arraybackslash}p{190bp}>{\raggedright\arraybackslash}p{120bp}@{}}
+\hline
+\textbf{Família} & \textbf{Ideia} & \textbf{Referência} \\
+\hline
+Canal grampeado & vantagem do canal legítimo sobre o do espião & Wyner (1975); Csiszár e Körner (1978) \\
+Chaves pelo canal & reciprocidade e aleatoriedade do canal & Maurer (1993); Mathur et al. (2008) \\
+Ruído artificial & ruído injetado no espaço nulo do canal legítimo & Goel e Negi (2008) \\
+Feixe e interferência & conformação de feixe e interferência cooperativa & Mukherjee et al. (2014) \\
+Ofuscação por chave & rotação ou permutação da constelação & Chorti et al. (2022); este trabalho \\
+Espalhamento espectral & sequências secretas com baixa probabilidade de interceptação e de detecção & Mukherjee et al. (2014) \\
+Superfícies reconfiguráveis & moldagem do ambiente de propagação & Chorti et al. (2022) \\
+\hline
+\end{tabular*}
+\label{tab:pls_pfc}
+\end{tabela}
+
+Os esquemas caóticos se enquadram na ofuscação por chave e no espalhamento
+espectral, que são as famílias diretamente relacionadas a este trabalho.
 
 \subsection{Mapa de Hénon}
 
