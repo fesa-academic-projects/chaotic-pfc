@@ -383,5 +383,79 @@
       "gain": 0.9965489697357565,
       "elapsed_s": 8.347
     }
+  ],
+  "no_filter": [
+    {
+      "cutoff": 0.99,
+      "ber": 0.41932,
+      "errors": 20966,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 2.1217727556685437,
+      "elapsed_s": 2.163
+    },
+    {
+      "cutoff": 0.9,
+      "ber": 0.49532,
+      "errors": 24766,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.650335762048753,
+      "elapsed_s": 2.177
+    },
+    {
+      "cutoff": 0.8,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.3368526308324453,
+      "elapsed_s": 2.151
+    },
+    {
+      "cutoff": 0.7,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.285367911212731,
+      "elapsed_s": 2.183
+    },
+    {
+      "cutoff": 0.6,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.440720669935924,
+      "elapsed_s": 2.155
+    },
+    {
+      "cutoff": 0.55,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.4581894510313087,
+      "elapsed_s": 2.137
+    },
+    {
+      "cutoff": 0.5,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.4645445418072973,
+      "elapsed_s": 2.068
+    },
+    {
+      "cutoff": 0.45,
+      "ber": 0.5007,
+      "errors": 25035,
+      "n_bits": 50000,
+      "sync_ok": false,
+      "sync_max": 3.494137783916676,
+      "elapsed_s": 2.032
+    }
   ]
 }

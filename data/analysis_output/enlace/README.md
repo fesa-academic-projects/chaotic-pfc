@@ -19,6 +19,8 @@ error of the filtered chaotic link over a noiseless band-limited channel.
   is synchronised when it stays below 10⁻³.
 
 `ber.json` and `ber.csv` contain one row per cutoff and resolution, with the
-BER, the error count, the synchronisation flag and the maximum error. The
-channel has no noise, so the BER measures only the bandwidth limitation and
-the coefficient quantisation.
+BER, the error count, the synchronisation flag and the maximum error.
+`no_filter.csv` contains the eight no-filter scenarios at the same cutoffs,
+with the same message and the same BER criterion. The channel has no noise, so
+the BER measures only the bandwidth limitation and the coefficient
+quantisation.
