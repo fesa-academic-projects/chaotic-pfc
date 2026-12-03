@@ -769,6 +769,24 @@ limiar e recalculando amostras de pontos caóticos com $3\times10^5$ iterações
 Com o método e o protocolo definidos, a próxima seção descreve a implementação
 experimental.
 
+\begin{figura}{Fluxo das etapas da metodologia, da definição do modelo à análise
+dos resultados.}{Fonte: Autoria própria (2026)}
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\tikzset{etapa/.style={bloco, text width=25mm, minimum height=12mm}}
+\node[etapa] (mod) {Modelo\\mapa e filtro};
+\node[etapa, right=of mod] (grid) {Grade\\184 configurações};
+\node[etapa, right=of grid] (run) {Varredura\\estimador};
+\node[etapa, right=of run] (cls) {Classificação\\caótico, não caótico, divergente};
+\node[etapa, right=of cls] (ana) {Análise\\cobertura e validação};
+\draw[seta] (mod) -- (grid);
+\draw[seta] (grid) -- (run);
+\draw[seta] (run) -- (cls);
+\draw[seta] (cls) -- (ana);
+\end{tikzpicture}
+\label{fig:fluxo_pfc}
+\end{figura}
+
 \section{Parte Experimental}
 \label{sec:experimental}
 
