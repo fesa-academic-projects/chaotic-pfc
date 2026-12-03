@@ -640,8 +640,7 @@ comprovada do sistema (TRL 9) \cite{Mankins1995}. Os níveis iniciais são os
 relevantes para a análise: no TRL 2, o conceito e a aplicação são
 formulados; no TRL 3, a função crítica é demonstrada por prova de conceito
 analítica e experimental; e, no TRL 4, os componentes são validados em ambiente
-de laboratório \cite{Mankins1995}. O nível declarado ao fim dos resultados segue
-essa definição: o que foi demonstrado é a função crítica, não o sistema completo.
+de laboratório \cite{Mankins1995}.
 
 Em conjunto, esses conceitos fixam o modelo, o filtro, a medida de caos e o
 enlace usados no restante do texto.
@@ -795,8 +794,8 @@ dos resultados.}{Fonte: Autoria própria (2026)}
 
 A ferramenta é o pacote de software livre \texttt{chaotic-pfc}, versão de
 desenvolvimento posterior à 0.8.0, commit b7c50e6, disponível no Zenodo
-(DOI 10.5281/zenodo.22740317) \cite{chaoticPFC2026}, organizado nos componentes
-da Figura~\ref{fig:arquitetura_pfc}. O laço que estima o expoente em cada ponto é compilado com Numba
+(DOI 10.5281/zenodo.22740317) \cite{chaoticPFC2026}, organizado em componentes
+com responsabilidades separadas. O laço que estima o expoente em cada ponto é compilado com Numba
 \cite{Lam2015}, isto é, traduzido para código de máquina na primeira execução, o
 que o torna muito mais rápido. Esse laço é executado em paralelo sobre os pontos
 da grade, e as demais operações usam NumPy e SciPy
@@ -811,34 +810,8 @@ iniciais são geradas antes do trecho paralelo, com semente fixa igual a 42.
 
 As simulações usam Python 3.14.10, com NumPy 2.5.5, SciPy 1.18.1 e Numba 0.68.1,
 versões fixadas em \texttt{requirements-lock.txt}. As varreduras regeneradas
-com Numba 0.68.1 são idênticas, byte a byte, às geradas com 0.68.0. As medições de desempenho
-foram feitas em um Intel Core i7-8550U, com quatro núcleos físicos, oito \estr{threads}
-e 31,1~GiB de memória. O código e os dados estão disponíveis no repositório da ferramenta
-\cite{chaoticPFC2026}.
-
-\begin{figura}{Componentes da ferramenta e fluxo de dados entre eles.}{Fonte:
-Autoria própria (2026)}
-\begin{tikzpicture}
-\node[comp] (cfg) at (0,0)      {\comp{Configuração}{parâmetros do mapa, do filtro e da grade}};
-\node[comp] (cli) at (0,-2.1)   {\comp{Interface}{coordena as execuções}};
-\node[comp] (var) at (-5.2,-4.8){\comp{Varredura}{núcleo compilado e paralelo}};
-\node[comp] (din) at (0,-4.8)   {\comp{Dinâmica}{mapa, filtro FIR, estimador}};
-\node[comp] (com) at (5.2,-4.8) {\comp{Comunicação}{transmissor, canal, receptor}};
-\node[comp] (per) at (-5.2,-6.9){\comp{Persistência}{arquivos com verificação de integridade}};
-\node[comp] (ana) at (0,-9.6)   {\comp{Análise}{classes, estatísticas, mapas, sinais}};
-\node[comp] (man) at (0,-11.7)  {\comp{Publicação}{figuras, tabelas e números do texto}};
-\draw[seta] (cfg) -- (cli);
-\draw[seta] (cli.west) -| (var.north);
-\draw[seta] (cli.east) -| (com.north);
-\draw[seta] (din) -- (var);
-\draw[seta] (din) -- (com);
-\draw[seta] (var) -- (per);
-\draw[seta] (per.south) |- (ana.west);
-\draw[seta] (com.south) |- (ana.east);
-\draw[seta] (ana) -- (man);
-\end{tikzpicture}
-\label{fig:arquitetura_pfc}
-\end{figura}
+com Numba 0.68.1 são idênticas, byte a byte, às geradas com 0.68.0. O código e
+os dados estão disponíveis no repositório da ferramenta \cite{chaoticPFC2026}.
 
 O cálculo do espectro completo pelos passos da
 Seção~\ref{sub:lyapunov} custa $\mathcal{O}(K^3)$ operações por iteração. Para
@@ -1391,15 +1364,10 @@ das funções públicas são verificados estaticamente, e a integração contín
 recusa a mudança que quebre essa verificação. A prática segue a programação
 defensiva de \textcite{McConnell2004}: validar os dados na entrada do
 módulo e falhar cedo, em vez de propagar um valor inválido até o
-resultado. A integração contínua executa 23 verificações a
-cada mudança. O Quadro~\ref{qua:ci_pfc} agrupa em oito categorias as 14 que conferem o
-método e o texto, com o número de verificações de cada uma entre parênteses. As
-outras 9 cuidam da distribuição, do \estr{notebook}, dos \estr{benchmarks} de
-desempenho, das licenças, da documentação, do \estr{lockfile} (a lista de versões
-exatas das dependências) e da publicação. As verificações obrigatórias impedem a
-incorporação da mudança quando falham. A auditoria de vulnerabilidades das
-dependências, por sua vez, é consultiva, porque uma vulnerabilidade nova pode
-surgir em uma dependência sem relação com a mudança avaliada.
+resultado. A integração contínua executa verificações obrigatórias de estilo, testes,
+regressão, segurança e compilação do manuscrito. A auditoria de dependências é
+consultiva, porque uma vulnerabilidade nova pode surgir sem relação com a
+mudança avaliada.
 
 Esses mecanismos correspondem aos pilares de segurança da informação da
 Organização Internacional de Normalização (ISO, do inglês International
@@ -1414,72 +1382,15 @@ autenticidade (A) e o não repúdio (N) do histórico. No enlace de comunicaçã
 confidencialidade, autenticidade e não repúdio não foram tratados
 (Seção~\ref{sub:limitacoes_pfc}).
 
-\begin{quadro}{Categorias de verificação da integração contínua, com o número de
-verificações de cada uma. C = confidencialidade, I = integridade,
-D = disponibilidade.}{Fonte: Autoria própria (2026)}
-\setlength{\tabcolsep}{2bp}%
-\begin{tabular}[t]{|>{\raggedright\arraybackslash}p{150bp}|>{\raggedright\arraybackslash}p{205bp}|>{\centering\arraybackslash}p{70bp}|>{\centering\arraybackslash}p{55bp}|}
-\hline
-\textbf{Verificação} & \textbf{O que impede} & \textbf{Obrigatória} & \textbf{Pilar} \\
-\hline
-Estilo e tipos (2) & código fora do padrão e tipos incompatíveis & Sim & I \\
-\hline
-Testes e contratos (3) & regressão funcional e violação de invariantes & Sim & I \\
-\hline
-Regressão dos resultados (1) & alteração não intencional dos arquivos de resultados & Sim & I \\
-\hline
-Execução sem compilador (1) & falha do caminho interpretado & Sim & D \\
-\hline
-Avisos numéricos (1) & valores não numéricos e avisos ignorados & Sim & I \\
-\hline
-Análise estática e segurança (3) & código inseguro, segredos expostos e fluxos inseguros & Sim & C, I \\
-\hline
-Auditoria e compilação do manuscrito (2) & número sem origem e documento que não compila & Sim & I \\
-\hline
-Auditoria de dependências (1) & dependências com vulnerabilidades conhecidas & Não & D, I \\
-\hline
-\end{tabular}
-\label{qua:ci_pfc}
-\end{quadro}
-
 \subsection{Desempenho e engenharia}
 \label{sub:desempenho_pfc}
 
-A Tabela~\ref{tab:desempenho_pfc} reúne as quatro otimizações, cada uma medida
-com cinco repetições no mesmo computador da Seção~\ref{sub:implementacao}. A
-compilação do núcleo é a que mais rende: o mesmo cálculo, interpretado, leva
-segundos, e compilado leva milissegundos, o que viabiliza repetir a varredura. O paralelismo distribui os pontos da grade entre as \estr{threads} e
-satura em quatro, porque a máquina tem quatro núcleos físicos. Com duas e quatro
-\estr{threads}, os tempos ficam em 4,56~s e 3,24~s, entre os extremos da tabela. A
-parada adaptativa interrompe a acumulação quando a estimativa se estabiliza, com
-a redução de iterações descrita na Seção~\ref{sub:robustez_pfc}. O vetor único
-substitui o espectro completo, que fica reservado aos
-pontos de fronteira: no sistema de dimensão 41 a diferença passa de uma ordem de
-grandeza, e é isso que torna a grade de 184 configurações viável em um computador
-pessoal.
+A implementação é determinística: as classes dos 4.000 pontos de uma varredura
+são idênticas com uma, duas, quatro e oito \estr{threads}, porque as perturbações
+são geradas antes do trecho paralelo. O núcleo compilado e a parada adaptativa
+tornam a grade de 184 configurações viável em um computador pessoal, sem alterar
+a classificação.
 
-\begin{tabela}{Otimizações do desempenho.}{Fonte: Autoria própria (2026)}
-\begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}llllc@{}}
-\hline
-\textbf{Otimização} & \textbf{Condição} & \textbf{Referência} & \textbf{Otimizado} & \textbf{Ganho} \\
-\hline
-Compilação do núcleo & 1 \estr{thread}, 30 pontos & 0,492 s & 0,0092 s & $\times$ 53,3 \\
-Paralelismo & 4.000 pontos, sem parada & 7,72 s (1 \estr{thread}) & 2,94 s (8 \estr{threads}) & $\times$ 2,6 \\
-Parada adaptativa & 4.000 pontos, 8 \estr{threads} & 2,94 s (sem) & 1,36 s (com) & $\times$ 2,2 \\
-Vetor único & $N_z=40$, 3.000 iterações, por ponto & 24,05 ms (espectro) & 0,60 ms (vetor) & $\times$ 40,1 \\
-\hline
-\multicolumn{5}{c}{\tamonze Nota: Medianas de 5 repetições no Intel Core i7-8550U (Seção~\ref{sub:implementacao}).} \\
-\hline
-\end{tabular*}
-\label{tab:desempenho_pfc}
-\end{tabela}
-
-O caminho dos dados ao texto é determinístico: as classes dos 4.000 pontos de
-uma varredura são idênticas com uma, duas, quatro e oito \estr{threads}, porque as
-perturbações são geradas antes do trecho paralelo (Seção~\ref{sub:implementacao}).
-
-% ----------------------------------------------------------------------------
-% ----------------------------------------------------------------------------
 \subsection{Limitações e maturidade tecnológica}
 \label{sub:limitacoes_pfc}
 

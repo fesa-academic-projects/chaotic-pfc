@@ -3,54 +3,121 @@
     {
       "label": "fig:gerador_pfc",
       "blocks": [
-        {"name": "Mapa de Hénon", "path": "src/chaotic_pfc/dynamics/maps.py", "symbol": "def henon_generalised("},
-        {"name": "Filtro FIR", "path": "src/chaotic_pfc/analysis/sweep/_orchestration.py", "symbol": "def precompute_fir_bank("}
+        {
+          "name": "Mapa de Hénon",
+          "path": "src/chaotic_pfc/dynamics/maps.py",
+          "symbol": "def henon_generalised("
+        },
+        {
+          "name": "Filtro FIR",
+          "path": "src/chaotic_pfc/analysis/sweep/_orchestration.py",
+          "symbol": "def precompute_fir_bank("
+        }
       ]
     },
     {
       "label": "fig:enlace_sem_pfc",
       "blocks": [
-        {"name": "Mapa de Hénon", "path": "src/chaotic_pfc/dynamics/maps.py", "symbol": "def henon_generalised("},
-        {"name": "Modulação", "path": "src/chaotic_pfc/comms/transmitter.py", "symbol": "def transmit("},
-        {"name": "Canal", "path": "src/chaotic_pfc/comms/channel.py", "symbol": "def ideal_channel("},
-        {"name": "Demodulação", "path": "src/chaotic_pfc/comms/receiver.py", "symbol": "def receive("}
+        {
+          "name": "Mapa de Hénon",
+          "path": "src/chaotic_pfc/dynamics/maps.py",
+          "symbol": "def henon_generalised("
+        },
+        {
+          "name": "Modulação",
+          "path": "src/chaotic_pfc/comms/transmitter.py",
+          "symbol": "def transmit("
+        },
+        {
+          "name": "Canal",
+          "path": "src/chaotic_pfc/comms/channel.py",
+          "symbol": "def ideal_channel("
+        },
+        {
+          "name": "Demodulação",
+          "path": "src/chaotic_pfc/comms/receiver.py",
+          "symbol": "def receive("
+        }
       ]
     },
     {
       "label": "fig:enlace_pfc",
       "blocks": [
-        {"name": "Mapa de Hénon", "path": "src/chaotic_pfc/dynamics/maps.py", "symbol": "def henon_generalised("},
-        {"name": "Filtro FIR no transmissor", "path": "src/chaotic_pfc/comms/transmitter.py", "symbol": "def transmit_order_n("},
-        {"name": "Filtro FIR no receptor", "path": "src/chaotic_pfc/comms/receiver.py", "symbol": "def receive_order_n("},
-        {"name": "Modulação", "path": "src/chaotic_pfc/comms/transmitter.py", "symbol": "def transmit_order_n("},
-        {"name": "Demodulação", "path": "src/chaotic_pfc/comms/receiver.py", "symbol": "def receive_order_n("},
-        {"name": "Canal", "path": "src/chaotic_pfc/comms/channel.py", "symbol": "def fir_channel("}
+        {
+          "name": "Mapa de Hénon",
+          "path": "src/chaotic_pfc/dynamics/maps.py",
+          "symbol": "def henon_generalised("
+        },
+        {
+          "name": "Filtro FIR no transmissor",
+          "path": "src/chaotic_pfc/comms/transmitter.py",
+          "symbol": "def transmit_order_n("
+        },
+        {
+          "name": "Filtro FIR no receptor",
+          "path": "src/chaotic_pfc/comms/receiver.py",
+          "symbol": "def receive_order_n("
+        },
+        {
+          "name": "Modulação",
+          "path": "src/chaotic_pfc/comms/transmitter.py",
+          "symbol": "def transmit_order_n("
+        },
+        {
+          "name": "Demodulação",
+          "path": "src/chaotic_pfc/comms/receiver.py",
+          "symbol": "def receive_order_n("
+        },
+        {
+          "name": "Canal",
+          "path": "src/chaotic_pfc/comms/channel.py",
+          "symbol": "def fir_channel("
+        }
       ]
     },
     {
       "label": "fig:estimador_pfc",
       "blocks": [
-        {"name": "Condições iniciais", "path": "src/chaotic_pfc/dynamics/lyapunov.py", "symbol": "def _sample_ics("},
-        {"name": "Transitório", "path": "src/chaotic_pfc/analysis/sweep/_kernel.py", "symbol": "def _burn_in_n12("},
-        {"name": "Vetor tangente", "path": "src/chaotic_pfc/analysis/sweep/_kernel.py", "symbol": "def _lyap_online_core_v("},
-        {"name": "Parada antecipada", "path": "src/chaotic_pfc/analysis/sweep/_kernel.py", "symbol": "def _adaptive_checkpoint("},
-        {"name": "Espectro completo", "path": "src/chaotic_pfc/analysis/sweep/_kernel.py", "symbol": "def _mgs_accumulate("},
-        {"name": "Média das condições", "path": "src/chaotic_pfc/analysis/sweep/_kernel.py", "symbol": "def _samples_summary("},
-        {"name": "Classificação", "path": "src/chaotic_pfc/analysis/sweep_plotting/_common.py", "symbol": "def classify("},
-        {"name": "Limiar", "path": "src/chaotic_pfc/analysis/sweep/_types.py", "symbol": "LAMBDA_CHAOS_THRESHOLD"}
-      ]
-    },
-    {
-      "label": "fig:arquitetura_pfc",
-      "blocks": [
-        {"name": "Configuração", "path": "src/chaotic_pfc/config.py", "symbol": "DEFAULT_CONFIG"},
-        {"name": "Interface de linha de comando", "path": "src/chaotic_pfc/cli/run_all.py", "symbol": "def run("},
-        {"name": "Varredura", "path": "src/chaotic_pfc/analysis/sweep"},
-        {"name": "Dinâmica", "path": "src/chaotic_pfc/dynamics"},
-        {"name": "Comunicação", "path": "src/chaotic_pfc/comms"},
-        {"name": "Persistência", "path": "src/chaotic_pfc/analysis/sweep/_io.py", "symbol": "def save_sweep("},
-        {"name": "Análise", "path": "src/chaotic_pfc/analysis/stats"},
-        {"name": "Publicação", "path": "src/chaotic_pfc/paper/numbers.py", "symbol": "def compute("}
+        {
+          "name": "Condições iniciais",
+          "path": "src/chaotic_pfc/dynamics/lyapunov.py",
+          "symbol": "def _sample_ics("
+        },
+        {
+          "name": "Transitório",
+          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "symbol": "def _burn_in_n12("
+        },
+        {
+          "name": "Vetor tangente",
+          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "symbol": "def _lyap_online_core_v("
+        },
+        {
+          "name": "Parada antecipada",
+          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "symbol": "def _adaptive_checkpoint("
+        },
+        {
+          "name": "Espectro completo",
+          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "symbol": "def _mgs_accumulate("
+        },
+        {
+          "name": "Média das condições",
+          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "symbol": "def _samples_summary("
+        },
+        {
+          "name": "Classificação",
+          "path": "src/chaotic_pfc/analysis/sweep_plotting/_common.py",
+          "symbol": "def classify("
+        },
+        {
+          "name": "Limiar",
+          "path": "src/chaotic_pfc/analysis/sweep/_types.py",
+          "symbol": "LAMBDA_CHAOS_THRESHOLD"
+        }
       ]
     }
   ]
