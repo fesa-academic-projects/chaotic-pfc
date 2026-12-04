@@ -135,6 +135,21 @@
 \RequirePackage{array}
 \RequirePackage{enumitem}
 \RequirePackage{etoolbox}
+\RequirePackage{needspace}
+% Floats no topo ou no pé, sem partir o texto no meio da página.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{8}
+% O espaco entre blocos ja e dado pelas linhas em branco de 12 bp do modelo.
+\setlength{\textfloatsep}{0pt}
+\setlength{\floatsep}{0pt}
+\setlength{\intextsep}{0pt}
+
+      % mantém o título das Referências com entradas
 \RequirePackage{environ}        % ambientes que capturam o próprio corpo
 \RequirePackage{titlesec}
 \RequirePackage{tikz}
@@ -145,7 +160,8 @@
   justify=false,               % referências alinhadas à esquerda (como no Word)
   indent=false,                % sem recuo pendente (NBR 6023: sem deslocamento)
   oldspacing,                  % o espaço entre referências é definido abaixo
-  repeatfields=false,
+  repeatfields=true,           % NBR 6023:2018/2025 repete o autor em todas
+  repeattitles=true,           % as entradas (sem ______ nem omissão de título)
 ]{biblatex}
 \RequirePackage{hyperref}
 \hypersetup{hidelinks}
@@ -170,9 +186,10 @@
 % segue a NBR 10520:2023, continua com "et al." a partir de quatro).
 \ExecuteBibliographyOptions{maxbibnames=99}
 
-% 7.7.6 — o DOI vira https://doi.org/... (o campo continua sendo só o
-% identificador: doi = {10.1007/s11116-023-10391-3}).
-\DeclareFieldFormat{doi}{\mkbibacro{DOI}\addcolon\space\url{https://doi.org/#1}}
+% 7.7.6 — o DOI sai como identificador e o endereço completo aparece em
+% "Disponível em" (campo url), que é o link clicável.  O campo continua sendo
+% só o identificador: doi = {10.1007/s11116-023-10391-3}.
+\DeclareFieldFormat{doi}{\mkbibacro{DOI}\addcolon\space #1}
 
 % 8.6.1.4 — intervalos (páginas e anos) com hífen, como nos exemplos da norma.
 % \bibrangedash é restabelecido pelo biblatex no começo do documento, por isso
@@ -222,7 +239,7 @@
 \titlespacing*{\subparagraph}{0bp}{13.8bp}{0.5em}
 % "Referências" não é numerada e o espaço antes do 1º parágrafo é dado
 % explicitamente (12 bp), como no Word.
-\titlespacing*{name=\section,numberless}{0bp}{0bp}{0bp}
+\titlespacing*{name=\section,numberless}{0bp}{13.8bp}{13.8bp}
 \setcounter{secnumdepth}{5}
 
 %% ---------------------------------------------------------------------------
@@ -420,13 +437,16 @@
   \caixatitulo{\pfc@rotulo{#1} \pfc@num\ --\ #3}}
 
 \NewEnviron{figura}[3][\pfc@automatico]{%
+  \begin{figure}[tb]%
   \linhavazia
   \pfc@legenda{figura}{#1}{#2}%
   \begingroup\bloco{\makebox[\textwidth][c]{\BODY}}\endgroup
   \caixafonte{#3}%
-  \linhavazia}
+  \linhavazia
+  \end{figure}}
 
 \NewEnviron{tabela}[3][\pfc@automatico]{%
+  \begin{table}[tb]%
   \linhavazia
   \pfc@legenda{tabela}{#1}{#2}%
   \begingroup
@@ -439,9 +459,11 @@
     \bloco{\BODY}%
   \endgroup
   \caixafonte{#3}%
-  \linhavazia}
+  \linhavazia
+  \end{table}}
 
 \NewEnviron{quadro}[3][\pfc@automatico]{%
+  \begin{table}[tb]%
   \linhavazia
   \pfc@legenda{quadro}{#1}{#2}%
   \begingroup
@@ -454,7 +476,8 @@
     \bloco{\makebox[\textwidth][c]{\BODY}}%
   \endgroup
   \caixafonte{#3}%
-  \linhavazia}
+  \linhavazia
+  \end{table}}
 
 %% ---------------------------------------------------------------------------
 %% 15. LISTAS (NBR 6024: incisos, alíneas e itens)
@@ -534,10 +557,25 @@
 
 % Referências geradas a partir do arquivo .bib (biblatex-abnt), na mesma
 % página e com o mesmo espaçamento do ambiente "referencias" acima.
+% Permite que uma referência longa se divida entre páginas, mas nunca com
+% uma única linha de um dos lados (NBR 6023 não proíbe a divisão).
+\AtBeginBibliography{%
+  \interlinepenalty=0\relax
+  \clubpenalty=10000
+  \widowpenalty=10000
+}
+
+
 \newcommand{\imprimirreferencias}{%
-  \newpage
+  % As Referências seguem as Considerações finais, como no modelo Word da
+  % FESA; o \needspace evita deixar o título sozinho no pé da página e
+  % reserva espaço para o título mais pelo menos duas entradas.
+  \Needspace{6\baselineskip}%
   \section*{Referências}%
-  \printbibliography[heading=none]}
+  \begingroup
+  \setlength{\bibinitsep}{0pt}%
+  \printbibliography[heading=none]%
+  \endgroup}
 
 %% ---------------------------------------------------------------------------
 %% Fim da classe.
