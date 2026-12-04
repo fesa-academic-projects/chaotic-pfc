@@ -442,7 +442,6 @@
   \caixatitulo{\pfc@rotulo{#1} \pfc@num\ --\ #3}}
 
 \NewEnviron{figura}[3][\pfc@automatico]{%
-  \begin{figure}[tb]%
   \linhavazia
   \pfc@legenda{figura}{#1}{#2}%
   \vspace{6pt}%
@@ -450,10 +449,9 @@
   \vspace{4pt}%
   \caixafonte{#3}%
   \linhavazia
-  \end{figure}}
+}
 
 \NewEnviron{tabela}[3][\pfc@automatico]{%
-  \begin{table}[tb]%
   \linhavazia
   \pfc@legenda{tabela}{#1}{#2}%
   \begingroup
@@ -467,10 +465,9 @@
   \endgroup
   \caixafonte{#3}%
   \linhavazia
-  \end{table}}
+}
 
 \NewEnviron{quadro}[3][\pfc@automatico]{%
-  \begin{table}[tb]%
   \linhavazia
   \pfc@legenda{quadro}{#1}{#2}%
   \begingroup
@@ -484,7 +481,7 @@
   \endgroup
   \caixafonte{#3}%
   \linhavazia
-  \end{table}}
+}
 
 %% ---------------------------------------------------------------------------
 %% 15. LISTAS (NBR 6024: incisos, alíneas e itens)
