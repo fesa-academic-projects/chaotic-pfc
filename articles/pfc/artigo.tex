@@ -774,8 +774,9 @@ confiabilidade do código e os cenários de comunicação.
 \begin{figura}{Fluxo das etapas da metodologia, da definição do modelo à análise
 dos resultados.}{Fonte: Autoria própria (2026)}
 \centering
-\begin{tikzpicture}[node distance=2mm]
-\tikzset{etapa/.style={bloco, text width=25mm, minimum height=9mm, inner sep=1pt}}
+\par\vspace*{6pt}
+\begin{tikzpicture}[node distance=5mm]
+\tikzset{etapa/.style={bloco, text width=23mm, minimum height=10mm, inner sep=1.5mm}}
 \node[etapa] (mod) {Modelo\\mapa e filtro};
 \node[etapa, right=of mod] (grid) {Grade\\184 configurações};
 \node[etapa, right=of grid] (run) {Varredura\\estimador};
@@ -786,6 +787,7 @@ dos resultados.}{Fonte: Autoria própria (2026)}
 \draw[seta] (run) -- (cls);
 \draw[seta] (cls) -- (ana);
 \end{tikzpicture}
+\par\vspace*{6pt}
 \label{fig:fluxo_pfc}
 \end{figura}
 
@@ -951,36 +953,38 @@ do código.
 
 \begin{figura}{Fluxograma da estimativa do maior expoente de Lyapunov e da
 classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
-\begin{tikzpicture}[node distance=1.5mm]
-\tikzset{decisao/.append style={inner sep=3pt, aspect=5}, passo/.append style={minimum height=6mm, inner sep=1.2pt}}
+\par\vspace*{6pt}
+\begin{tikzpicture}[node distance=5mm]
+\tikzset{decisao/.append style={inner sep=2mm, aspect=4}}
 \node[passo] (ic) {Sortear 25 condições iniciais perto do ponto fixo};
 \node[passo, below=of ic] (bi) {Iterar 500 vezes e descartar o\ transitório da órbita};
 \node[decisao, below=of bi] (nf) {Estado não finito};
-\node[saida, right=12mm of nf] (div) {Divergente};
-\node[passo, below=1mm of nf] (vt) {Propagar o vetor tangente, $\mathbf{w}\leftarrow\mathbf{J}(n)\,\mathbf{w}$; a cada 10 iterações, somar $\ln\|\mathbf{w}\|$ e normalizar $\mathbf{w}$};
+\node[saida, right=14mm of nf] (div) {Divergente};
+\node[passo, below=of nf] (vt) {Propagar o vetor tangente, $\mathbf{w}\leftarrow\mathbf{J}(n)\,\mathbf{w}$; a cada 10 iterações, somar $\ln\|\mathbf{w}\|$ e normalizar $\mathbf{w}$};
 \node[decisao, below=of vt] (st) {Estimativa estável\\ou 3.000 iterações};
-\node[passo, below=1mm of st] (md) {Calcular a média $\bar\lambda_1$ sobre as condições iniciais};
+\node[passo, below=of st] (md) {Calcular a média $\bar\lambda_1$ sobre as condições iniciais};
 \node[decisao, below=of md] (pr) {$0<\bar\lambda_1<10^{-2}$};
 \node[passo, right=10mm of pr, text width=40mm] (ec) {Recalcular com o espectro completo (Gram-Schmidt)};
-\coordinate[below=1mm of pr] (j);
-\node[decisao, below=1mm of j] (cl) {$\bar\lambda_1>\theta$};
+\coordinate[below=5mm of pr] (j);
+\node[decisao, below=of j] (cl) {$\bar\lambda_1>\theta$};
 \node[saida, below left=8mm and 6mm of cl] (cao) {Caótico};
 \node[saida, below right=8mm and 6mm of cl] (nca) {Não caótico};
 \draw[seta] (ic) -- (bi);
 \draw[seta] (bi) -- (nf);
-\draw[seta] (nf) -- node[above, rotulo]{sim} (div);
+\draw[seta] (nf) -- node[above=1mm, rotulo]{sim} (div);
 \draw[seta] (nf) -- node[right=2mm, rotulo]{não} (vt);
 \draw[seta] (vt) -- (st);
 \coordinate (lp) at ($(vt.west)+(-7mm,0)$);
-\draw[seta] (st.west) -- node[above, rotulo]{não} (st.west -| lp) -- (lp) -- (vt.west);
-\draw[seta] (st) -- node[right, rotulo]{sim} (md);
+\draw[seta] (st.west) -- node[above=1mm, rotulo]{não} (st.west -| lp) -- (lp) -- (vt.west);
+\draw[seta] (st) -- node[right=2mm, rotulo]{sim} (md);
 \draw[seta] (md) -- (pr);
-\draw[seta] (pr) -- node[above, rotulo]{sim} (ec);
-\draw[linha] (pr) -- node[left=1mm, rotulo]{não} (j);
-\draw[seta] (ec.south) |- ($(j)+(7mm,0)$) |- (cl.east);
-\draw[seta] (cl.west) -| node[pos=0.25, above, rotulo]{sim} (cao.north);
-\draw[seta] (cl.east) -| node[pos=0.25, above, rotulo]{não} (nca.north);
+\draw[seta] (pr) -- node[above=1mm, rotulo]{sim} (ec);
+\draw[linha] (pr) -- node[left=2mm, rotulo]{não} (j);
+\draw[seta] (ec.south) -- ++(0,-8mm) -| (cl.east);
+\draw[seta] (cl.west) -| node[pos=0.5, above=1mm, rotulo]{sim} (cao.north);
+\draw[seta] (cl.east) -| node[pos=0.5, above=1mm, rotulo]{não} (nca.north);
 \end{tikzpicture}
+\par\vspace*{6pt}
 \label{fig:estimador_pfc}
 \end{figura}
 
@@ -1487,7 +1491,7 @@ corte do canal ($\omega/\pi$) & sem filtro & flutuante & 16 bits & 12 bits & 8 b
 círculo marca o filtro escolhido para o enlace, com $N_z=8$ e
 $\omega_c/\pi=0{,}52$; nesta figura, $\omega_c/\pi$ é a frequência de
 corte.}{Fonte: Autoria própria (2026)}
-  \includegraphics[width=0.40\textwidth]{figures/hamming_lowpass_classification}
+  \includegraphics[width=0.70\textwidth]{figures/hamming_lowpass_classification}
   \label{fig:hamming_pfc}
 \end{figura}
 \begin{figura}{Mesmo arranjo da Figura~\ref{fig:falha_pfc}, com o filtro escolhido
@@ -1497,7 +1501,6 @@ alinhados pelo atraso de grupo do canal (100 amostras).}{Fonte: Autoria própria
   \label{fig:filtro_pfc}
 \end{figura}
 % ----------------------------------------------------------------------------
-\FloatBarrier
 \subsection{Segurança de código e ameaças ao enlace}
 \label{sub:seguranca}
 
@@ -1513,8 +1516,9 @@ resume o que está implementado, previsto e fora do escopo imediato.
 implementado; amarelo, previsto; vermelho, futuro. As setas indicam relações de
 dependência entre os blocos, não fluxo de dados.}{Fonte: Autoria própria
 (2026)}
-\begin{tikzpicture}[scale=0.80, transform shape, node distance=2mm]
-\tikzset{status/.style={bloco, text width=30mm, minimum height=8mm, inner sep=1.5pt}}
+\par\vspace*{-12pt}
+\begin{tikzpicture}[node distance=5mm]
+\tikzset{status/.style={bloco, text width=32mm, minimum height=10mm, inner sep=1.5mm}}
 \node[status, fill=green!20] (tx) {Transmissor e filtro};
 \node[status, fill=green!20, right=of tx] (rx) {Receptor};
 \node[status, fill=green!20, below=of tx] (cls) {Classificação e mapas};
@@ -1528,13 +1532,14 @@ dependência entre os blocos, não fluxo de dados.}{Fonte: Autoria própria
 \draw[seta] (cls) -- (quant);
 \draw[seta] (noise) -- (hw);
 \draw[seta] (quant) -- (auth);
-\node[draw, fill=green!20, minimum width=6mm, minimum height=4mm] (lg) at (-5.0,-5.0) {};
+\node[draw, fill=green!20, minimum width=6mm, minimum height=4mm] (lg) at (-5.6,-5.8) {};
 \node[right=1mm of lg] {implementado};
-\node[draw, fill=yellow!30, minimum width=6mm, minimum height=4mm] (ly) at (-0.5,-5.0) {};
+\node[draw, fill=yellow!30, minimum width=6mm, minimum height=4mm] (ly) at (-0.8,-5.8) {};
 \node[right=1mm of ly] {previsto};
-\node[draw, fill=red!20, minimum width=6mm, minimum height=4mm] (lr) at (3.4,-5.0) {};
+\node[draw, fill=red!20, minimum width=6mm, minimum height=4mm] (lr) at (3.8,-5.8) {};
 \node[right=1mm of lr] {futuro};
 \end{tikzpicture}
+\par\vspace*{6pt}
 \label{fig:status_pfc}
 \end{figura}
 Como os resultados são a fonte de todos os números publicados, eles

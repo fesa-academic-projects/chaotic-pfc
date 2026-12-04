@@ -137,13 +137,13 @@
 \RequirePackage{etoolbox}
 \RequirePackage{needspace}
 % Floats no topo ou no pé, sem partir o texto no meio da página.
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.9}
-\renewcommand{\textfraction}{0.07}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.03}
 \renewcommand{\floatpagefraction}{0.7}
-\setcounter{topnumber}{4}
-\setcounter{bottomnumber}{4}
-\setcounter{totalnumber}{8}
+\setcounter{topnumber}{6}
+\setcounter{bottomnumber}{6}
+\setcounter{totalnumber}{10}
 % O espaco entre blocos ja e dado pelas linhas em branco de 12 bp do modelo.
 \setlength{\textfloatsep}{0pt}
 \setlength{\floatsep}{0pt}
@@ -164,6 +164,11 @@
   repeattitles=true,           % as entradas (sem ______ nem omissão de título)
 ]{biblatex}
 \RequirePackage{hyperref}
+\RequirePackage{xurl}% permite quebrar URLs em qualquer caractere
+\setcounter{biburlnumpenalty}{0}
+\setcounter{biburllcpenalty}{0}
+\setcounter{biburlucpenalty}{0}
+\setlength{\Urlmuskip}{0mu plus 1mu}
 \hypersetup{hidelinks}
 
 %% ---------------------------------------------------------------------------
@@ -440,7 +445,9 @@
   \begin{figure}[tb]%
   \linhavazia
   \pfc@legenda{figura}{#1}{#2}%
+  \vspace{6pt}%
   \begingroup\bloco{\makebox[\textwidth][c]{\BODY}}\endgroup
+  \vspace{4pt}%
   \caixafonte{#3}%
   \linhavazia
   \end{figure}}
