@@ -976,7 +976,7 @@ classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
 \draw[seta] (vt) -- (st);
 \coordinate (lp) at ($(vt.west)+(-7mm,0)$);
 \draw[seta] (st.west) -- (st.west -| lp) -- (lp) -- (vt.west);
-\node[above=2mm, rotulo] at ($(st.west)!0.5!(st.west -| lp)$) {não};
+\node[left=1mm, rotulo] at ($(st.west -| lp)!0.5!(lp)$) {não};
 \draw[seta] (st) -- node[right=2mm, rotulo]{sim} (md);
 \draw[seta] (md) -- (pr);
 \draw[seta] (pr) -- node[above=1mm, rotulo]{sim} (ec);
