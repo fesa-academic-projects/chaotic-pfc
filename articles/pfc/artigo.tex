@@ -975,14 +975,17 @@ classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
 \draw[seta] (nf) -- node[right=2mm, rotulo]{não} (vt);
 \draw[seta] (vt) -- (st);
 \coordinate (lp) at ($(vt.west)+(-7mm,0)$);
-\draw[seta] (st.west) -- node[above=1mm, rotulo]{não} (st.west -| lp) -- (lp) -- (vt.west);
+\draw[seta] (st.west) -- (st.west -| lp) -- (lp) -- (vt.west);
+\node[above=2mm, rotulo] at ($(st.west)!0.5!(st.west -| lp)$) {não};
 \draw[seta] (st) -- node[right=2mm, rotulo]{sim} (md);
 \draw[seta] (md) -- (pr);
 \draw[seta] (pr) -- node[above=1mm, rotulo]{sim} (ec);
-\draw[linha] (pr) -- node[left=2mm, rotulo]{não} (j);
-\draw[seta] (ec.south) -- ++(0,-8mm) -| (cl.east);
+\draw[linha] (pr.south) -- node[left=2mm, rotulo]{não} (j);
+\draw[linha] (ec.south) -- (ec.south |- j) -- (j);
+\fill (j) circle (1.3pt);
+\draw[seta] (j) -- (cl.north);
 \draw[seta] (cl.west) -| node[pos=0.5, above=1mm, rotulo]{sim} (cao.north);
-\draw[seta] (cl.east) -| node[pos=0.5, above=1mm, rotulo]{não} (nca.north);
+\draw[seta] (cl.east) -| node[pos=0.3, above=1mm, rotulo]{não} (nca.north);
 \end{tikzpicture}
 \par\vspace*{6pt}
 \label{fig:estimador_pfc}
