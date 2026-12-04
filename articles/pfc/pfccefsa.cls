@@ -135,6 +135,7 @@
 \RequirePackage{array}
 \RequirePackage{enumitem}
 \RequirePackage{etoolbox}
+\RequirePackage{float}
 \RequirePackage{needspace}
 % Floats no topo ou no pé, sem partir o texto no meio da página.
 \renewcommand{\topfraction}{0.95}
@@ -442,6 +443,7 @@
   \caixatitulo{\pfc@rotulo{#1} \pfc@num\ --\ #3}}
 
 \NewEnviron{figura}[3][\pfc@automatico]{%
+  \begin{figure}[b]%
   \linhavazia
   \pfc@legenda{figura}{#1}{#2}%
   \vspace{6pt}%
@@ -449,9 +451,11 @@
   \vspace{4pt}%
   \caixafonte{#3}%
   \linhavazia
+  \end{figure}
 }
 
 \NewEnviron{tabela}[3][\pfc@automatico]{%
+  \begin{table}[b]%
   \linhavazia
   \pfc@legenda{tabela}{#1}{#2}%
   \begingroup
@@ -465,9 +469,11 @@
   \endgroup
   \caixafonte{#3}%
   \linhavazia
+  \end{table}
 }
 
 \NewEnviron{quadro}[3][\pfc@automatico]{%
+  \begin{table}[b]%
   \linhavazia
   \pfc@legenda{quadro}{#1}{#2}%
   \begingroup
@@ -481,6 +487,7 @@
   \endgroup
   \caixafonte{#3}%
   \linhavazia
+  \end{table}
 }
 
 %% ---------------------------------------------------------------------------
