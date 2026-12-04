@@ -400,10 +400,18 @@ def _panel(
     ylim: tuple[float, float] | None = None,
     title_side: str = "left",
     title_outside: bool = False,
+    linestyle: str = "-",
 ) -> None:
     if reference is not None:
         ax.plot(x, reference, color="black", ls="--", lw=1.0, label=reference_label)
-    ax.plot(x, y, color=color, lw=1.2, label=solid_label if reference is not None else None)
+    ax.plot(
+        x,
+        y,
+        color=color,
+        ls=linestyle,
+        lw=1.2,
+        label=solid_label if reference is not None else None,
+    )
     if title_outside:
         ax.set_title(title, loc="left", pad=1.5, fontsize=st.caption_pt)
     else:
@@ -436,6 +444,7 @@ def _comm_figure(
     *,
     fraction: float,
     clip_recovered: bool,
+    shade_removed_band: bool = False,
 ) -> None:
     delay = (CFG.channel.num_taps - 1) // 2
     start, stop = COMM_WINDOW
@@ -500,7 +509,8 @@ def _comm_figure(
             n,
             signal,
             title=f"{panel_labels[row]} {label}{suffix}",
-            color=color,
+            color="black" if row == 0 else color,
+            linestyle="--" if row == 0 else "-",
             reference=reference,
             reference_label="mensagem enviada",
             ylim=ylim,
@@ -514,16 +524,17 @@ def _comm_figure(
             values,
             title=f"{panel_labels[row + 4]} espectro: {label}",
             color=spec_color,
-            title_side="center",
+            title_outside=True,
         )
+    if shade_removed_band:
+        axes[2, 1].axvspan(0.99, 1.0, color="0.85", alpha=0.6, zorder=0)
     for row in (1, 2):
         axes[row, 0].set_yticks([-1, 1])
-    for ax in axes[-1, :]:
-        ax.set_xlabel("amostra")
+    axes[-1, 0].set_xlabel("amostra")
     axes[-1, 1].set_xlabel(r"$\omega/\pi$")
     handles, _ = axes[3, 0].get_legend_handles_labels()
     legend_above(fig, handles, ncol=2, pad=0.995)
-    fig.subplots_adjust(left=0.10, right=0.995, top=0.86, bottom=0.09, hspace=0.45, wspace=0.28)
+    fig.subplots_adjust(left=0.10, right=0.995, top=0.86, bottom=0.13, hspace=0.62, wspace=0.28)
     # One y label per column, centred on the four rows and clear of the tick
     # labels of both columns.
     y_mid = 0.5 * (axes[0, 0].get_position().y1 + axes[-1, 0].get_position().y0)
@@ -541,7 +552,7 @@ def _comm_figure(
     fig.text(
         right_x,
         y_mid,
-        "densidade espectral",
+        "densidade espectral (normalizada)",
         rotation=90,
         ha="center",
         va="center",
@@ -576,6 +587,7 @@ def comm(st: Style) -> None:
         OUT / "fig_comm_falha.pdf",
         fraction=1.0,
         clip_recovered=True,
+        shade_removed_band=True,
     )
 
     coeffs = firwin(

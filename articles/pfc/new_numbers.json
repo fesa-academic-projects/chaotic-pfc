@@ -39,7 +39,9 @@
         184,
         41,
         30,
-        5
+        5,
+        9.2,
+        53
       ]
     },
     "comunicacao": {
@@ -399,6 +401,35 @@
         0.00062,
         1.8,
         50000
+      ]
+    },
+    "enlace_quantizado": {
+      "source": "artigo PFC, Seção 5.5: filtro do enlace (Nz=8, Hamming, 0,52pi) quantizado em 16, 12 e 8 bits; maior expoente de Lyapunov calculado por run_sweep com o mesmo protocolo da varredura (Nitera=500, Nmap=3000, 25 condições iniciais, semente 42, parada adaptativa); G é a soma dos coeficientes quantizados. Valores: 16 bits lambda=0,076873 G=1,00000267; 12 bits lambda=0,078259 G=1,00009789; 8 bits lambda=0,078097 G=0,99654897.",
+      "values": [
+        0.0769,
+        0.0783,
+        0.0781,
+        0.99655,
+        1.0001
+      ]
+    },
+    "cobertura": {
+      "source": "GitHub Actions, execução 46513208256 do commit b7c50e6, job Unit tests (pytest 3.14), relatório de cobertura: TOTAL 82,63% (6.547 declarações, 954 não executadas; 1.834 ramos, 234 parciais), acima do mínimo de 75%.",
+      "values": [
+        82.63
+      ]
+    },
+    "margem_nz8": {
+      "source": "data/sweeps/Hamming (lowpass)/variables_lyapunov.npz, linha Nz=8 (Ns=9): cutoff_grid 0,4949495960 (h=0,001328, não caótico), 0,5050504040 (h=0,068476, caótico), 0,5858568687 (h=0,083299, caótico) e 0,5959576768 (h=NaN, divergente). O corte 0,52 fica a 0,015 a 0,025 da borda inferior e a 0,066 a 0,076 da superior.",
+      "values": [
+        0.5859,
+        0.5959,
+        0.015,
+        0.025,
+        0.066,
+        0.076,
+        0.586,
+        0.596
       ]
     }
   },

@@ -64,7 +64,7 @@ Soares, Guilherme Rodrigues dos~Santos\footnote{\textnormal{Faculdade Engenheiro
 Arena, Centro Educacional da Fundação Salvador Arena, Estrada dos Alvarengas,
 4001 - São Bernardo do Campo - SP}}}
 
-\orientador{Dr. Vinícius da Silva Borges}
+\orientador{Prof. Dr. Vinícius da Silva Borges}
 
 \curso{Engenharia de Computação}
 % Data da banca: semana de bancas, de 1º a 4 de dezembro de 2026.
@@ -80,18 +80,18 @@ Arena, Centro Educacional da Fundação Salvador Arena, Estrada dos Alvarengas,
 \imprimirorientador
 
 \begin{resumo}
-A inserção de um filtro de Resposta ao Impulso Finita (FIR, do inglês \estr{Finite Impulse Response}) na realimentação de um gerador caótico limita a banda do sinal transmitido e permite a comunicação em canais de banda limitada, mas pode destruir o comportamento caótico do gerador. Este trabalho investiga, por meio de uma pesquisa quantitativa e experimental com simulações numéricas, quais filtros preservam o caos no mapa de Hénon, considerando quatro tipos de filtro (passa-baixas, passa-altas, passa-faixa e rejeita-faixa) e sete janelas de projeto. Para cada filtro, a ordem e a frequência de corte são variadas, formando uma grade de 184 configurações e 552.000 pontos, e cada ponto é classificado como caótico, não caótico ou divergente pelo maior expoente de Lyapunov, calculado por uma ferramenta de código aberto desenvolvida neste trabalho. Os resultados mostram que o passa-baixas apresenta a maior região caótica, com cobertura média de 10,3\%, e que a preservação do caos precisa ser verificada para cada filtro projetado. Nas ordens usadas, o rejeita-faixa quase não rejeita e o passa-faixa sai mais largo que o projetado, de modo que o efeito atribuído ao tipo de filtro pode vir do ganho em frequência zero, que é $G=1$ nos passa-baixas e rejeita-faixa e $G\approx0$ nos passa-altas e passa-faixa. Em simulação, um filtro escolhido nessa região permite recuperar a mensagem em um canal no qual o sistema sem filtro perde a sincronização: a taxa de erro de bit fica abaixo de $2\times10^{-5}$ até o corte de $0{,}60\pi$, contra $0{,}42$ a $0{,}50$ sem filtro. O resultado interessa a enlaces de baixa probabilidade de interceptação em canais de banda limitada. Pelo Nível de Maturidade Tecnológica (TRL, do inglês \estr{Technology Readiness Level}), a solução está no TRL 3: uma prova de conceito em simulação, com a função crítica demonstrada por prova analítica e experimental, sem protótipo em ambiente operacional.
+Sistemas de comunicação baseados em caos usam uma portadora que parece ruído, o que dificulta a interceptação, mas ocupa uma faixa de frequências larga demais para canais reais. Inserir um filtro de Resposta ao Impulso Finita (FIR, do inglês \estr{Finite Impulse Response}) no gerador limita essa faixa, mas pode destruir o caos. Este trabalho mapeia, por simulação, quais filtros preservam o caos no mapa de Hénon, um gerador caótico simples: 552.000 filtros, combinando quatro tipos, sete janelas de projeto, ordens e frequências de corte, foram classificados como caóticos, não caóticos ou divergentes pelo maior expoente de Lyapunov, que mede o afastamento de trajetórias próximas, com uma ferramenta de código aberto do grupo. O passa-baixas é o tipo que mais preserva o caos, mas só 10,3\% dos filtros passa-baixas continuam caóticos, em média, e cada filtro precisa ser verificado antes do uso. Como, nas ordens usadas, os filtros ficam longe do projetado, parte da diferença entre os tipos pode vir do ganho em frequência zero. Em simulação, um passa-baixas escolhido com esse mapa transmitiu 50.000 bits sem erro por um canal de banda limitada em que o sistema sem filtro erra entre 42\% e 50\% dos bits, praticamente ao acaso. O resultado interessa a enlaces de baixa probabilidade de interceptação em canais de banda limitada. Pelo Nível de Maturidade Tecnológica (TRL, do inglês \estr{Technology Readiness Level}), a solução está no TRL 3, uma prova de conceito em simulação, e a próxima etapa é a validação em laboratório.
 \end{resumo}
 
-\palavraschave{Comunicação baseada em caos. Mapa de Hénon. Filtros FIR. Expoente
-de Lyapunov. Engenharia de software científico.}
+\palavraschave{comunicação baseada em caos. mapa de Hénon. filtros FIR. expoente
+de Lyapunov. engenharia de software científico.}
 
 \begin{abstract}
-Inserting a finite impulse response (FIR) filter in the feedback loop of a chaotic generator limits the bandwidth of the transmitted signal and enables communication over band-limited channels, but it may destroy the chaotic behaviour of the generator. This work investigates, through a quantitative experimental study based on numerical simulations, which filters preserve chaos in the Hénon map, considering four filter types (lowpass, highpass, bandpass and bandstop) and seven design windows. For each filter, the order and the cutoff frequency are varied, forming a grid of 184 configurations and 552,000 points, and each point is classified as chaotic, non-chaotic or divergent by the largest Lyapunov exponent, calculated by an open-source tool developed in this work. The results show that the lowpass filter has the largest chaotic region, with an average coverage of 10.3\%, and that chaos preservation must be verified for each designed filter. In the orders used, the bandstop filter barely rejects and the bandpass filter is wider than designed, so the effect attributed to filter type may come from the DC gain, $G=1$ for lowpass and bandstop and $G\approx0$ for highpass and bandpass. In simulation, a filter chosen in this region recovers the message over a channel in which the unfiltered system loses synchronisation: the bit error rate stays below $2\times10^{-5}$ up to a cutoff of $0.60\pi$, against $0.42$ to $0.50$ without the filter. The result is relevant to low-probability-of-interception links over band-limited channels. In terms of the Technology Readiness Level (TRL) scale, the solution is at TRL 3: a proof of concept in simulation, with the critical function demonstrated by analytical and experimental proof, without a prototype in an operational environment.
+Chaos-based communication systems use a carrier that looks like noise, which makes interception harder, but it occupies a frequency band too wide for real channels. Inserting a finite impulse response (FIR) filter in the generator limits this band, but it may destroy chaos. This work maps, by simulation, which filters preserve chaos in the Hénon map, a simple chaotic generator: 552,000 filters, combining four types, seven design windows, orders and cutoff frequencies, were classified as chaotic, non-chaotic or divergent by the largest Lyapunov exponent, which measures how nearby trajectories separate, with an open-source tool developed by the group. The lowpass filter is the type that best preserves chaos, but only 10.3\% of the lowpass filters remain chaotic on average, so each filter must be verified before use. Because, in the orders used, the obtained filters are far from the designed response, part of the difference between types may come from the zero-frequency gain. In simulation, a lowpass filter chosen with this map transmitted 50,000 bits with no errors over a band-limited channel in which the unfiltered system has errors in 42\% to 50\% of the bits, practically at random. The result is relevant to low-probability-of-interception links over band-limited channels. In terms of the Technology Readiness Level (TRL), the solution is at TRL 3, a proof of concept in simulation, and the next step is laboratory validation.
 \end{abstract}
 
-\keywords{Chaos-based communication. Hénon map. FIR filters. Lyapunov exponent.
-Scientific software engineering.}
+\keywords{chaos-based communication. Hénon map. FIR filters. Lyapunov exponent.
+scientific software engineering.}
 
 % ============================================================================
 \needspace{6\baselineskip}
@@ -132,12 +132,14 @@ e~\ref{sub:modulacao}.
 Enlaces LPI e LPD interessam a comunicações militares e de segurança, pela
 dificuldade de interceptar o sinal, e a sistemas multiusuário que compartilham o
 mesmo espectro, nos quais o espalhamento reduz a interferência
-\cite{Pickholtz1982,Kaddoum2016}. Em curto alcance, um sistema de Banda Ultralarga (UWB, do inglês
-\estr{Ultra-Wideband}) caótico foi proposto como camada física do
-IEEE 802.15.4a \cite{IEEE802154a2005}; o padrão final adotou outras modulações,
-o rádio por impulsos UWB e o espalhamento por \estr{chirp}
-\cite{IEEE802154aTG}. A Subseção~\ref{sub:aplicacoes} detalha aplicações e
-demonstrações já realizadas em canais de banda limitada.
+\cite{Pickholtz1982,Kaddoum2016}. Em curto alcance, a proposta de
+\textcite{IEEE802154a2005} para o IEEE 802.15.4a usa um sistema de Banda
+Ultralarga (UWB, do inglês \estr{Ultra-Wideband}) caótico como camada física; o
+padrão final adotou outras modulações, o rádio por impulsos UWB e o espalhamento
+por \estr{chirp} \cite{IEEE802154aTG}. A proposta chegou a ser levada a um
+padrão, mas não foi adotada; o controle da banda, tratado aqui, é um dos
+obstáculos práticos. A Subseção~\ref{sub:aplicacoes} detalha aplicações e uma
+demonstração em infraestrutura real.
 
 \subsection{Problema e lacuna}
 \label{sub:problema}
@@ -145,37 +147,58 @@ demonstrações já realizadas em canais de banda limitada.
 O espectro largo que torna o sinal caótico atrativo é também o seu principal
 obstáculo prático, porque todo canal físico tem largura de banda finita. Um
 canal que trunca o espectro da portadora altera o sinal que aciona o receptor,
-e a sincronização se perde. \textcite{Eisencraft2009} propuseram limitar a banda dentro do próprio gerador,
-inserindo um filtro digital na sua malha de realimentação. \textcite{Fontes2016}
-mostraram que, com filtros FIR, a sincronização
+e a sincronização se perde. \textcite{Eisencraft2009} propuseram limitar a banda dentro do próprio gerador.
+Filtrar o sinal depois do gerador tem o mesmo efeito de um canal estreito, e o
+receptor deixa de acompanhar o transmissor (Seção~\ref{sub:sem_filtro_pfc}). Com
+o filtro dentro da malha, e o mesmo filtro no receptor, a sincronização se
+mantém; em troca, a saída filtrada volta à equação não linear, o filtro passa a
+fazer parte do gerador e pode amortecer o estiramento que produz o caos.
+\textcite{Fontes2016}
+mostraram que, com filtros de Resposta ao Impulso Finita (FIR, do inglês
+\estr{Finite Impulse Response}), a sincronização
 se mantém para quaisquer coeficientes \cite{Fontes2017}. O filtro, porém, limita o espectro e reduz parte do atrativo do caos, porque a
 portadora deixa de ocupar a banda larga que motivou o seu uso.
 
 Além disso, a filtragem altera a dinâmica do gerador, e o sinal produzido pode
 deixar de ser caótico. \textcite{Candido2015} questionaram se os SCBC de fato
-transmitem sinais caóticos. Com filtros de dois coeficientes, o gerador já apresenta cascatas de bifurcação,
-coexistência de atratores e crises \cite{Grebogi1983,BorgesCSF2022}. Com filtros passa-baixas,
+transmitem sinais caóticos. Com filtros de apenas dois coeficientes, o comportamento do gerador já muda de
+forma abrupta conforme os coeficientes variam \cite{Grebogi1983,BorgesCSF2022}. Com filtros passa-baixas,
 o regime muda com a ordem e a frequência de corte
 \cite{Borges2022sbrt,CNMAC2023}, e, para filtros com mais coeficientes, depende da
 posição dos zeros \cite{BorgesCNSNS2024,BorgesTese2026} e da própria mensagem
 \cite{Fontes2017,FontesSAI}. Esses trabalhos estabelecem que o caos precisa ser verificado ponto a ponto,
-mas não oferecem um mapa sistemático para os quatro tipos de filtro e as janelas
-de projeto, nem uma ferramenta que o produza de forma rápida, reprodutível e
+mas não oferecem um mapa sistemático para os quatro tipos e as
+janelas de projeto (as funções que truncam a resposta ideal do filtro,
+Seção~\ref{sub:fir_pfc}), nem uma ferramenta que o produza de forma rápida, reprodutível e
 confiável.
+
+A sincronização funciona para qualquer filtro, então a mensagem seria recuperada
+mesmo que o gerador deixasse de ser caótico. Nesse caso, porém, a portadora vira
+um sinal constante ou periódico, fácil de detectar e de prever, e se perde o
+motivo de usar caos. O caos não substitui a criptografia: ele dificulta a
+detecção da transmissão, e a criptografia continua necessária.
 
 \subsection{Hipótese}
 \label{sub:hipotese}
 
-A hipótese é quantitativa e falseável: nas 184 configurações, a cobertura
-caótica média dos filtros com $G=1$, passa-baixas e rejeita-faixa, supera a dos
-filtros com $G\approx0$, passa-altas e passa-faixa. Se a diferença não aparecer,
-ou aparecer no sentido oposto, a hipótese é rejeitada.
+Com ganho em frequência zero $G$ pequeno ($G$ é a soma dos coeficientes do
+filtro, Seção~\ref{sub:fir_pfc}), o ponto fixo do mapa filtrado, estado que não
+muda de uma iteração para outra (Seção~\ref{sub:filtrado_pfc}), é estável
+\cite{BorgesCNSNS2024}, o que tende a apagar o caos. A hipótese é quantitativa e
+falseável: nas 184 configurações de tipo e janela
+(Seção~\ref{sub:varredura}), a cobertura caótica média, isto é, a fração de
+filtros que continuam caóticos, dos filtros com $G=1$, passa-baixas e
+rejeita-faixa, supera a dos filtros com $G\approx0$, passa-altas e passa-faixa.
+Se a diferença não aparecer, ou aparecer no sentido oposto, a hipótese é
+rejeitada.
 
 \subsection{Objetivos}
 
 O objetivo geral é determinar, para os quatro tipos de filtro e as sete janelas
-de projeto, como a ordem, a frequência de corte e o parâmetro $\beta_K$ afetam a
-preservação do caos no mapa de Hénon filtrado, construir uma ferramenta
+de projeto, como a ordem, a frequência de corte e o parâmetro de forma $\beta_K$
+da janela de Kaiser (Seção~\ref{sub:fir_pfc}) afetam a
+preservação do caos no mapa de Hénon filtrado, isto é, com um filtro FIR na
+realimentação (Seções~\ref{sub:henon_pfc} e~\ref{sub:filtrado_pfc}), construir uma ferramenta
 reprodutível para essa verificação e avaliar, em simulação, um enlace de
 comunicação em canal de banda limitada com um filtro escolhido a partir dessa
 caracterização. Os objetivos específicos são:
@@ -251,14 +274,15 @@ sistemas militares de baixa probabilidade de interceptação
 ruído artificial, a conformação de feixe e as superfícies reconfiguráveis, que
 devem integrar a segurança das redes de sexta geração
 \cite{Poor2017,Chorti2022,Zhang2025RIS}. Teve pouco êxito, porém, o mascaramento
-caótico de \textcite{Cuomo1993}: a mensagem pode ser extraída do sinal
+caótico de \textcite{Cuomo1993}, em que a mensagem é somada à portadora
+caótica: a mensagem pode ser extraída do sinal
 transmitido sem conhecer o gerador \cite{Short1994,Perez1995}, e os esquemas
 foram quebrados por criptoanálise \cite{Alvarez2003}. Desde então, o caos é tratado
 como camada complementar de LPI, que aumenta a privacidade sem garantir sigilo
 \cite{Short1994}, e a pesquisa passou a se concentrar em esquemas digitais e no
-seu desempenho \cite{Abel2002}. É nesse panorama que se insere este trabalho: o
-obstáculo que resta aos enlaces caóticos é o canal de banda limitada
-(Seção~\ref{sub:problema}).
+seu desempenho \cite{Abel2002}. É nesse panorama que se insere este trabalho: um
+obstáculo prático dos enlaces caóticos, tratado aqui, é o canal de banda
+limitada (Seção~\ref{sub:problema}).
 
 O Quadro~\ref{quadro:pls_pfc} situa as principais famílias de técnicas e a
 posição dos esquemas caóticos entre elas.
@@ -278,7 +302,7 @@ Ruído artificial & ruído injetado no espaço nulo do canal legítimo & \citeon
 \hline
 Feixe e interferência & conformação de feixe e interferência cooperativa & \citeonline{Mukherjee2014} \\
 \hline
-Ofuscação do sinal & mistura de um sinal de mascaramento à portadora, como no mascaramento caótico & \citeonline{Cuomo1993}; \citeonline{Kaddoum2016} \\
+Ofuscação do sinal & mensagem somada diretamente à portadora caótica & \citeonline{Cuomo1993}; \citeonline{Kaddoum2016} \\
 \hline
 Espalhamento espectral & sequências secretas com baixa probabilidade de interceptação e de detecção & \citeonline{Pickholtz1982}; \citeonline{Kaddoum2016} \\
 \hline
@@ -289,15 +313,17 @@ Superfícies reconfiguráveis & moldagem do ambiente de propagação & \citeonli
 \end{quadro}
 
 Os esquemas caóticos se enquadram no espalhamento espectral e na ofuscação do
-sinal; os parâmetros do gerador funcionam como segredo compartilhado, sem chave
-criptográfica nem gestão de chaves (Seção~\ref{sub:limitacoes_pfc}).
+sinal; os parâmetros do gerador fazem o papel de segredo compartilhado, sem chave
+criptográfica nem gestão de chaves, e esse segredo não resiste aos ataques
+citados acima (Seção~\ref{sub:limitacoes_pfc}).
 
 \subsection{Mapa de Hénon}
+\label{sub:henon_pfc}
 
 O mapa de Hénon \cite{Henon1976} é um modelo matemático de tempo discreto, em
-que o estado avança em passos inteiros, e tem apenas duas variáveis. Ele é usado
-como exemplo mínimo de sistema caótico, porque permite estudar sensibilidade às
-condições iniciais sem resolver equações diferenciais. O mapa é definido por
+que o estado avança em passos inteiros, e tem apenas duas variáveis. Ele permite
+estudar a sensibilidade às condições iniciais sem resolver equações
+diferenciais. O mapa é definido por
 \begin{equation}
   \begin{cases}
     x_1(n+1) = \alpha - x_1^2(n) + \beta\,x_2(n),\\
@@ -310,11 +336,13 @@ $\mathbf{x}(n)=[x_1(n)\ x_2(n)]^{\mathsf T}$, $\alpha$ e $\beta$ são parâmetro
 reais e $n$ é o índice de tempo. A sequência $\mathbf{x}(0),\mathbf{x}(1),\ldots$
 é chamada de órbita. O parâmetro $\alpha$ controla a intensidade do termo não
 linear, que estica as órbitas, e $\beta$ controla a contração de área a cada
-iteração, porque o determinante da jacobiana é $\det\mathbf{J}=-\beta$. Os
+iteração, porque o determinante da jacobiana (a matriz das derivadas do mapa,
+Seção~\ref{sub:lyapunov}) é $\det\mathbf{J}=-\beta$. Os
 valores $\alpha=1{,}4$ e $\beta=0{,}3$ são os usados por \textcite{Henon1976},
 para os quais o mapa é caótico, isto é, a órbita não se repete e duas órbitas
 vizinhas se separam, e se tornaram a referência da literatura. Outros valores
-dos parâmetros produzem órbitas periódicas ou divergência \cite{Gallas1993}. O
+dos parâmetros produzem órbitas periódicas ou divergência, quando a órbita
+deixa de ser limitada \cite{Gallas1993}. O
 parâmetro $\beta_K$ da janela de Kaiser, apresentado na
 Seção~\ref{sub:fir_pfc}, não tem relação com o $\beta$ do mapa; o subscrito $K$
 identifica a janela de Kaiser. A
@@ -332,9 +360,8 @@ periódica.}{Fonte: Autoria própria (2026)}
 
 A escolha do mapa de Hénon é deliberada. É um dos menores mapas caóticos de
 tempo discreto, tem jacobiana analítica, custa poucas operações por iteração e é
-adequado a implementação digital, o que permite varrer milhares de filtros e
-comparar os resultados com a literatura. Essa escolha também mantém a paridade
-com os trabalhos anteriores da linha de pesquisa
+adequado a implementação digital, o que permite varrer milhares de filtros. A
+escolha também mantém a paridade com os trabalhos anteriores da linha de pesquisa
 \cite{BorgesCSF2022,Borges2022sbrt,CNMAC2023,BorgesCNSNS2024}, o que permite
 comparar os resultados lado a lado.
 
@@ -358,8 +385,9 @@ transferência dá a resposta em frequência $H(e^{j\omega})$, que indica quanto
 filtro atenua cada frequência $\omega\in[0,\pi]$, a frequência angular normalizada
 em radianos por amostra, em que $\pi$ corresponde à metade da frequência de
 amostragem. Nas figuras, as frequências aparecem divididas por $\pi$, de 0 a 1.
-Como a resposta ao impulso tem duração finita, todo filtro FIR é estável: toda
-entrada limitada produz uma saída limitada \cite{Oppenheim2009}.
+Como a resposta ao impulso (a saída quando a entrada é um impulso unitário)
+tem duração finita, todo filtro FIR é estável: toda entrada limitada produz uma
+saída limitada \cite{Oppenheim2009}.
 
 Os quatro tipos de filtro considerados diferem pela faixa de frequências que
 deixam passar: o passa-baixas conserva as frequências abaixo da frequência de
@@ -377,9 +405,10 @@ passante em ganho unitário \cite{Virtanen2020}.
 Os coeficientes $c_j$ são os pesos que o filtro dá à amostra atual e às amostras
 passadas de $x_1$. Eles são definidos pelo tipo de filtro, pela janela, pela
 ordem e pelo corte, pelo método da janela com a função \texttt{firwin} do SciPy,
-e não são ajustados livremente. Na terceira linha da jacobiana do mapa filtrado,
-\eqref{eq:jacobiana_pfc}, eles definem como uma perturbação em $x_1$ se propaga;
-somados, dão o ganho DC $G$, que fixa o ponto fixo em~\eqref{eq:ponto_fixo_pfc}.
+e não são ajustados livremente. Na matriz jacobiana do mapa filtrado (Seção~\ref{sub:lyapunov}), eles definem
+como uma perturbação em $x_1$ se propaga;
+somados, dão o ganho DC $G$, que determina o ponto fixo do mapa filtrado
+(Seção~\ref{sub:filtrado_pfc}).
 Por isso, os coeficientes decidem o regime do mapa. A resposta ao impulso do
 filtro ideal, que é infinita, é atrasada de $N_z/2$ amostras e truncada por uma
 janela de $N_z+1$ amostras \cite{Oppenheim2009}. A forma da janela define um
@@ -424,6 +453,7 @@ mesma ordem; (b) janela de Hamming em quatro ordens.}{Fonte: Autoria própria (2
 \end{figura}
 
 \subsection{Mapa de Hénon com filtro FIR na realimentação}
+\label{sub:filtrado_pfc}
 
 Para limitar a banda do sinal gerado, o sinal $x_1(n)$ passa pelo filtro FIR
 de~\eqref{eq:fir_pfc}, que produz a saída $x_3(n)$
@@ -451,7 +481,9 @@ ser o estado completo do sistema. As amostras passadas são guardadas em
 variáveis de estado auxiliares, $x_2(n)=x_1(n-1)$ e
 $x_j(n)=x_1(n-j+2)$, $j=4,\ldots,N_z+1$, de modo que $x_j(n)$ guarda a
 amostra de $x_1$ de $j-2$ instantes atrás. O estado completo é
-$\mathbf{x}(n)=[x_1(n)\ \cdots\ x_{N_z+1}(n)]^{\mathsf T}$. Para $N_z\ge2$, o mapa de Hénon filtrado
+$\mathbf{x}(n)=[x_1(n)\ \cdots\ x_{N_z+1}(n)]^{\mathsf T}$. Assim, $x_3$ é
+reservado para a saída do filtro; os atrasos de $x_1$ ficam em
+$x_2,x_4,x_5,\ldots$. Para $N_z\ge2$, o mapa de Hénon filtrado
 é o sistema de equações \cite{Borges2022sbrt,BorgesCNSNS2024}
 \begin{equation}
   \begin{cases}
@@ -472,8 +504,8 @@ atual, e o sistema mantém a dimensão 2, com $x_3(n)$ no lugar de $x_1(n)$ no
 termo quadrático. Para $N_z=0$ e $c_0=1$, o filtro é a identidade e o
 mapa~\eqref{eq:henon_pfc} é recuperado.
 
-Um ponto fixo é um estado $\mathbf{x}^*$ que não muda de uma iteração para a
-seguinte, $\mathbf{x}(n+1)=\mathbf{x}(n)=\mathbf{x}^*$. No mapa filtrado, todas
+Um ponto fixo é um estado $\mathbf{x}^*$ que satisfaz
+$\mathbf{x}(n+1)=\mathbf{x}(n)=\mathbf{x}^*$. No mapa filtrado, todas
 as amostras atrasadas são iguais no ponto fixo, $x_1=x_2=x_4=\cdots=p$ e
 $x_3=Gp$. Substituindo esses valores na primeira equação
 de~\eqref{eq:filtrado_pfc}, $p=\alpha-G^2p^2+\beta p$, o que dá
@@ -481,20 +513,26 @@ de~\eqref{eq:filtrado_pfc}, $p=\alpha-G^2p^2+\beta p$, o que dá
   G^2p^2+(1-\beta)p-\alpha=0,
   \label{eq:ponto_fixo_pfc}
 \end{equation}
-cuja raiz positiva é
+cuja raiz positiva é, segundo \textcite{BorgesCNSNS2024},
 \begin{equation}
   p=\frac{2\alpha}{(1-\beta)+\sqrt{(1-\beta)^2+4\alpha G^2}}
   \label{eq:ponto_fixo_raiz_pfc}
 \end{equation}
-\cite{BorgesCNSNS2024}. Esse ponto fixo e a jacobiana da
+O ponto fixo interessa por dois motivos: as simulações começam perto dele, e
+muitos filtros não caóticos fazem o sinal parar nele
+(Seção~\ref{sub:caos_pfc}). Esse ponto fixo e a jacobiana da
 Seção~\ref{sub:lyapunov} são o que permite classificar cada filtro pelo regime
 que ele produz.
 
 \subsection{Expoentes de Lyapunov}
 \label{sub:lyapunov}
 
-A DSCI é medida pelos expoentes de Lyapunov, que dão a taxa exponencial média
-com que órbitas vizinhas se afastam \cite{Alligood1996}. Um expoente igual a
+Na Figura~\ref{fig:henon_pfc}(a), duas simulações que começam a $0{,}001$ de
+distância se separam em poucas iterações; na (b), se juntam. O expoente de
+Lyapunov transforma essa observação em número: positivo, pequenas diferenças
+crescem (caos); negativo, somem. Basta o maior ser positivo, por isso a
+classificação usa $\lambda_1$. A DSCI é medida por esses expoentes, que dão a
+taxa exponencial média com que órbitas vizinhas se afastam \cite{Alligood1996}. Um expoente igual a
 $\ln 2$ em uma direção, por exemplo, indica que a distância entre as órbitas
 dobra, em média, a cada iteração nessa direção. Um expoente negativo indica que
 as órbitas se aproximam. Um sistema de dimensão $D$ tem $D$ expoentes,
@@ -532,13 +570,10 @@ em que apenas a terceira linha depende dos coeficientes do filtro.
 O cálculo segue o método do mapa tangente \cite{Benettin1980a,Benettin1980b,Alligood1996}.
 Uma base ortonormal de $D$ vetores é propagada pela jacobiana.\footnote{Dois
 vetores são ortogonais quando o produto escalar entre eles é zero; uma base
-ortonormal reúne vetores ortogonais de norma 1.} Os vetores são
-ortogonalizados pelo processo de Gram-Schmidt (a ortogonalização sucessiva de
-cada vetor contra os anteriores) \cite{Trefethen1997} e normalizados, e o logaritmo das normas é
-acumulado. Como as direções que se esticam e as que se comprimem produzem
-números muito grandes e muito pequenos,
-a reortogonalização a cada iteração evita estouros numéricos. Os passos são os
-seguintes \cite{Alligood1996}.
+ortonormal reúne vetores ortogonais de norma 1.} Os vetores são ortogonalizados pelo processo de Gram-Schmidt (a ortogonalização
+sucessiva de cada vetor contra os anteriores) \cite{Trefethen1997} e
+normalizados, e o logaritmo das normas é acumulado. A reortogonalização a cada
+iteração evita estouros numéricos. Os passos são os seguintes \cite{Alligood1996}.
 \begin{enumerate}
 \item Escolher uma base ortonormal $\{\mathbf{w}_1(0),\ldots,\mathbf{w}_D(0)\}$ e
 calcular $\mathbf{z}_k(0)=\mathbf{J}(0)\,\mathbf{w}_k(0)$, $1\le k\le D$.
@@ -600,7 +635,8 @@ $e_1=x_1-\hat x_1$ e $e_2=x_2-\hat x_2$:
   e_1(n+1)=\beta e_2(n),\qquad e_2(n+1)=e_1(n),
   \label{eq:erro_sem_pfc}
 \end{equation}
-cujos autovalores $\pm\sqrt{\beta}\approx\pm0{,}55$ estão dentro do círculo
+cujos autovalores (os fatores pelos quais o erro é multiplicado a cada
+iteração) $\pm\sqrt{\beta}\approx\pm0{,}55$ estão dentro do círculo
 unitário. O erro tende a zero e os dois sistemas sincronizam. Depois da
 sincronização, a cópia reproduz $x_1(n)$, e a mensagem é estimada por
 $\hat m(n)=\bigl(r(n)-\hat x_1(n)\bigr)/\mu$.
@@ -669,7 +705,7 @@ de~\eqref{eq:filtrado_pfc} \cite{BorgesCNSNS2024,BorgesTese2026}.
 \label{sub:modulacao}
 
 O esquema da Figura~\ref{fig:enlace_sem_pfc} é o mascaramento caótico
-\cite{Cuomo1993}, em que a mensagem é somada diretamente à portadora. O
+descrito na Seção~\ref{sub:pls} \cite{Cuomo1993}. O
 chaveamento diferencial por deslocamento caótico \cite{Kolumban1996DCSK}
 codifica os bits na correlação entre dois trechos do sinal, dispensa a
 sincronização e é menos sensível às imperfeições do canal \cite{Kaddoum2016}. O
@@ -682,8 +718,8 @@ enlace é avaliado pela BER em função da limitação de banda
 \label{sub:aplicacoes}
 
 Os enlaces caóticos podem ser aplicados em canais de banda limitada quando o
-filtro de realimentação confina o espectro sem destruir o regime caótico. Nessa
-configuração, o sinal pode ocupar uma faixa estreita, compatível com o canal, e
+filtro de realimentação confina o espectro sem destruir o regime caótico. Nesse
+arranjo, o sinal pode ocupar uma faixa estreita, compatível com o canal, e
 preservar o caráter aperiódico e a aparência de ruído do sinal, ainda que parte
 do espalhamento espectral se perca com a limitação de banda
 \cite{Kaddoum2016,Baptista2021}, como discutido na
@@ -733,9 +769,7 @@ A metodologia cobre a modelagem do mapa de Hénon filtrado, a grade de filtros,
 os critérios de classificação e o protocolo de validação
 (Figura~\ref{fig:fluxo_pfc}). A parte experimental,
 descrita na Seção~\ref{sec:experimental}, reúne a ferramenta computacional, a
-confiabilidade do código e os cenários de comunicação. Como todo canal limita a
-banda, o filtro FIR entra na realimentação do gerador, e a verificação passa a
-incluir o regime dinâmico do mapa filtrado.
+confiabilidade do código e os cenários de comunicação.
 
 \subsection{Modelagem matemática}
 \label{sub:modelagem}
@@ -757,18 +791,16 @@ Lyapunov:
   \end{cases}
   \label{eq:criterio_pfc}
 \end{equation}
-em que $\bar\lambda_1$ é a estimativa definida na abertura da Seção~\ref{sec:metodologia}, média
-sobre as condições iniciais (Seção~\ref{sub:implementacao}), e
-$\theta=5\times10^{-3}$. O limiar $\theta$ é necessário porque a estimativa de
-tempo finito de $\lambda_1$ fica ligeiramente positiva em órbitas
-quase-periódicas (que repetem o padrão sem fechar um ciclo), cujo expoente
-verdadeiro é nulo. A contagem por faixa de largura $10^{-3}$ só se
-estabiliza a partir de $5\times10^{-3}$, o que fixa $\theta$; os números dessa
-contagem estão na Seção~\ref{sub:robustez_pfc}. A classe não caótica inclui a
+em que $\bar\lambda_1$ é a estimativa definida na abertura da
+Seção~\ref{sec:metodologia}, média sobre as condições iniciais
+(Seção~\ref{sub:implementacao}). Contou-se quantos pontos têm $\bar\lambda_1$ em cada intervalo de largura
+$10^{-3}$ a partir de zero; abaixo de $5\times10^{-3}$ há excesso de valores
+pequenos, típicos do erro da estimativa em órbitas quase periódicas, e acima
+disso a contagem se estabiliza; por isso $\theta=5\times10^{-3}$. A classe não caótica inclui a
 convergência para um ponto fixo e para órbitas periódicas
-(Seção~\ref{sub:caos_pfc}). A classificação é
-local no espaço de estados, porque as condições iniciais partem de perto do
-ponto fixo.
+(Seção~\ref{sub:caos_pfc}). A classificação é local: os testes começam perto do ponto fixo;
+partindo de outro estado, o mesmo filtro poderia se comportar de outro modo, por
+isso o mapa indica onde procurar, mas a verificação final é sempre individual.
 
 Para comparar configurações, usa-se a cobertura caótica
 $\rho_c=N_c/N_{\text{grade}}$, em que $N_c$ é o número de pontos caóticos e
@@ -779,25 +811,21 @@ comparada na Seção~\ref{sub:caos_pfc}. No delineamento balanceado das janelas 
 os fatores são o tipo (quatro níveis) e a janela (seis níveis), sem a Kaiser.
 Na Kaiser, o fator $\beta_K$ (40 níveis) é avaliado com o tipo como bloco, sobre
 as ordens pares (o suporte comum aos quatro tipos,
-Seção~\ref{sub:varredura}). Usa-se o $\eta^2$ clássico,
-$\eta^2=SS_{\text{fator}}/SS_{\text{total}}$, que mede a fração da variação total
-de $\rho_c$ atribuída ao fator, e o $\eta^2$ parcial
-($\eta^2_{\mathrm{p}}$), medida descritiva do tamanho do efeito, sem teste de
-significância \cite{Richardson2011}. O $\eta^2_{\mathrm{p}}$ mede a variação
-atribuída a um fator quando os demais são mantidos fixos, em uma escala de 0 (o
-fator não altera $\rho_c$) a 1 (o fator acompanha toda a variação dentro do
-modelo). O $\eta^2_{\mathrm{p}}$ não é uma fração da variação total, e os
-valores dos fatores não somam 1:
-$\eta^2_{\mathrm{p}}=SS_{\text{fator}}/(SS_{\text{fator}}+SS_{\text{erro}})$,
-em que a Soma de Quadrados (SS, do inglês \estr{Sum of Squares}) é a soma dos
-desvios ao quadrado em relação à média. O nome “quadrado” vem de $\eta^2$ ser uma
-razão entre somas de quadrados, que estimam variâncias, de modo análogo ao $R^2$
-de uma regressão. $SS_{\text{fator}}$ é a soma entre níveis do fator, com as
-demais combinações como blocos, e $SS_{\text{erro}}$ é a soma de quadrados
-residual. No delineamento das janelas fixas há uma configuração por célula
-tipo$\times$janela, sem réplicas; por isso, o resíduo do modelo aditivo
-(tipo mais janela) é a própria interação tipo$\times$janela, e as parcelas
-clássicas de tipo, janela e interação somam 100\%.
+Seção~\ref{sub:varredura}). Para saber qual escolha mais influencia a cobertura caótica, o tipo do filtro
+ou a janela, mede-se a fração da variação que cada fator explica ($\eta^2$,
+análogo ao $R^2$ de uma regressão: 0, não influencia; 1, explica tudo). Usa-se o
+$\eta^2$ clássico, $\eta^2=SS_{\text{fator}}/SS_{\text{total}}$, e o $\eta^2$
+parcial, $\eta^2_{\mathrm{p}}=SS_{\text{fator}}/(SS_{\text{fator}}+SS_{\text{erro}})$,
+medida descritiva do tamanho do efeito, sem teste de significância
+\cite{Richardson2011}. O $\eta^2_{\mathrm{p}}$ mede a variação atribuída a um
+fator com os demais fixos, de 0 (não altera $\rho_c$) a 1 (acompanha toda a
+variação do modelo); não é fração da variação total, e os valores dos fatores
+não somam 1. $SS$ é a soma dos quadrados dos desvios em relação à média;
+$SS_{\text{fator}}$ é a soma entre níveis do fator, com as demais combinações
+como blocos, e $SS_{\text{erro}}$ é a soma residual. No delineamento das janelas
+fixas há uma configuração por célula tipo$\times$janela, sem réplicas; o resíduo
+do modelo aditivo é a interação tipo$\times$janela, e as parcelas de tipo,
+janela e interação somam 100\%.
 
 \subsection{Projeto da varredura de parâmetros}
 \label{sub:varredura}
@@ -835,10 +863,10 @@ de 0,5, para os quatro tipos, o que acrescenta 160 configurações. O total é d
 
 O estimador é validado no mapa~\eqref{eq:henon_pfc} sem filtro, comparando
 $\bar\lambda_1$ com o valor de referência \cite{Sprott2003} e verificando a
-identidade $\lambda_1+\lambda_2=\ln|\beta|$. A robustez da classificação é
-avaliada repetindo com dez sementes a melhor configuração do passa-baixas e a
-vizinha $\beta_K=16$, alterando o limiar e recalculando amostras de pontos
-caóticos com $3\times10^5$ iterações.
+identidade $\lambda_1+\lambda_2=\ln|\beta|$. A robustez da classificação é avaliada repetindo a melhor configuração e uma
+vizinha com outras sementes, testando outro limiar, simulando por mais tempo e
+comparando com outra regra de agregação; os valores ficam na
+Seção~\ref{sub:robustez_pfc}.
 
 Com o método e o protocolo definidos, a próxima seção descreve a implementação
 experimental.
@@ -884,17 +912,16 @@ que estima o expoente em cada ponto é compilado com Numba
 que o torna muito mais rápido. Esse laço é executado em paralelo sobre os pontos
 da grade, e as demais operações usam NumPy e SciPy
 \cite{Harris2020,Virtanen2020}.
-A arquitetura separa a simulação da grade, feita uma vez e gravada em
-arquivos, da leitura desses arquivos para classificar, contar e desenhar os
-mapas. Para que
-o resultado não dependa do número de \estr{threads} (fluxos de execução que rodam
-ao mesmo tempo em núcleos diferentes do processador), as perturbações das
-condições
-iniciais são geradas antes do trecho paralelo, com semente fixa igual a 42.
+A arquitetura separa a simulação da grade, feita uma vez e gravada em arquivos,
+da leitura desses arquivos para classificar, contar e desenhar os mapas. Para
+que o resultado não dependa do número de \estr{threads} (fluxos de execução em
+núcleos diferentes do processador), as perturbações das condições iniciais são
+geradas antes do trecho paralelo, com semente fixa igual a 42.
 
 As simulações usam Python 3.14.10, com NumPy 2.5.5, SciPy 1.18.1 e Numba 0.68.1,
-versões fixadas em \texttt{requirements-lock.txt}; as varreduras regeneradas são
-idênticas, byte a byte, às geradas com Numba 0.68.0. O código e
+versões fixadas em \texttt{requirements-lock.txt}. Em relação ao ambiente anterior
+(Python 3.14.8, NumPy 2.5.4 e Numba 0.68.0, com o mesmo SciPy 1.18.1), as 184
+varreduras permaneceram idênticas, byte a byte. O código e
 os dados estão disponíveis no repositório da ferramenta \cite{chaoticPFC2026}.
 
 O cálculo do espectro completo pelos passos da
@@ -907,7 +934,7 @@ vezes para descartar o transitório da órbita. Se alguma deixar de ser finita
 nesse intervalo, o ponto é divergente. Em seguida, o vetor tangente $\mathbf{w}$
 é multiplicado por $\mathbf{J}(n)$ a cada iteração e, a cada 10 iterações, o
 logaritmo da sua norma é somado e o vetor é normalizado. O acúmulo dura até
-3.000 iterações e é interrompido antes se a estimativa variar menos de
+3.000 iterações (o horizonte da varredura) e é interrompido antes se a estimativa variar menos de
 $10^{-3}$ em duas verificações consecutivas, feitas a cada 100 iterações. Uma
 condição inicial que deixa de ser finita somente depois do transitório da
 órbita é descartada, e o valor do ponto é a média $\bar\lambda_1$ sobre as
@@ -977,7 +1004,8 @@ truncado (arquivo gravado pela metade) faz o carregamento terminar com erro. A t
 a falhas é um dos meios de obter dependabilidade \cite{Avizienis2004}: continuar
 correto ou interromper de forma segura diante de uma falha. A integração
 contínua (a execução automática das verificações a cada mudança) exige cobertura
-de código (a fração do código executada pelos testes) de no mínimo 75\%.
+de código (a fração do código executada pelos testes) de no mínimo 75\%; no
+\estr{commit} das varreduras, a cobertura medida era 82,63\%.
 
 \subsection{Cenários de comunicação}
 \label{sub:cenarios}
@@ -1094,14 +1122,17 @@ projeto, não um valor medido, e a sensibilidade a ele é avaliada na
 Seção~\ref{sub:com_filtro_pfc}.
 
 Na avaliação da taxa de erro de bit, a mensagem é uma sequência pseudoaleatória
-de 50.000 bits com semente 42, antipodal e sem retorno a zero, com
-$m(n)=\pm1$ e 20 amostras por bit, somada à saída do filtro, $s(n)=x_3(n)+\mu\,m(n)$, em banda base. O mesmo
-filtro de 9 coeficientes, janela de Hamming e corte $0{,}52\pi$, é usado no
-transmissor e no receptor, e o canal de 201 coeficientes não tem ruído. Os
-cortes do canal vão de $0{,}99\pi$ a $0{,}45\pi$, e os coeficientes do filtro
-são quantizados em ponto fixo com 16, 12 e 8 bits, além do caso em ponto
-flutuante. A BER é a fração de bits cujo sinal médio nas 20 amostras difere do
-bit transmitido, descartados o transitório de 200 amostras e o atraso de 100
+de 50.000 bits com semente 42, antipodal (bit 1 como $+1$ e bit 0 como $-1$) e
+sem retorno a zero, com 20 amostras por bit e a profundidade de modulação definida acima, para a
+mensagem ficar escondida sob a portadora, em banda base. O mesmo filtro de 9 coeficientes, janela de Hamming e corte $0{,}52\pi$, é
+usado no transmissor e no receptor, e o canal de 201 coeficientes não tem
+ruído, com corte $0{,}99\pi$, escolhido para mostrar que uma limitação mínima já
+basta para o enlace sem filtro perder a sincronização; os demais cortes vão de
+$0{,}90\pi$ a $0{,}45\pi$. Os coeficientes do filtro são quantizados em aritmética de ponto fixo com $b$
+bits, em uma grade de $2^b$ níveis escalada pelo maior $|c_j|$ e cobrindo
+aproximadamente $[-\max|c_j|,\max|c_j|]$, com $b=16$, 12 e 8, além do caso em
+ponto flutuante. A BER é a fração de bits cujo sinal médio
+nas 20 amostras difere do bit transmitido, descartados o transitório de 200 amostras e o atraso de 100
 amostras. O limite de resolução é $2\times10^{-5}$. Com os cenários e as
 métricas definidos, a Seção~\ref{sec:resultados} apresenta os resultados.
 
@@ -1165,7 +1196,9 @@ reproduz o da mensagem.
 respectivas densidades espectrais de potência (a distribuição da potência do
 sinal pelas frequências). Os sinais recebidos estão
 alinhados pelo atraso de grupo do canal (100 amostras). O sinal estimado
-$\hat m(n)$ é limitado a $\pm3$ para exibição; a mensagem não é recuperada.}{Fonte: Autoria própria (2026)}
+$\hat m(n)$ é limitado a $\pm3$ para exibição; a mensagem não é recuperada. A
+faixa sombreada no painel (g), de $0{,}99\pi$ a $\pi$, é a removida pelo canal;
+é mínima, mas basta para o receptor perder a sincronização.}{Fonte: Autoria própria (2026)}
   \includegraphics[width=\textwidth]{figures/fig_comm_falha}
   \label{fig:falha_pfc}
 \end{figura}
@@ -1181,8 +1214,7 @@ $\hat m(n)$ é limitado a $\pm3$ para exibição; a mensagem não é recuperada.
 A Figura~\ref{fig:mapas_pfc} mostra os mapas de classificação da configuração de
 maior cobertura caótica de cada tipo de filtro, na grade de pontos da
 Seção~\ref{sub:varredura}, e a Tabela~\ref{tab:melhores_pfc} resume essas
-configurações. Em cada painel, cada ponto corresponde a um filtro com tipo,
-janela, ordem e corte definidos, e não ao tipo de filtro em geral. No passa-baixas, o caos ocupa os cortes abaixo
+configurações. No passa-baixas, o caos ocupa os cortes abaixo
 de uma fronteira. Essa fronteira sobe com a ordem até $N_z=7$
 ($\omega_c/\pi=0{,}66$ em $N_z=4$, $0{,}96$ em $N_z=6$ e $1{,}00$ em $N_z=7$) e
 depois desce, até $\omega_c/\pi=0{,}03$ em $N_z=40$. As órbitas divergem acima
@@ -1195,19 +1227,22 @@ constante. Com $G=0$, esse ponto fixo tem autovalores $\pm\sqrt{\beta}$ no bloco
 de $x_1$ e $x_2$ e nulos nos demais; como $\sqrt{\beta}<1$, ele é estável para
 quaisquer coeficientes, o que concorda com o ponto fixo estável para ganho
 pequeno observado por \textcite{BorgesCNSNS2024}. No rejeita-faixa, a divergência domina, e somente $N_z=2$ não tem
-pontos divergentes.
+pontos divergentes. Na prática, divergente significa que a saída cresce sem
+limite e, em hardware, estouraria a representação numérica; ponto fixo estável
+significa que o gerador para num valor constante e deixa de servir como
+portadora.
 
 \begin{figure}[!t]
 \centering
 \begin{minipage}{\textwidth}
-\begin{figura}{Mapas de classificação no plano $(N_z,\omega_c/\pi)$ da
-configuração de maior cobertura caótica de cada tipo de filtro: (a)
-passa-baixas, Kaiser com $\beta_K=17$; (b) passa-altas, Kaiser com
-$\beta_K=15{,}5$; (c) passa-faixa, Kaiser com $\beta_K=15{,}5$; (d)
-rejeita-faixa, janela retangular. Divergente em cinza claro, caótico em
-vermelho e não caótico em azul, na mesma ordem de~\eqref{eq:criterio_pfc}; as
-três cores se distinguem em escala de cinza. No passa-faixa e no rejeita-faixa,
-$\omega_c/\pi$ é a frequência central.}{Fonte: Autoria própria (2026)}
+\begin{figura}{Cada coluna é uma ordem $N_z$ e cada altura uma frequência
+$\omega_c/\pi$; cada retângulo é um filtro. Vermelho marca os filtros em que o
+gerador continua caótico, azul os não caóticos e cinza os divergentes; a
+legenda identifica as três classes. (a) passa-baixas, Kaiser com
+$\beta_K=17$; (b) passa-altas, Kaiser com $\beta_K=15{,}5$; (c) passa-faixa,
+Kaiser com $\beta_K=15{,}5$; (d) rejeita-faixa, janela retangular. Nos painéis
+(b) e (d), as ordens ímpares não existem e aparecem como faixas brancas. No
+passa-faixa e no rejeita-faixa, $\omega_c/\pi$ é a frequência central.}{Fonte: Autoria própria (2026)}
 \begin{minipage}{\textwidth}
 \centering
 \includegraphics[width=\textwidth]{figures/legenda_classificacao}\\[-2pt]
@@ -1233,14 +1268,16 @@ $\omega_c/\pi$ é a frequência central.}{Fonte: Autoria própria (2026)}
 \end{minipage}
 \end{figure}
 
-\begin{tabela}{Maior cobertura caótica de cada tipo de filtro: $N_c$, cobertura
-máxima $\rho_c$, fração de pontos que se mantém caótica após $3\times10^5$
-iterações, medida por tipo em 400 pontos sorteados de todas as configurações
-daquele tipo, e estimativa da cobertura corrigida, que é o produto das duas
-frações.}{Fonte: Autoria própria (2026)}
+\begin{tabela}{Maior cobertura caótica de cada tipo de filtro: $N_c$ é o número
+de pontos caóticos e $\rho_c$ a cobertura; 16,4\% é a melhor configuração do
+passa-baixas, e 10,3\%, citado no Resumo, é a média de todas as configurações
+desse tipo; a coluna corrigida desconta os pontos que deixam de ser caóticos em
+simulações mais longas (Seção~\ref{sub:robustez_pfc}). O teste longo usa a
+primeira condição inicial de cada ponto; a varredura usa a média de 25
+condições.}{Fonte: Autoria própria (2026)}
 \begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}lccccc@{}}
 \hline
-\textbf{Tipo} & \textbf{Janela} & \textbf{$N_c$} & \textbf{$\rho_c$ (\%)} & \textbf{Mantidos (\%)} & \textbf{$\rho_c$ corrigida (\%)} \\
+\textbf{Tipo} & \textbf{Janela} & \textbf{$N_c$} & \textbf{$\rho_c$ (\%)} & \textbf{Mantidos (\%)} & \textbf{$\rho_c$ corrigida, estimativa (\%)} \\
 \hline
 Passa-baixas & Kaiser, $\beta_K=17{,}0$ & 654 & 16,4 & 89,0 & 14,6 \\
 Passa-altas & Kaiser, $\beta_K=15{,}5$ & 102 & 5,1 & 83,3 & 4,2 \\
@@ -1251,8 +1288,9 @@ Rejeita-faixa & Retangular & 118 & 5,9 & 69,8 & 4,1 \\
 \label{tab:melhores_pfc}
 \end{tabela}
 
-O tipo de filtro explica 46,7\% da variação de $\rho_c$ nas 24 configurações
-de janelas fixas e 61,4\% nas 160 da Kaiser ($\eta^2$ clássico;
+O tipo de filtro pesa mais que a janela: explica cerca de metade da variação,
+contra cerca de um quinto. Nas 24 configurações de janelas fixas, o tipo explica
+46,7\% da variação de $\rho_c$, e nas 160 da Kaiser, 61,4\% ($\eta^2$ clássico;
 $\eta^2_{\mathrm{p}}=0{,}588$ e $0{,}759$). A janela explica 20,6\% da
 variação nas janelas fixas ($\eta^2$ clássico; $\eta^2_{\mathrm{p}}=0{,}387$),
 e o $\beta_K$ explica 19,1\% nas configurações da Kaiser
@@ -1264,16 +1302,14 @@ média, definida na Seção~\ref{sub:modelagem}, vai de 2,5\% no rejeita-faixa a
 10,3\% no passa-baixas, e o modo de falha
 muda com o tipo: nos passa-baixas e rejeita-faixa, 69,7\% e 92,6\% dos pontos
 divergem, enquanto nos passa-altas e passa-faixa, 89,0\% e 82,3\% dos pontos são
-não caóticos. Em média simples entre os tipos, os filtros com $G=1$ têm 6,4\%
-de cobertura caótica, contra 4,1\% dos filtros com $G\approx0$, o que confirma a
-hipótese. A média por tipo é 10,3\% no passa-baixas, 2,5\% no rejeita-faixa,
-3,0\% no passa-altas e 5,2\% no passa-faixa. O rejeita-faixa, sozinho, fica
-abaixo do passa-altas e do passa-faixa; a confirmação depende do passa-baixas, e
-a diferença agregada não indica superioridade geral dos filtros com $G=1$.
-Nas ordens usadas, o rejeita-faixa quase não rejeita e o
-passa-faixa sai mais largo que o projetado. O efeito atribuído ao tipo pode, por
-isso, vir em parte do ganho DC, que é $G=1$ nos passa-baixas e rejeita-faixa e
-$G\approx0$ nos passa-altas e passa-faixa.
+não caóticos. Em média simples entre os tipos, os filtros com $G=1$ têm 6,4\% de cobertura
+caótica, contra 4,1\% dos filtros com $G\approx0$: a hipótese se confirma na
+média. A diferença vem quase toda do passa-baixas, cuja cobertura média é
+10,3\%; o rejeita-faixa, também com $G=1$, fica abaixo do passa-altas e do
+passa-faixa (2,5\% contra 3,0\% e 5,2\%), então $G=1$ sozinho não garante mais
+caos. Como a resposta realizada se afasta da nominal nas ordens da grade
+(Seção~\ref{sub:varredura}), parte do efeito atribuído ao tipo pode vir do ganho
+DC.
 
 A Figura~\ref{fig:densidade_pfc} reúne, de forma agregada, os pontos caóticos
 das 184 configurações: em cada ponto do plano, mostra a porcentagem de
@@ -1303,8 +1339,7 @@ em $N_z=9$ e $\omega_c/\pi=0{,}1212$, com 56,5\%.}{Fonte: Autoria própria (2026
 \end{minipage}
 \end{figure}
 
-A janela de projeto altera a fração caótica menos que o tipo. O efeito se
-concentra nas ordens baixas e moderadas: as seis janelas fixas dão a mesma
+O efeito da janela se concentra nas ordens baixas e moderadas: as seis janelas fixas dão a mesma
 classe em 61,6\% dos pontos do passa-baixas com $N_z\le10$ e em 88,9\% dos
 pontos do passa-baixas com $N_z>20$. Entre as janelas fixas, a Blackman-Harris dá
 o maior número de pontos caóticos nos filtros passa-baixas, passa-altas e
@@ -1332,21 +1367,19 @@ $\beta_K$ da janela de Kaiser para os quatro tipos de filtro.}{Fonte: Autoria pr
   \label{fig:beta_pfc}
 \end{figura}
 
-Os resultados indicam onde procurar filtros FIR que funcionem no sistema. O tipo
-mais favorável é o passa-baixas, que tem a maior região
-caótica, e entre as janelas a Blackman-Harris e a Kaiser com $\beta_K$ entre
-13,5 e 17,5 dão a maior cobertura. A ordem e o corte devem ser escolhidos dentro
-da região caótica do mapa da janela adotada, cuja forma muda com a janela
-(Figuras~\ref{fig:mapas_pfc}a e~\ref{fig:hamming_pfc}). A banda do filtro precisa caber na do canal,
-uma condição de projeto e não um resultado medido aqui. Cada filtro projetado
-deve ser verificado individualmente, porque os mapas são locais no espaço de
-estados.
+Os resultados indicam onde procurar: o passa-baixas tem a maior região caótica,
+e a Blackman-Harris e a Kaiser nessa faixa de $\beta_K$ dão a maior cobertura. A ordem e o corte devem ser escolhidos dentro da região caótica da
+janela adotada (Figuras~\ref{fig:mapas_pfc}a e~\ref{fig:hamming_pfc}); a banda do
+filtro precisa caber na do canal, e cada filtro escolhido ainda precisa ser
+testado.
 
 % ----------------------------------------------------------------------------
 \subsection{Estabilidade da classificação}
 \label{sub:robustez_pfc}
 
-A classificação muda pouco com o procedimento no passa-baixas e no passa-faixa.
+Mudar sementes, limiar, número de iterações ou regra de agregação não altera
+qual tipo de filtro lidera o conjunto; o passa-baixas continua com a maior região
+caótica.
 Repetidas com dez sementes, as
 duas configurações testadas tiveram desvio padrão de no máximo 3,3 pontos na
 contagem
@@ -1356,9 +1389,7 @@ $651{,}1\pm2{,}6$) e o vizinho $\beta_K=16$ ($645{,}0\pm3{,}3$); o maior
 desvio, 3,3 pontos, é o do vizinho e corresponde a 0,5\% da contagem. Elevar $\theta$ para $10^{-2}$ reduz
 essa contagem em 2,9\% no passa-baixas, 15,7\% no passa-altas, 2,3\% no
 passa-faixa e 2,5\% no rejeita-faixa. Na varredura da Seção~\ref{sub:implementacao},
-13.068 dos 54.470 pontos com estimativa positiva estão em $(0,10^{-3}]$, e a
-contagem por faixa de largura $10^{-3}$ só se estabiliza a partir de
-$5\times10^{-3}$, o que fixou $\theta$. O teste de horizonte longo usa 400 pontos por tipo, sorteados de todas as
+13.068 dos 54.470 pontos com estimativa positiva estão em $(0,10^{-3}]$. O teste de horizonte longo usa 400 pontos por tipo, sorteados de todas as
 configurações daquele tipo, com semente 42, $3\times10^5$ iterações, sem parada
 antecipada e a primeira condição inicial do conjunto
 (Seção~\ref{sub:protocolo_validacao}). Nessa amostra, 89,0\% dos pontos caóticos do
@@ -1368,15 +1399,13 @@ divergente; no passa-altas, as três parcelas foram 83,3\%, 5,5\% e 11,3\%; no
 passa-faixa, 89,5\%, 7,5\% e 3,0\%; e no rejeita-faixa, 69,8\%, 4,2\% e 26,0\%.
 As três somam 100\% antes do arredondamento. Com a fração que se mantém caótica, a
 estimativa da cobertura cai para 14,6\% no passa-baixas, 4,2\% no passa-altas,
-7,0\% no passa-faixa e 4,1\% no rejeita-faixa. A ordem entre passa-altas e
-rejeita-faixa se inverte em relação à Tabela~\ref{tab:melhores_pfc}. A parada
+7,0\% no passa-faixa e 4,1\% no rejeita-faixa. Passa-altas e rejeita-faixa
+praticamente empatam (4,2\% e 4,1\%), ao contrário da coluna $\rho_c$ da
+Tabela~\ref{tab:melhores_pfc}; a diferença é menor que a variação do $N_c$ do
+rejeita-faixa entre as regras de agregação. A parada
 adaptativa faz a mediana, sobre os 4.000 pontos da grade da configuração
 passa-baixas com janela de Hamming, a mesma do enlace, do número de iterações
 acumuladas cair de 3.000 para 708, mantendo a classe em 3.992 dos 4.000 pontos.
-As
-classificações do passa-baixas e do passa-faixa são, portanto, as mais
-estáveis.
-
 Uma verificação adicional reclassificou cada ponto a partir das 25 condições
 iniciais, com a mesma regra de divergência no transitório e na acumulação. Na
 classificação usada neste trabalho, uma condição que diverge no transitório
@@ -1386,8 +1415,8 @@ conservadora, em que
 qualquer condição divergente torna o ponto divergente e, sem divergência, vale a
 maioria entre caótico e não caótico, a concordância com a classificação atual é
 de 99,77\% e o total de pontos caóticos nas 184 configurações cai 3,4\%. Nessa
-regra, o primeiro lugar de cada tipo de filtro não muda. As regras de
-pluralidade e de unanimidade delimitam o efeito: na
+regra, o primeiro lugar de cada tipo de filtro não muda. Na pluralidade, vale a classe mais frequente entre as 25 condições iniciais; na
+unanimidade, o ponto só é caótico se as 25 forem caóticas. Na
 Tabela~\ref{tab:melhores_pfc}, $N_c$ fica entre 598 e 663 no passa-baixas, 88 e
 119 no passa-altas, 274 e 318 no passa-faixa e 105 e 149 no rejeita-faixa, e só
 na pluralidade o primeiro lugar do passa-faixa troca, por um ponto. As conclusões
@@ -1396,66 +1425,73 @@ não dependem da regra de agregação.
 \subsection{Enlace com filtro}
 \label{sub:com_filtro_pfc}
 
-O filtro do enlace é o passa-baixas com janela de Hamming já usado na linha de
-pesquisa \cite{Borges2022sbrt,BorgesCNSNS2024},
-mantido por comparabilidade. Ele tem $N_z=8$ e o corte deslocado até a região
-caótica com margem em $\bar\lambda_1$, isto é, com $\bar\lambda_1>0{,}05$, dez vezes o limiar
-$\theta$. Não é a configuração de maior cobertura. O critério é
-a verificação individual descrita na Seção~\ref{sub:caos_pfc}. No mapa dessa configuração
+O filtro do enlace é um passa-baixas com janela de Hamming, escolhido dentro da
+região caótica da Figura~\ref{fig:hamming_pfc}, com $N_z=8$ e
+$\omega_c/\pi=0{,}52$. O trabalho de referência varre $N_z$ e o corte com essa
+janela, sem fixar 0,52π; a escolha mantém a comparabilidade com a literatura
+\cite{Borges2022sbrt,BorgesCNSNS2024}. O corte foi deslocado até a região
+caótica com margem em $\bar\lambda_1>0{,}05$, dez vezes o limiar $\theta$, e não
+se usou a configuração de maior cobertura (Kaiser, $\beta_K=17$), para não
+comparar o enlace com um filtro que a referência não usa. O critério é a
+verificação individual descrita na Seção~\ref{sub:caos_pfc}. No mapa dessa configuração
 (Figura~\ref{fig:hamming_pfc}), o ponto mais próximo da grade, com
 $\omega_c/\pi=0{,}5152$, tem $\bar\lambda_1=0{,}0788$, e o $\bar\lambda_1$ do filtro
 escolhido, com $\omega_c/\pi=0{,}52$, é 0,0786, cerca de dezesseis vezes o limiar
 $\theta$
 de~\eqref{eq:criterio_pfc}. A escolha demonstra a viabilidade do enlace, e não
 um filtro robusto a variações do corte
-(Seção~\ref{sub:limitacoes_pfc}).
+(Seção~\ref{sub:limitacoes_pfc}). Com os coeficientes quantizados em 16, 12 e
+8 bits, $\bar\lambda_1$ fica em 0,0769, 0,0783 e 0,0781, todos acima do limiar
+$\theta$, e $G$ varia de 0,99655 a 1,00010.
 
 Com esse filtro no transmissor e no receptor, o mesmo canal passa a permitir a
 comunicação (Figura~\ref{fig:filtro_pfc}). Os painéis (e) a (h) mostram que o
-espectro transmitido fica confinado abaixo de $0{,}52\pi$, passa pelo canal em
-$0{,}99\pi$ sem ser truncado, e o espectro recuperado reproduz o da mensagem.
-O limite do canal fica acima da banda ocupada pelo sinal filtrado, ao contrário
-do caso sem filtro. Com isso, o erro de estado
-depois do transitório de sincronização fica abaixo de $10^{-4}$ no cenário de
+espectro transmitido fica concentrado abaixo de cerca de $0{,}5\pi$, passa pelo
+canal em $0{,}99\pi$ sem ser truncado, e o espectro recuperado reproduz o da
+mensagem. O sinal transmitido tem aspecto mais regular e o espectro tem picos,
+mas continua caótico.
+O limite do canal fica acima da banda do sinal filtrado, ao contrário do caso
+sem filtro; por isso, o erro de estado depois do transitório fica abaixo de
+$10^{-4}$ no cenário de
 texto, com $10^6$ amostras, e a mensagem recuperada coincide com a enviada. Na
-avaliação de BER, com 50.000 bits, o máximo é $1{,}09\times10^{-4}$
-(Tabela~\ref{tab:ber_pfc}), porque a mensagem e o horizonte são outros. A conclusão
+avaliação de BER, com 50.000 bits, o erro máximo de estado é
+$1{,}09\times10^{-4}$ (Tabela~\ref{tab:ber_pfc}), porque a mensagem é outra (o
+horizonte é o mesmo, $10^6$ amostras). A conclusão
 não depende do limiar de sincronização $\varepsilon_s$: com $\varepsilon_s$ entre $10^{-3}$ e
 $10^{-1}$, os três cenários se classificam da mesma forma.
 
 A Tabela~\ref{tab:ber_pfc} mostra a BER com e sem o filtro, para os oito
-cortes, e o erro máximo de sincronização no caso em ponto flutuante. Com o
-filtro, a BER fica abaixo de $2\times10^{-5}$ de $0{,}99\pi$ a $0{,}60\pi$; o
+cortes do canal, e o erro máximo de sincronização no caso em ponto flutuante. Com o
+filtro, não há nenhum erro em 50.000 bits de $0{,}99\pi$ a $0{,}60\pi$; o
 erro máximo, porém, ultrapassa $10^{-3}$ já em $0{,}90\pi$, e o critério
 estrito de sincronização falha antes de a decisão por bit degradar. Em
 $0{,}55\pi$, a BER fica entre $5{,}52\times10^{-3}$ e $6{,}44\times10^{-3}$; em
 $0{,}50\pi$ e $0{,}45\pi$, entre $2{,}85\times10^{-1}$ e $3{,}67\times10^{-1}$.
 O corte de $0{,}50\pi$ fica abaixo do corte do filtro, $0{,}52\pi$. Sem o
 filtro, a BER fica entre $4{,}19\times10^{-1}$ e $5{,}01\times10^{-1}$ nos oito
-cortes, e o enlace não sincroniza em nenhum. Com 8, 12 e 16 bits, a BER não
-difere da do ponto flutuante em nenhum corte acima do limite de resolução. O
-critério é o desvio padrão binomial de uma contagem de $N=50.000$ bits,
-$\sqrt{p(1-p)/N}$. Em $0{,}45\pi$, com $p\approx0{,}365$, ele vale
-$2{,}2\times10^{-3}$, e a maior diferença, $2{,}9\times10^{-3}$ (16 bits contra
-flutuante), dá 1,4 desvios; em $0{,}55\pi$, o desvio é $3{,}5\times10^{-4}$ e a
-diferença de $6{,}2\times10^{-4}$ dá 1,8 desvios. Todas ficam abaixo de dois
-desvios padrão binomiais do corte correspondente.
+cortes do canal, e o enlace não sincroniza em nenhum. Com 16, 12 e 8 bits, a BER é igual à do ponto flutuante nos cortes em que o
+enlace funciona (de $0{,}99\pi$ a $0{,}60\pi$, nenhum erro); abaixo disso, as
+diferenças são pequenas, de no máximo cerca de $3\times10^{-3}$ nos valores não
+arredondados, e não seguem o número de bits.
 
 \begin{tabela}{BER do enlace com e sem filtro em função do corte do canal e da
 resolução dos coeficientes. O canal não tem ruído; a BER mede apenas a
 limitação de banda e a quantização. A coluna ``erro máx.'' é o máximo de
 $|x_3(n-100)-\hat x_3(n)|$ no caso em ponto flutuante; o critério de
-sincronização é $10^{-3}$.}{Fonte: Autoria própria (2026)}
+sincronização é $10^{-3}$. Zero significa nenhum erro em 50.000 bits; com essa
+quantidade de bits, a taxa real ainda pode chegar a cerca de $6\times10^{-5}$
+(95\% de confiança). Uma taxa de 0,5 equivale a acertar metade dos bits por
+acaso.}{Fonte: Autoria própria (2026)}
 \small
 \begin{tabular*}{\dimexpr\textwidth-3bp\relax}{@{\extracolsep{\fill}}lcccccc@{}}
 \hline
-$\omega_c/\pi$ & sem filtro & flutuante & 16 bits & 12 bits & 8 bits & erro máx. \\
+corte do canal ($\omega/\pi$) & sem filtro & flutuante & 16 bits & 12 bits & 8 bits & erro máx. \\
 \hline
-0,99 & $4{,}19\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $1{,}09\times10^{-4}$ \\
-0,90 & $4{,}95\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $1{,}19\times10^{-3}$ \\
-0,80 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $6{,}34\times10^{-3}$ \\
-0,70 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $2{,}65\times10^{-2}$ \\
-0,60 & $5{,}01\times10^{-1}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $<2\times10^{-5}$ & $8{,}92\times10^{-2}$ \\
+0,99 & $4{,}19\times10^{-1}$ & $0$ & $0$ & $0$ & $0$ & $1{,}09\times10^{-4}$ \\
+0,90 & $4{,}95\times10^{-1}$ & $0$ & $0$ & $0$ & $0$ & $1{,}19\times10^{-3}$ \\
+0,80 & $5{,}01\times10^{-1}$ & $0$ & $0$ & $0$ & $0$ & $6{,}34\times10^{-3}$ \\
+0,70 & $5{,}01\times10^{-1}$ & $0$ & $0$ & $0$ & $0$ & $2{,}65\times10^{-2}$ \\
+0,60 & $5{,}01\times10^{-1}$ & $0$ & $0$ & $0$ & $0$ & $8{,}92\times10^{-2}$ \\
 0,55 & $5{,}01\times10^{-1}$ & $6{,}14\times10^{-3}$ & $5{,}86\times10^{-3}$ & $6{,}44\times10^{-3}$ & $5{,}52\times10^{-3}$ & $1{,}00\times10^{-1}$ \\
 0,50 & $5{,}01\times10^{-1}$ & $2{,}88\times10^{-1}$ & $2{,}86\times10^{-1}$ & $2{,}86\times10^{-1}$ & $2{,}85\times10^{-1}$ & $2{,}98\times10^{-1}$ \\
 0,45 & $5{,}01\times10^{-1}$ & $3{,}65\times10^{-1}$ & $3{,}63\times10^{-1}$ & $3{,}64\times10^{-1}$ & $3{,}67\times10^{-1}$ & $4{,}92\times10^{-1}$ \\
@@ -1509,7 +1545,8 @@ resume o que está implementado, previsto e fora do escopo imediato.
 \centering
 \begin{minipage}{\textwidth}
 \begin{figura}{Arquitetura do enlace e status de cada bloco: verde,
-implementado; amarelo, previsto; vermelho, futuro.}{Fonte: Autoria própria
+implementado; amarelo, previsto; vermelho, futuro. As setas indicam relações de
+dependência entre os blocos, não fluxo de dados.}{Fonte: Autoria própria
 (2026)}
 \begin{tikzpicture}[node distance=5mm]
 \tikzset{status/.style={bloco, text width=34mm, minimum height=10mm}}
@@ -1547,24 +1584,22 @@ geram exceções de domínio explícitas, e a entrada é validada em cada funç�
 pública, antes de qualquer alocação ou simulação; a hierarquia de exceções
 separa erro de parâmetro, dado não confiável e divergência. Os tipos são
 verificados estaticamente, e a prática segue a programação defensiva de
-\textcite{McConnell2004}. A integração contínua executa verificações de estilo,
-testes, regressão, segurança e compilação; a auditoria de dependências é
-consultiva.
+\textcite{McConnell2004}. A integração contínua executa verificações de estilo, testes, regressão,
+segurança e compilação; a auditoria de dependências é consultiva.
 
 A Organização Internacional de Normalização (ISO, do inglês \estr{International
 Organization for Standardization}) define segurança da informação pela
-preservação de confidencialidade, integridade e disponibilidade, e menciona a
-autenticidade e o não repúdio como propriedades complementares também envolvidas
-\cite{ISO27000}. A verificação de integridade dos arquivos de resultados, a
-leitura sem execução de código, a validação de entradas, os testes e a falha
-segura protegem a integridade (I). A execução sem compilador, no modo
-interpretado sem Numba, protege a disponibilidade (D). A detecção de segredos
-expostos apoia a identificação de exposições e a resposta a incidentes
-relacionados à confidencialidade (C), e os \estr{commits} assinados dão evidência
-de autoria vinculada à chave do autor, não garantia absoluta de identidade,
-apoiando a autenticidade e o não repúdio (A e N). No enlace de comunicação,
-confidencialidade, autenticidade e não repúdio não foram tratados
-(Seção~\ref{sub:limitacoes_pfc}).
+preservação de confidencialidade, integridade e disponibilidade e menciona
+autenticidade e não repúdio como propriedades complementares
+\cite{ISO27000}. A verificação de integridade, a leitura sem execução de código,
+a validação de entradas, os testes e a falha segura protegem a integridade (I);
+a execução sem compilador, no modo interpretado sem Numba, protege a
+disponibilidade (D). A detecção de segredos expostos apoia a identificação de
+exposições e a resposta a incidentes de confidencialidade (C), e os
+\estr{commits} assinados dão evidência de autoria vinculada à chave do autor,
+não garantia absoluta de identidade, apoiando a autenticidade e o não repúdio (A
+e N). No enlace, confidencialidade, autenticidade e não repúdio não foram
+tratados (Seção~\ref{sub:limitacoes_pfc}).
 
 \FloatBarrier
 \subsection{Desempenho e engenharia}
@@ -1575,7 +1610,9 @@ são idênticas com uma, duas, quatro e oito \estr{threads}, porque as perturba�
 são geradas antes do trecho paralelo. A geração das 184 configurações levou
 622,8 s em um Intel Core i7-8550U com 8 \estr{threads}, segundo o
 \texttt{ENVIRONMENT.json}, o que torna viável repetir a verificação a cada
-mudança de filtro ou de parâmetro.
+mudança de filtro ou de parâmetro. Como termo de comparação, o processamento de 30 pontos
+leva 0,492 s na versão interpretada e 9,2 ms na compilada, uma aceleração de cerca
+de 53 vezes (mediana de cinco repetições).
 
 \subsection{Limitações e maturidade tecnológica}
 \label{sub:limitacoes_pfc}
@@ -1591,35 +1628,40 @@ ruído e com o canal conhecido (Seção~\ref{sub:cenarios}), e o esquema não
 oferece garantia criptográfica. O enlace é coerente, e a comparação com esquemas
 não coerentes não foi feita.
 
-O corte do filtro do enlace fica a $0{,}015\pi$ da borda inferior da faixa
-caótica da linha $N_z=8$ (Figura~\ref{fig:hamming_pfc}) e a $0{,}066\pi$ da
-borda superior; um desvio de $0{,}015\pi$ para baixo leva o ponto à região não
-caótica, mas a causa não foi avaliada.
+Na linha $N_z=8$ (Figura~\ref{fig:hamming_pfc}), a borda inferior da faixa
+caótica está entre $0{,}495\pi$ (não caótico) e $0{,}505\pi$ (caótico), e a
+borda superior entre $0{,}586\pi$ (caótico) e $0{,}596\pi$ (divergente). O corte
+do filtro do enlace, $0{,}52\pi$, fica a cerca de $0{,}015\pi$ a $0{,}025\pi$ da
+borda inferior, o que deixa pouca folga, e a $0{,}066\pi$ a $0{,}076\pi$ da borda
+superior.
 
 A atenuação e a seletividade variam juntas nesta grade
 (Seção~\ref{sub:caos_pfc}), e o experimento não separa os dois fatores.
 
 A solução está no TRL 3: a função crítica, escolher um filtro que confine o
 espectro e preserve o caos, foi demonstrada por prova de conceito em simulação
-\cite{Mankins1995}. O TRL 4 exige validar os
-componentes em hardware e um canal físico com ruído.
+\cite{Mankins1995}. O TRL 4 exige validar os componentes em laboratório, com o
+gerador e o receptor em hardware e um canal físico com ruído.
 
 % ============================================================================
 \FloatBarrier
 \section{Considerações finais}
 \label{sec:conclusao}
 
-Os filtros FIR não eliminam o regime caótico, mas o reorganizam em regiões do
-espaço de parâmetros que dependem do tipo de filtro e da janela: sua preservação
-deve ser verificada, não presumida. Nas 184 configurações e 552.000 pontos, a
+Para projetar um enlace, a ordem prática é usar um filtro passa-baixas,
+preferir Blackman-Harris ou Kaiser na faixa de $\beta_K$ de 13,5 a 17,5 e verificar
+cada filtro escolhido, porque os filtros FIR não eliminam o regime caótico: eles
+o reorganizam em regiões do espaço de parâmetros que dependem do tipo de filtro
+e da janela, e a preservação não pode ser presumida. Nas 184 configurações e 552.000 pontos, a
 cobertura média varia de 2,5\% no rejeita-faixa a 10,3\% no passa-baixas; o
 maior $N_c$ é 654, no passa-baixas.
 
-O objetivo geral foi atingido, e os resultados confirmam a hipótese: nas 184
-configurações, a cobertura média dos filtros com $G=1$ é 6,4\%, contra 4,1\%
-dos filtros com $G\approx0$, e o passa-baixas responde pela maior parte; a
-confirmação depende do passa-baixas, e a diferença agregada não indica
-superioridade geral dos filtros com $G=1$. Quanto
+O objetivo geral foi atingido, e a hipótese se confirma na média: a cobertura
+dos filtros com $G=1$ é 6,4\%, contra 4,1\% dos filtros com $G\approx0$. A
+confirmação vem quase toda do passa-baixas; o desempenho do rejeita-faixa mostra
+que o ganho unitário, por si só, não assegura a preservação do caos. O ganho $G$ acompanha o modo de falha:
+com $G=1$ predomina a divergência (69,7\% e 92,6\% dos pontos), e com $G\approx0$
+predomina a convergência para o ponto fixo (89,0\% e 82,3\%). Quanto
 ao primeiro objetivo, os pontos caóticos foram determinados para os quatro tipos
 e as sete janelas, o que amplia o escopo dos trabalhos anteriores, centrados em
 filtros de dois coeficientes, em famílias definidas pelos zeros e no
@@ -1630,13 +1672,13 @@ configurações foram geradas em 622,8 s, de forma determinística, e a suíte
 tinha 1.527 testes no \estr{commit} das varreduras. Quanto ao terceiro, no
 canal simulado, o filtro escolhido
 recuperou a mensagem, enquanto o sistema sem filtro perde a sincronização:
-a BER ficou abaixo de $2\times10^{-5}$ até $0{,}60\pi$, contra $0{,}42$ a
-$0{,}50$ sem filtro, e a quantização em 8, 12 e 16 bits não alterou a BER de
-forma detectável. A solução foi situada no TRL 3.
+não houve nenhum erro em 50.000 bits mesmo com o corte do canal em
+$0{,}60\pi$, que remove 40\% da faixa, contra $0{,}42$ a $0{,}50$ sem filtro, e a quantização em 8, 12 e 16 bits não alterou a BER nos cortes em que o enlace
+funciona. A solução foi situada no TRL 3.
 
 A leitura do regime depende do limiar $\theta$, e parte do efeito do tipo pode
-vir do ganho DC, porque, nas ordens usadas, o rejeita-faixa quase não rejeita e
-o passa-faixa sai mais largo que o projetado. As simulações não incluíram ruído
+vir do ganho DC, porque, nas ordens da grade, o filtro obtido não cumpre a
+especificação nominal (Seção~\ref{sub:varredura}). As simulações não incluíram ruído
 nem validação em hardware, e
 o esquema não tem garantia criptográfica.
 

@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-_END = r"operational environment\s*\.?\s*$"
+_END = r"laboratory validation\.\s*$"
 _SENTENCE_END = re.compile(r"[.!?]\s+[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ]")
 
 
@@ -38,6 +38,22 @@ def _pdf_text(pdf: Path) -> str:
     return result.stdout
 
 
+_FOOTER = re.compile(
+    r"^(?:\s*\d+\s*|"
+    r"\s*Faculdade Engenheiro Salvador Arena.*|"
+    r"\s*Bernardo do Campo - SP.*|"
+    r"\s*Curso Superior de Bacharelado.*|"
+    r"\s*1º a 4 de dezembro de 2026\s*|"
+    r"\s*V-05\s*)$"
+)
+
+
+def _clean(text: str) -> str:
+    """Drop the running page footer that may fall inside a block."""
+    lines = [line for line in text.splitlines() if not _FOOTER.match(line)]
+    return "\n".join(lines)
+
+
 def _block(text: str, start: str, stop: str) -> str:
     """Return the text between the ``start`` heading and the ``stop`` heading."""
     begin = text.find(start)
@@ -46,7 +62,7 @@ def _block(text: str, start: str, stop: str) -> str:
     end = text.find(stop, begin + len(start))
     if end == -1:
         raise SystemExit(f"heading {stop!r} not found after {start!r}")
-    return text[begin + len(start) : end]
+    return _clean(text[begin + len(start) : end])
 
 
 def _sentences(text: str) -> int:
