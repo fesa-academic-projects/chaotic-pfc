@@ -277,7 +277,8 @@ def density(st: Style) -> None:
         cbar.yaxis.set_major_formatter(FuncFormatter(st.number))
         cbar.set_ylabel("porcentagem das configurações (%)", fontsize=st.caption_pt)
     fig.tight_layout(pad=0.5)
-    save(fig, OUT / "fig_chaotic_density_norm.pdf")
+    fig.subplots_adjust(right=0.86)
+    fig.savefig(OUT / "fig_chaotic_density_norm.pdf", bbox_inches="tight", pad_inches=0.02)
     print(f"wrote {(OUT / 'fig_chaotic_density_norm.pdf').relative_to(ROOT)}")
 
 
