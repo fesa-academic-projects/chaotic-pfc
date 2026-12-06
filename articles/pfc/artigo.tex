@@ -954,6 +954,7 @@ do código.
 \begin{figura}{Fluxograma da estimativa do maior expoente de Lyapunov e da
 classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
 \centering
+\small
 \begin{tikzpicture}[
   node distance=4.5mm and 7mm,
   >={Stealth[length=2mm]}, line width=0.5pt,
@@ -964,7 +965,7 @@ classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
 \node[proc] (s1) {Sortear 25 condições\\iniciais perto do ponto fixo};
 \node[proc, below=of s1] (s2) {Iterar 500 vezes e descartar\\o transitório da órbita};
 \node[dec, below=of s2] (d1) {Estado não finito};
-\node[term, right=8mm of d1] (div) {Divergente};
+\node[term, right=10mm of d1] (div) {Divergente};
 \node[proc, below=5.5mm of d1] (s3) {Propagar o vetor tangente,\\$\mathbf{w}\leftarrow\mathbf{J}(n)\,\mathbf{w}$; a cada 10 iterações,\\somar $\ln\lVert\mathbf{w}\rVert$ e normalizar $\mathbf{w}$};
 \node[dec, below=of s3] (d2) {Estimativa estável\\ou 3.000 iterações};
 \node[proc, below=5.5mm of d2] (s4) {Calcular a média $\bar\lambda_1$ sobre\\as condições iniciais};

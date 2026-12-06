@@ -211,7 +211,7 @@ def fir(st: Style) -> None:
             borderaxespad=0.3,
         )
     axes[0].set_ylabel(r"$|H(e^{j\omega})|$ (dB)")
-    fig.subplots_adjust(left=0.085, right=0.995, top=0.90, bottom=0.16, wspace=0.12)
+    fig.subplots_adjust(left=0.11, right=0.995, top=0.90, bottom=0.16, wspace=0.12)
     save(fig, OUT / "fig_fir_respostas.pdf")
     print(f"wrote {(OUT / 'fig_fir_respostas.pdf').relative_to(ROOT)}")
 
@@ -276,7 +276,7 @@ def density(st: Style) -> None:
         cbar = fig.axes[1]
         cbar.yaxis.set_major_formatter(FuncFormatter(st.number))
         cbar.set_ylabel("porcentagem das configurações (%)", fontsize=st.caption_pt)
-    fig.tight_layout(pad=0.2)
+    fig.tight_layout(pad=0.5)
     save(fig, OUT / "fig_chaotic_density_norm.pdf")
     print(f"wrote {(OUT / 'fig_chaotic_density_norm.pdf').relative_to(ROOT)}")
 
@@ -327,8 +327,8 @@ def kaiser(st: Style) -> None:
     ax.xaxis.set_major_formatter(FuncFormatter(st.number))
     ax.yaxis.set_major_formatter(FuncFormatter(st.number))
     handles, _ = ax.get_legend_handles_labels()
-    legend_above(fig, handles, ncol=4, pad=0.995)
-    fig.subplots_adjust(left=0.13, right=0.99, top=0.79, bottom=0.19)
+    legend_above(fig, handles, ncol=2, pad=0.99)
+    fig.subplots_adjust(left=0.13, right=0.99, top=0.76, bottom=0.19)
     save(fig, OUT / "fig_kaiser_beta.pdf")
     print(f"wrote {(OUT / 'fig_kaiser_beta.pdf').relative_to(ROOT)}")
 
