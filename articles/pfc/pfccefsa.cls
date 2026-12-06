@@ -442,11 +442,13 @@
   \fi
   \caixatitulo{\pfc@rotulo{#1} \pfc@num\ --\ #3}}
 
+\newcommand{\pfcfigspace}{6pt}
 \NewEnviron{figura}[3][\pfc@automatico]{%
-  \begin{figure}[b]%
+  \begin{figure}[H]%
   \linhavazia
   \pfc@legenda{figura}{#1}{#2}%
-  \vspace{6pt}%
+  \prevdepth=0pt
+  \vspace{\pfcfigspace}%
   \begingroup\bloco{\makebox[\textwidth][c]{\BODY}}\endgroup
   \vspace{4pt}%
   \caixafonte{#3}%
@@ -455,7 +457,7 @@
 }
 
 \NewEnviron{tabela}[3][\pfc@automatico]{%
-  \begin{table}[b]%
+  \begin{table}[H]%
   \linhavazia
   \pfc@legenda{tabela}{#1}{#2}%
   \begingroup
@@ -473,7 +475,7 @@
 }
 
 \NewEnviron{quadro}[3][\pfc@automatico]{%
-  \begin{table}[b]%
+  \begin{table}[H]%
   \linhavazia
   \pfc@legenda{quadro}{#1}{#2}%
   \begingroup
@@ -572,8 +574,8 @@
 % uma única linha de um dos lados (NBR 6023 não proíbe a divisão).
 \AtBeginBibliography{%
   \interlinepenalty=0\relax
-  \clubpenalty=10000
-  \widowpenalty=10000
+  \clubpenalty=150
+  \widowpenalty=150
 }
 
 

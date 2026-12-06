@@ -158,7 +158,7 @@ def _response(numtaps: int, window: str | tuple[str, float]) -> tuple[np.ndarray
 
 def fir(st: Style) -> None:
     """Write the two-panel frequency response of Fig. 2."""
-    fig, axes = st.subplots(1, 2, height_in=3.05, sharey=True)
+    fig, axes = st.subplots(1, 2, height_in=2.60, sharey=True)
     panels = (
         (
             "(a) janelas diferentes, $N_z=20$",
@@ -198,14 +198,20 @@ def fir(st: Style) -> None:
         ax.yaxis.set_major_formatter(st.formatter)
         ax.grid(alpha=0.3)
         ax.legend(
-            loc="upper center",
-            bbox_to_anchor=(0.5, -0.30),
-            ncol=2,
-            handlelength=1.4,
-            columnspacing=1.2,
+            loc="lower left",
+            frameon=True,
+            facecolor="white",
+            framealpha=0.85,
+            edgecolor="none",
+            fontsize=st.caption_pt,
+            ncol=1,
+            handlelength=1.2,
+            borderpad=0.25,
+            labelspacing=0.25,
+            borderaxespad=0.3,
         )
     axes[0].set_ylabel(r"$|H(e^{j\omega})|$ (dB)")
-    fig.subplots_adjust(left=0.085, right=0.995, top=0.90, bottom=0.36, wspace=0.12)
+    fig.subplots_adjust(left=0.085, right=0.995, top=0.90, bottom=0.16, wspace=0.12)
     save(fig, OUT / "fig_fir_respostas.pdf")
     print(f"wrote {(OUT / 'fig_fir_respostas.pdf').relative_to(ROOT)}")
 
@@ -255,7 +261,7 @@ def density(st: Style) -> None:
     fig = plot_chaotic_density_norm(
         SWEEPS,
         lang="pt",
-        figsize=st.figsize(0.70, aspect=0.57),
+        figsize=st.figsize(0.62, aspect=0.57),
         label_fontsize=st.caption_pt,
         tick_fontsize=st.caption_pt,
         cbar_fontsize=st.caption_pt,
@@ -280,7 +286,7 @@ def density(st: Style) -> None:
 
 def kaiser(st: Style) -> None:
     """Write the chaotic coverage as a function of the Kaiser beta."""
-    fig, ax = st.subplots(1, 1, fraction=0.8, aspect=0.60)
+    fig, ax = st.subplots(1, 1, fraction=0.68, aspect=0.60)
     styles = (
         ("#1B4F9C", "-", "o"),
         ("#B2182B", "--", "s"),
@@ -336,7 +342,7 @@ def hamming(st: Style) -> None:
     fig = plot_classification_interleaved(
         sweep,
         lang="pt",
-        figsize=st.figsize(0.70, aspect=0.63),
+        figsize=st.figsize(0.62, aspect=0.63),
         label_fontsize=st.caption_pt,
         tick_fontsize=st.caption_pt,
         legend=False,
@@ -458,7 +464,7 @@ def _comm_figure(
     message_window = message[n]
     sent_window = sent[n]
 
-    aspect = 0.45
+    aspect = 0.42
     fig, axes = st.subplots(4, 2, fraction=fraction, aspect=aspect, sharex="col")
     panel_labels = ("(a)", "(b)", "(c)", "(d)", "(e)", "(f)", "(g)", "(h)")
     rows = (
@@ -534,7 +540,7 @@ def _comm_figure(
     axes[-1, 1].set_xlabel(r"$\omega/\pi$")
     handles, _ = axes[3, 0].get_legend_handles_labels()
     legend_above(fig, handles, ncol=2, pad=0.995)
-    fig.subplots_adjust(left=0.10, right=0.995, top=0.86, bottom=0.13, hspace=0.62, wspace=0.28)
+    fig.subplots_adjust(left=0.10, right=0.995, top=0.82, bottom=0.18, hspace=0.62, wspace=0.28)
     # One y label per column, centred on the four rows and clear of the tick
     # labels of both columns.
     y_mid = 0.5 * (axes[0, 0].get_position().y1 + axes[-1, 0].get_position().y0)

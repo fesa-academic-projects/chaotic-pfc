@@ -11,7 +11,7 @@
 \usepackage{needspace}
 \usepackage{csquotes}
 \usepackage{placeins}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,matrix}
 \addbibresource{referencias.bib}
 % NBR 10520: as citações de um mesmo parêntese seguem a ordem cronológica do
 % texto, não a ordem alfabética do estilo.
@@ -285,37 +285,12 @@ obstáculo prático dos enlaces caóticos, tratado aqui, é o canal de banda
 limitada (Seção~\ref{sub:problema}).
 
 O Quadro~\ref{quadro:pls_pfc} situa as principais famílias de técnicas e a
-posição dos esquemas caóticos entre elas.
-
-\begin{quadro}{Famílias de técnicas de segurança na camada física e relação com
-os esquemas caóticos.}{Fonte: Autoria própria (2026)}
-\setlength{\tabcolsep}{5.4bp}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{88bp}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{150bp}|}
-\hline
-\textbf{Família} & \textbf{Ideia} & \textbf{Referência} \\
-\hline
-Canal grampeado & vantagem do canal legítimo sobre o do espião & \citeonline{Wyner1975}; \citeonline{CsiszarKorner1978} \\
-\hline
-Chaves pelo canal & reciprocidade e aleatoriedade do canal & \citeonline{Maurer1993}; \citeonline{Mathur2008} \\
-\hline
-Ruído artificial & ruído injetado no espaço nulo do canal legítimo & \citeonline{GoelNegi2008} \\
-\hline
-Feixe e interferência & conformação de feixe e interferência cooperativa & \citeonline{Mukherjee2014} \\
-\hline
-Ofuscação do sinal & mensagem somada diretamente à portadora caótica & \citeonline{Cuomo1993}; \citeonline{Kaddoum2016} \\
-\hline
-Espalhamento espectral & sequências secretas com baixa probabilidade de interceptação e de detecção & \citeonline{Pickholtz1982}; \citeonline{Kaddoum2016} \\
-\hline
-Superfícies reconfiguráveis & moldagem do ambiente de propagação & \citeonline{Zhang2025RIS} \\
-\hline
-\end{tabularx}
-\label{quadro:pls_pfc}
-\end{quadro}
-
-Os esquemas caóticos se enquadram no espalhamento espectral e na ofuscação do
+posição dos esquemas caóticos entre elas. Os esquemas caóticos se enquadram no espalhamento espectral e na ofuscação do
 sinal; os parâmetros do gerador fazem o papel de segredo compartilhado, sem chave
 criptográfica nem gestão de chaves, e esse segredo não resiste aos ataques
 citados acima (Seção~\ref{sub:limitacoes_pfc}).
+
+
 
 \subsection{Mapa de Hénon}
 \label{sub:henon_pfc}
@@ -350,6 +325,31 @@ Figura~\ref{fig:henon_pfc} ilustra os dois comportamentos para duas condições
 iniciais que diferem em $10^{-3}$: em (a), as órbitas se separam depois de
 poucas iterações; em (b), com $\alpha=0{,}9$, convergem para a mesma órbita
 periódica.
+
+\begin{quadro}{Famílias de técnicas de segurança na camada física e relação com
+os esquemas caóticos.}{Fonte: Autoria própria (2026)}
+\setlength{\tabcolsep}{5.4bp}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{88bp}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{150bp}|}
+\hline
+\textbf{Família} & \textbf{Ideia} & \textbf{Referência} \\
+\hline
+Canal grampeado & vantagem do canal legítimo sobre o do espião & \citeonline{Wyner1975}; \citeonline{CsiszarKorner1978} \\
+\hline
+Chaves pelo canal & reciprocidade e aleatoriedade do canal & \citeonline{Maurer1993}; \citeonline{Mathur2008} \\
+\hline
+Ruído artificial & ruído injetado no espaço nulo do canal legítimo & \citeonline{GoelNegi2008} \\
+\hline
+Feixe e interferência & conformação de feixe e interferência cooperativa & \citeonline{Mukherjee2014} \\
+\hline
+Ofuscação do sinal & mensagem somada diretamente à portadora caótica & \citeonline{Cuomo1993}; \citeonline{Kaddoum2016} \\
+\hline
+Espalhamento espectral & sequências secretas com baixa probabilidade de interceptação e de detecção & \citeonline{Pickholtz1982}; \citeonline{Kaddoum2016} \\
+\hline
+Superfícies reconfiguráveis & moldagem do ambiente de propagação & \citeonline{Zhang2025RIS} \\
+\hline
+\end{tabularx}
+\label{quadro:pls_pfc}
+\end{quadro}
 
 \begin{figura}{Sinais $x_1(n)$ do mapa de Hénon para duas condições iniciais
 próximas: (a) $\alpha=1{,}4$, comportamento caótico; (b) $\alpha=0{,}9$, órbita
@@ -953,41 +953,43 @@ do código.
 
 \begin{figura}{Fluxograma da estimativa do maior expoente de Lyapunov e da
 classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
-\par\vspace*{6pt}
-\begin{tikzpicture}[node distance=5mm]
-\tikzset{decisao/.append style={inner sep=2mm, aspect=4}}
-\node[passo] (ic) {Sortear 25 condições iniciais perto do ponto fixo};
-\node[passo, below=of ic] (bi) {Iterar 500 vezes e descartar o\ transitório da órbita};
-\node[decisao, below=of bi] (nf) {Estado não finito};
-\node[saida, right=14mm of nf] (div) {Divergente};
-\node[passo, below=of nf] (vt) {Propagar o vetor tangente, $\mathbf{w}\leftarrow\mathbf{J}(n)\,\mathbf{w}$; a cada 10 iterações, somar $\ln\|\mathbf{w}\|$ e normalizar $\mathbf{w}$};
-\node[decisao, below=of vt] (st) {Estimativa estável\\ou 3.000 iterações};
-\node[passo, below=of st] (md) {Calcular a média $\bar\lambda_1$ sobre as condições iniciais};
-\node[decisao, below=of md] (pr) {$0<\bar\lambda_1<10^{-2}$};
-\node[passo, right=10mm of pr, text width=40mm] (ec) {Recalcular com o espectro completo (Gram-Schmidt)};
-\coordinate[below=5mm of pr] (j);
-\node[decisao, below=of j] (cl) {$\bar\lambda_1>\theta$};
-\node[saida, below left=8mm and 6mm of cl] (cao) {Caótico};
-\node[saida, below right=8mm and 6mm of cl] (nca) {Não caótico};
-\draw[seta] (ic) -- (bi);
-\draw[seta] (bi) -- (nf);
-\draw[seta] (nf) -- node[above=1mm, rotulo]{sim} (div);
-\draw[seta] (nf) -- node[right=2mm, rotulo]{não} (vt);
-\draw[seta] (vt) -- (st);
-\coordinate (lp) at ($(vt.west)+(-7mm,0)$);
-\draw[seta] (st.west) -- (st.west -| lp) -- (lp) -- (vt.west);
-\node[left=1mm, rotulo] at ($(st.west -| lp)!0.5!(lp)$) {não};
-\draw[seta] (st) -- node[right=2mm, rotulo]{sim} (md);
-\draw[seta] (md) -- (pr);
-\draw[seta] (pr) -- node[above=1mm, rotulo]{sim} (ec);
-\draw[linha] (pr.south) -- node[left=2mm, rotulo]{não} (j);
-\draw[linha] (ec.south) -- (ec.south |- j) -- (j);
-\fill (j) circle (1.3pt);
-\draw[seta] (j) -- (cl.north);
-\draw[seta] (cl.west) -| node[pos=0.5, above=1mm, rotulo]{sim} (cao.north);
-\draw[seta] (cl.east) -| node[pos=0.3, above=1mm, rotulo]{não} (nca.north);
+\centering
+\begin{tikzpicture}[
+  node distance=4.5mm and 7mm,
+  >={Stealth[length=2mm]}, line width=0.5pt,
+  proc/.style={draw, rectangle, rounded corners=1pt, align=center, text width=52mm, inner sep=1.5mm, minimum height=7mm},
+  dec/.style={draw, diamond, aspect=4.5, align=center, inner sep=1.8pt},
+  term/.style={draw, rectangle, rounded corners=3mm, fill=black!6, align=center, inner sep=1.5mm, minimum width=22mm, minimum height=6mm},
+  lab/.style={font=\footnotesize, inner sep=1pt}]
+\node[proc] (s1) {Sortear 25 condições\\iniciais perto do ponto fixo};
+\node[proc, below=of s1] (s2) {Iterar 500 vezes e descartar\\o transitório da órbita};
+\node[dec, below=of s2] (d1) {Estado não finito};
+\node[term, right=8mm of d1] (div) {Divergente};
+\node[proc, below=5.5mm of d1] (s3) {Propagar o vetor tangente,\\$\mathbf{w}\leftarrow\mathbf{J}(n)\,\mathbf{w}$; a cada 10 iterações,\\somar $\ln\lVert\mathbf{w}\rVert$ e normalizar $\mathbf{w}$};
+\node[dec, below=of s3] (d2) {Estimativa estável\\ou 3.000 iterações};
+\node[proc, below=5.5mm of d2] (s4) {Calcular a média $\bar\lambda_1$ sobre\\as condições iniciais};
+\node[dec, below=of s4] (d3) {$0<\bar\lambda_1<10^{-2}$};
+\node[proc, text width=37mm, right=8mm of d3] (gs) {Recalcular com o espectro\\completo (Gram-Schmidt)};
+\node[dec, below=9mm of d3] (d4) {$\bar\lambda_1>\theta$};
+\node[term, left=10mm of d4] (cao) {Caótico};
+\node[term, right=10mm of d4] (nao) {Não caótico};
+\draw[->] (s1) -- (s2);
+\draw[->] (s2) -- (d1);
+\draw[->] (d1) -- node[lab, above]{sim} (div);
+\draw[->] (d1) -- node[lab, right]{não} (s3);
+\draw[->] (s3) -- (d2);
+\draw[->] (d2.west) -- ++(-6mm,0) coordinate(l) |- node[lab, pos=0.25, left]{não} (s3.west);
+\draw[->] (d2) -- node[lab, right]{sim} (s4);
+\draw[->] (s4) -- (d3);
+\draw[->] (d3) -- node[lab, above]{sim} (gs);
+\coordinate (j) at ($(d3.south)!0.5!(d4.north)$);
+\draw (d3.south) -- node[lab, right, pos=0.4]{não} (j);
+\draw (gs.south) |- (j);
+\fill (j) circle (0.9pt);
+\draw[->] (j) -- (d4.north);
+\draw[->] (d4.west) -- node[lab, above]{sim} (cao);
+\draw[->] (d4.east) -- node[lab, above]{não} (nao);
 \end{tikzpicture}
-\par\vspace*{6pt}
 \label{fig:estimador_pfc}
 \end{figura}
 
@@ -1326,7 +1328,7 @@ que o ponto é caótico (184 configurações para $N_z$ par e 92 para $N_z$ ímp
 só existe nos filtros passa-baixas e passa-faixa). No passa-faixa e no
 rejeita-faixa, $\omega_c/\pi$ é a frequência central. O ponto marcado é o máximo,
 em $N_z=9$ e $\omega_c/\pi=0{,}1212$, com 56,5\%.}{Fonte: Autoria própria (2026)}
-  \includegraphics[width=0.60\textwidth]{figures/fig_chaotic_density_norm}
+  \includegraphics[width=0.62\textwidth]{figures/fig_chaotic_density_norm}
   \label{fig:densidade_pfc}
 \end{figura}
 O efeito da janela se concentra nas ordens baixas e moderadas: as seis janelas fixas dão a mesma
@@ -1353,7 +1355,7 @@ fixas, que no passa-baixas move a fração caótica de 3,5\% (retangular) a
 
 \begin{figura}{Cobertura caótica $\rho_c$ em função do parâmetro de forma
 $\beta_K$ da janela de Kaiser para os quatro tipos de filtro.}{Fonte: Autoria própria (2026)}
-  \includegraphics[width=0.66\textwidth]{figures/fig_kaiser_beta}
+  \includegraphics[width=0.68\textwidth]{figures/fig_kaiser_beta}
   \label{fig:beta_pfc}
 \end{figura}
 
@@ -1494,7 +1496,7 @@ corte do canal ($\omega/\pi$) & sem filtro & flutuante & 16 bits & 12 bits & 8 b
 círculo marca o filtro escolhido para o enlace, com $N_z=8$ e
 $\omega_c/\pi=0{,}52$; nesta figura, $\omega_c/\pi$ é a frequência de
 corte.}{Fonte: Autoria própria (2026)}
-  \includegraphics[width=0.70\textwidth]{figures/hamming_lowpass_classification}
+  \includegraphics[width=0.62\textwidth]{figures/hamming_lowpass_classification}
   \label{fig:hamming_pfc}
 \end{figura}
 \begin{figura}{Mesmo arranjo da Figura~\ref{fig:falha_pfc}, com o filtro escolhido
@@ -1519,30 +1521,29 @@ resume o que está implementado, previsto e fora do escopo imediato.
 implementado; amarelo, previsto; vermelho, futuro. As setas indicam relações de
 dependência entre os blocos, não fluxo de dados.}{Fonte: Autoria própria
 (2026)}
-\par\vspace*{-12pt}
-\begin{tikzpicture}[node distance=5mm]
-\tikzset{status/.style={bloco, text width=32mm, minimum height=10mm, inner sep=1.5mm}}
-\node[status, fill=green!20] (tx) {Transmissor e filtro};
-\node[status, fill=green!20, right=of tx] (rx) {Receptor};
-\node[status, fill=green!20, below=of tx] (cls) {Classificação e mapas};
-\node[status, fill=yellow!30, below=of rx] (noise) {Canal com ruído};
-\node[status, fill=green!20, below=of cls] (quant) {Quantização dos coeficientes};
-\node[status, fill=red!20, below=of noise] (hw) {Hardware e canal físico};
-\node[status, fill=red!20, below=of quant] (auth) {Autenticação e gestão de chaves};
-\draw[seta] (tx) -- (rx);
-\draw[seta] (tx) -- (cls);
-\draw[seta] (rx) -- (noise);
-\draw[seta] (cls) -- (quant);
-\draw[seta] (noise) -- (hw);
-\draw[seta] (quant) -- (auth);
-\node[draw, fill=green!20, minimum width=6mm, minimum height=4mm] (lg) at (-5.6,-5.8) {};
-\node[right=1mm of lg] {implementado};
-\node[draw, fill=yellow!30, minimum width=6mm, minimum height=4mm] (ly) at (-0.8,-5.8) {};
-\node[right=1mm of ly] {previsto};
-\node[draw, fill=red!20, minimum width=6mm, minimum height=4mm] (lr) at (3.8,-5.8) {};
-\node[right=1mm of lr] {futuro};
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 8mm, baseline=(tx.center), >={Stealth[length=2mm]}, line width=0.5pt,
+  b/.style={draw, rectangle, rounded corners=1pt, align=center, text width=38mm, minimum height=9mm, inner sep=1.5mm},
+  key/.style={draw, rectangle, minimum width=5mm, minimum height=3.5mm, inner sep=0pt}]
+\node[b, fill=green!20] (tx) {Transmissor e filtro};
+\node[b, fill=green!20, left=of tx] (cl) {Classificação\\e mapas};
+\node[b, fill=green!20, right=of tx] (rx) {Receptor};
+\node[b, fill=green!20, below=of cl] (qz) {Quantização\\dos coeficientes};
+\node[b, fill=red!20, below=of qz] (au) {Autenticação e\\gestão de chaves};
+\node[b, fill=yellow!30, below=of rx] (ch) {Canal com ruído};
+\node[b, fill=red!20, below=of ch] (hw) {Hardware e\\canal físico};
+\draw[->] (tx) -- (cl); \draw[->] (tx) -- (rx);
+\draw[->] (cl) -- (qz); \draw[->] (qz) -- (au);
+\draw[->] (rx) -- (ch); \draw[->] (ch) -- (hw);
+\coordinate (lg) at ($(qz.east)!0.5!(ch.west)+(-9mm,-2mm)$);
+\node[key, fill=green!20]  (k1) at (lg) {};
+\node[anchor=west, text height=1.6ex, text depth=0.4ex] at ([xshift=1.5mm]k1.east) {implementado};
+\node[key, fill=yellow!30] (k2) at ([yshift=-5mm]k1) {};
+\node[anchor=west, text height=1.6ex, text depth=0.4ex] at ([xshift=1.5mm]k2.east) {previsto};
+\node[key, fill=red!20]    (k3) at ([yshift=-5mm]k2) {};
+\node[anchor=west, text height=1.6ex, text depth=0.4ex] at ([xshift=1.5mm]k3.east) {futuro};
 \end{tikzpicture}
-\par\vspace*{6pt}
 \label{fig:status_pfc}
 \end{figura}
 Como os resultados são a fonte de todos os números publicados, eles
@@ -1595,18 +1596,16 @@ caóticos. A classificação é local, a grade cobre ordens até 40
 de parâmetros do mapa; nas ordens baixas, o filtro realizado não cumpre a
 especificação nominal. O enlace foi avaliado sem
 ruído e com o canal conhecido (Seção~\ref{sub:cenarios}), e o esquema não
-oferece garantia criptográfica. O enlace é coerente, e a comparação com esquemas
-não coerentes não foi feita.
+oferece garantia criptográfica. O enlace é coerente e não foi comparado a esquemas não coerentes.
 
 Na linha $N_z=8$ (Figura~\ref{fig:hamming_pfc}), a borda inferior da faixa
 caótica está entre $0{,}495\pi$ (não caótico) e $0{,}505\pi$ (caótico), e a
-borda superior entre $0{,}586\pi$ (caótico) e $0{,}596\pi$ (divergente). O corte
-do filtro do enlace, $0{,}52\pi$, fica a cerca de $0{,}015\pi$ a $0{,}025\pi$ da
-borda inferior, o que deixa pouca folga, e a $0{,}066\pi$ a $0{,}076\pi$ da borda
-superior.
+superior entre $0{,}586\pi$ (caótico) e $0{,}596\pi$ (divergente). O corte
+escolhido, $0{,}52\pi$, fica $0{,}015\pi$ a $0{,}025\pi$ acima da borda inferior,
+com pouca folga, e $0{,}066\pi$ a $0{,}076\pi$ abaixo da superior.
 
-A atenuação e a seletividade variam juntas nesta grade
-(Seção~\ref{sub:caos_pfc}), e o experimento não separa os dois fatores.
+A atenuação e a seletividade variam juntas na grade
+(Seção~\ref{sub:caos_pfc}), e o experimento não as separa.
 
 A solução está no TRL 3: a função crítica, escolher um filtro que confine o
 espectro e preserve o caos, foi demonstrada por prova de conceito em simulação
