@@ -343,7 +343,7 @@ def hamming(st: Style) -> None:
     fig = plot_classification_interleaved(
         sweep,
         lang="pt",
-        figsize=st.figsize(0.62, aspect=0.63),
+        figsize=st.figsize(0.85, aspect=0.63),
         label_fontsize=st.caption_pt,
         tick_fontsize=st.caption_pt,
         legend=False,
@@ -465,7 +465,7 @@ def _comm_figure(
     message_window = message[n]
     sent_window = sent[n]
 
-    aspect = 0.42
+    aspect = 0.43
     fig, axes = st.subplots(4, 2, fraction=fraction, aspect=aspect, sharex="col")
     panel_labels = ("(a)", "(b)", "(c)", "(d)", "(e)", "(f)", "(g)", "(h)")
     rows = (

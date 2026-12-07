@@ -774,9 +774,10 @@ confiabilidade do código e os cenários de comunicação.
 \begin{figura}{Fluxo das etapas da metodologia, da definição do modelo à análise
 dos resultados.}{Fonte: Autoria própria (2026)}
 \centering
+\large
 \par\vspace*{6pt}
 \begin{tikzpicture}[node distance=5mm]
-\tikzset{etapa/.style={bloco, text width=23mm, minimum height=10mm, inner sep=1.5mm}}
+\tikzset{etapa/.style={bloco, text width=21mm, minimum height=12mm, inner sep=5mm}}
 \node[etapa] (mod) {Modelo\\mapa e filtro};
 \node[etapa, right=of mod] (grid) {Grade\\184 configurações};
 \node[etapa, right=of grid] (run) {Varredura\\estimador};
@@ -954,7 +955,7 @@ do código.
 \begin{figura}{Fluxograma da estimativa do maior expoente de Lyapunov e da
 classificação de cada ponto da grade.}{Fonte: Autoria própria (2026)}
 \centering
-\includegraphics{figures/fig06_proposta.pdf}
+\includegraphics[scale=1.07]{figures/fig06_proposta.pdf}
 \label{fig:estimador_pfc}
 \end{figura}
 
@@ -1461,7 +1462,7 @@ corte do canal ($\omega/\pi$) & sem filtro & flutuante & 16 bits & 12 bits & 8 b
 círculo marca o filtro escolhido para o enlace, com $N_z=8$ e
 $\omega_c/\pi=0{,}52$; nesta figura, $\omega_c/\pi$ é a frequência de
 corte.}{Fonte: Autoria própria (2026)}
-  \includegraphics[width=0.62\textwidth]{figures/hamming_lowpass_classification}
+  \includegraphics[width=0.85\textwidth]{figures/hamming_lowpass_classification}
   \label{fig:hamming_pfc}
 \end{figura}
 \begin{figura}{Mesmo arranjo da Figura~\ref{fig:falha_pfc}, com o filtro escolhido
