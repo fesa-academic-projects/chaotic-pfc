@@ -6,7 +6,7 @@ Security design ("verified integrity before trust"):
   string array (``dtype='<U'``) and are loaded with ``allow_pickle=False``.
 * Legacy checkpoints that stored ``metadata`` as a pickled ``dtype=object``
   array are deserialised only when their SHA-256 digest is listed in
-  :data:`chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256`,
+  ``chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256``,
   a set compiled into the package. No ``SHA256SUMS`` file is read at run time:
   a manifest delivered next to the data lives in the same trust domain as the
   data and could be forged. The caller can still opt out explicitly with
@@ -108,7 +108,7 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
     read uses a ``BytesIO`` view of the same bytes. If ``metadata`` is a legacy
     pickled object array, it is deserialised only when the digest is listed in
     the compiled trust anchor
-    :data:`~chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256`
+    ``chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256``
     or when ``trust_legacy_pickle=True`` is explicitly passed.
 
     Parameters

@@ -36,6 +36,7 @@ NumPy-style docstrings extracted from the source.
    chaotic_pfc.analysis.sweep_plotting_3d
    chaotic_pfc.plotting.figures
    chaotic_pfc.config
+   chaotic_pfc.errors
    chaotic_pfc.cli
 
 Public API

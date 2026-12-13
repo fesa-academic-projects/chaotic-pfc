@@ -190,7 +190,7 @@ nitpick_ignore_regex = [
     (r"py:class", r"numpy\..*"),
     (r"py:class", r"np\..*"),
     (r"py:class", r"scipy\..*"),
-    (r"py:class", r"^(ndarray|NDArray|shape|dim|optional|Ncoef|Ncut)$"),
+    (r"py:class", r"^(ndarray|NDArray|shape|dim|optional|Ncoef|Ncut|Nic)$"),
     (r"py:class", r"^(Path|Figure|Axes|Patch|PolyCollection)$"),
     (r"py:class", r"^steps \+ 1$"),
     (r"py:class", r".*→.*"),

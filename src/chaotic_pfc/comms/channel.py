@@ -60,7 +60,9 @@ def ideal_channel(s: NDArray[np.float64]) -> NDArray[np.float64]:
     InvalidParameterError
         If ``s`` is not a non-empty 1-D finite array.
 
-    Implements: :class:`~chaotic_pfc.comms.protocols.Channel`.
+    Notes
+    -----
+    Implements :class:`~chaotic_pfc.comms.protocols.Channel`.
     """
     s_arr = require_1d_nonempty("s", s)
     return s_arr.copy()

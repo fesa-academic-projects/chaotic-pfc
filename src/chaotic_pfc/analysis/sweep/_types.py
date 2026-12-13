@@ -122,14 +122,14 @@ class SweepResult:
         Single-vector ensemble mean before the hybrid fallback. Used to
         reconstruct which cells triggered the fallback without re-running the
         sweep. ``None`` when not recorded.
-    ic_lambda : ndarray, shape (Ncoef, Ncut, n_initial), optional
+    ic_lambda : ndarray, shape (Ncoef, Ncut, Nic), optional
         Largest Lyapunov exponent of each initial condition after the per-IC
         fallback. ``NaN`` marks a divergent condition. Only populated by
         ``run_sweep(per_ic=True)``.
-    ic_class : ndarray, shape (Ncoef, Ncut, n_initial), optional
+    ic_class : ndarray, shape (Ncoef, Ncut, Nic), optional
         Class of each initial condition: ``0`` non-chaotic, ``1`` chaotic,
         ``2`` divergent. Only populated by ``run_sweep(per_ic=True)``.
-    ic_fallback : ndarray, shape (Ncoef, Ncut, n_initial), optional
+    ic_fallback : ndarray, shape (Ncoef, Ncut, Nic), optional
         ``1`` where the condition was recomputed with the full-spectrum
         fallback, ``0`` otherwise. Only populated by ``run_sweep(per_ic=True)``.
     metadata : dict[str, Any]

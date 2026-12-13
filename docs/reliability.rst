@@ -142,7 +142,7 @@ project.
    * - Reused code out of its validated domain
      - Ariane 501 converted a 64-bit horizontal bias with a 16-bit routine
        designed for a different range and then reused the value.
-     - Domain checks (:mod:`chaotic_pfc._validate`), explicit
+     - Domain checks (``chaotic_pfc._validate``), explicit
        ``on_divergence``, and the metamorphic tests that pin each estimator's
        assumptions.
    * - No independent check of a computed value

@@ -31,7 +31,7 @@ Trust boundaries and attack surfaces
      - Control
    * - Public API parameters
      - Scalars, arrays and strings passed by callers
-     - Boundary validation (:mod:`chaotic_pfc._validate`) raising
+     - Boundary validation (``chaotic_pfc._validate``) raising
        :class:`~chaotic_pfc.errors.InvalidParameterError`
    * - ``.npz`` checkpoints
      - A file produced by a third party
@@ -113,7 +113,7 @@ Security layers, in order of defence
 ------------------------------------
 
 1. **Validate at the boundary** (:mod:`chaotic_pfc.errors` and
-   :mod:`chaotic_pfc._validate`).
+   ``chaotic_pfc._validate``).
 2. **State the divergence policy** explicitly (``on_divergence``).
 3. **Verify integrity before trust** (JSON metadata, a compiled SHA-256 trust
    anchor, one read of the bytes for hashing and loading).
