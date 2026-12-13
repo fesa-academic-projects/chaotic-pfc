@@ -20,7 +20,6 @@ from typing import Any, TypedDict
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.signal import firwin
 
 from chaotic_pfc._rounding import round_decimal
 from chaotic_pfc.analysis.stats import (
@@ -29,19 +28,12 @@ from chaotic_pfc.analysis.stats import (
     load_all_sweeps,
 )
 from chaotic_pfc.analysis.stats._common import pct as pct
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, run_sweep
+from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 from chaotic_pfc.analysis.sweep_plotting import (
     chaotic_density_norm_table,
     plot_chaotic_density_norm,
 )
-from chaotic_pfc.comms.channel import fir_channel, ideal_channel
-from chaotic_pfc.comms.metrics import comm_metrics
-from chaotic_pfc.comms.receiver import receive, receive_order_n
-from chaotic_pfc.comms.transmitter import transmit, transmit_order_n
-from chaotic_pfc.config import DEFAULT_CONFIG as CFG
 from chaotic_pfc.dynamics.maps import henon_generalised
-from chaotic_pfc.dynamics.signals import text_message
-from chaotic_pfc.dynamics.spectral import psd_normalised
 from chaotic_pfc.plotting.figures import setup_rc
 
 JCIS_W = 3.50
@@ -65,8 +57,6 @@ JCIS_LABEL = 9.0
 JCIS_TICK = 8.0
 JCIS_LEGEND = 7.5
 SVG_SALT = "chaotic-pfc-jcis"
-COMM_WINDOW = (2000, 2400)
-FIR_LOOP_CUTOFF = 0.52  # omega_c/pi of the FIR in the loop of Fig. 3(b), lambda_1 > 0.05
 DATA_DIR = Path("data/sweeps")
 FILTER_TYPES = ("lowpass", "highpass", "bandpass", "bandstop")
 
@@ -202,114 +192,6 @@ def fig_henon_signals(out_dir: Path) -> None:
     _save(fig, out_dir / "fig_henon_signals.svg")
 
 
-def fig_comm_bandlimited(out_dir: Path) -> None:
-    """Write the band-limited FIR channel figure."""
-    comm = CFG.comm
-    alpha, beta, mu = comm.henon.alpha, comm.henon.beta, comm.mu
-    tr = comm.transient
-    delay = (CFG.channel.num_taps - 1) // 2
-    m = text_message(comm.message_text, comm.N, bit_period=comm.message_period)
-
-    rng = np.random.default_rng(CFG.seed)
-    s_a = transmit(m, mu=mu, alpha=alpha, beta=beta, x0=0.0, y0=0.0)
-    r_a, _ = fir_channel(s_a, cutoff=CFG.channel.cutoff, num_taps=CFG.channel.num_taps)
-    m_hat_a = receive(r_a, mu=mu, alpha=alpha, beta=beta, y0=rng.random(), z0=rng.random())
-
-    c = firwin(
-        numtaps=CFG.internal_fir.num_taps,
-        cutoff=FIR_LOOP_CUTOFF,
-        window="hamming",
-        pass_zero=True,
-        fs=2.0,
-    )
-
-    # Largest Lyapunov exponent of the loop filter itself, quoted in Fig. 5(b).
-    # A single-cutoff sweep keeps the perturbation draw fixed and independent
-    # of the other cutoff_grid (the per-cutoff slices of the ensemble are drawn in
-    # cutoff order, so the first -- here only -- slice never depends on them).
-    loop = run_sweep(
-        window="hamming",
-        filter_type="lowpass",
-        num_taps_grid=[len(c)],
-        cutoff_grid=np.array([FIR_LOOP_CUTOFF]),
-        Nitera=CFG.sweep.Nitera,
-        Nmap=CFG.sweep.Nmap,
-        n_initial=CFG.sweep.n_initial,
-        seed=CFG.seed,
-        warmup=False,
-        adaptive=True,
-        Nmap_min=500,
-        tol=1e-3,
-        fallback_mode=1,
-    )
-    lam_loop = float(loop.h[0, 0])
-    print(
-        f"[fig_comm_bandlimited] loop-filter lambda_1 = {_fixed(lam_loop, 3)} "
-        f"({_fixed(lam_loop, 6)}) for Nz={len(c) - 1}, cutoff={FIR_LOOP_CUTOFF}pi, "
-        f"window=hamming, n_initial={CFG.sweep.n_initial}, seed={CFG.seed}"
-    )
-
-    rng = np.random.default_rng(CFG.seed)
-    x0 = 0.5 * rng.random(len(c))
-    y0 = 0.5 * rng.random(len(c))
-    s_b, _ = transmit_order_n(m, c, mu=mu, alpha=alpha, beta=beta, x0=x0)
-    r_b, _ = fir_channel(s_b, cutoff=CFG.channel.cutoff, num_taps=CFG.channel.num_taps)
-    m_hat_b, _ = receive_order_n(r_b, c, mu=mu, alpha=alpha, beta=beta, y0=y0)
-
-    for label, m_hat in (("a", m_hat_a), ("b", m_hat_b)):
-        met = comm_metrics(m, m_hat, transient=tr, bit_period=comm.message_period, delay=delay)
-        print(
-            f"[fig_comm_bandlimited] ({label}) BER={_fixed(met['ber'], 4)} "
-            f"MSE={_sci(met['mse'], 4)} (delay={delay}, transient={tr})"
-        )
-    print(
-        f"[fig_comm_bandlimited] internal FIR: numtaps={len(c)} (Nz={len(c) - 1}), "
-        f"cutoff={FIR_LOOP_CUTOFF}pi, window=hamming"
-    )
-
-    start, stop = COMM_WINDOW
-    n = np.arange(start, stop)
-    delayed = m[n - delay]
-
-    bers = {
-        label: comm_metrics(m, m_hat, transient=tr, bit_period=comm.message_period, delay=delay)[
-            "ber"
-        ]
-        for label, m_hat in (("a", m_hat_a), ("b", m_hat_b))
-    }
-    descriptions = {
-        "a": "without a filter in the loop",
-        "b": rf"FIR in the loop ($N_z={len(c) - 1}$)",
-    }
-    fig, axes = plt.subplots(2, 1, figsize=(JCIS_W, 4.6), sharex=True)
-    for ax, (label, m_hat) in zip(axes, (("a", m_hat_a), ("b", m_hat_b)), strict=True):
-        ax.plot(n, np.clip(m_hat[n], -3.0, 3.0), color="tab:blue", lw=0.8, label=r"$\hat m[n]$")
-        ax.plot(n, delayed, color="tab:red", lw=0.8, ls="--", label=r"$m[n-100]$")
-        ax.set_ylim(-3.2, 3.2)
-        ax.set_yticks([-3, 0, 3])
-        ax.set_title(
-            f"({label}) {descriptions[label]}, BER={_fixed(bers[label], 4)}",
-            loc="left",
-            fontsize=JCIS_LABEL,
-            pad=2,
-        )
-        ax.set_ylabel("amplitude", fontsize=JCIS_LABEL)
-        ax.tick_params(labelsize=JCIS_TICK)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(
-        handles,
-        labels,
-        fontsize=JCIS_LEGEND,
-        loc="upper center",
-        bbox_to_anchor=(0.5, 1.0),
-        ncol=2,
-        frameon=False,
-    )
-    axes[1].set_xlabel("$n$", fontsize=JCIS_LABEL)
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
-    _save(fig, out_dir / "fig_comm_bandlimited.svg")
-
-
 def fig_kaiser_beta(out_dir: Path) -> None:
     """Write the Kaiser-β Lyapunov curve."""
     fig, ax = plt.subplots(figsize=(JCIS_W, 2.30))
@@ -388,68 +270,6 @@ def fig_chaotic_density_norm(out_dir: Path) -> None:
         sweeps=consolidated.values(),
     )
     _save(fig, out_dir / "fig_chaotic_density_norm.svg")
-
-
-def fig_comm_ideal(out_dir: Path) -> None:
-    """Write the ideal-channel communication figure."""
-    comm, spec = CFG.comm, CFG.spectral
-    alpha, beta, mu = comm.henon.alpha, comm.henon.beta, comm.mu
-    tr = comm.transient
-    m = text_message(comm.message_text, comm.N, bit_period=comm.message_period)
-    s = transmit(m, mu=mu, alpha=alpha, beta=beta, x0=0.0, y0=0.0)
-    r = ideal_channel(s)
-    rng = np.random.default_rng(CFG.seed)
-    m_hat = receive(r, mu=mu, alpha=alpha, beta=beta, y0=rng.random(), z0=rng.random())
-
-    met = comm_metrics(m, m_hat, transient=tr, bit_period=comm.message_period, delay=0)
-    print(
-        f"[fig_comm_ideal] MSE(n>{tr})={_sci(np.mean((m[tr:] - m_hat[tr:]) ** 2), 4)} "
-        f"BER={_fixed(met['ber'], 4)}"
-    )
-
-    def psd(x: Any) -> Any:
-        return psd_normalised(
-            x, spec.nfft, spec.window_length, window=spec.window, kaiser_beta=spec.kaiser_beta
-        )
-
-    omega, psd_m = psd(m)
-    psd_s = psd(s)[1]
-    psd_r = psd(r)[1]
-    psd_mhat = psd(m_hat)[1]
-
-    win = slice(CFG.plot.time_window_start, CFG.plot.time_window_end)
-    n = np.arange(len(m))[win]
-    rows = [
-        ("(a) $m[n]$", m, (-1.5, 1.5), "tab:blue"),
-        ("(b) $s[n]$", s, (-2.5, 2.5), "tab:blue"),
-        ("(c) $r[n]$", r, (-2.5, 2.5), "tab:blue"),
-        ("(d) $\\hat{m}[n]$", m_hat, (-1.5, 1.5), "tab:blue"),
-    ]
-    spectra = [
-        ("(e) $\\mathcal{M}(\\omega)$", psd_m),
-        ("(f) $S(\\omega)$", psd_s),
-        ("(g) $R(\\omega)$", psd_r),
-        ("(h) $\\hat{\\mathcal{M}}(\\omega)$", psd_mhat),
-    ]
-    fig, axes = plt.subplots(4, 2, figsize=(6.84, 5.88), sharex="col")
-    for row, (label, sig, ylim, color) in enumerate(rows):
-        ax = axes[row, 0]
-        ax.plot(n, sig[win], color=color, lw=0.9)
-        ax.set_ylim(*ylim)
-        ax.set_ylabel(label, fontsize=JCIS_LABEL)
-        ax.grid(alpha=0.3, lw=0.5)
-        ax.tick_params(labelsize=JCIS_TICK)
-    for row, (label, spec_y) in enumerate(spectra):
-        ax = axes[row, 1]
-        ax.plot(omega, spec_y, color="tab:orange", lw=0.9)
-        ax.set_ylabel(label, fontsize=JCIS_LABEL)
-        ax.grid(alpha=0.3, lw=0.5)
-        ax.tick_params(labelsize=JCIS_TICK)
-    axes[3, 0].set_xlabel("$n$", fontsize=JCIS_LABEL)
-    axes[3, 1].set_xlabel(r"$\omega/\pi$", fontsize=JCIS_LABEL)
-    axes[3, 1].set_xlim(0.0, 1.0)
-    fig.tight_layout()
-    _save(fig, out_dir / "fig_comm_ideal.svg")
 
 
 def fig_classification(out_dir: Path) -> None:

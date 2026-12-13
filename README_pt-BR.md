@@ -289,8 +289,10 @@ A API da 0.9 renomeia vários parâmetros (por exemplo `a`/`b` → `alpha`/`beta
 nos mapas e nas funções de comunicação, `orders`/`cutoffs` →
 `num_taps_grid`/`cutoff_grid` na varredura e nas funções de plotagem,
 `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renomeia o `lyapunov_max` 4-D
-para `lyapunov_max_pole_filtered` e faz `classify` devolver códigos `int64`. A
-tabela completa antigo→novo está no
+para `lyapunov_max_pole_filtered` e faz `classify` devolver códigos `int64`. Os
+campos sem uso de `SweepConfig` `order_lo`, `order_hi`, `default_window`,
+`default_filter_type` e `fig_fmts` foram removidos; eles não eram lidos pelo
+código de varredura nem de plotagem. A tabela completa antigo→novo está no
 [CHANGELOG](./CHANGELOG.md#unreleased).
 
 ## Documentação

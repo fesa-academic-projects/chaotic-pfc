@@ -1282,16 +1282,6 @@ def validation_ns1_exact() -> tuple[float, float]:
     return float(np.mean(lams)), float(max(residuals))
 
 
-def validation_ns1() -> dict[str, Any]:
-    """Ns=1, c0=1 map with the full-spectrum estimator, early stop off."""
-    mean, max_residual = validation_ns1_exact()
-    return {
-        "lambda1_mean": fmt(mean, 4),
-        "rel_err_pct": pct_float(abs(mean - 0.41922), 0.41922, 2),
-        "max_sum_residual": f"{max_residual:.2e}",
-    }
-
-
 def validation_single_vector() -> float:
     """Production single-vector value for the Ns=1 validation."""
     from chaotic_pfc.analysis.sweep import run_sweep

@@ -306,6 +306,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   codes (`classify` now returns an `int64` array). Only the `eigenvalues` fields
   keep `NDArray[Any]`, because they are real or complex depending on the
   Jacobian.
+- `save_figure` now writes reproducible SVGs (fixed hash salt, no Date or
+  Creator metadata), so regenerating a figure without data changes does not
+  alter the file.
+
+### Removed
+- The unused `SweepConfig` fields `order_lo`, `order_hi`, `default_window`,
+  `default_filter_type`, and `fig_fmts`.
+- The unused `fig_comm_bandlimited` and `fig_comm_ideal` paper figure helpers
+  and `validation_ns1` from `paper.numbers`.
 
 ### Fixed
 - The `main` ruleset now names the real job contexts

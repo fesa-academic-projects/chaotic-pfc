@@ -305,7 +305,10 @@ The 0.9 API renames several parameters (e.g. `a`/`b` → `alpha`/`beta` on the m
 and comms functions, `orders`/`cutoffs` → `num_taps_grid`/`cutoff_grid` on the
 sweep and plotting functions, `QuickSweepParams.orders_*` →
 `.num_taps_grid_*`), renames the 4-D `lyapunov_max` → `lyapunov_max_pole_filtered`
-and makes `classify` return `int64` codes. The full old→new table is in the
+and makes `classify` return `int64` codes. The unused `SweepConfig` fields
+`order_lo`, `order_hi`, `default_window`, `default_filter_type`, and `fig_fmts`
+were removed; they were not read by the sweep or plotting code. The full old→new
+table is in the
 [CHANGELOG](https://github.com/fesa-academic-projects/chaotic-pfc/blob/main/CHANGELOG.md#unreleased).
 
 ## Documentation
