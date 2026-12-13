@@ -1,20 +1,23 @@
-"""Consistência do núcleo técnico do PFC com o texto do artigo.
+"""Consistency of the PFC technical core with the article text.
 
-Duas verificações pedidas na revisão externa, mantidas como testes:
+Three checks from the external review, kept as tests:
 
-a) a jacobiana simbólica (SymPy) do sistema (4) para ``Nz = 5`` é comparada,
-   entrada a entrada, com a matriz (5);
-b) a jacobiana usada no código é comparada com diferenças finitas centrais do
-   mapa do código, em pontos aleatórios, para ``Nz = 1, 2, 8 e 40``.
+a) the symbolic Jacobian (SymPy) of system (4) for ``Nz = 5`` is compared
+   entry by entry with matrix (5);
+b) the Jacobian used in the code is compared with central finite differences
+   of the code map at random points for ``Nz = 1, 2, 8 and 40``;
+c) the literal implementation of system (4) is compared with the package map
+   for ``Nz = 2, 3, 5, 8 and 40``.
 
-O mapeamento entre o texto e o código é ``Ns = Nz + 1`` (ordem do filtro contra
-número de coeficientes).
+The mapping between the text and the code is ``Ns = Nz + 1`` (filter order
+against number of coefficients).
 
-Independência das referências: em (a), o sistema (4) e a matriz (5) são escritos
-com SymPy diretamente a partir das equações do artigo, sem chamar funções do
-pacote. Em (b), a referência numérica é diferença finita central apenas do mapa
-do código, sem usar as funções de jacobiana. Em (c), a referência de (4) é uma
-implementação literal da equação, também independente do pacote.
+Independence of the references: in (a), system (4) and matrix (5) are written
+with SymPy directly from the article equations, without calling package
+functions. In (b), the numerical reference is a central finite difference of
+the code map only, without using the Jacobian functions. In (c), the reference
+from (4) is a literal implementation of the equation, also independent of the
+package.
 """
 
 from __future__ import annotations
@@ -28,7 +31,7 @@ STEP = 1e-6
 
 
 def _kernel():
-    """Importa o kernel só onde ele é o objeto sob teste."""
+    """Import the kernel only where it is the object under test."""
     from chaotic_pfc.analysis.sweep import _kernel as K
 
     return K
@@ -77,7 +80,7 @@ def _analytic(x: np.ndarray, c: np.ndarray) -> np.ndarray:
 
 @pytest.mark.parametrize("Nz", [1, 2, 8, 40])
 def test_code_jacobian_matches_finite_differences(Nz: int) -> None:
-    """A jacobiana do kernel reproduz o mapa do código por diferenças finitas."""
+    """The kernel Jacobian reproduces the code map under finite differences."""
     Ns = Nz + 1
     dim = Ns
     worst = 0.0
@@ -98,11 +101,11 @@ def test_code_jacobian_matches_finite_differences(Nz: int) -> None:
             numeric[:, k] = (fp - fm) / (2.0 * STEP)
         scale = np.maximum(np.abs(analytic), 1.0)
         worst = max(worst, float(np.max(np.abs(analytic - numeric) / scale)))
-    assert worst < 1e-6, f"Nz={Nz}: erro relativo máximo {worst:.2e}"
+    assert worst < 1e-6, f"Nz={Nz}: maximum relative error {worst:.2e}"
 
 
 def test_symbolic_jacobian_matches_matrix_eq5() -> None:
-    """A jacobiana simbólica de (4) é a matriz (5), para Nz = 5."""
+    """The symbolic Jacobian of (4) is matrix (5), for Nz = 5."""
     sp = pytest.importorskip("sympy")
 
     Ns = 6
@@ -135,7 +138,7 @@ def test_symbolic_jacobian_matches_matrix_eq5() -> None:
 
 
 def _eq4_map(x: np.ndarray, c: np.ndarray) -> np.ndarray:
-    """Sistema (4) do artigo, escrito aqui sem funções do pacote."""
+    """System (4) of the article, written here without package functions."""
     Ns = len(c)
     out = np.empty(Ns)
     out[0] = ALPHA - x[2] ** 2 + BETA * x[1]
@@ -152,7 +155,7 @@ def _eq4_map(x: np.ndarray, c: np.ndarray) -> np.ndarray:
 
 @pytest.mark.parametrize("Nz", [2, 3, 5, 8, 40])
 def test_eq4_map_matches_code(Nz: int) -> None:
-    """A referência literal de (4) reproduz o mapa do código."""
+    """The literal reference from (4) reproduces the code map."""
     Ns = Nz + 1
     worst = 0.0
     for seed in range(10):
@@ -162,4 +165,4 @@ def test_eq4_map_matches_code(Nz: int) -> None:
         reference = _eq4_map(x[:Ns], c)
         package = _step(x, c)[:Ns]
         worst = max(worst, float(np.max(np.abs(reference - package))))
-    assert worst < 1e-12, f"Nz={Nz}: erro absoluto máximo {worst:.2e}"
+    assert worst < 1e-12, f"Nz={Nz}: maximum absolute error {worst:.2e}"

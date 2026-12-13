@@ -1505,7 +1505,7 @@ def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
 def compare(old: dict[str, Any], new: dict[str, Any]) -> None:
     """Print a line-by-line diff of two ``compute`` outputs."""
     keys = list(dict.fromkeys(list(new.keys()) + list(old.keys())))
-    print(f"{'rótulo':<36} | antigo | novo | mudou?")
+    print(f"{'label':<36} | old | new | changed?")
     for k in keys:
         a = old.get(k, "n/a")
         b = new.get(k, "n/a")
@@ -1513,7 +1513,7 @@ def compare(old: dict[str, Any], new: dict[str, Any]) -> None:
             a = json.dumps(a, sort_keys=True)
         if isinstance(b, dict):
             b = json.dumps(b, sort_keys=True)
-        changed = "sim" if a != b else "não"
+        changed = "yes" if a != b else "no"
         print(f"{k} | {a} | {b} | {changed}")
 
 

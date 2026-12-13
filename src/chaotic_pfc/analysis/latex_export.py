@@ -125,7 +125,7 @@ def export_top_k_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    r"""Export Categoria A: Top-3 per filter (chaotic area only).
+    r"""Export Category A: Top-3 per filter (chaotic area only).
 
     Parameters
     ----------
@@ -185,7 +185,7 @@ def export_extended_top_k_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria B: Top-3 per filter with extended λ_max statistics.
+    """Export Category B: Top-3 per filter with extended λ_max statistics.
 
     Parameters
     ----------
@@ -253,7 +253,7 @@ def export_full_ranking_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria C.1: Full ranking (longtable).
+    """Export Category C.1: Full ranking (longtable).
 
     Parameters
     ----------
@@ -319,7 +319,7 @@ def export_sweet_spots_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria C.2: Sweet-spot points per filter type.
+    """Export Category C.2: Sweet-spot points per filter type.
 
     Parameters
     ----------
@@ -444,7 +444,7 @@ def export_consolidated_top_k_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export consolidated top-k (Categoria A, Kaiser collapsed to best β).
+    """Export consolidated top-k (Category A, Kaiser collapsed to best β).
 
     Parameters
     ----------
@@ -504,7 +504,7 @@ def export_consolidated_extended_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export consolidated extended top-k (Categoria B).
+    """Export consolidated extended top-k (Category B).
 
     Parameters
     ----------
@@ -571,7 +571,7 @@ def export_consolidated_full_ranking(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export consolidated full ranking (Categoria C.1, longtable).
+    """Export consolidated full ranking (Category C.1, longtable).
 
     Parameters
     ----------
