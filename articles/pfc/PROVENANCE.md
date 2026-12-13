@@ -44,6 +44,18 @@ GitLab foi copiado.
 - `image1.png` e `image2.png`: logotipos e identidade visual da faculdade.
   São marcas institucionais e não ficam sob a licença do repositório.
 
+## Números do artigo aprovado
+
+O PDF aprovado (`sha256 fbf2f0c21202040cb904a203547572cf2e3452f18591fdc2c0bb2bc2fc6ee017`)
+usa o β da janela de Kaiser escolhido por grade (17; 15,5; 15,5; 0,5), da
+linha anterior à adoção de β = 16 global. O código atual usa β = 16 para a
+escolha global. Por isso o alvo `make pfc-check` confere os números do texto
+contra `articles/pfc/new_numbers.json` (valores curados) além dos recalculados,
+e aceita a união dos dois conjuntos. A união é implementada em
+`articles/pfc/tools/check_pfc_numbers.py`, na função `_source_values`, chamada
+por `main` com `--numbers build/pfc/pfc_numbers.json` e
+`--new articles/pfc/new_numbers.json`.
+
 ## Compilação
 
 O alvo `make pfc-pdf` compila `articles/pfc/artigo.tex` com
