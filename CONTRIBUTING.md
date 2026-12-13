@@ -1,61 +1,15 @@
 # Contributing to chaotic-pfc
 
-This document describes the development workflow, project conventions, and tooling used in this repository. It applies to every contributor: human or automated: and exists to keep changes disciplined, reviewable, and traceable.
-
-The conventions here bias toward caution over speed. For trivial tasks (typo fixes, comment edits, one-line tweaks), use judgment.
+This document describes the development workflow, project conventions, and tooling used in this repository. It exists to keep changes disciplined, reviewable, and traceable, and it biases toward caution over speed; for trivial tasks such as typo fixes, comment edits, and one-line tweaks, use judgment.
 
 ## 1. Development workflow
 
-### Think before coding
-
-Before implementing anything non-trivial:
-
-- State assumptions explicitly. If something is uncertain, ask before building on it.
-- If a request admits multiple interpretations, surface them: don't pick silently.
-- If a simpler approach exists than what was asked for, mention it. Push back when warranted.
-- If something in the existing code is unclear, stop and name what's confusing rather than guessing.
-
-### Simplicity first
-
-Write the minimum code that solves the problem at hand. Specifically:
-
-- No features beyond what was asked for.
-- No abstractions for single-use code.
-- No "flexibility" or configurability that wasn't requested.
-- No error handling for scenarios that cannot occur.
-
-If you find yourself writing 200 lines for what should be 50, stop and rewrite. The question to ask is whether a senior engineer reviewing the diff would call it overcomplicated. If yes, simplify.
-
-### Surgical changes
-
-Touch only what the task requires. When editing existing code:
-
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even when you'd write it differently personally.
-- If you notice unrelated dead code, mention it: don't delete it as part of an unrelated change.
-
-When your edits create orphans (unused imports, dangling helpers, etc.), clean up only the orphans your changes produced. Leave pre-existing dead code alone unless removing it is the explicit goal of the commit.
-
-The test for whether a diff is surgical: every changed line should trace directly to the stated goal.
-
-### Goal-driven execution
-
-Transform tasks into verifiable goals before starting:
-
-- "Add validation" → "Write tests for invalid inputs, then make them pass."
-- "Fix the bug" → "Write a test that reproduces it, then make it pass."
-- "Refactor X" → "Ensure the existing tests pass before and after, with no behavioural change."
-
-For multi-step tasks, write a brief plan with explicit checks:
-
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let work proceed independently. Weak criteria ("make it work") require constant clarification and lead to wasted effort.
+- Open an issue before a large change.
+- Keep one subject per commit.
+- Start a bug fix with a test that reproduces the bug.
+- Refactoring must not change behaviour, and the tests must pass before and after.
+- Do not reformat code that the change does not touch.
+- Run `make check-all` before opening a pull request.
 
 ### Deprecation policy
 
@@ -76,15 +30,7 @@ pole-filtered estimator to the generic map estimator, so a keyword shim would
 silently compute something different. Use `lyapunov_max_pole_filtered` for the
 4-D system.
 
-## 2. Tooling and code generation
-
-Parts of this codebase were developed with LLM assistance, primarily for porting numerical routines from MATLAB and Jupyter notebooks into a packaged Python library, and for accelerating prototyping during structural refactors. All generated code was reviewed, tested, and integrated by the human authors listed in `AUTHORS`.
-
-The conventions in section 1 exist in part because that workflow benefits from explicit discipline: assumptions get stated, changes stay surgical, and verification happens before merge. They are not LLM-specific: they are the same conventions a careful human contributor would follow: but they were written down rather than left implicit because part of the team is a model that does not infer unwritten norms.
-
-The standard toolchain for this project is described in section 3. Whatever tools you use to write code, the output must pass that toolchain before being committed.
-
-## 3. Project conventions
+## 2. Project conventions
 
 ### Language
 
@@ -120,7 +66,7 @@ Public functions, classes, and modules use [NumPy-style docstrings](https://nump
 
 ### Tests
 
-Every new module under `src/chaotic_pfc/` ships with a corresponding test file under `tests/`. Numba-compiled kernels are tested directly (not only through their orchestrators): see `tests/test_sweep.py` for the pattern.
+Every new module under `src/chaotic_pfc/` ships with a corresponding test file under `tests/`. Numba-compiled kernels are tested directly (not only through their orchestrators): see `tests/test_sweep_kernel.py` for the pattern.
 
 Shared test utilities live in `tests/_test_helpers.py`. When a helper (fixture, coefficient builder, assertion) is needed by more than one test module, extract it there rather than duplicating it.
 
@@ -177,9 +123,6 @@ Heavy or specialised dependencies (currently Plotly for 3-D visualisation) are d
      `make check-paper`).
 
 ---
-
-These conventions are working if: diffs contain only changes that trace to the task, regressions are caught by tests rather than by users, and clarifying questions arrive before implementation rather than after mistakes.
-
 
 ### Translation policy
 
