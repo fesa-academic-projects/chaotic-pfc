@@ -15,9 +15,9 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/)
+        exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/|articles/[^/]+/biblatex-abnt/)
       - id: end-of-file-fixer
-        exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/)
+        exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/|articles/[^/]+/biblatex-abnt/)
       - id: check-yaml
         exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/)
       - id: check-toml
