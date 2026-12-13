@@ -1,4 +1,4 @@
-"""tests/test_i18n.py — Unit tests for the i18n translation layer."""
+"""tests/test_i18n.py: Unit tests for the i18n translation layer."""
 
 import unittest
 
@@ -28,3 +28,19 @@ class TestI18n(unittest.TestCase):
             pt = t(key, lang="pt")
             self.assertNotEqual(en, pt)
             self.assertTrue(len(en) > 0 and len(pt) > 0)
+
+    def test_titles_use_colon_instead_of_dash(self):
+        keys = (
+            "sensitivity.title",
+            "comm.ideal",
+            "comm.fir",
+            "comm.order_n",
+            "sweep.chaotic_map.title",
+            "sweep.chaotic_density.title",
+        )
+        for key in keys:
+            for lang in ("pt", "en"):
+                title = t(key, lang=lang)
+                self.assertIn(":", title)
+                self.assertNotIn("\u2014", title)
+                self.assertNotIn("\u2013", title)

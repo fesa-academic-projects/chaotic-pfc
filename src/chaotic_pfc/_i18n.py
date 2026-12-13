@@ -38,21 +38,21 @@ _STRINGS: dict[str, dict[str, str]] = {
     },
     # ── Sensitivity ────────────────────────────────────────────────
     "sensitivity.title": {
-        "pt": r"Sensibilidade às Condições Iniciais — Mapa de Hénon",
-        "en": r"Sensitivity to Initial Conditions — Hénon Map",
+        "pt": r"Sensibilidade às Condições Iniciais: Mapa de Hénon",
+        "en": r"Sensitivity to Initial Conditions: Hénon Map",
     },
     # ── Communication grid ─────────────────────────────────────────
     "comm.ideal": {
-        "pt": "Comunicação Caótica — Canal Ideal",
-        "en": "Chaotic Communication — Ideal Channel",
+        "pt": "Comunicação Caótica: Canal Ideal",
+        "en": "Chaotic Communication: Ideal Channel",
     },
     "comm.fir": {
-        "pt": "Comunicação Caótica — Canal FIR",
-        "en": "Chaotic Communication — FIR Channel",
+        "pt": "Comunicação Caótica: Canal FIR",
+        "en": "Chaotic Communication: FIR Channel",
     },
     "comm.order_n": {
-        "pt": "Hénon de Ordem $N$ — Canal FIR",
-        "en": "Order-$N$ Hénon — FIR Channel",
+        "pt": "Hénon de Ordem $N$: Canal FIR",
+        "en": "Order-$N$ Hénon: FIR Channel",
     },
     "comm.time_domain": {
         "pt": r"Domínio do Tempo",
@@ -75,12 +75,12 @@ _STRINGS: dict[str, dict[str, str]] = {
         "en": "Divergent",
     },
     "sweep.chaotic_map.title": {
-        "pt": "Mapa de Regiões Caóticas — União entre Todas as Configurações",
-        "en": "Chaotic Regions Map — Union across All Configurations",
+        "pt": "Mapa de Regiões Caóticas: União entre Todas as Configurações",
+        "en": "Chaotic Regions Map: Union across All Configurations",
     },
     "sweep.chaotic_density.title": {
-        "pt": "Densidade de Caos — Concordância entre Configurações",
-        "en": "Chaos Density — Agreement across Configurations",
+        "pt": "Densidade de Caos: Concordância entre Configurações",
+        "en": "Chaos Density: Agreement across Configurations",
     },
     "sweep.chaotic_density.cbar": {
         "pt": "Número de configurações caóticas",
