@@ -25,7 +25,7 @@ The sweep runs over:
   :math:`N_s \in \{2, \dots, 41\}`, i.e. :math:`N_z \in \{1, \dots, 40\}`.
   Highpass and bandstop filters require an odd number of taps, so they sweep
   :math:`N_z \in \{2, 4, \dots, 40\}` only.
-* **Cutoffs** :math:`\omega_c \in (0, 1)` — normalised cutoff frequency.
+* **Cutoffs** :math:`\omega_c \in (0, 1)`: normalised cutoff frequency.
 
 For each grid point :math:`(N_z, \omega_c)`:
 
@@ -103,30 +103,30 @@ narrow band: the median number of iterations per configuration is between about
 **700 and 1200**, with a floor of 700 (the minimum before the criterion may
 fire), and the cap of 3000 is reached at only 6 of the 552000 grid points.
 
-In practice this provides a 3–4× speedup on typical sweeps with negligible
+In practice this provides a 3x to 4x speedup on typical sweeps with negligible
 accuracy loss (the exponent estimate is already converged long before
 :math:`N_{\text{itera}} = 3000` for stable orbits).
 
 Benettin block reorthonormalisation
 ------------------------------------
 
-The Modified Gram–Schmidt (MGS) reorthonormalisation at every iteration
+The Modified Gram-Schmidt (MGS) reorthonormalisation at every iteration
 accounts for ~82% of the kernel's CPU time.  Following Benettin et al.
-(Meccanica **15**:9–20, 1980), the tangent vectors are propagated without
+(Meccanica **15**:9-20, 1980), the tangent vectors are propagated without
 MGS for :math:`K = 10` consecutive map iterations and reorthonormalised
 once per block.  The QR factorisation of a :math:`K`-step product is
 mathematically equivalent to the product of the per-iteration factors
 for the Lyapunov spectrum (the log of the determinant adds correctly);
 individual exponents differ by at most :math:`\sim 10^{-2}` in
-high-variance cells and :math:`\lesssim 10^{-3}` in converged cells —
+high-variance cells and :math:`\lesssim 10^{-3}` in converged cells,
 well within the sampling noise of the ensemble estimate.
 
 Safety margins for :math:`K = 10`:
 
-* Norm growth per block: :math:`\sim e^{\lambda_1 K} \approx 55` — no
+* Norm growth per block: :math:`\sim e^{\lambda_1 K} \approx 55`: no
   overflow risk in IEEE float64.
 * Inter-vector collapse: :math:`\sim e^{(\lambda_1 - \lambda_2) K} \approx
-  5 \times 10^{8}` for a typical gap of 2 — the MGS resolves this without
+  5 \times 10^{8}` for a typical gap of 2, the MGS resolves this without
   loss of orthogonality.
 
 The block period divides the adaptive checkpoint interval
@@ -137,7 +137,7 @@ MGS runs when :math:`N_{\text{itera}}` is not a multiple of :math:`K`
 Lyapunov sum is already NaN).
 
 Combined with the deferred tangent-vector scan from the previous
-section, the block scheme reduces the kernel runtime by 3–6× depending on
+section, the block scheme reduces the kernel runtime by 3x to 6x depending on
 the fraction of divergent grid points (which short-circuit the Lyapunov
 loop early).  On a full bandstop sweep the measured speedup is 5.9×.
 
@@ -152,8 +152,8 @@ the largest Lyapunov exponent.  The per-iteration cost drops from
 to :math:`O(N_s)`.
 
 The :math:`_v` kernel variants (``_lyap_online_core_v``,
-``_propagate_v_n12``, ``_propagate_v_nN``) implement exactly this
-— they evolve only the first tangent vector and accumulate
+``_propagate_v_n12``, ``_propagate_v_nN``) implement exactly this: they
+evolve only the first tangent vector and accumulate
 :math:`\log \|\mathbf{v}\|` once per Benettin block.  On a full bandstop
 sweep the measured speedup vs. the full-spectrum kernel is **3.6×**.
 
@@ -161,11 +161,11 @@ Hybrid fallback for marginal cells
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Finite-block MGS (:math:`K=10`) can cause adjacent exponents to cross
-in 2.6–19.4 % of finite cells (measured across 184 sweeps):
+in 2.6 to 19.4 % of finite cells (measured across 184 sweeps):
 :math:`\text{lyap\_sum}[k] > \text{lyap\_sum}[0]` for some :math:`k > 0`.
 When this happens, the single-vector estimator (which always picks column
 0) differs from the true :math:`\lambda_{\max}` by at most
-:math:`3.5 \times 10^{-3}` — never enough to flip the sign of an
+:math:`3.5 \times 10^{-3}`, never enough to flip the sign of an
 individual IC.
 
 To eliminate the tiny probability of a classification flip near the
@@ -185,16 +185,16 @@ measured :math:`|\Delta \lambda|` across 184 sweeps is
 (:math:`|\lambda| \geq 5 \times 10^{-3}`) cannot change classification
 sign after the correction.  The fallback fraction depends strongly on
 the filter type: highpass, bandpass, and bandstop sweeps typically see
-:math:`\sim 0`–:math:`12\%` of finite cells falling back (most cells
+:math:`\sim 0` to :math:`12\%` of finite cells falling back (most cells
 have well-separated Lyapunov exponents); lowpass sweeps, where a large
 fraction of periodic cells have :math:`|\lambda|` below the margin,
-see :math:`20\%`–:math:`73\%`.
+see :math:`20\%` to :math:`73\%`.
 
 The wall-clock cost of the recomputation was measured on the four baseline
 configurations (Kaiser, the best :math:`\beta_K` per filter type, the full
 :math:`40 \times 100` grid, 25 initial conditions, adaptive early-stop) by
 timing ``fallback_mode=1`` against ``fallback_mode=0``: the full-spectrum
-recomputation takes about **23 % of the total sweep time** — 23 % (lowpass),
+recomputation takes about **23 % of the total sweep time**: 23 % (lowpass),
 20 % (highpass), 27 % (bandpass) and ~0 % (bandstop). The fallback is a
 material but not dominant cost; it is kept because it removes the
 classification-flip risk, and any future optimization must preserve the
@@ -244,14 +244,14 @@ same sweep gives statistically equivalent, but not identical, exponents,
 because the compiled tangent recurrence rounds slightly differently from the
 interpreted one.  On a representative sweep (Kaiser lowpass,
 :math:`\beta_K = 13.5`, :math:`N_s \in \{2,\dots,11\}`, the 100 cutoffs,
-25 initial conditions, seed 42 — 1000 cells):
+25 initial conditions, seed 42; 1000 cells):
 
 * the number of chaotic points is the same in both backends,
   :math:`N_c = 563`;
 * **no cell changes class** (chaotic / periodic / divergent);
 * over the cells that are chaotic in both, :math:`|\Delta\lambda_1|` is
   :math:`1.5 \times 10^{-4}` on average and at most
-  :math:`3.9 \times 10^{-3}` — below the :math:`5 \times 10^{-3}`
+  :math:`3.9 \times 10^{-3}`, below the :math:`5 \times 10^{-3}`
   marginal-cell margin;
 * the raw ``h`` value is bit-identical in 38 % of the cells and differs in
   the remaining 62 %, always at the level of the small
@@ -342,7 +342,7 @@ Known limitations
   seconds and are used for CI smoke testing.
 
 * **Memory.**  The FIR coefficient bank for 40 orders × 100 cutoffs
-  requires ~320 KB — negligible.  The bottleneck is CPU, not memory.
+  requires ~320 KB, negligible.  The bottleneck is CPU, not memory.
 
 * **Warmup compilation.**  The first call to ``_sweep_kernel`` triggers
    Numba's JIT compilation, which adds a few seconds of startup time.

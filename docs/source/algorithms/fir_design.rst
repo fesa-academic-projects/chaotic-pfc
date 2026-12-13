@@ -39,7 +39,7 @@ taps (coefficients), which matches the convention used in the
 academic article.
 
 The ``fs=2`` default in ``firwin`` means ``wc`` is in units of
-:math:`\pi` rad/sample — consistent with the normalisation
+:math:`\pi` rad/sample, consistent with the normalisation
 :math:`\omega_c / \pi` used throughout the sweep literature.
 
 Filter types
@@ -168,7 +168,7 @@ Known limitations
 * **Cutoff extremes.**  :math:`\omega_c \to 0` produces a filter that
   passes almost nothing (all‑stop); :math:`\omega_c \to 1` passes
   almost everything (all‑pass).  Both extremes degenerate the filter
-  and produce behaviour indistinguishable from the unfiltered map —
+  and produce behaviour indistinguishable from the unfiltered map:
   the sweep grid excludes :math:`\omega_c = 0` and :math:`\omega_c = 1`.
 
 * **Order limits.**  For :math:`N_z \ge 40`, the filter design becomes

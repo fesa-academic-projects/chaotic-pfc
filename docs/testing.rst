@@ -5,7 +5,7 @@ Property-based testing
 
 In addition to traditional example-based unit tests, ``chaotic-pfc``
 uses `Hypothesis <https://hypothesis.readthedocs.io>`__ to verify
-**mathematical invariants** — properties that must hold across the
+**mathematical invariants**: properties that must hold across the
 entire input domain, not just for a few hand-picked examples.
 
 What is property-based testing?
@@ -102,12 +102,12 @@ Custom strategies
 
 Reusable input generators live in ``tests/_hypothesis_strategies.py``:
 
-* ``safe_henon_params()`` — (a, b) in bounded-chaos regime
-* ``finite_initial_conditions(dim)`` — IC vectors avoiding overflow
-* ``lowpass_fir_params()`` — (N_filter, wc) for stable lowpass FIR
-* ``finite_ndarrays(shape)`` — arbitrary finite arrays
-* ``arrays_with_nan()`` — arrays with NaN sprinkled in
-* ``small_sweep_results()`` — synthetic SweepResult-like data
+* ``safe_henon_params()``: (a, b) in bounded-chaos regime
+* ``finite_initial_conditions(dim)``: IC vectors avoiding overflow
+* ``lowpass_fir_params()``: (N_filter, wc) for stable lowpass FIR
+* ``finite_ndarrays(shape)``: arbitrary finite arrays
+* ``arrays_with_nan()``: arrays with NaN sprinkled in
+* ``small_sweep_results()``: synthetic SweepResult-like data
 
 Adding a new property test
 ---------------------------

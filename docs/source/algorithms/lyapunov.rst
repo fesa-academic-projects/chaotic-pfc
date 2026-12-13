@@ -149,7 +149,7 @@ Known limitations
 
 - **Finite-time convergence.**  Published values correspond to
   :math:`N \to \infty`.  With the sweep default of :math:`N = 3\,000`, the
-  estimate can deviate by ~2–3% from the asymptotic value (the adaptive
+  estimate can deviate by ~2 to 3% from the asymptotic value (the adaptive
   early-stop may stop as early as :math:`N_{\text{map,min}} = 500`).  The sum
   identity :math:`\lambda_1 + \lambda_2 = \ln|b|` remains exact at any
   :math:`N`, confirming that the bias is a convergence-rate issue, not a
@@ -170,5 +170,5 @@ References
 
 .. [Wolf1985] A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano,
    "Determining Lyapunov exponents from a time series,"
-   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285–317, 1985.
+   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985.
    DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_

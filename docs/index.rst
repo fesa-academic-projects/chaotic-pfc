@@ -64,7 +64,7 @@ Requires **Python 3.13+**.
 
 The package imports and runs *without* Numba installed: kernels fall back
 to pure Python via ``chaotic_pfc._compat``. Install the ``[fast]`` extra
-for 20–50× speedup on the parameter sweep.
+for 20x to 50x speedup on the parameter sweep.
 
 Quick start
 -----------

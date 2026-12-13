@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-23 22:33-0300\n"
+"POT-Creation-Date: 2026-12-13 01:55-0300\n"
 "PO-Revision-Date: 2026-10-14 12:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -27,14 +27,9 @@ msgstr "Testes baseados em propriedades"
 msgid ""
 "In addition to traditional example-based unit tests, ``chaotic-pfc`` uses"
 " `Hypothesis <https://hypothesis.readthedocs.io>`__ to verify "
-"**mathematical invariants** — properties that must hold across the entire"
-" input domain, not just for a few hand-picked examples."
-msgstr ""
-"Além dos testes unitários tradicionais baseados em exemplos, o ``chaotic-"
-"pfc`` usa `Hypothesis <https://hypothesis.readthedocs.io>`__ para "
-"verificar **invariantes matemáticos** — propriedades que devem valer em "
-"todo o domínio de entrada, não apenas para alguns exemplos escolhidos a "
-"mão."
+"**mathematical invariants**: properties that must hold across the entire "
+"input domain, not just for a few hand-picked examples."
+msgstr "Além dos testes unitários tradicionais baseados em exemplos, o ``chaotic-pfc`` usa `Hypothesis <https://hypothesis.readthedocs.io>`__ para verificar **invariantes matemáticos** - propriedades que devem valer em todo o domínio de entrada, não apenas para alguns exemplos escolhidos a mão."
 
 #: ../../testing.rst:12
 msgid "What is property-based testing?"
@@ -54,11 +49,7 @@ msgid ""
 "the invariant for every one. When a counterexample is found, Hypothesis "
 "**shrinks** it to the simplest failing case and prints a minimal "
 "reproduction."
-msgstr ""
-"O Hypothesis gera centenas de tuplas ``(a, b, n)`` aleatórias e verifica "
-"o invariante para cada uma. Quando um contraexemplo é encontrado, o "
-"Hypothesis o **reduz** ao caso mais simples que falha e imprime uma "
-"reprodução mínima."
+msgstr "O Hypothesis gera centenas de tuplas ``(a, b, n)`` aleatórias e verifica o invariante para cada uma. Quando um contraexemplo é encontrado, o Hypothesis o **reduz** ao caso mais simples que falha e imprime uma reprodução mínima."
 
 #: ../../testing.rst:37
 msgid "Properties currently tested"
@@ -80,9 +71,7 @@ msgstr "``henon_standard``"
 msgid ""
 "Output is either all-finite or diverges monotonically (once NaN appears, "
 "it never recovers)."
-msgstr ""
-"A saída ou é toda finita ou diverge monotonicamente (uma vez que NaN "
-"aparece, ele nunca se recupera)."
+msgstr "A saída ou é toda finita ou diverge monotonicamente (uma vez que NaN aparece, ele nunca se recupera)."
 
 #: ../../testing.rst:47
 msgid "Output length equals ``n + 1``."
@@ -102,9 +91,7 @@ msgstr "``lyapunov_henon2d``"
 
 #: ../../testing.rst:51
 msgid "For (a,b) very near (1.4, 0.3), if orbit stays bounded, λ_max > 0."
-msgstr ""
-"Para (a,b) muito próximos de (1.4, 0.3), se a órbita permanece limitada, "
-"λ_max > 0."
+msgstr "Para (a,b) muito próximos de (1.4, 0.3), se a órbita permanece limitada, λ_max > 0."
 
 #: ../../testing.rst:53
 msgid "λ₁ + λ₂ = ln(b) for any bounded orbit (analytical identity)."
@@ -163,9 +150,7 @@ msgstr "Execução local vs. CI"
 msgid ""
 "Two Hypothesis profiles control the trade-off between speed and "
 "thoroughness:"
-msgstr ""
-"Dois perfis do Hypothesis controlam o compromisso entre velocidade e "
-"abrangência:"
+msgstr "Dois perfis do Hypothesis controlam o compromisso entre velocidade e abrangência:"
 
 #: ../../testing.rst:76
 msgid "Profile"
@@ -207,9 +192,7 @@ msgstr "Pipeline de CI"
 msgid ""
 "The CI workflow (``.github/workflows/ci.yml``) uses ``--hypothesis-"
 "profile=ci`` automatically."
-msgstr ""
-"O workflow de CI (``.github/workflows/ci.yml``) usa ``--hypothesis-"
-"profile=ci`` automaticamente."
+msgstr "O workflow de CI (``.github/workflows/ci.yml``) usa ``--hypothesis-profile=ci`` automaticamente."
 
 #: ../../testing.rst:101
 msgid "Custom strategies"
@@ -217,33 +200,31 @@ msgstr "Estratégias personalizadas"
 
 #: ../../testing.rst:103
 msgid "Reusable input generators live in ``tests/_hypothesis_strategies.py``:"
-msgstr ""
-"Geradores de entrada reutilizáveis residem em "
-"``tests/_hypothesis_strategies.py``:"
+msgstr "Geradores de entrada reutilizáveis residem em ``tests/_hypothesis_strategies.py``:"
 
 #: ../../testing.rst:105
-msgid "``safe_henon_params()`` — (a, b) in bounded-chaos regime"
-msgstr "``safe_henon_params()`` — (a, b) no regime de caos limitado"
+msgid "``safe_henon_params()``: (a, b) in bounded-chaos regime"
+msgstr "``safe_henon_params()`` - (a, b) no regime de caos limitado"
 
 #: ../../testing.rst:106
-msgid "``finite_initial_conditions(dim)`` — IC vectors avoiding overflow"
-msgstr "``finite_initial_conditions(dim)`` — vetores de CI que evitam overflow"
+msgid "``finite_initial_conditions(dim)``: IC vectors avoiding overflow"
+msgstr "``finite_initial_conditions(dim)`` - vetores de CI que evitam overflow"
 
 #: ../../testing.rst:107
-msgid "``lowpass_fir_params()`` — (N_filter, wc) for stable lowpass FIR"
-msgstr "``lowpass_fir_params()`` — (N_filter, wc) para FIR passa-baixas estável"
+msgid "``lowpass_fir_params()``: (N_filter, wc) for stable lowpass FIR"
+msgstr "``lowpass_fir_params()`` - (N_filter, wc) para FIR passa-baixas estável"
 
 #: ../../testing.rst:108
-msgid "``finite_ndarrays(shape)`` — arbitrary finite arrays"
-msgstr "``finite_ndarrays(shape)`` — arrays finitos arbitrários"
+msgid "``finite_ndarrays(shape)``: arbitrary finite arrays"
+msgstr "``finite_ndarrays(shape)`` - arrays finitos arbitrários"
 
 #: ../../testing.rst:109
-msgid "``arrays_with_nan()`` — arrays with NaN sprinkled in"
-msgstr "``arrays_with_nan()`` — arrays com NaN espalhados"
+msgid "``arrays_with_nan()``: arrays with NaN sprinkled in"
+msgstr "``arrays_with_nan()`` - arrays com NaN espalhados"
 
 #: ../../testing.rst:110
-msgid "``small_sweep_results()`` — synthetic SweepResult-like data"
-msgstr "``small_sweep_results()`` — dados sintéticos tipo SweepResult"
+msgid "``small_sweep_results()``: synthetic SweepResult-like data"
+msgstr "``small_sweep_results()`` - dados sintéticos tipo SweepResult"
 
 #: ../../testing.rst:113
 msgid "Adding a new property test"
@@ -251,15 +232,11 @@ msgstr "Adicionando um novo teste de propriedade"
 
 #: ../../testing.rst:115
 msgid "Decide the invariant : what MUST be true for ALL valid inputs?"
-msgstr ""
-"Decida o invariante: o que DEVE ser verdade para TODAS as entradas "
-"válidas?"
+msgstr "Decida o invariante: o que DEVE ser verdade para TODAS as entradas válidas?"
 
 #: ../../testing.rst:116
 msgid "Write a strategy (or reuse an existing one) that generates valid inputs."
-msgstr ""
-"Escreva uma estratégia (ou reutilize uma existente) que gere entradas "
-"válidas."
+msgstr "Escreva uma estratégia (ou reutilize uma existente) que gere entradas válidas."
 
 #: ../../testing.rst:117
 msgid "Decorate the test method with ``@given(...)``."
@@ -267,17 +244,13 @@ msgstr "Decore o método de teste com ``@given(...)``."
 
 #: ../../testing.rst:118
 msgid "Use ``@settings(max_examples=N, deadline=Ms)`` to bound runtime."
-msgstr ""
-"Use ``@settings(max_examples=N, deadline=Ms)`` para limitar o tempo de "
-"execução."
+msgstr "Use ``@settings(max_examples=N, deadline=Ms)`` para limitar o tempo de execução."
 
 #: ../../testing.rst:119
 msgid ""
 "Run Hypothesis; if it finds a counterexample, investigate whether it is a"
 " bug in the code or a flaw in the property formulation."
-msgstr ""
-"Execute o Hypothesis; se ele encontrar um contraexemplo, investigue se é "
-"um bug no código ou uma falha na formulação da propriedade."
+msgstr "Execute o Hypothesis; se ele encontrar um contraexemplo, investigue se é um bug no código ou uma falha na formulação da propriedade."
 
 #: ../../testing.rst:124
 msgid ""
@@ -285,159 +258,153 @@ msgid ""
 "replace them.  Example tests document expected behaviour for specific, "
 "meaningful cases; property tests guard against regressions in edge cases "
 "that humans would never write manually."
-msgstr ""
-"Testes baseados em propriedades **complementam** os testes baseados em "
-"exemplos. Eles não os substituem.  Testes de exemplo documentam o "
-"comportamento esperado para casos específicos e significativos; testes de"
-" propriedade protegem contra regressões em casos de borda que humanos "
-"nunca escreveriam manualmente."
+msgstr "Testes baseados em propriedades **complementam** os testes baseados em exemplos. Eles não os substituem.  Testes de exemplo documentam o comportamento esperado para casos específicos e significativos; testes de propriedade protegem contra regressões em casos de borda que humanos nunca escreveriam manualmente."
 
 #: ../../testing.rst:130
+msgid "Fuzzing"
+msgstr "Fuzzing"
+
+#: ../../testing.rst:132
+msgid ""
+"Fuzzing does not apply to this package: it parses no untrusted input. The"
+" relevant input space is numerical and is covered by the Hypothesis "
+"property tests above (``tests/test_properties.py``)."
+msgstr "Fuzzing não se aplica a este pacote: ele não analisa entradas não confiáveis. O espaço de entrada relevante é numérico e é coberto pelos testes de propriedade com Hypothesis acima (``tests/test_properties.py``)."
+
+#: ../../testing.rst:137
 msgid "Performance benchmarks"
 msgstr "Benchmarks de desempenho"
 
-#: ../../testing.rst:132
+#: ../../testing.rst:139
 msgid ""
 "In addition to correctness tests, ``chaotic-pfc`` includes a `pytest-"
 "benchmark <https://pytest-benchmark.readthedocs.io>`__ suite measuring "
 "hot-path performance and comparing against a committed baseline."
-msgstr ""
-"Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte `pytest-"
-"benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o "
-"desempenho dos caminhos críticos e compara com uma linha de base "
-"versionada."
+msgstr "Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte `pytest-benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o desempenho dos caminhos críticos e compara com uma linha de base versionada."
 
-#: ../../testing.rst:139
+#: ../../testing.rst:146
 msgid "Benchmark"
 msgstr "Benchmark"
 
-#: ../../testing.rst:140
+#: ../../testing.rst:147
 msgid "Operation"
 msgstr "Operação"
 
-#: ../../testing.rst:141
+#: ../../testing.rst:148
 msgid "Typical time (ms)"
 msgstr "Tempo típico (ms)"
 
-#: ../../testing.rst:142
+#: ../../testing.rst:149
 msgid "``test_henon_standard_1000_iters``"
 msgstr "``test_henon_standard_1000_iters``"
 
-#: ../../testing.rst:143
+#: ../../testing.rst:150
 msgid "Hénon map, 1000 iterations"
 msgstr "Mapa de Hénon, 1000 iterações"
 
-#: ../../testing.rst:144
+#: ../../testing.rst:151
 msgid "~2.6"
 msgstr "~2.6"
 
-#: ../../testing.rst:145
+#: ../../testing.rst:152
 msgid "``test_henon_generalised_1000_iters``"
 msgstr "``test_henon_generalised_1000_iters``"
 
-#: ../../testing.rst:146
+#: ../../testing.rst:153
 msgid "Generalised Hénon, 1000 iterations"
 msgstr "Hénon generalizado, 1000 iterações"
 
-#: ../../testing.rst:147
+#: ../../testing.rst:154
 msgid "~2.7"
 msgstr "~2.7"
 
-#: ../../testing.rst:148
+#: ../../testing.rst:155
 msgid "``test_henon_filtered_1000_iters``"
 msgstr "``test_henon_filtered_1000_iters``"
 
-#: ../../testing.rst:149
+#: ../../testing.rst:156
 msgid "FIR-filtered Hénon (c0=1, c1=0), 1000 iterations"
 msgstr "Hénon com filtro FIR (c0=1, c1=0), 1000 iterações"
 
-#: ../../testing.rst:150
+#: ../../testing.rst:157
 msgid "~3.1"
 msgstr "~3.1"
 
-#: ../../testing.rst:151
+#: ../../testing.rst:158
 msgid "``test_henon_order_n_1000_iters``"
 msgstr "``test_henon_order_n_1000_iters``"
 
-#: ../../testing.rst:152
+#: ../../testing.rst:159
 msgid "Order-N Hénon (Nc=4), 1000 iterations"
 msgstr "Hénon de ordem N (Nc=4), 1000 iterações"
 
-#: ../../testing.rst:153
+#: ../../testing.rst:160
 msgid "~4.3"
 msgstr "~4.3"
 
-#: ../../testing.rst:154
+#: ../../testing.rst:161
 msgid "``test_henon_standard_10000_iters``"
 msgstr "``test_henon_standard_10000_iters``"
 
-#: ../../testing.rst:155
+#: ../../testing.rst:162
 msgid "Hénon map, 10 000 iterations"
 msgstr "Mapa de Hénon, 10 000 iterações"
 
-#: ../../testing.rst:156
+#: ../../testing.rst:163
 msgid "~27"
 msgstr "~27"
 
-#: ../../testing.rst:157
+#: ../../testing.rst:164
 msgid "``test_lyapunov_henon2d_2000_iters``"
 msgstr "``test_lyapunov_henon2d_2000_iters``"
 
-#: ../../testing.rst:158
+#: ../../testing.rst:165
 msgid "Single Lyapunov, 2000 QR steps"
 msgstr "Lyapunov único, 2000 passos QR"
 
-#: ../../testing.rst:159
+#: ../../testing.rst:166
 msgid "~53"
 msgstr "~53"
 
-#: ../../testing.rst:160
+#: ../../testing.rst:167
 msgid "``test_lyapunov_max_4d_2000_iters``"
 msgstr "``test_lyapunov_max_4d_2000_iters``"
 
-#: ../../testing.rst:161
+#: ../../testing.rst:168
 msgid "4-D pole-filtered Lyapunov, 2000 QR steps"
 msgstr "Lyapunov 4-D com filtro de polo, 2000 passos QR"
 
-#: ../../testing.rst:162
+#: ../../testing.rst:169
 msgid "~120"
 msgstr "~120"
 
-#: ../../testing.rst:163
+#: ../../testing.rst:170
 msgid "``test_lyapunov_ensemble_25_ics``"
 msgstr "``test_lyapunov_ensemble_25_ics``"
 
-#: ../../testing.rst:164
+#: ../../testing.rst:171
 msgid "25-IC ensemble, 500 QR steps each"
 msgstr "Ensemble de 25 CIs, 500 passos QR cada"
 
-#: ../../testing.rst:165
+#: ../../testing.rst:172
 msgid "~330"
 msgstr "~330"
 
-#: ../../testing.rst:166
+#: ../../testing.rst:173
 msgid "``test_mini_sweep_30_points``"
 msgstr "``test_mini_sweep_30_points``"
 
-#: ../../testing.rst:167
+#: ../../testing.rst:174
 msgid "Quick-mode sweep, 30 grid points"
 msgstr "Varredura em modo rápido, 30 pontos da grade"
 
-#: ../../testing.rst:168
+#: ../../testing.rst:175
 msgid "~2330"
 msgstr "~2330"
 
-#: ../../testing.rst:180
+#: ../../testing.rst:187
 msgid ""
 "The CI ``benchmark`` job runs only on pull requests.  The 25% threshold "
 "accounts for hardware variance in shared GitHub runners."
-msgstr ""
-"O job ``benchmark`` do CI executa apenas em pull requests.  O limiar de "
-"25% considera a variância de hardware nos runners compartilhados do "
-"GitHub."
+msgstr "O job ``benchmark`` do CI executa apenas em pull requests.  O limiar de 25% considera a variância de hardware nos runners compartilhados do GitHub."
 
-msgid "Fuzzing"
-msgstr "Fuzzing"
-
-msgid "Fuzzing does not apply to this package: it parses no untrusted input. The relevant input space is numerical and is covered by the Hypothesis property tests above (``tests/test_properties.py``)."
-msgstr "Fuzzing não se aplica a este pacote: ele não analisa entradas não confiáveis. O espaço de entrada relevante é numérico e é coberto pelos testes de propriedade com Hypothesis acima (``tests/test_properties.py``)."

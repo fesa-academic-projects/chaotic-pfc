@@ -35,8 +35,8 @@ independent sources, alongside the value computed by
      - :math:`-1.204`
    * - | Analytical identity
        | :math:`\ln|\beta| = \ln(0.3)`
-     - —
-     - —
+     - n/a
+     - n/a
      - :math:`-1.203\,973`
    * - **This work** (Nitera = 20 000)
      - :math:`+0.417\,567`
@@ -76,9 +76,9 @@ depend on any external reference ; it is a mathematical theorem.
 
 The test suite verifies this identity at three parameter sets:
 
-* :math:`(\alpha = 1.4, \; \beta = 0.3)` — standard chaotic regime
-* :math:`(\alpha = 1.4, \; \beta = 0.2)` — strongly dissipative
-* :math:`(\alpha = 1.0, \; \beta = 0.5)` — non-chaotic (periodic)
+* :math:`(\alpha = 1.4, \; \beta = 0.3)`: standard chaotic regime
+* :math:`(\alpha = 1.4, \; \beta = 0.2)`: strongly dissipative
+* :math:`(\alpha = 1.0, \; \beta = 0.5)`: non-chaotic (periodic)
 
 In every case the error is below :math:`10^{-6}`.
 
@@ -100,9 +100,9 @@ Known limitations
   the asymptotic limit :math:`N_{\text{itera}} \to \infty`.  Our code
   with :math:`N_{\text{itera}} = 2\,000` (the default of
   :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, not of the
-  order–cutoff sweeps, which use :math:`N_{\text{burn}} = 500` and
+  order-cutoff sweeps, which use :math:`N_{\text{burn}} = 500` and
   :math:`N_{\text{map}} = 3\,000`)
-  produces :math:`\lambda_1 \approx 0.408` — a 2.4 % deviation from
+  produces :math:`\lambda_1 \approx 0.408`, a 2.4 % deviation from
   Wolf.  The error decreases to 0.10 % at :math:`20\,000` iterations.
   The default iteration count is a conscious trade-off between sweep
   throughput and per-point accuracy; the analytical identity confirms
@@ -117,7 +117,7 @@ References
 
 .. [1] A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano,
    "Determining Lyapunov exponents from a time series,"
-   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285–317, 1985.
+   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985.
    DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_
 
 .. [2] J. C. Sprott, *Chaos and Time-Series Analysis*,

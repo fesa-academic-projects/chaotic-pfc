@@ -68,6 +68,6 @@ API.
 Next steps
 ----------
 
-* :doc:`/usage` — every CLI workflow, flag by flag.
-* :doc:`/source/algorithms/lyapunov` — how the exponents are estimated.
-* :doc:`/source/algorithms/sweep` — the parameter sweep and reproducibility.
+* :doc:`/usage`: every CLI workflow, flag by flag.
+* :doc:`/source/algorithms/lyapunov`: how the exponents are estimated.
+* :doc:`/source/algorithms/sweep`: the parameter sweep and reproducibility.

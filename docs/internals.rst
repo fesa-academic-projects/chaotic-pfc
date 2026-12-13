@@ -19,7 +19,7 @@ Hénon map iterators
 Two private in-place iterator functions live in ``chaotic_pfc.analysis.sweep._kernel``:
 
 ``_henon_n12_inplace(x, x_new, alpha, beta, c)``
-  Optimised for 1–2 filter taps. Uses a fixed-size unrolled loop over
+  Optimised for 1 or 2 filter taps. Uses a fixed-size unrolled loop over
   the filter dimension, avoiding dynamic array indexing overhead.
 
 ``_henon_nN_inplace(x, x_new, alpha, beta, c)``

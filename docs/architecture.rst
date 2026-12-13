@@ -181,7 +181,7 @@ mix of light and heavy tasks.
 **Adaptive early-stop.** The Lyapunov estimator implements an optional
 early-stop criterion: if :math:`\lambda_{\max}` stabilises within a
 specified tolerance for a streak of consecutive checkpoints, the
-remaining iterations are skipped. This provides 3–4× speedup over
+remaining iterations are skipped. This provides 3x to 4x speedup over
 fixed-iteration computation with negligible accuracy loss (< 0.1% in
 :math:`\lambda_{\max}`).
 

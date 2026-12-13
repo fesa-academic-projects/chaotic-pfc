@@ -278,7 +278,7 @@ computed once using SciPy's :func:`~scipy.signal.firwin`.
 
 2. **Initial condition generation**: each component of the :math:`N_{\text{IC}}`
 initial conditions is drawn as :math:`p_k^+ + 0.1\,U`, with :math:`U` uniform
-in :math:`[0,1)` — a cube of edge :math:`0.1` with a vertex at the positive
+in :math:`[0,1)`, a cube of edge :math:`0.1` with a vertex at the positive
 fixed point :math:`\mathbf{p}^+`.
 
 3. **Transient discard**: the first :math:`N_{\text{discard}}`
@@ -377,7 +377,7 @@ The receiver does **not** use its own :math:`y_1[n]` in the
 nonlinearity; instead, it is driven by :math:`r[n]`, which carries the
 transmitter state plus the embedded message.
 
-After a short transient (typically 200–500 iterations), the receiver
+After a short transient (typically 200 to 500 iterations), the receiver
 state converges: :math:`y_1[n] \approx x_1[n]`. The message is then
 recovered by subtracting the local estimate:
 

@@ -11,12 +11,12 @@ Command-line conventions
 
 Every command accepts the same global flags:
 
-* ``--quiet`` / ``-q`` — suppress informational output (errors still print).
-* ``--verbose`` / ``-v`` — print extra progress information.
-* ``--debug`` (or ``CHAOTIC_PFC_DEBUG=1``) — show the full traceback on error.
-* ``--color {auto,always,never}`` — an explicit value wins; ``auto`` honours a
+* ``--quiet`` / ``-q``: suppress informational output (errors still print).
+* ``--verbose`` / ``-v``: print extra progress information.
+* ``--debug`` (or ``CHAOTIC_PFC_DEBUG=1``): show the full traceback on error.
+* ``--color {auto,always,never}``: an explicit value wins; ``auto`` honours a
   non-empty ``NO_COLOR``.
-* ``--no-progress`` — disable the progress counter.
+* ``--no-progress``: disable the progress counter.
 
 Long operations (``sweeps regenerate``, ``run all``, ``run sweep compute``,
 ``run sweep beta-sweep``, ``paper numbers``) print an ``index/total`` progress
@@ -280,14 +280,14 @@ Generate publication-ready LaTeX tables with bilingual support:
 
 Produces 8 ``.tex`` files per language under ``data/analysis_output/tables/{pt,en}/``:
 
-* **tab_top_k.tex** — Top-3 windows per filter type (chaotic area).
-* **tab_top_k_extended.tex** — Top-3 with :math:`\lambda_{\max}` statistics and 95% CI.
-* **tab_full_ranking.tex** — Full 184-entry ranking (longtable).
-* **tab_sweet_spots.tex** — Grid point with highest :math:`\lambda_{\max}` per filter.
-* **tab_consolidated_top_k.tex** — Top-3 with Kaiser collapsed to best :math:`\beta`.
-* **tab_consolidated_extended.tex** — Extended stats, Kaiser consolidated.
-* **tab_consolidated_full_ranking.tex** — Full ranking (28 entries), balanced.
-* **tab_kaiser_beta_optimal.tex** — Optimal :math:`\beta` per filter type.
+* **tab_top_k.tex**: Top-3 windows per filter type (chaotic area).
+* **tab_top_k_extended.tex**: Top-3 with :math:`\lambda_{\max}` statistics and 95% CI.
+* **tab_full_ranking.tex**: Full 184-entry ranking (longtable).
+* **tab_sweet_spots.tex**: Grid point with highest :math:`\lambda_{\max}` per filter.
+* **tab_consolidated_top_k.tex**: Top-3 with Kaiser collapsed to best :math:`\beta`.
+* **tab_consolidated_extended.tex**: Extended stats, Kaiser consolidated.
+* **tab_consolidated_full_ranking.tex**: Full ranking (28 entries), balanced.
+* **tab_kaiser_beta_optimal.tex**: Optimal :math:`\beta` per filter type.
 
 .. code-block:: bash
 

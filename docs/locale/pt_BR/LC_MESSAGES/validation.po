@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 15:48-0300\n"
+"POT-Creation-Date: 2026-12-13 02:08-0300\n"
 "PO-Revision-Date: 2026-05-23 15:30-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -45,7 +45,14 @@ msgid ""
 "change of variables , as reported by independent sources, alongside the "
 "value computed by :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`"
 " with :math:`N_{\\text{itera}} = 20\\,000` and seed 42."
-msgstr "A tabela a seguir resume o espectro de Lyapunov do mapa de Hénon generalizado (:math:`\\alpha = 1.4`, :math:`\\beta = 0.3`), equivalente ao Hénon padrão (:math:`a = 1.4`, :math:`b = 0.3`) sob uma mudança linear de variáveis, conforme reportado por fontes independentes, junto ao valor calculado por :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d` com :math:`N_{\\text{itera}} = 20\\,000` e seed 42."
+msgstr ""
+"A tabela a seguir resume o espectro de Lyapunov do mapa de Hénon "
+"generalizado (:math:`\\alpha = 1.4`, :math:`\\beta = 0.3`), equivalente "
+"ao Hénon padrão (:math:`a = 1.4`, :math:`b = 0.3`) sob uma mudança linear"
+" de variáveis, conforme reportado por fontes independentes, junto ao "
+"valor calculado por "
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d` com "
+":math:`N_{\\text{itera}} = 20\\,000` e seed 42."
 
 #: ../../validation.rst:24
 msgid "Source"
@@ -100,8 +107,8 @@ msgid ":math:`\\ln|\\beta| = \\ln(0.3)`"
 msgstr ":math:`\\ln|\\beta| = \\ln(0.3)`"
 
 #: ../../validation.rst:38 ../../validation.rst:39
-msgid "—"
-msgstr "—"
+msgid "n/a"
+msgstr "n/a"
 
 #: ../../validation.rst:40 ../../validation.rst:44
 msgid ":math:`-1.203\\,973`"
@@ -202,16 +209,16 @@ msgstr ""
 "parâmetros:"
 
 #: ../../validation.rst:79
-msgid ":math:`(\\alpha = 1.4, \\; \\beta = 0.3)` — standard chaotic regime"
-msgstr ":math:`(\\alpha = 1.4, \\; \\beta = 0.3)` — standard chaotic regime"
+msgid ":math:`(\\alpha = 1.4, \\; \\beta = 0.3)`: standard chaotic regime"
+msgstr ":math:`(\\alpha = 1.4, \\; \\beta = 0.3)`: regime caótico padrão"
 
 #: ../../validation.rst:80
-msgid ":math:`(\\alpha = 1.4, \\; \\beta = 0.2)` — strongly dissipative"
-msgstr ":math:`(\\alpha = 1.4, \\; \\beta = 0.2)` — strongly dissipative"
+msgid ":math:`(\\alpha = 1.4, \\; \\beta = 0.2)`: strongly dissipative"
+msgstr ":math:`(\\alpha = 1.4, \\; \\beta = 0.2)`: fortemente dissipativo"
 
 #: ../../validation.rst:81
-msgid ":math:`(\\alpha = 1.0, \\; \\beta = 0.5)` — non-chaotic (periodic)"
-msgstr ":math:`(\\alpha = 1.0, \\; \\beta = 0.5)` — non-chaotic (periodic)"
+msgid ":math:`(\\alpha = 1.0, \\; \\beta = 0.5)`: non-chaotic (periodic)"
+msgstr ":math:`(\\alpha = 1.0, \\; \\beta = 0.5)`: não caótico (periódico)"
 
 #: ../../validation.rst:83
 #, python-brace-format
@@ -237,20 +244,31 @@ msgid "Known limitations"
 msgstr "Limitações conhecidas"
 
 #: ../../validation.rst:99
+#, python-format
 msgid ""
 "**Finite-time convergence.**  Published Lyapunov values correspond to the"
 " asymptotic limit :math:`N_{\\text{itera}} \\to \\infty`.  Our code with "
 ":math:`N_{\\text{itera}} = 2\\,000` (the default of "
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, not of the "
-"order–cutoff sweeps, which use :math:`N_{\\text{burn}} = 500` and "
+"order-cutoff sweeps, which use :math:`N_{\\text{burn}} = 500` and "
 ":math:`N_{\\text{map}} = 3\\,000`) produces :math:`\\lambda_1 \\approx "
-"0.408` — a 2.4 % deviation from Wolf.  The error decreases to 0.10 % at "
+"0.408`, a 2.4 % deviation from Wolf.  The error decreases to 0.10 % at "
 ":math:`20\\,000` iterations. The default iteration count is a conscious "
 "trade-off between sweep throughput and per-point accuracy; the analytical"
 " identity confirms the implementation is correct at *any* iteration "
 "count."
-msgstr "**Convergência em tempo finito.**  Os valores de Lyapunov publicados correspondem ao limite assintótico :math:`N_{\\text{itera}} \\to \\infty`.  Nosso código com :math:`N_{\\text{itera}} = 2\\,000` (o padrão de :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, não das varreduras de ordem–corte, que usam :math:`N_{\\text{burn}} = 500` e :math:`N_{\\text{map}} = 3\\,000`) produz :math:`\\lambda_1 \\approx 0.408` — um desvio de 2,4 % em relação a Wolf.  O erro cai para 0,10 % com :math:`20\\,000` iterações. A contagem padrão de iterações é uma troca consciente entre vazão da varredura e precisão por ponto; a identidade analítica confirma que a implementação está correta em *qualquer* contagem de iterações."
-
+msgstr ""
+"**Convergência em tempo finito.**  Os valores de Lyapunov publicados "
+"correspondem ao limite assintótico :math:`N_{\\text{itera}} \\to "
+"\\infty`.  Nosso código com :math:`N_{\\text{itera}} = 2\\,000` (o padrão"
+" de :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, não das "
+"varreduras de ordem-corte, que usam :math:`N_{\\text{burn}} = 500` e "
+":math:`N_{\\text{map}} = 3\\,000`) produz :math:`\\lambda_1 \\approx "
+"0.408` - um desvio de 2,4 % em relação a Wolf.  O erro cai para 0,10 % "
+"com :math:`20\\,000` iterações. A contagem padrão de iterações é uma "
+"troca consciente entre vazão da varredura e precisão por ponto; a "
+"identidade analítica confirma que a implementação está correta em "
+"*qualquer* contagem de iterações."
 
 #: ../../validation.rst:111
 msgid "**Orbit divergence.**  Not every :math:`(a, b)` pair yields a bounded"
@@ -273,10 +291,15 @@ msgstr "Referências"
 msgid ""
 "A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, \"Determining "
 "Lyapunov exponents from a time series,\" *Physica D: Nonlinear "
-"Phenomena*, vol. 16, no. 3, pp. 285–317, 1985. DOI: "
+"Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: "
 "`10.1016/0167-2789(85)90011-9 "
 "<https://doi.org/10.1016/0167-2789(85)90011-9>`_"
-msgstr "A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, \"Determining Lyapunov exponents from a time series,\" *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285–317, 1985. DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_"
+msgstr ""
+"A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, \"Determining "
+"Lyapunov exponents from a time series,\" *Physica D: Nonlinear "
+"Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: "
+"`10.1016/0167-2789(85)90011-9 "
+"<https://doi.org/10.1016/0167-2789(85)90011-9>`_"
 
 #: ../../validation.rst:123
 msgid ""
