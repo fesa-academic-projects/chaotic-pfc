@@ -6,16 +6,15 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 19:23-0300\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-12 23:38-0300\n"
+"PO-Revision-Date: 2026-12-12 23:38-0300\n"
+"Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
-"Language-Team: pt_BR <LL@li.org>\n"
+"Language-Team: Portuguese (Brazil) <>\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -99,11 +98,9 @@ msgstr "Escalares, arrays e strings passados pelos chamadores"
 
 #: ../../security.rst:34
 msgid ""
-"Boundary validation (:mod:`chaotic_pfc._validate`) raising "
+"Boundary validation (``chaotic_pfc._validate``) raising "
 ":class:`~chaotic_pfc.errors.InvalidParameterError`"
-msgstr ""
-"Validação na fronteira (:mod:`chaotic_pfc._validate`) que levanta "
-":class:`~chaotic_pfc.errors.InvalidParameterError`"
+msgstr "Validação na fronteira (``chaotic_pfc._validate``) que levanta :class:`~chaotic_pfc.errors.InvalidParameterError`"
 
 #: ../../security.rst:36
 msgid "``.npz`` checkpoints"
@@ -195,7 +192,11 @@ msgid ""
 "when their SHA-256 digest is listed in a frozenset compiled into "
 "``analysis/sweep/_trusted_checkpoints.py``, or when the caller explicitly"
 " passes ``trust_legacy_pickle=True``."
-msgstr "Novos salvamentos gravam os metadados como JSON. Arquivos legados com pickle só são abertos quando o digest SHA-256 consta de um frozenset compilado em ``analysis/sweep/_trusted_checkpoints.py``, ou quando o chamador passa explicitamente ``trust_legacy_pickle=True``."
+msgstr ""
+"Novos salvamentos gravam os metadados como JSON. Arquivos legados com "
+"pickle só são abertos quando o digest SHA-256 consta de um frozenset "
+"compilado em ``analysis/sweep/_trusted_checkpoints.py``, ou quando o "
+"chamador passa explicitamente ``trust_legacy_pickle=True``."
 
 #: ../../security.rst:68
 msgid "Forged manifest shipped with the data"
@@ -207,7 +208,12 @@ msgid ""
 " is read at run time, so a manifest delivered next to a hostile "
 "checkpoint cannot authorise it. A Semgrep rule fails the build on any "
 "run-time read of ``SHA256SUMS`` inside ``src/``."
-msgstr "Os digests confiáveis são compilados no pacote. Nenhum arquivo ``SHA256SUMS`` é lido em tempo de execução, então um manifesto entregue junto com um checkpoint hostil não pode autorizá-lo. Uma regra do Semgrep falha o build em qualquer leitura de ``SHA256SUMS`` em tempo de execução dentro de ``src/``."
+msgstr ""
+"Os digests confiáveis são compilados no pacote. Nenhum arquivo "
+"``SHA256SUMS`` é lido em tempo de execução, então um manifesto entregue "
+"junto com um checkpoint hostil não pode autorizá-lo. Uma regra do Semgrep"
+" falha o build em qualquer leitura de ``SHA256SUMS`` em tempo de execução"
+" dentro de ``src/``."
 
 #: ../../security.rst:73
 msgid "Time of check versus time of use (TOCTOU) in the loader"
@@ -218,7 +224,10 @@ msgid ""
 "The file is read once into memory, the digest is computed over those "
 "bytes, and every archive read uses a ``BytesIO`` view of the same bytes. "
 "Replacing the path after hashing has no effect."
-msgstr "O arquivo é lido uma única vez para a memória, o digest é calculado sobre esses bytes e toda leitura do arquivo usa uma visão ``BytesIO`` dos mesmos bytes. Substituir o caminho após o cálculo do hash não tem efeito."
+msgstr ""
+"O arquivo é lido uma única vez para a memória, o digest é calculado sobre"
+" esses bytes e toda leitura do arquivo usa uma visão ``BytesIO`` dos "
+"mesmos bytes. Substituir o caminho após o cálculo do hash não tem efeito."
 
 #: ../../security.rst:77
 msgid "Invalid parameter producing ``NaN`` or a cryptic exception"
@@ -357,10 +366,8 @@ msgstr "Camadas de segurança, em ordem de defesa"
 #: ../../security.rst:115
 msgid ""
 "**Validate at the boundary** (:mod:`chaotic_pfc.errors` and "
-":mod:`chaotic_pfc._validate`)."
-msgstr ""
-"**Validar na fronteira** (:mod:`chaotic_pfc.errors` e "
-":mod:`chaotic_pfc._validate`)."
+"``chaotic_pfc._validate``)."
+msgstr "**Validar na fronteira** (:mod:`chaotic_pfc.errors` e ``chaotic_pfc._validate``)."
 
 #: ../../security.rst:117
 msgid "**State the divergence policy** explicitly (``on_divergence``)."
@@ -370,7 +377,10 @@ msgstr "**Declarar a política de divergência** explicitamente (``on_divergence
 msgid ""
 "**Verify integrity before trust** (JSON metadata, a compiled SHA-256 "
 "trust anchor, one read of the bytes for hashing and loading)."
-msgstr "**Verificar a integridade antes de confiar** (metadados JSON, uma âncora de confiança SHA-256 compilada e uma única leitura dos bytes para hash e carregamento)."
+msgstr ""
+"**Verificar a integridade antes de confiar** (metadados JSON, uma âncora "
+"de confiança SHA-256 compilada e uma única leitura dos bytes para hash e "
+"carregamento)."
 
 #: ../../security.rst:120
 msgid ""
@@ -415,10 +425,24 @@ msgid "**Guard the repository** (pre-commit hooks and importable rulesets)."
 msgstr "**Proteger o repositório** (hooks de pre-commit e rulesets importáveis)."
 
 #: ../../security.rst:131
+msgid "Advisory dependency audits"
+msgstr "Auditorias consultivas de dependências"
+
+#: ../../security.rst:133
+msgid ""
+"``pip-audit`` and Dependabot run and report, but they are not required "
+"status checks. A vulnerability can be disclosed in a dependency after a "
+"change is opened, without any relation to that change; making the audit "
+"blocking would stop unrelated work. The audit output remains visible for "
+"triage, while the required checks cover the code, the data and the "
+"manuscript that the change actually touches."
+msgstr "``pip-audit`` e o Dependabot são executados e reportam resultados, mas não são verificações obrigatórias de status. Uma vulnerabilidade pode ser divulgada em uma dependência depois que uma alteração é aberta, sem qualquer relação com essa alteração; tornar a auditoria bloqueante interromperia trabalho não relacionado. A saída da auditoria permanece visível para triagem, enquanto as verificações obrigatórias cobrem o código, os dados e o manuscrito que a alteração realmente toca."
+
+#: ../../security.rst:141
 msgid "Non-goals"
 msgstr "Não-objetivos"
 
-#: ../../security.rst:133
+#: ../../security.rst:143
 msgid ""
 "The Pecora-Carroll chaos-based scheme implemented here is **not "
 "cryptographically secure**. Its security relies on synchronous chaotic "
@@ -436,11 +460,11 @@ msgstr ""
 "Bifurcation and Chaos*, vol. 16, no. 8, pp. 2129-2151, 2006, "
 "doi:10.1142/S0218127406015970."
 
-#: ../../security.rst:140
+#: ../../security.rst:150
 msgid "In particular:"
 msgstr "Em particular:"
 
-#: ../../security.rst:142
+#: ../../security.rst:152
 msgid ""
 "the library does not provide confidentiality, authentication or key "
 "management;"
@@ -448,7 +472,7 @@ msgstr ""
 "a biblioteca não fornece confidencialidade, autenticação nem gestão de "
 "chaves;"
 
-#: ../../security.rst:144
+#: ../../security.rst:154
 msgid ""
 "the chaotic carrier must not be used as a replacement for a standard "
 "authenticated cipher;"
@@ -456,7 +480,7 @@ msgstr ""
 "a portadora caótica não deve ser usada como substituta de uma cifra "
 "autenticada padrão;"
 
-#: ../../security.rst:146
+#: ../../security.rst:156
 msgid ""
 "any deployment that needs confidentiality must put standard cryptography "
 "(for example TLS or a modern AEAD construction) in the layers above this "
@@ -466,7 +490,7 @@ msgstr ""
 "criptografia padrão (por exemplo TLS ou uma construção AEAD moderna) nas "
 "camadas acima desta biblioteca."
 
-#: ../../security.rst:150
+#: ../../security.rst:160
 msgid ""
 "``chaotic-pfc`` is a research tool for the numerical study of the "
 "filtered Hénon map and of chaos-based communication. It is not a security"
@@ -476,11 +500,11 @@ msgstr ""
 "mapa de Hénon filtrado e da comunicação baseada em caos. Não é um produto"
 " de segurança."
 
-#: ../../security.rst:154
+#: ../../security.rst:164
 msgid "Reporting a vulnerability"
 msgstr "Relatar uma vulnerabilidade"
 
-#: ../../security.rst:156
+#: ../../security.rst:166
 msgid ""
 "See the repository ``SECURITY.md`` for the private reporting channel and "
 "the supported versions."

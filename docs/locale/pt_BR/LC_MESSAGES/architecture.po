@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 15:48-0300\n"
+"POT-Creation-Date: 2026-12-12 23:38-0300\n"
 "PO-Revision-Date: 2026-05-07 18:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -82,34 +82,34 @@ msgstr ""
 
 #: ../../architecture.rst:124
 msgid ""
-"Every hot loop is Numba-JIT compiled. The outer loop is a single "
-"``prange`` where tasks are **interleaved** (not chunked) via the permuted"
-" task order, balancing thread load across the heterogeneous (high-cutoff "
-"= many-tap = slow, low-cutoff = few-tap = fast) grid points."
-msgstr ""
-"Todo laço crítico é compilado via Numba-JIT. O laço externo é um único "
-"``prange`` onde as tarefas são **intercaladas** (não particionadas em "
-"blocos) via ordem de tarefas permutada, balanceando a carga entre threads"
-" ao longo dos pontos heterogêneos da grade (frequência de corte alta = "
-"muitos coeficientes = lento, frequência de corte baixa = poucos "
-"coeficientes = rápido)."
+"The sweep hot loop is Numba-JIT compiled. The standalone map and Lyapunov"
+" helpers are NumPy/Python. The outer loop is a single ``prange`` where "
+"tasks are **interleaved** (not chunked) via the permuted task order, "
+"balancing thread load across the heterogeneous (high-cutoff = many-tap = "
+"slow, low-cutoff = few-tap = fast) grid points."
+msgstr "O laço crítico da varredura é compilado com Numba-JIT. As funções auxiliares autônomas do mapa e de Lyapunov usam NumPy/Python. O laço externo é um único ``prange`` no qual as tarefas são **intercaladas** (não agrupadas em blocos) pela ordem de tarefas permutada, equilibrando a carga das threads entre os pontos heterogêneos da grade (corte alto = muitos coeficientes = lento; corte baixo = poucos coeficientes = rápido)."
 
-#: ../../architecture.rst:131
+#: ../../architecture.rst:132
 msgid "Key design decisions"
 msgstr "Decisões de Design"
 
-#: ../../architecture.rst:133
+#: ../../architecture.rst:134
 msgid ""
 "**Numba as an optional accelerator.** The package imports and runs "
 "correctly without Numba installed. All JIT-compiled kernels fall back to "
 "pure Python via ``chaotic_pfc._compat``: a thin compatibility layer that "
 "no-ops ``njit``, aliases ``prange`` to ``range``, and returns ``1`` for "
-"``get_num_threads()``. Install the ``[fast]`` extra for 20–50× speedup on"
-" the sweep."
-msgstr "**Numba como acelerador opcional.** O pacote importa e executa corretamente sem o Numba instalado. Todos os kernels compilados em JIT recaem para Python puro via ``chaotic_pfc._compat``: uma fina camada de compatibilidade que transforma ``njit`` em no-op, mapeia ``prange`` para ``range`` e retorna ``1`` para ``get_num_threads()``. Instale o extra ``[fast]`` para ganho de 20–50× na varredura."
+"``get_num_threads()``. Install the ``[fast]`` extra for the measured "
+"sweep speedup. On ``mini_sweep_30_points``, pure Python is 53.3x slower "
+"than Numba with one thread. The parallel factor comes from the canonical "
+"lowpass Hamming 4,000-point sweep: eight threads are 3.58x faster than "
+"one thread on the four physical cores of the i7-8550U. The 30-point load "
+"is dominated by fixed thread overhead and is not used for the parallel "
+"factor. The other benchmarked loads are NumPy/Python or SciPy-bound and "
+"stay close to 1x. See ``benchmarks/baseline/pfc_bench_i7_8550u.json``."
+msgstr "**Numba como acelerador opcional.** O pacote importa e executa corretamente sem o Numba instalado. Todos os kernels compilados por JIT recorrem a Python puro por meio de ``chaotic_pfc._compat``: uma camada de compatibilidade leve que transforma ``njit`` em uma operação nula, associa ``prange`` a ``range`` e retorna ``1`` para ``get_num_threads()``. Instale o extra ``[fast]`` para obter o ganho de velocidade medido na varredura. Em ``mini_sweep_30_points``, o Python puro é 53,3x mais lento que o Numba com uma thread. O fator paralelo vem da varredura canônica passa-baixas Hamming de 4.000 pontos: oito threads são 3,58x mais rápidas que uma thread nos quatro núcleos físicos do i7-8550U. A carga de 30 pontos é dominada pelo custo fixo das threads e não é usada para o fator paralelo. As demais cargas avaliadas são limitadas por NumPy/Python ou SciPy e ficam próximas de 1x. Consulte ``benchmarks/baseline/pfc_bench_i7_8550u.json``."
 
-
-#: ../../architecture.rst:140
+#: ../../architecture.rst:147
 msgid ""
 "**Deterministic reproducibility.** Perturbation vectors are pre-generated"
 " on the Python side using ``default_rng(seed)`` and passed as NumPy "
@@ -123,7 +123,7 @@ msgstr ""
 "thread do Numba não respeita a semente global. Cada execução com a mesma "
 "semente produz resultados idênticos byte a byte."
 
-#: ../../architecture.rst:146
+#: ../../architecture.rst:153
 msgid ""
 "**Lazy optional imports.** 3-D visualisation requires ``plotly`` "
 "installed via the ``[viz3d]`` extra. The import is deferred until "
@@ -138,7 +138,7 @@ msgstr ""
 " se aplica a importações de :samp:`scipy.signal.firwin` dentro de métodos"
 " de dataclasses."
 
-#: ../../architecture.rst:152
+#: ../../architecture.rst:159
 msgid ""
 "**Structural protocols.** :mod:`chaotic_pfc.comms.protocols` defines "
 "``typing.Protocol`` classes: ``Transmitter``, ``Channel``, ``Receiver``: "
@@ -154,7 +154,7 @@ msgstr ""
 "duck typing. Isso fornece documentação em nível mypy da interface do "
 "pipeline de comunicação sem sobrecarga em tempo de execução."
 
-#: ../../architecture.rst:159
+#: ../../architecture.rst:166
 msgid ""
 "**Shallow config hierarchy.** All defaults reside in "
 ":mod:`chaotic_pfc.config` as dataclasses. The hierarchy is intentionally "
@@ -169,7 +169,7 @@ msgstr ""
 "(``dataclasses.replace``), isolamento de testes e serialização "
 "(``dataclasses.asdict``)."
 
-#: ../../architecture.rst:166
+#: ../../architecture.rst:173
 #, python-brace-format
 msgid ""
 "**Single ``prange`` with load balancing.** The sweep kernel uses a single"
@@ -179,16 +179,16 @@ msgid ""
 "simple block partitioning would leave threads idle. Interleaving ensures "
 "that each thread sees a balanced mix of light and heavy tasks."
 msgstr ""
-"**``prange`` único com balanceamento de carga.** O kernel da varredura usa "
-"uma única região paralela (sem paralelismo aninhado) com uma ordem de "
-"tarefas permutada. Tarefas com ordens de filtro diferentes têm custos por "
-"iteração muito distintos (o laço interno do MGS cresce como "
+"**``prange`` único com balanceamento de carga.** O kernel da varredura "
+"usa uma única região paralela (sem paralelismo aninhado) com uma ordem de"
+" tarefas permutada. Tarefas com ordens de filtro diferentes têm custos "
+"por iteração muito distintos (o laço interno do MGS cresce como "
 ":math:`\\mathcal{O}(N_s^3)`), pelo que um particionamento em blocos "
-"simples deixaria threads ociosas. O entrelaçamento garante que cada thread "
-"veja uma mistura balanceada de tarefas leves e pesadas."
+"simples deixaria threads ociosas. O entrelaçamento garante que cada "
+"thread veja uma mistura balanceada de tarefas leves e pesadas."
 
-#: ../../architecture.rst:174
-#, python-brace-format
+#: ../../architecture.rst:181
+#, python-brace-format, python-format
 msgid ""
 "**Adaptive early-stop.** The Lyapunov estimator implements an optional "
 "early-stop criterion: if :math:`\\lambda_{\\max}` stabilises within a "
@@ -205,17 +205,17 @@ msgstr ""
 "fixas, com perda de precisão desprezível (< 0,1% em "
 ":math:`\\lambda_{\\max}`)."
 
-#: ../../architecture.rst:182
+#: ../../architecture.rst:189
 msgid "Configuration"
 msgstr "Configuração"
 
-#: ../../architecture.rst:184
+#: ../../architecture.rst:191
 msgid "All default values live in :mod:`chaotic_pfc.config` as dataclasses:"
 msgstr ""
 "Todos os valores padrão residem em :mod:`chaotic_pfc.config` como "
 "dataclasses:"
 
-#: ../../architecture.rst:207
+#: ../../architecture.rst:214
 msgid ""
 "Experiment scripts import ``DEFAULT_CONFIG`` and override only the fields"
 " exposed as CLI flags. The "
@@ -229,23 +229,23 @@ msgstr ""
 "``argparse.Namespace`` para o ``run all``, encaminhando um único "
 "namespace para todos os sub-experimentos."
 
-#: ../../architecture.rst:213
+#: ../../architecture.rst:220
 msgid "Subpackages and their responsibilities"
 msgstr "Subpacotes e suas responsabilidades"
 
-#: ../../architecture.rst:219
+#: ../../architecture.rst:226
 msgid "Subpackage"
 msgstr "Subpacote"
 
-#: ../../architecture.rst:220
+#: ../../architecture.rst:227
 msgid "Responsibility"
 msgstr "Responsabilidade"
 
-#: ../../architecture.rst:221
+#: ../../architecture.rst:228
 msgid "``dynamics``"
 msgstr "``dynamics``"
 
-#: ../../architecture.rst:222
+#: ../../architecture.rst:229
 msgid ""
 "Hénon map variants, Lyapunov exponents (2-D and 4-D), PSD estimation "
 "(Welch), binary/sinusoidal message generators"
@@ -253,25 +253,25 @@ msgstr ""
 "Variantes do mapa de Hénon, expoentes de Lyapunov (2-D e 4-D), estimação "
 "de DEP (Welch), geradores de mensagem binária/senoidal"
 
-#: ../../architecture.rst:224
+#: ../../architecture.rst:231
 msgid "``comms``"
 msgstr "``comms``"
 
-#: ../../architecture.rst:225
+#: ../../architecture.rst:232
 msgid "Chaotic modulation (transmitter), synchronised demodulation"
 msgstr "Modulação caótica (transmissor), demodulação sincronizada"
 
-#: ../../architecture.rst:226
+#: ../../architecture.rst:233
 msgid "(receiver), channel models (ideal, FIR low-pass) with AWGN and multipath"
 msgstr ""
 "(receptor), modelos de canal (ideal, FIR passa-baixas) com AWGN e "
 "multipercurso"
 
-#: ../../architecture.rst:228
+#: ../../architecture.rst:235
 msgid "``analysis``"
 msgstr "``analysis``"
 
-#: ../../architecture.rst:229
+#: ../../architecture.rst:236
 msgid ""
 "Parameter sweep orchestration, Numba JIT kernels, statistical post-"
 "processing (ranking, correlation, bootstrap CI), 2-D/3-D plotting"
@@ -280,11 +280,11 @@ msgstr ""
 "processamento estatístico (ranqueamento, correlação, IC bootstrap), "
 "plotagem 2-D/3-D"
 
-#: ../../architecture.rst:232
+#: ../../architecture.rst:239
 msgid "``plotting``"
 msgstr "``plotting``"
 
-#: ../../architecture.rst:233
+#: ../../architecture.rst:240
 msgid ""
 "Publication-quality SVG figures with STIX fonts: attractor portraits, "
 "SDIC overlays, 4×2 communication grids"
@@ -292,11 +292,11 @@ msgstr ""
 "Figuras SVG com qualidade de publicação usando fontes STIX: retratos de "
 "atratores, sobreposições SDIC, grades de comunicação 4×2"
 
-#: ../../architecture.rst:235
+#: ../../architecture.rst:242
 msgid "``cli``"
 msgstr "``cli``"
 
-#: ../../architecture.rst:236
+#: ../../architecture.rst:243
 msgid ""
 "Unified argparse-based CLI with hierarchical subcommands, shared helpers "
 "(PSD computation, save/show logic)"
@@ -304,12 +304,35 @@ msgstr ""
 "CLI unificada baseada em argparse com subcomandos hierárquicos, funções "
 "auxiliares compartilhadas (cálculo de DEP, lógica de salvar/exibir)"
 
-#: ../../architecture.rst:238
+#: ../../architecture.rst:245
 msgid "``config``"
 msgstr "``config``"
 
-#: ../../architecture.rst:239
+#: ../../architecture.rst:246
 msgid "Centralised dataclass configuration, default singleton"
 msgstr "Configuração centralizada em dataclasses, singleton padrão"
 
+#~ msgid ""
+#~ "**Numba as an optional accelerator.** "
+#~ "The package imports and runs correctly"
+#~ " without Numba installed. All JIT-"
+#~ "compiled kernels fall back to pure "
+#~ "Python via ``chaotic_pfc._compat``: a thin "
+#~ "compatibility layer that no-ops "
+#~ "``njit``, aliases ``prange`` to ``range``, "
+#~ "and returns ``1`` for ``get_num_threads()``."
+#~ " Install the ``[fast]`` extra for "
+#~ "20–50× speedup on the sweep."
+#~ msgstr ""
+#~ "**Numba como acelerador opcional.** O "
+#~ "pacote importa e executa corretamente "
+#~ "sem o Numba instalado. Todos os "
+#~ "kernels compilados em JIT recaem para"
+#~ " Python puro via ``chaotic_pfc._compat``: "
+#~ "uma fina camada de compatibilidade que"
+#~ " transforma ``njit`` em no-op, mapeia"
+#~ " ``prange`` para ``range`` e retorna "
+#~ "``1`` para ``get_num_threads()``. Instale o"
+#~ " extra ``[fast]`` para ganho de "
+#~ "20–50× na varredura."
 

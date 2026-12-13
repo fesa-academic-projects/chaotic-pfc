@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-14 21:44-0300\n"
+"POT-Creation-Date: 2026-12-12 23:38-0300\n"
 "PO-Revision-Date: 2026-10-14 12:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -110,51 +110,47 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "The sweep uses a **hybrid estimator**: the default single-vector path "
-"(described below) runs at :math:`O(N_s)` per iteration; cells whose :math:"
-"`\\lambda_{\\max}` is close to the classification threshold :math:`\\theta = "
-"5 \\times 10^{-3}` (:math:`|\\lambda - \\theta| < 5 \\times 10^{-3}`) are "
-"transparently recomputed with the full spectrum at :math:`O(N_s^2)` per "
-"iteration.  This eliminates classification flips near the chaotic/periodic "
-"transition while keeping the common-case cost low."
-msgstr ""
-"A varredura usa um **estimador híbrido**: o caminho padrão de vetor único"
-" (descrito abaixo) executa em :math:`O(N_s)` por iteração; células cujo "
-":math:`\\lambda_{\\max}` está próximo do limiar de classificação "
-":math:`\\theta = 5 \\times 10^{-3}` "
-"(:math:`|\\lambda - \\theta| < 5 \\times 10^{-3}`) são recalculadas de "
-"forma transparente com o espectro completo em :math:`O(N_s^2)` por "
-"iteração.  Isso elimina inversões de classificação próximas à transição "
-"caótico/periódico, mantendo baixo o custo do caso comum."
+"(described below) runs at :math:`O(N_s)` per iteration; cells whose "
+":math:`\\lambda_{\\max}` is close to the classification threshold "
+":math:`\\theta = 5 \\times 10^{-3}` (:math:`|\\lambda - \\theta| < 5 "
+"\\times 10^{-3}`) are transparently recomputed with the full spectrum.  "
+"The full-spectrum path costs :math:`O(N_s^2)` per iteration for the "
+"Jacobian-vector products plus an MGS re-orthonormalisation of "
+":math:`O(N_s^3)` every :math:`K=10` iterations, that is, :math:`O(N_s^2 +"
+" N_s^3/K)` amortised per iteration.  This eliminates classification flips"
+" near the chaotic/periodic transition while keeping the common-case cost "
+"low."
+msgstr "A varredura usa um **estimador híbrido**: o caminho padrão de vetor único (descrito abaixo) executa em :math:`O(N_s)` por iteração; as células cujo :math:`\\lambda_{\\max}` está próximo do limiar de classificação :math:`\\theta = 5 \\times 10^{-3}` (:math:`|\\lambda - \\theta| < 5 \\times 10^{-3}`) são recalculadas de forma transparente com o espectro completo. O caminho de espectro completo custa :math:`O(N_s^2)` por iteração para os produtos Jacobiana-vetor, mais uma re-ortonormalização MGS de :math:`O(N_s^3)` a cada :math:`K=10` iterações, ou seja, :math:`O(N_s^2 + N_s^3/K)` amortizado por iteração. Isso elimina inversões de classificação próximas à transição caótico/periódico, mantendo baixo o custo do caso comum."
 
-#: ../../source/algorithms/sweep.rst:45
+#: ../../source/algorithms/sweep.rst:49
 msgid ""
 "The total cost therefore depends on the fraction :math:`f` of marginal "
 "cells:"
 msgstr "O custo total, portanto, depende da fração :math:`f` de células marginais:"
 
-#: ../../source/algorithms/sweep.rst:47
+#: ../../source/algorithms/sweep.rst:51
 msgid ""
 "\\text{cost} \\approx N_{\\text{orders}} \\times N_{\\text{cutoffs}}\n"
 "\\times N_{\\text{CI}} \\times N_{\\text{itera}}\n"
-"\\times \\left[ O(N_s) + f \\cdot O(N_s^2) \\right]"
+"\\times \\left[ O(N_s) + f \\cdot O(N_s^2 + N_s^3/K) \\right]"
 msgstr ""
-"\\text{custo} \\approx N_{\\text{ordens}} \\times "
-"N_{\\text{cortes}}\\n\\times N_{\\text{CI}} \\times N_{\\text{itera}} "
-"\\times O(D^3)"
+"\\text{cost} \\approx N_{\\text{orders}} \\times N_{\\text{cutoffs}}\n"
+"\\times N_{\\text{CI}} \\times N_{\\text{itera}}\n"
+"\\times \\left[ O(N_s) + f \\cdot O(N_s^2 + N_s^3/K) \\right]"
 
-#: ../../source/algorithms/sweep.rst:54
+#: ../../source/algorithms/sweep.rst:58
 msgid "Parallel architecture"
 msgstr "Arquitetura de paralelização"
 
-#: ../../source/algorithms/sweep.rst:56
+#: ../../source/algorithms/sweep.rst:60
 msgid "The sweep is a data-parallel problem parallelised with Numba:"
 msgstr "A varredura é um problema data-parallel paralelizado com Numba:"
 
-#: ../../source/algorithms/sweep.rst:58
+#: ../../source/algorithms/sweep.rst:62
 msgid "**Numba prange with load-balanced task ordering.**"
 msgstr "**Numba prange com ordenação de tarefas balanceada.**"
 
-#: ../../source/algorithms/sweep.rst:60
+#: ../../source/algorithms/sweep.rst:64
 msgid ""
 "The entire sweep runs inside a single ``numba.prange`` loop "
 "(``_sweep_kernel``). Each thread receives a contiguous block of the "
@@ -175,11 +171,11 @@ msgstr ""
 "aproximadamente o mesmo tempo de execução, sem nenhuma sobrecarga de "
 "comunicação entre processos."
 
-#: ../../source/algorithms/sweep.rst:70
+#: ../../source/algorithms/sweep.rst:74
 msgid "**Why pre‑generated perturbations?**"
 msgstr "**Por que perturbações pré‑geradas?**"
 
-#: ../../source/algorithms/sweep.rst:72
+#: ../../source/algorithms/sweep.rst:76
 msgid ""
 "Numba's ``prange`` cannot use NumPy's global random state (it would be a "
 "data race).  Instead, the Python side pre‑generates all initial‑condition"
@@ -194,11 +190,11 @@ msgstr ""
 "usuário.  O array determinístico de perturbações é passado ao kernel JIT "
 "como entrada somente leitura."
 
-#: ../../source/algorithms/sweep.rst:79
+#: ../../source/algorithms/sweep.rst:83
 msgid "Adaptive early-stop"
 msgstr "Parada antecipada adaptativa"
 
-#: ../../source/algorithms/sweep.rst:81
+#: ../../source/algorithms/sweep.rst:85
 msgid ""
 "Computing :math:`\\lambda_{\\max}` with :math:`N_{\\text{itera}} = 3000` "
 "iterations gives a precise estimate; doing that for every grid point is "
@@ -213,11 +209,11 @@ msgstr ""
 ":math:`K = 100` iterações) e encerra antecipadamente quando a estimativa "
 "se estabiliza."
 
-#: ../../source/algorithms/sweep.rst:87
+#: ../../source/algorithms/sweep.rst:91
 msgid "The convergence criterion:"
 msgstr "O critério de convergência:"
 
-#: ../../source/algorithms/sweep.rst:89
+#: ../../source/algorithms/sweep.rst:93
 #, python-brace-format
 msgid ""
 "\\left| \\bar{\\lambda}_k - \\bar{\\lambda}_{k-K} \\right|\n"
@@ -227,7 +223,7 @@ msgstr ""
 "\\varepsilon \\quad \\text{para } M \\text{ pontos de verificação "
 "consecutivos}"
 
-#: ../../source/algorithms/sweep.rst:94
+#: ../../source/algorithms/sweep.rst:98
 #, python-brace-format
 msgid ""
 "where :math:`\\bar{\\lambda}_k` is the running mean at checkpoint "
@@ -238,7 +234,7 @@ msgstr ""
 " :math:`k`. Valores padrão: :math:`K = 100`, :math:`M = 2`, "
 ":math:`\\varepsilon = 10^{-3}`."
 
-#: ../../source/algorithms/sweep.rst:97
+#: ../../source/algorithms/sweep.rst:101
 msgid ""
 "Across the 184 versioned sweeps the effective accumulation horizon lands "
 "in a narrow band: the median number of iterations per configuration is "
@@ -252,7 +248,7 @@ msgstr ""
 "mínimo antes de o critério poder disparar), e o teto de 3000 é alcançado "
 "em apenas 6 dos 552000 pontos da grade."
 
-#: ../../source/algorithms/sweep.rst:102
+#: ../../source/algorithms/sweep.rst:106
 msgid ""
 "In practice this provides a 3–4× speedup on typical sweeps with "
 "negligible accuracy loss (the exponent estimate is already converged long"
@@ -263,11 +259,11 @@ msgstr ""
 "está convergida muito antes de :math:`N_{\\text{itera}} = 3000` para "
 "órbitas estáveis)."
 
-#: ../../source/algorithms/sweep.rst:107
+#: ../../source/algorithms/sweep.rst:111
 msgid "Benettin block reorthonormalisation"
 msgstr "Re-ortonormalização em blocos de Benettin"
 
-#: ../../source/algorithms/sweep.rst:109
+#: ../../source/algorithms/sweep.rst:113
 #, python-brace-format, python-format
 msgid ""
 "The Modified Gram–Schmidt (MGS) reorthonormalisation at every iteration "
@@ -293,11 +289,11 @@ msgstr ""
 "células convergidas — bem dentro do ruído de amostragem da estimativa do "
 "ensemble."
 
-#: ../../source/algorithms/sweep.rst:120
+#: ../../source/algorithms/sweep.rst:124
 msgid "Safety margins for :math:`K = 10`:"
 msgstr "Margens de segurança para :math:`K = 10`:"
 
-#: ../../source/algorithms/sweep.rst:122
+#: ../../source/algorithms/sweep.rst:126
 #, python-brace-format
 msgid ""
 "Norm growth per block: :math:`\\sim e^{\\lambda_1 K} \\approx 55` — no "
@@ -306,7 +302,7 @@ msgstr ""
 "Crescimento da norma por bloco: :math:`\\sim e^{\\lambda_1 K} \\approx "
 "55` — sem risco de overflow em float64 IEEE."
 
-#: ../../source/algorithms/sweep.rst:124
+#: ../../source/algorithms/sweep.rst:128
 #, python-brace-format
 msgid ""
 "Inter-vector collapse: :math:`\\sim e^{(\\lambda_1 - \\lambda_2) K} "
@@ -317,7 +313,7 @@ msgstr ""
 "\\approx 5 \\times 10^{8}` para um gap típico de 2 — o MGS resolve isso "
 "sem perda de ortogonalidade."
 
-#: ../../source/algorithms/sweep.rst:128
+#: ../../source/algorithms/sweep.rst:132
 msgid ""
 "The block period divides the adaptive checkpoint interval (:math:`K \\mid"
 " K_{\\text{checkpoint}} = 100`), so every convergence checkpoint falls on"
@@ -333,7 +329,7 @@ msgstr ""
 ":math:`K` (a saída antecipada por divergência no aquecimento ignora o "
 "bloco parcial porque a soma de Lyapunov já é NaN)."
 
-#: ../../source/algorithms/sweep.rst:135
+#: ../../source/algorithms/sweep.rst:139
 msgid ""
 "Combined with the deferred tangent-vector scan from the previous section,"
 " the block scheme reduces the kernel runtime by 3–6× depending on the "
@@ -346,25 +342,21 @@ msgstr ""
 " laço de Lyapunov).  Em uma varredura rejeita-faixa completa, o ganho "
 "medido é de 5,9×."
 
-#: ../../source/algorithms/sweep.rst:141
+#: ../../source/algorithms/sweep.rst:145
 msgid "Single-vector estimator"
 msgstr "Estimador de vetor único"
 
-#: ../../source/algorithms/sweep.rst:143
+#: ../../source/algorithms/sweep.rst:147
 msgid ""
 "The first column of the tangent matrix is **independent** of all other "
 "columns in the MGS factorisation.  Under exact arithmetic, column 0 can "
 "be evolved and normalised in isolation, and its growth rate is exactly "
 "the largest Lyapunov exponent.  The per-iteration cost drops from "
-":math:`O(N_s^2)` (full-spectrum J@W + MGS) to :math:`O(N_s)`."
-msgstr ""
-"A primeira coluna da matriz tangente é **independente** de todas as "
-"outras colunas na fatoração MGS.  Em aritmética exata, a coluna 0 pode "
-"ser evoluída e normalizada isoladamente, e sua taxa de crescimento é "
-"exatamente o maior expoente de Lyapunov.  O custo por iteração cai de "
-":math:`O(N_s^2)` (J@W + MGS com espectro completo) para :math:`O(N_s)`."
+":math:`O(N_s^2 + N_s^3/K)` amortised (full-spectrum J@W plus block MGS) "
+"to :math:`O(N_s)`."
+msgstr "A primeira coluna da matriz tangente é **independente** de todas as outras colunas na fatoração MGS. Em aritmética exata, a coluna 0 pode ser evoluída e normalizada isoladamente, e sua taxa de crescimento é exatamente o maior expoente de Lyapunov. O custo por iteração cai de :math:`O(N_s^2 + N_s^3/K)` amortizado (J@W de espectro completo mais MGS em blocos) para :math:`O(N_s)`."
 
-#: ../../source/algorithms/sweep.rst:149
+#: ../../source/algorithms/sweep.rst:154
 #, python-brace-format
 msgid ""
 "The :math:`_v` kernel variants (``_lyap_online_core_v``, "
@@ -380,11 +372,11 @@ msgstr ""
 "rejeita-faixa completa, o ganho medido em relação ao kernel de espectro "
 "completo é de **3,6×**."
 
-#: ../../source/algorithms/sweep.rst:156
+#: ../../source/algorithms/sweep.rst:161
 msgid "Hybrid fallback for marginal cells"
 msgstr "Fallback híbrido para células marginais"
 
-#: ../../source/algorithms/sweep.rst:158
+#: ../../source/algorithms/sweep.rst:163
 #, python-brace-format, python-format
 msgid ""
 "Finite-block MGS (:math:`K=10`) can cause adjacent exponents to cross in "
@@ -403,7 +395,7 @@ msgstr ""
 ":math:`3.5 \\times 10^{-3}` — nunca o suficiente para inverter o sinal de"
 " uma CI individual."
 
-#: ../../source/algorithms/sweep.rst:166
+#: ../../source/algorithms/sweep.rst:171
 msgid ""
 "To eliminate the tiny probability of a classification flip near the "
 "transition boundary, the sweep kernel applies a **hybrid strategy**:"
@@ -412,25 +404,25 @@ msgstr ""
 "próxima à fronteira de transição, o kernel da varredura aplica uma "
 "**estratégia híbrida**:"
 
-#: ../../source/algorithms/sweep.rst:169
+#: ../../source/algorithms/sweep.rst:174
 msgid "Run the fast :math:`_v` path for all ICs."
 msgstr "Executa o caminho rápido :math:`_v` para todas as CIs."
 
-#: ../../source/algorithms/sweep.rst:170
+#: ../../source/algorithms/sweep.rst:175
 #, python-brace-format
 msgid ""
 "If the cell's mean :math:`|\\lambda - \\theta| < 5 \\times 10^{-3}` (the "
-"``_VONLY_MARGIN`` half-width around ``LAMBDA_CHAOS_THRESHOLD``, :math:"
-"`\\theta = 5 \\times 10^{-3}`), re-run *all* ICs for that cell with the full-"
-"spectrum kernel."
+"``_VONLY_MARGIN`` half-width around ``LAMBDA_CHAOS_THRESHOLD``, "
+":math:`\\theta = 5 \\times 10^{-3}`), re-run *all* ICs for that cell with"
+" the full-spectrum kernel."
 msgstr ""
-"Se a média da célula satisfizer "
-":math:`|\\lambda - \\theta| < 5 \\times 10^{-3}` (a meia-largura "
-"``_VONLY_MARGIN`` em torno de ``LAMBDA_CHAOS_THRESHOLD``, "
-":math:`\\theta = 5 \\times 10^{-3}`), recalcula *todas* as CIs daquela "
-"célula com o kernel de espectro completo."
+"Se a média da célula satisfizer :math:`|\\lambda - \\theta| < 5 \\times "
+"10^{-3}` (a meia-largura ``_VONLY_MARGIN`` em torno de "
+"``LAMBDA_CHAOS_THRESHOLD``, :math:`\\theta = 5 \\times 10^{-3}`), "
+"recalcula *todas* as CIs daquela célula com o kernel de espectro "
+"completo."
 
-#: ../../source/algorithms/sweep.rst:173
+#: ../../source/algorithms/sweep.rst:179
 msgid ""
 "The decision is atomic per cell: no cell mixes estimates from different "
 "estimators."
@@ -438,7 +430,7 @@ msgstr ""
 "A decisão é atômica por célula: nenhuma célula mistura estimativas de "
 "estimadores diferentes."
 
-#: ../../source/algorithms/sweep.rst:176
+#: ../../source/algorithms/sweep.rst:182
 #, python-brace-format
 msgid ""
 "The margin (:math:`5 \\times 10^{-3}`) is conservative: the largest "
@@ -464,7 +456,7 @@ msgstr ""
 "tem :math:`|\\lambda|` abaixo da margem, veem "
 ":math:`20\\%`–:math:`73\\%`."
 
-#: ../../source/algorithms/sweep.rst:187
+#: ../../source/algorithms/sweep.rst:193
 #, python-format
 msgid ""
 "The wall-clock cost of the recomputation was measured on the four "
@@ -479,7 +471,8 @@ msgid ""
 "reproduction described above. A dedicated optimization attempt (measured "
 "on the Kaiser lowpass β_K=13.5 sweep: reusing the post-burn-in state "
 "bounds the saving at the burn-in share, ~5.6 % of the total) did not "
-"reach the 10 % adoption threshold and was dropped; see the project's issue tracker."
+"reach the 10 % adoption threshold and was dropped; see the project's "
+"issue tracker."
 msgstr ""
 "O custo em tempo de parede do recálculo foi medido nas quatro "
 "configurações de base (Kaiser, o melhor :math:`\\beta_K` por tipo de "
@@ -493,32 +486,34 @@ msgstr ""
 "reprodução bit-a-bit descrita acima. Uma tentativa de otimização dedicada"
 " (medida na varredura Kaiser passa-baixas β_K=13,5: reutilizar o estado "
 "pós-burn-in limita a economia à fração do burn-in, ~5,6 % do total) não "
-"alcançou o limiar de adoção de 10 % e foi descartada; ver the project's issue tracker."
+"alcançou o limiar de adoção de 10 % e foi descartada; ver the project's "
+"issue tracker."
 
-#: ../../source/algorithms/sweep.rst:200
+#: ../../source/algorithms/sweep.rst:206
 msgid ""
 "The fallback changes very few classes. On the **full grid** of the four "
-"Table II configurations, comparing ``fallback_mode`` 0, 1 and 2 changes the "
-"class of **2 cells** for the highpass configuration and **2** for the "
-"bandpass one (all periodic to chaotic); on the reduced grid used by ``tests/"
-"test_fallback_class_changes.py`` no cell changes class. The direction is the "
-"expected one: the full-spectrum recomputation can move a marginal cell "
-"across the threshold, never by more than the measured finite-horizon gap."
+"Table II configurations, comparing ``fallback_mode`` 0, 1 and 2 changes "
+"the class of **2 cells** for the highpass configuration and **2** for the"
+" bandpass one (all periodic to chaotic); on the reduced grid used by "
+"``tests/test_fallback_class_changes.py`` no cell changes class. The "
+"direction is the expected one: the full-spectrum recomputation can move a"
+" marginal cell across the threshold, never by more than the measured "
+"finite-horizon gap."
 msgstr ""
 "O fallback altera pouquíssimas classes. Na **grade completa** das quatro "
 "configurações da Tabela II, comparar ``fallback_mode`` 0, 1 e 2 muda a "
-"classe de **2 células** na configuração passa-altas e de **2** na "
-"passa-faixa (todas de periódico para caótico); na grade reduzida usada por "
-"``tests/test_fallback_class_changes.py`` nenhuma célula muda de classe. A "
-"direção é a esperada: o recálculo com espectro completo pode mover uma "
-"célula marginal através do limiar, nunca por mais que a lacuna de horizonte "
-"finito medida."
+"classe de **2 células** na configuração passa-altas e de **2** na passa-"
+"faixa (todas de periódico para caótico); na grade reduzida usada por "
+"``tests/test_fallback_class_changes.py`` nenhuma célula muda de classe. A"
+" direção é a esperada: o recálculo com espectro completo pode mover uma "
+"célula marginal através do limiar, nunca por mais que a lacuna de "
+"horizonte finito medida."
 
-#: ../../source/algorithms/sweep.rst:209
+#: ../../source/algorithms/sweep.rst:215
 msgid "Versioned checkpoint policy"
 msgstr "Política de checkpoints versionados"
 
-#: ../../source/algorithms/sweep.rst:211
+#: ../../source/algorithms/sweep.rst:217
 msgid ""
 "The ``.npz`` checkpoints committed to the repository were regenerated "
 "with the current kernel (the cancellation-free positive fixed point and "
@@ -536,12 +531,11 @@ msgstr ""
 "essa igualdade é uma regressão, e os checkpoints devem então ser "
 "regenerados deliberadamente com ``chaotic-pfc sweeps regenerate``."
 
-#: ../../source/algorithms/sweep.rst:220
+#: ../../source/algorithms/sweep.rst:226
 msgid "Checkpoint format"
-msgstr ""
-"Formato dos checkpoints"
+msgstr "Formato dos checkpoints"
 
-#: ../../source/algorithms/sweep.rst:222
+#: ../../source/algorithms/sweep.rst:228
 #, python-brace-format
 msgid ""
 "Each ``.npz`` stores ``h`` (the :math:`\\lambda_{\\max}` grid), "
@@ -555,18 +549,18 @@ msgid ""
 msgstr ""
 "Cada ``.npz`` guarda ``h`` (a grade de :math:`\\lambda_{\\max}`), "
 "``h_desvio`` (o seu desvio padrão), ``num_taps_grid`` e ``cutoff_grid`` "
-"(os eixos varridos), ``window``, ``filter_type``, ``metadata`` (incluindo "
-"``bandwidth`` em varreduras novas) e, em varreduras adaptativas, "
+"(os eixos varridos), ``window``, ``filter_type``, ``metadata`` (incluindo"
+" ``bandwidth`` em varreduras novas) e, em varreduras adaptativas, "
 "``n_iters_used``. :func:`~chaotic_pfc.analysis.sweep.load_sweep` também "
 "aceita os nomes de chave anteriores à 0.9, ``coef`` e ``wcorte`` (ainda "
 "usados pelo estado congelado do SIMAC ``f517e0a``), de modo que esses "
 "arquivos continuam carregando."
 
-#: ../../source/algorithms/sweep.rst:232
+#: ../../source/algorithms/sweep.rst:239
 msgid "Backend dependence (Numba versus pure Python)"
 msgstr "Dependência do backend (Numba versus Python puro)"
 
-#: ../../source/algorithms/sweep.rst:234
+#: ../../source/algorithms/sweep.rst:241
 #, python-brace-format
 msgid ""
 "The bit-for-bit reproduction above requires Numba.  Without it "
@@ -586,7 +580,7 @@ msgstr ""
 "\\{2,\\dots,11\\}`, os 100 cortes, 25 condições iniciais, semente 42 — "
 "1000 células):"
 
-#: ../../source/algorithms/sweep.rst:242
+#: ../../source/algorithms/sweep.rst:249
 msgid ""
 "the number of chaotic points is the same in both backends, :math:`N_c = "
 "563`;"
@@ -594,11 +588,11 @@ msgstr ""
 "o número de pontos caóticos é o mesmo nos dois backends, :math:`N_c = "
 "563`;"
 
-#: ../../source/algorithms/sweep.rst:244
+#: ../../source/algorithms/sweep.rst:251
 msgid "**no cell changes class** (chaotic / periodic / divergent);"
 msgstr "**nenhuma célula muda de classe** (caótico / periódico / divergente);"
 
-#: ../../source/algorithms/sweep.rst:245
+#: ../../source/algorithms/sweep.rst:252
 #, python-brace-format
 msgid ""
 "over the cells that are chaotic in both, :math:`|\\Delta\\lambda_1|` is "
@@ -610,7 +604,7 @@ msgstr ""
 "10^{-3}` — abaixo da margem de célula marginal de :math:`5 \\times "
 "10^{-3}`;"
 
-#: ../../source/algorithms/sweep.rst:249
+#: ../../source/algorithms/sweep.rst:256
 #, python-format
 msgid ""
 "the raw ``h`` value is bit-identical in 38 % of the cells and differs in "
@@ -620,7 +614,7 @@ msgstr ""
 "o valor bruto de ``h`` é bit-idêntico em 38 % das células e difere nos 62"
 " % restantes, sempre no nível do pequeno :math:`\\Delta\\lambda_1` acima."
 
-#: ../../source/algorithms/sweep.rst:253
+#: ../../source/algorithms/sweep.rst:260
 msgid ""
 "The discrepancy is not in the map: ``_henon_n12_inplace`` / "
 "``_henon_nN_inplace``, the fixed point, ``log``, ``sqrt`` and scalar dot "
@@ -645,17 +639,16 @@ msgstr ""
 "(o extra [fast]) sempre que os checkpoints precisarem ser reproduzidos "
 "exatamente. O próprio banco de coeficientes vem de "
 ":func:`scipy.signal.firwin`, de modo que a reprodução bit a bit também "
-"depende do SciPy: "
-"data/sweeps/ENVIRONMENT.json registra a versão usada, "
+"depende do SciPy: data/sweeps/ENVIRONMENT.json registra a versão usada, "
 "tests/test_sweep_environment.py fixa um fingerprint dos bancos de "
 "coeficientes, e uma mudança no SciPy que alterasse o firwin deslocaria os"
 " checkpoints."
 
-#: ../../source/algorithms/sweep.rst:270
+#: ../../source/algorithms/sweep.rst:277
 msgid "Divergence handling (Opção B)"
 msgstr "Tratamento de divergência (Opção B)"
 
-#: ../../source/algorithms/sweep.rst:272
+#: ../../source/algorithms/sweep.rst:279
 msgid ""
 "An orbit is taken as unbounded when its state becomes non-finite (NaN or "
 "infinity); from that iteration on every term of the exponent is non-"
@@ -667,7 +660,7 @@ msgstr ""
 "finito, de modo que a simulação pode ser interrompida.  A regra de "
 "divergência tem três passos, como no artigo:"
 
-#: ../../source/algorithms/sweep.rst:277
+#: ../../source/algorithms/sweep.rst:284
 msgid ""
 "**Estimator.** An initial condition whose state becomes non-finite is "
 "reported as non-finite."
@@ -675,7 +668,7 @@ msgstr ""
 "**Estimador.** Uma condição inicial cujo estado se torna não finito é "
 "reportada como não finita."
 
-#: ../../source/algorithms/sweep.rst:279
+#: ../../source/algorithms/sweep.rst:286
 msgid ""
 "**Burn-in.** A grid point is **divergent** when at least one of its "
 "``n_initial`` initial conditions becomes non-finite during the ``Nitera``"
@@ -685,7 +678,7 @@ msgstr ""
 "suas ``n_initial`` condições iniciais se torna não finita durante as "
 "``Nitera`` iterações de burn-in."
 
-#: ../../source/algorithms/sweep.rst:282
+#: ../../source/algorithms/sweep.rst:289
 msgid ""
 "**After the burn-in.** An initial condition that becomes non-finite only "
 "inside the ``Nmap`` estimation window is **discarded**, and the value of "
@@ -699,7 +692,23 @@ msgstr ""
 "iniciais restantes.  Um ponto cujos coeficientes de filtro são não "
 "finitos também é divergente."
 
-#: ../../source/algorithms/sweep.rst:288
+#: ../../source/algorithms/sweep.rst:295
+msgid ""
+"``run_sweep(per_ic=True)`` keeps the class of every initial condition.  "
+"The burn-in rule then applies to one condition at a time: a condition "
+"that dies during the burn-in is marked divergent and the remaining "
+"conditions are still computed, so a point is no longer discarded because "
+"a single condition died. The hybrid fallback is also applied per "
+"condition, on ``|lambda - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN`` of "
+"that condition rather than on the mean.  "
+":func:`~chaotic_pfc.analysis.sweep.aggregate_ic_classes` assigns each "
+"point the class with the strict majority of its conditions, and a tie at "
+"the maximum becomes *indeterminate* (class ``3``), counted separately. "
+"The default mode is unchanged and keeps reproducing the versioned "
+"checkpoints bit for bit."
+msgstr "``run_sweep(per_ic=True)`` mantém a classe de cada condição inicial. A regra de burn-in passa então a se aplicar a uma condição por vez: uma condição que morre durante o burn-in é marcada como divergente e as demais condições continuam a ser calculadas, de modo que um ponto deixa de ser descartado porque uma única condição morreu. O fallback híbrido também é aplicado por condição, sobre ``|lambda - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN`` daquela condição, e não sobre a média. :func:`~chaotic_pfc.analysis.sweep.aggregate_ic_classes` atribui a cada ponto a classe com maioria estrita de suas condições, e um empate no máximo torna-se *indeterminado* (classe ``3``), contado separadamente. O modo padrão não muda e continua reproduzindo os checkpoints versionados bit a bit."
+
+#: ../../source/algorithms/sweep.rst:307
 #, python-brace-format
 msgid ""
 "The original implementation used a sentinel value :math:`-1 \\times "
@@ -718,15 +727,15 @@ msgstr ""
 ":func:`~chaotic_pfc.analysis.stats.lmax_statistics` o ignora ao calcular "
 "médias e intervalos de confiança."
 
-#: ../../source/algorithms/sweep.rst:298
+#: ../../source/algorithms/sweep.rst:317
 msgid "Reproducibility"
 msgstr "Reprodutibilidade"
 
-#: ../../source/algorithms/sweep.rst:300
+#: ../../source/algorithms/sweep.rst:319
 msgid "Every sweep is **deterministic** given the same seed:"
 msgstr "Toda varredura é **determinística** dada a mesma semente:"
 
-#: ../../source/algorithms/sweep.rst:302
+#: ../../source/algorithms/sweep.rst:321
 msgid ""
 "The user seed (``seed`` kwarg) initialises a single "
 ":func:`numpy.random.default_rng` generator; there are no per‑worker "
@@ -735,7 +744,7 @@ msgstr ""
 "A semente do usuário (argumento ``seed``) inicializa um único gerador "
 ":func:`numpy.random.default_rng`; não há sub-sementes por worker."
 
-#: ../../source/algorithms/sweep.rst:305
+#: ../../source/algorithms/sweep.rst:324
 msgid ""
 "Initial‑condition perturbations are drawn on the Python side (before "
 "entering Numba)."
@@ -743,7 +752,7 @@ msgstr ""
 "As perturbações das condições iniciais são geradas no lado Python (antes "
 "de entrar no Numba)."
 
-#: ../../source/algorithms/sweep.rst:307
+#: ../../source/algorithms/sweep.rst:326
 msgid ""
 "The Numba kernel consumes those pre‑drawn perturbations and holds no "
 "random state of its own, only deterministic arithmetic."
@@ -751,7 +760,7 @@ msgstr ""
 "O kernel Numba consome essas perturbações pré-geradas e não mantém estado"
 " aleatório próprio, apenas aritmética determinística."
 
-#: ../../source/algorithms/sweep.rst:310
+#: ../../source/algorithms/sweep.rst:329
 msgid ""
 "Running the same sweep twice with the same seed produces byte‑identical "
 "``.npz`` files.  This is critical for scientific reproducibility.  The CI"
@@ -767,11 +776,11 @@ msgstr ""
 "tests/test_sweep_regressions.py) e um job pipeline que faz um smoke test "
 "da orquestração com chaotic-pfc run all --quick-sweep."
 
-#: ../../source/algorithms/sweep.rst:318
+#: ../../source/algorithms/sweep.rst:337
 msgid "Known limitations"
 msgstr "Limitações conhecidas"
 
-#: ../../source/algorithms/sweep.rst:320
+#: ../../source/algorithms/sweep.rst:339
 msgid ""
 "**Sweep duration.**  A full sweep (40 orders × 100 cutoffs × 25 ICs × "
 "3000 iterations) takes hours on consumer hardware.  The quick‑mode "
@@ -783,7 +792,7 @@ msgstr ""
 "parâmetros do modo rápido (~6 ordens × 10 cortes × 3 CIs × 50 iterações) "
 "executam em segundos e são usados para smoke testing no CI."
 
-#: ../../source/algorithms/sweep.rst:325
+#: ../../source/algorithms/sweep.rst:344
 msgid ""
 "**Memory.**  The FIR coefficient bank for 40 orders × 100 cutoffs "
 "requires ~320 KB — negligible.  The bottleneck is CPU, not memory."
@@ -791,13 +800,13 @@ msgstr ""
 "**Memória.**  O banco de coeficientes FIR para 40 ordens × 100 cortes "
 "requer ~320 KB — desprezível.  O gargalo é CPU, não memória."
 
-#: ../../source/algorithms/sweep.rst:328
+#: ../../source/algorithms/sweep.rst:347
 msgid "**Warmup compilation.**  The first call to ``_sweep_kernel`` triggers"
 msgstr ""
 "**Compilação de aquecimento.**  A primeira chamada a ``_sweep_kernel`` "
 "dispara"
 
-#: ../../source/algorithms/sweep.rst:329
+#: ../../source/algorithms/sweep.rst:348
 msgid ""
 "Numba's JIT compilation, which adds a few seconds of startup time. The "
 "orchestration layer runs a tiny warmup sweep (:code:`warmup=True`) so "

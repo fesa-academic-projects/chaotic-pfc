@@ -6,16 +6,15 @@
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 19:23-0300\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-12-12 23:38-0300\n"
+"PO-Revision-Date: 2026-12-12 23:38-0300\n"
+"Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
-"Language-Team: pt_BR <LL@li.org>\n"
+"Language-Team: Portuguese (Brazil) <>\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -255,13 +254,17 @@ msgstr "360"
 msgid ""
 "JSON metadata; digest checked against a compiled trust anchor; the same "
 "bytes are hashed and loaded (no TOCTOU)"
-msgstr "Metadados JSON; digest conferido com uma âncora de confiança compilada; os mesmos bytes são usados no hash e no carregamento (sem TOCTOU)"
+msgstr ""
+"Metadados JSON; digest conferido com uma âncora de confiança compilada; "
+"os mesmos bytes são usados no hash e no carregamento (sem TOCTOU)"
 
 #: ../../reliability.rst:84
 msgid ""
 "``test_sweep_io.py`` forged-manifest and malicious-payload tests; Semgrep"
 " ``allow-pickle`` and ``read-sha256sums``"
-msgstr "Testes de manifesto forjado e carga maliciosa em ``test_sweep_io.py``; Semgrep ``allow-pickle`` e ``read-sha256sums``"
+msgstr ""
+"Testes de manifesto forjado e carga maliciosa em ``test_sweep_io.py``; "
+"Semgrep ``allow-pickle`` e ``read-sha256sums``"
 
 #: ../../reliability.rst:86
 msgid "Partial LaTeX installation"
@@ -399,12 +402,9 @@ msgstr ""
 
 #: ../../reliability.rst:145
 msgid ""
-"Domain checks (:mod:`chaotic_pfc._validate`), explicit ``on_divergence``,"
-" and the metamorphic tests that pin each estimator's assumptions."
-msgstr ""
-"Verificações de domínio (:mod:`chaotic_pfc._validate`), ``on_divergence``"
-" explícito e testes metamórficos que fixam as premissas de cada "
-"estimador."
+"Domain checks (``chaotic_pfc._validate``), explicit ``on_divergence``, "
+"and the metamorphic tests that pin each estimator's assumptions."
+msgstr "Verificações de domínio (``chaotic_pfc._validate``), ``on_divergence`` explícito e os testes metamórficos que fixam as premissas de cada estimador."
 
 #: ../../reliability.rst:148
 msgid "No independent check of a computed value"
