@@ -110,7 +110,7 @@ rounds = 5
 timer = "time.perf_counter"
 
 # ───────────────────────────────────────────────────────────────────────────
-# Coverage — measurement config for pytest-cov
+# Coverage, measurement config for pytest-cov
 # ───────────────────────────────────────────────────────────────────────────
 
 [tool.coverage.run]
@@ -132,7 +132,7 @@ show_missing = true
 skip_covered = false
 
 # ───────────────────────────────────────────────────────────────────────────
-# Ruff — linter + formatter
+# Ruff, linter + formatter
 # ───────────────────────────────────────────────────────────────────────────
 
 [tool.ruff]
@@ -158,8 +158,8 @@ select = [
     "RUF", # Ruff-specific rules
 ]
 ignore = [
-    "E741",  # ambiguous variable name — common in math code (l, I, O)
-    "E501",  # line too long — the formatter handles this where it can
+    "E741",  # ambiguous variable name, common in math code (l, I, O)
+    "E501",  # line too long, the formatter handles this where it can
     # Unicode characters used intentionally in mathematical docstrings
     # (α, β, λ, em-dashes, minus signs, subscripts, etc.).
     "RUF001",
@@ -209,7 +209,7 @@ quote-style = "double"
 indent-style = "space"
 
 # ───────────────────────────────────────────────────────────────────────────
-# mypy — static type checking
+# mypy, static type checking
 # ───────────────────────────────────────────────────────────────────────────
 
 [tool.mypy]
@@ -218,7 +218,7 @@ files = ["src/chaotic_pfc"]
 strict = true
 ignore_missing_imports = true  # numba, scipy, etc. ship partial stubs
 
-# Scientific libs have inconsistent stubs — don't let their noise drown signal
+# Scientific libs have inconsistent stubs; don't let their noise drown signal
 [[tool.mypy.overrides]]
 module = ["numba.*", "scipy.*", "matplotlib.*"]
 ignore_errors = true

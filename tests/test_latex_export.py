@@ -1,4 +1,4 @@
-"""tests/test_latex_export.py — Tests for the LaTeX exporter module."""
+"""tests/test_latex_export.py: Tests for the LaTeX exporter module."""
 
 import unittest
 from pathlib import Path

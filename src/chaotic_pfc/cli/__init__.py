@@ -9,9 +9,9 @@ The parser layout is ``chaotic-pfc run <experiment> [options]``, where
 
 Each experiment lives in its own submodule and exposes two functions:
 
-* ``add_parser(subparsers)`` — register the experiment's own parser and
+* ``add_parser(subparsers)``: register the experiment's own parser and
   flags onto the given ``argparse._SubParsersAction[Any]``.
-* ``run(args)`` — execute the experiment using the parsed namespace.
+* ``run(args)``: execute the experiment using the parsed namespace.
 
 The sub-commands under ``sweep`` (``compute`` and ``plot``) use the
 same pattern recursively, producing a two-level parser tree
@@ -43,7 +43,7 @@ from . import (
 )
 from ._common import guard
 
-# Ordered iterable — the help text renders subcommands in this order.
+# Ordered iterable: the help text renders subcommands in this order.
 EXPERIMENTS = (
     attractors,
     sensitivity,
@@ -109,7 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Disable the progress counter on long operations.",
     )
 
-    # Top-level groups — only "run" for now, but keeping the tree open
+    # Top-level groups: only "run" for now, but keeping the tree open
     # for future additions (e.g. "chaotic-pfc info", "chaotic-pfc ls").
     top_subparsers = parser.add_subparsers(
         dest="group",

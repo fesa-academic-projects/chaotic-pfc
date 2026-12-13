@@ -29,7 +29,7 @@ class TestRunSweep(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Triggers Numba compilation once for the whole test class.
-        # cls.result is read-only — tests must not mutate it.
+        # cls.result is read-only; tests must not mutate it.
         cls.result = run_sweep(
             window="hamming",
             filter_type="lowpass",
@@ -68,7 +68,7 @@ class TestRunSweep(unittest.TestCase):
     def test_determinism_with_seed(self):
         """Two runs with the same seed produce byte-identical arrays.
 
-        This is stronger than just "similar" — because every stochastic
+        This is stronger than just "similar", because every stochastic
         sample used by the kernel is now generated on the Python side via
         ``np.random.seed``, ``_precompute_perturbations`` yields the same
         array twice, and the kernel turns that into the same outputs.
@@ -104,7 +104,7 @@ class TestRunSweep(unittest.TestCase):
         )
 
     def test_different_seeds_produce_different_results(self):
-        """Sanity check that the seed actually does anything — without
+        """Sanity check that the seed actually does anything, without
         this, we can't tell apart 'deterministic kernel' from 'kernel
         always outputting the same thing regardless of seed'."""
         r_other = run_sweep(

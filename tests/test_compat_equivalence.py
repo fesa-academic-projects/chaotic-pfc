@@ -1,4 +1,4 @@
-"""tests/test_compat_equivalence.py — Verify Numba JIT vs pure-Python equivalence."""
+"""tests/test_compat_equivalence.py: Verify Numba JIT vs pure-Python equivalence."""
 
 import unittest
 

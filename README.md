@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/fesa-academic-projects/chaotic-pfc/actions/workflows/ci.yml/badge.svg)](https://github.com/fesa-academic-projects/chaotic-pfc/actions/workflows/ci.yml)
 [![Documentation Status](https://readthedocs.org/projects/chaotic-pfc/badge/?version=latest)](https://chaotic-pfc.readthedocs.io/)
-[![Documentation Status — stable](https://readthedocs.org/projects/chaotic-pfc/badge/?version=stable)](https://chaotic-pfc.readthedocs.io/en/stable/)
+[![Documentation Status: stable](https://readthedocs.org/projects/chaotic-pfc/badge/?version=stable)](https://chaotic-pfc.readthedocs.io/en/stable/)
 [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](https://www.python.org/)
 [![codecov](https://codecov.io/gh/fesa-academic-projects/chaotic-pfc/branch/main/graph/badge.svg)](https://codecov.io/gh/fesa-academic-projects/chaotic-pfc)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -103,7 +103,7 @@ The sweep checkpoints in `data/sweeps/*.npz` are versioned in the repository,
 so plots can be regenerated at any time without rerunning the compute step.
 Reproducing them byte for byte requires Numba (`pip install -e '.[fast]'`);
 without it the exponents are statistically equivalent but not identical (no
-classification changes, with |Δλ₁| ≤ 3.9×10⁻³ in the reference sweep — see
+classification changes, with |Δλ₁| ≤ 3.9×10⁻³ in the reference sweep, see
 `docs/source/algorithms/sweep.rst`).
 
 Browse all available commands with `chaotic-pfc run --help` and each
@@ -113,7 +113,7 @@ Tutorial: see `examples/tour.ipynb` for an end-to-end walkthrough (~1 minute).
 
 The Lyapunov exponent computation has been validated against published
 reference values from Wolf et al. (1985) and Sprott (2003) for the
-Hénon map (generalised form, α=1.4, β=0.3 — equivalent to the standard
+Hénon map (generalised form, α=1.4, β=0.3, equivalent to the standard
 Hénon under a linear change of variables), with relative
 errors below 0.35%. An analytical identity
 (λ₁ + λ₂ = ln|β|) confirms correctness at machine precision.

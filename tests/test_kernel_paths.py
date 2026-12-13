@@ -2,7 +2,7 @@
 
 Three behaviours from the manuscript are pinned here:
 
-* the third step of the divergence rule — a cell whose initial conditions are
+* the third step of the divergence rule, a cell whose initial conditions are
   mixed (some non-finite only after the burn-in) keeps the mean over the
   surviving initial conditions;
 * the short symmetric Hann/Bartlett windows at ``N_s = 2`` produce non-finite

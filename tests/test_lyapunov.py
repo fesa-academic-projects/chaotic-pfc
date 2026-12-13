@@ -1,4 +1,4 @@
-"""tests/test_lyapunov.py — Unit tests for Lyapunov exponent computation."""
+"""tests/test_lyapunov.py: Unit tests for Lyapunov exponent computation."""
 
 import csv
 import unittest

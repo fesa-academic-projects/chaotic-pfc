@@ -125,7 +125,7 @@ def export_top_k_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    r"""Export Categoria A — Top-3 per filter (chaotic area only).
+    r"""Export Categoria A: Top-3 per filter (chaotic area only).
 
     Parameters
     ----------
@@ -185,7 +185,7 @@ def export_extended_top_k_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria B — Top-3 per filter with extended λ_max statistics.
+    """Export Categoria B: Top-3 per filter with extended λ_max statistics.
 
     Parameters
     ----------
@@ -253,7 +253,7 @@ def export_full_ranking_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria C.1 — Full ranking (longtable).
+    """Export Categoria C.1: Full ranking (longtable).
 
     Parameters
     ----------
@@ -319,7 +319,7 @@ def export_sweet_spots_table(
     label: str | None = None,
     lang: str | None = None,
 ) -> Path:
-    """Export Categoria C.2 — Sweet-spot points per filter type.
+    """Export Categoria C.2: Sweet-spot points per filter type.
 
     Parameters
     ----------

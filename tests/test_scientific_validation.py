@@ -1,4 +1,4 @@
-"""tests/test_scientific_validation.py — Lyapunov exponents validated against published literature.
+"""tests/test_scientific_validation.py: Lyapunov exponents validated against published literature.
 
 Reference values
 ----------------
@@ -65,7 +65,7 @@ class TestLyapunovAgainstLiterature(unittest.TestCase):
         Mathematical identity: sum of Lyapunov exponents equals
         ln|det J|. For the Hénon map, det J = −b (constant), so
         λ₁ + λ₂ = ln(b).  This test is independent of any published
-        reference — it is a mathematical proof.
+        reference; it is a mathematical proof.
         """
         beta = 0.3
         r = lyapunov_henon2d(alpha=1.4, beta=beta, Nitera=10_000, Ndiscard=1_000, seed=42)

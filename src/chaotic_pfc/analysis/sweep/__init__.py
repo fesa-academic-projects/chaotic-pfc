@@ -10,11 +10,11 @@ thread pool.
 
 The public API is small:
 
-- :data:`SweepResult` — container for the output of one sweep.
-- :func:`precompute_fir_bank` — builds the FIR coefficient tensor.
-- :func:`run_sweep` — full end-to-end computation for a (window, filter) pair.
-- :func:`save_sweep` / :func:`load_sweep` — round-trip to ``.npz``.
-- ``WINDOWS``, ``FILTER_TYPES``, ``WINDOW_DISPLAY_NAMES`` — the catalogue of
+- :data:`SweepResult`: container for the output of one sweep.
+- :func:`precompute_fir_bank`: builds the FIR coefficient tensor.
+- :func:`run_sweep`: full end-to-end computation for a (window, filter) pair.
+- :func:`save_sweep` / :func:`load_sweep`: round-trip to ``.npz``.
+- ``WINDOWS``, ``FILTER_TYPES``, ``WINDOW_DISPLAY_NAMES``: the catalogue of
   supported configurations (see the API reference page).
 """
 

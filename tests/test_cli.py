@@ -1,4 +1,4 @@
-"""tests/test_cli.py — Smoke tests for the unified CLI parser."""
+"""tests/test_cli.py: Smoke tests for the unified CLI parser."""
 
 import io
 import tempfile

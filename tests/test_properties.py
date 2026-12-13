@@ -42,7 +42,7 @@ class TestHenonStandardInvariants(unittest.TestCase):
     def test_output_is_finite_or_monotonic_divergence(self, params, n):
         """For every (a,b) in safe range, henon_standard either produces
         all-finite output or diverges definitively (once NaN appears,
-        everything after is also NaN/Inf — no recovery)."""
+        everything after is also NaN/Inf, no recovery)."""
         alpha, beta = params
         X, Y = henon_standard(n, x0=0.0, y0=0.0, alpha=alpha, beta=beta)
 

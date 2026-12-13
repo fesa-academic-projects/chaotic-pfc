@@ -276,7 +276,7 @@ def plot_classification_interleaved(
         Figure size in inches. For camera-ready output set this to the
         *final printed size* of the figure so that ``label_fontsize``
         and friends are expressed directly in typographic points on
-        the page — no scaling correction needed.
+        the page, no scaling correction needed.
     label_fontsize, tick_fontsize, legend_fontsize
         Type sizes in points, interpreted at ``figsize`` scale.
     legend
@@ -507,5 +507,5 @@ def plot_difficulty_map(
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 4. Chaotic-region union & density maps — all windows × filters overlaid
+# 4. Chaotic-region union & density maps, all windows × filters overlaid
 # ═══════════════════════════════════════════════════════════════════════════

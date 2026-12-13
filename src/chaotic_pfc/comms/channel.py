@@ -2,14 +2,14 @@
 
 Five channels are provided:
 
-* :func:`ideal_channel` — noiseless pass-through used to establish a
+* :func:`ideal_channel`: noiseless pass-through used to establish a
   best-case baseline for chaos synchronisation.
-* :func:`fir_channel` — a symmetric FIR low-pass filter built on top of
+* :func:`fir_channel`: a symmetric FIR low-pass filter built on top of
   :func:`scipy.signal.firwin`, representing a band-limited physical
   link.
-* :func:`awgn` — additive white Gaussian noise.
-* :func:`channel_impulsive` — AWGN with Middleton Class-A impulsive noise.
-* :func:`channel_multipath` — multipath channel with configurable tap
+* :func:`awgn`: additive white Gaussian noise.
+* :func:`channel_impulsive`: AWGN with Middleton Class-A impulsive noise.
+* :func:`channel_multipath`: multipath channel with configurable tap
   delays and gains.
 
 All accept the transmitted signal ``s`` as a 1-D array and return the
@@ -90,11 +90,11 @@ def fir_channel(
         Length of the FIR filter in samples. Must be a positive integer.
     cutoff
         Normalised cutoff frequency ``ω_c / π ∈ (0, 1)``. Defaults to
-        ``0.99`` — i.e. the channel passes almost everything, mimicking
+        ``0.99``, i.e. the channel passes almost everything, mimicking
         a very lightly band-limited link.
     window
         Window function passed through to ``firwin``. Any name accepted
-        by :func:`scipy.signal.get_window` is valid — common choices are
+        by :func:`scipy.signal.get_window` is valid; common choices are
         ``"hamming"``, ``"hann"``, ``"blackman"``.
 
     Returns

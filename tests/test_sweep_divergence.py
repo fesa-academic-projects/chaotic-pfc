@@ -133,7 +133,7 @@ class TestSingleVectorExact(unittest.TestCase):
         )
 
     def test_ns3_exact(self):
-        """Ns=3 (dim=4), Nitera=4995 — exercises partial-block path."""
+        """Ns=3 (dim=4), Nitera=4995, exercises partial-block path."""
         Ns = 3
         dim = 4
         c = np.array([0.5, 0.3, 0.1])

@@ -40,7 +40,7 @@ repos:
       - id: detect-private-key
         exclude: ^(figures/|data/|docs/locale/|articles/[^/]+/Figures/)
 
-  # ── Image optimization (manual — run with `make images` or
+  # ── Image optimization (manual; run with `make images` or
   #    pre-commit run --hook-stage manual --all-files) ────────────────────
   - repo: https://github.com/boidolr/pre-commit-images
     rev: v1.12.0
@@ -48,7 +48,7 @@ repos:
       - id: optimize-svg
         stages: [manual]
 
-  # ── Ruff — lint and format (fast, runs in milliseconds) ───────────────
+  # ── Ruff: lint and format (fast, runs in milliseconds) ───────────────
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
@@ -56,7 +56,7 @@ repos:
         args: [--fix]
       - id: ruff-format
 
-  # ── mypy — static type checking (uses project's pyproject.toml) ───────
+  # ── mypy: static type checking (uses project's pyproject.toml) ───────
   - repo: local
     hooks:
       - id: mypy

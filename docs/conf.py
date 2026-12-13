@@ -152,7 +152,7 @@ epub_show_urls = "footnote"
 epub_language = language
 epub_uid = "chaotic-pfc-docs"
 
-# doctest — run the ``>>>`` examples in the docstrings
+# doctest, run the ``>>>`` examples in the docstrings
 doctest_global_setup = """
 import numpy as np
 from chaotic_pfc import (

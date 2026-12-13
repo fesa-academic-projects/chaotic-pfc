@@ -1,4 +1,4 @@
-"""tests/test_transmitter.py — Unit tests for the chaotic transmitter."""
+"""tests/test_transmitter.py: Unit tests for the chaotic transmitter."""
 
 import unittest
 

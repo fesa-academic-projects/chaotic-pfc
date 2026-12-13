@@ -1,10 +1,10 @@
 """Lyapunov exponent computation (text output + optional CSV).
 
-* **Part A** — pure 2-D Henon, single perturbed IC, both fixed points.
-* **Part B** — 4-D Pole-filtered Henon, single perturbed IC.
-* **Part C** — 2-D Henon ensemble, ``n_ci`` ICs drawn uniformly in
+* **Part A**: pure 2-D Henon, single perturbed IC, both fixed points.
+* **Part B**: 4-D Pole-filtered Henon, single perturbed IC.
+* **Part C**: 2-D Henon ensemble, ``n_ci`` ICs drawn uniformly in
   ``±perturbation`` around the fixed point.
-* **Part D** — 4-D Pole-filtered ensemble, same protocol, 4-D system.
+* **Part D**: 4-D Pole-filtered ensemble, same protocol, 4-D system.
 
 Parts A/B are quick sanity checks; parts C/D implement the full
 experimental protocol. With ``--save`` the per-IC
@@ -113,7 +113,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ─── Part A: Pure 2-D Henon (single IC) ────────────────────────────────
     print(
-        f"\n[06a] Lyapunov — pure Henon 2-D (1 perturbed IC)  |  "
+        f"\n[06a] Lyapunov: pure Henon 2-D (1 perturbed IC)  |  "
         f"Nitera={args.Nitera}  Ndiscard={args.Ndiscard}"
     )
 
@@ -142,7 +142,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ─── Part B: 4-D Pole-filtered Henon (single IC) ───────────────────────
     print(
-        f"\n[06b] Lyapunov — filtered Henon 4-D (1 perturbed IC)  |  "
+        f"\n[06b] Lyapunov: filtered Henon 4-D (1 perturbed IC)  |  "
         f"r={args.pole_radius}  w0={args.w0}"
     )
 
@@ -172,7 +172,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ─── Part C: 2-D Henon ensemble (N_ci ICs +/-perturbation) ─────────────
     print(
-        f"\n[06c] Lyapunov — pure Henon 2-D (ensemble)  |  "
+        f"\n[06c] Lyapunov: pure Henon 2-D (ensemble)  |  "
         f"N_ci={args.n_ci}  +/-{args.perturbation * 100:.0f}%"
     )
 
@@ -193,7 +193,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ─── Part D: 4-D Pole-filtered ensemble ────────────────────────────────
     print(
-        f"\n[06d] Lyapunov — filtered Henon 4-D (ensemble)  |  "
+        f"\n[06d] Lyapunov: filtered Henon 4-D (ensemble)  |  "
         f"N_ci={args.n_ci}  +/-{args.perturbation * 100:.0f}%  "
         f"r={args.pole_radius}  w0={args.w0}"
     )

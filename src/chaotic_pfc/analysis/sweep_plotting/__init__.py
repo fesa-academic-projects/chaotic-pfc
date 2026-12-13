@@ -2,15 +2,15 @@
 
 Three plot types are provided:
 
-1. :func:`plot_heatmap_continuous` — raw λ_max heatmap.
-2. :func:`plot_classification_interleaved` — publication-style discrete
+1. :func:`plot_heatmap_continuous`: raw λ_max heatmap.
+2. :func:`plot_classification_interleaved`: publication-style discrete
    classification (non-chaotic / chaotic / divergent) with gaps between
    num_taps_grid.
-3. :func:`plot_difficulty_map` — heatmap of the number of Lyapunov
+3. :func:`plot_difficulty_map`: heatmap of the number of Lyapunov
    iterations actually used at each grid point. Only meaningful when
    the sweep was run with ``adaptive=True``; shows where the spectrum
    converges quickly (light) vs. where it needs the full budget
-   (dark) — a "difficulty map" of the parameter space.
+   (dark): a "difficulty map" of the parameter space.
 
 All three accept a :class:`~chaotic_pfc.analysis.sweep.SweepResult` (or its
 individual arrays for the first two) and optionally a ``save_path``.

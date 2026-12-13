@@ -769,7 +769,7 @@ jobs:
   # ───────────────────────────────────────────────────────────────────────
   # Release: publish the artefact built by ``build`` to TestPyPI. Only
   # triggers on version tags, after the tests and the baseline have passed.
-  # Uses OIDC trusted publishing — no API token needed.
+  # Uses OIDC trusted publishing, no API token needed.
   # ───────────────────────────────────────────────────────────────────────
   release-testpypi:
     name: Publish to TestPyPI

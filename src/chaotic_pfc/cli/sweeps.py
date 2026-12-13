@@ -1,15 +1,15 @@
-"""``chaotic-pfc sweeps`` — maintenance for the versioned sweep checkpoints.
+"""``chaotic-pfc sweeps``: maintenance for the versioned sweep checkpoints.
 
 Three actions are provided:
 
-* ``regenerate`` — recompute the versioned ``data/sweeps`` checkpoints with
+* ``regenerate``: recompute the versioned ``data/sweeps`` checkpoints with
   the current kernel and rewrite the ``SHA256SUMS`` manifest
   (``chaotic_pfc.sweeps.regenerate``).
-* ``compare`` — compare two sweep directories file by file
+* ``compare``: compare two sweep directories file by file
   (``chaotic_pfc.sweeps.compare``).
-* ``per-ic`` — recompute the sweeps keeping every initial condition
+* ``per-ic``: recompute the sweeps keeping every initial condition
   (``chaotic_pfc.sweeps.per_ic``).
-* ``stats`` — per-configuration statistics read from the ``.npz`` checkpoints
+* ``stats``: per-configuration statistics read from the ``.npz`` checkpoints
   (``chaotic_pfc.sweeps.report``).
 """
 

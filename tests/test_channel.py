@@ -1,4 +1,4 @@
-"""tests/test_channel.py — Unit tests for the channel models."""
+"""tests/test_channel.py: Unit tests for the channel models."""
 
 import unittest
 
@@ -76,7 +76,7 @@ class TestFirChannel(unittest.TestCase):
         np.testing.assert_allclose(r[num_taps:], 0.0, atol=1e-12)
 
     def test_matches_scipy_direct_call(self):
-        """The function must be a thin wrapper around scipy — no extras."""
+        """The function must be a thin wrapper around scipy, no extras."""
         s = np.random.default_rng(0).standard_normal(200)
         h_expected = firwin(numtaps=33, cutoff=0.4, window="hamming", pass_zero=True, fs=2.0)
         r_expected = lfilter(h_expected, [1.0], s)

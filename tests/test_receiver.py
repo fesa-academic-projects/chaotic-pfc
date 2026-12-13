@@ -1,4 +1,4 @@
-"""tests/test_receiver.py — Unit tests for the chaos-synchronisation receiver."""
+"""tests/test_receiver.py: Unit tests for the chaos-synchronisation receiver."""
 
 import unittest
 

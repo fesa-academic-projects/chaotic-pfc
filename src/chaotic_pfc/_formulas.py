@@ -3,7 +3,7 @@
 The positive fixed point of the filtered Hénon map and the two-dimensional Hénon
 recurrence appear both in the Numba sweep kernel (``analysis.sweep._kernel``)
 and in the pure-Python code (``dynamics.lyapunov``, ``dynamics.maps``). They are
-defined once here — Numba-compilable — and imported by the sweep kernel. The
+defined once here, Numba-compilable, and imported by the sweep kernel. The
 pure-Python validation wrappers keep their own NumPy copies on purpose (see
 below).
 

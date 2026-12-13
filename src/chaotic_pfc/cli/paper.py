@@ -1,10 +1,10 @@
-"""``chaotic-pfc paper`` — manuscript numbers and consistency audit.
+"""``chaotic-pfc paper``: manuscript numbers and consistency audit.
 
 Two actions are provided:
 
-* ``numbers`` — recompute every number of the manuscript from
+* ``numbers``: recompute every number of the manuscript from
   ``data/sweeps/`` and emit JSON (``chaotic_pfc.paper.numbers``).
-* ``audit`` — deterministically cross-check the manuscript sources against
+* ``audit``: deterministically cross-check the manuscript sources against
   the bibliography, figures and identity tables (``chaotic_pfc.paper.audit``).
 """
 

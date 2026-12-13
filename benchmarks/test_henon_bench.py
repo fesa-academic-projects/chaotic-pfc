@@ -1,4 +1,4 @@
-"""Benchmarks for Henon map iteration — the innermost hot path."""
+"""Benchmarks for Henon map iteration, the innermost hot path."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def test_henon_standard_1000_iters(benchmark):
 
 
 def test_henon_standard_10000_iters(benchmark):
-    """Hénon standard map, 10 000 iterations — typical sweep point."""
+    """Hénon standard map, 10 000 iterations, typical sweep point."""
     X, _Y = benchmark(henon_standard, steps=10000, x0=0.0, y0=0.0, alpha=1.4, beta=0.3)
     assert len(X) == 10001
 
@@ -32,7 +32,7 @@ def test_henon_generalised_1000_iters(benchmark):
 
 
 def test_henon_filtered_1000_iters(benchmark):
-    """Hénon filtered map (c0=1, c1=0 — identity filter), 1000 iterations."""
+    """Hénon filtered map (c0=1, c1=0, identity filter), 1000 iterations."""
     X, _Y = benchmark(henon_filtered, steps=1000, x0=0.0, y0=0.0, c0=1.0, c1=0.0)
     assert len(X) == 1001
 

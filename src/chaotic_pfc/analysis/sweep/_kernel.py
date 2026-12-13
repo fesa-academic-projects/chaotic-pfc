@@ -1,7 +1,7 @@
 """Numba-JIT kernel functions for the Lyapunov sweep.
 
 All hot paths are JIT-compiled. The inner kernels use pre-allocated
-buffer arrays and avoid per-iteration allocations — critical for
+buffer arrays and avoid per-iteration allocations, critical for
 performance when called tens of millions of times.
 """
 
@@ -24,7 +24,7 @@ from ._types import (
 )
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Henon map variants — in-place, buffer-reusing, @njit (no fastmath)
+# Henon map variants, in-place, buffer-reusing, @njit (no fastmath)
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # Every iterate writes the next state into a pre-allocated ``x_new`` buffer
@@ -82,7 +82,7 @@ def _henon_nN_inplace(x: Any, x_new: Any, alpha: Any, beta: Any, c: Any) -> None
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Lyapunov kernels — buffer-reusing, structure-aware J@W
+# Lyapunov kernels, buffer-reusing, structure-aware J@W
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # The two Lyapunov estimator variants (_n12 for Ns ∈ {1, 2},
@@ -101,7 +101,7 @@ def _mgs_accumulate(z: Any, Ns: Any, lyap_sum: Any) -> None:
     This is the bit-exact reference used by the versioned sweeps: the fallback
     recomputation must reproduce these last bits. The NumPy variant
     ``chaotic_pfc.dynamics.lyapunov._gram_schmidt`` is the same algorithm for
-    the validation wrappers but is not unified with this one on purpose —
+    the validation wrappers but is not unified with this one on purpose;
     ``np.dot``/``np.linalg.norm`` may contract the sum in a different order, so
     sharing a single implementation would risk the bit-for-bit reproduction.
     """
@@ -201,7 +201,7 @@ def _lyap_online_core(
     iterations, then reorthonormalised once per block.  In exact arithmetic
     this gives the same exponents as reorthonormalising at every iteration,
     and it reduces the O(Ns^3) MGS cost by a factor ~K.
-    See Benettin et al., Meccanica 15:9–20, 1980.
+    See Benettin et al., Meccanica 15:9-20, 1980.
 
     .. note::
        At finite horizon the maximum over columns can exceed column 0, because
@@ -232,7 +232,7 @@ def _lyap_online_core(
         else:
             tick = _propagate_nN(tick, xx, ww, Ns, c, alpha, beta)
 
-        # O(1) state divergence check — every iteration.
+        # O(1) state divergence check, every iteration.
         if not np.isfinite(xx[tick, 0]):
             for k in range(Ns):
                 lyap_sum[k] = np.nan
@@ -673,10 +673,10 @@ def _sweep_kernel(
     ``fallback_mode`` selects the recomputation policy for marginal cells
     (``|mean - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN``):
 
-    * ``0`` — no recomputation (``n_fallback`` stays 0 everywhere).
-    * ``1`` — recompute with the full-spectrum kernel and return the maximum
+    * ``0``: no recomputation (``n_fallback`` stays 0 everywhere).
+    * ``1``: recompute with the full-spectrum kernel and return the maximum
       over the spectrum (default; unchanged behaviour).
-    * ``2`` — recompute with the full-spectrum kernel but return and adapt on
+    * ``2``: recompute with the full-spectrum kernel but return and adapt on
       column 0 only.
 
     Each cell is first computed with the single-vector estimator (O(Ns) per

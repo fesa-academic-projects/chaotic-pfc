@@ -1,4 +1,4 @@
-"""tests/test_plotting.py — Smoke tests for plotting functions."""
+"""tests/test_plotting.py: Smoke tests for plotting functions."""
 
 import unittest
 
@@ -101,7 +101,7 @@ class TestPlottingSmoke(unittest.TestCase):
 
     def test_comm_grid_explicit_default_not_overridden_by_opts(self):
         """Passing y_lim_msg explicitly with the same value as the
-        default must NOT be treated as an omission — the explicit
+        default must NOT be treated as an omission; the explicit
         value must take precedence over opts."""
         N = 2048
         n = np.arange(N)

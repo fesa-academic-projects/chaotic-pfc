@@ -24,7 +24,7 @@ class HenonConfig:
     """Parameters of the base Hénon map.
 
     The default ``(a, b) = (1.4, 0.3)`` is the canonical chaotic
-    regime. Deviating from these requires care — the communication
+    regime. Deviating from these requires care; the communication
     pipeline assumes a strange attractor.
     """
 

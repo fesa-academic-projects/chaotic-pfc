@@ -25,7 +25,7 @@ are already present, so plotting still works::
 
     chaotic-pfc run all --no-display --skip-sweep
 
-Run the sweep in quick mode (tiny grid, seconds) — useful for CI::
+Run the sweep in quick mode (tiny grid, seconds): useful for CI::
 
     chaotic-pfc run all --no-display --quick-sweep
 
@@ -267,7 +267,7 @@ def _run_all_sweeps(
         print(f"     Saved -> {out_path}")
 
     total_elapsed = time.perf_counter() - total_start
-    print(f"\n[07] done — {total} sweep(s) in {total_elapsed:.0f} s ({total_elapsed / 60:.0f} min)")
+    print(f"\n[07] done, {total} sweep(s) in {total_elapsed:.0f} s ({total_elapsed / 60:.0f} min)")
 
 
 def run(args: argparse.Namespace) -> int:
@@ -300,7 +300,7 @@ def run(args: argparse.Namespace) -> int:
 
     shared = _common_args(args.no_display, args.save)
 
-    # ── 1) Communication + Lyapunov (01–06) ───────────────────────────────
+    # ── 1) Communication + Lyapunov (01-06) ───────────────────────────────
     for tag, experiment_run in COMM_EXPERIMENTS:
         _banner(tag)
         # Each experiment gets a namespace with every flag it might look up.
@@ -346,7 +346,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 4) Plot 3-D (09) ──────────────────────────────────────────────────
     if args.skip_sweep or args.quick_sweep:
-        _banner("09  (skipped — use normal run for 3-D plot)")
+        _banner("09  (skipped, use normal run for 3-D plot)")
     else:
         _banner("09")
         sweep_mod.run_plot_3d(

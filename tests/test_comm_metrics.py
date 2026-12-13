@@ -1,4 +1,4 @@
-"""tests/test_comm_metrics.py — delay-aligned communication error metrics.
+"""tests/test_comm_metrics.py: delay-aligned communication error metrics.
 
 The band-limited channel is a linear-phase FIR filter, so it delays the
 received signal by its group delay ``(N_taps - 1) / 2``. These tests pin

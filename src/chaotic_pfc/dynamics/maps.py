@@ -2,7 +2,7 @@ r"""Hénon map variants used as chaotic oscillators in the communication system.
 
 Four Henon map variants and one chaotic-sequence generator are provided:
 
-* :func:`henon_standard` — the original Hénon (1976) map,
+* :func:`henon_standard`: the original Hénon (1976) map,
 
   .. math::
 
@@ -11,7 +11,7 @@ Four Henon map variants and one chaotic-sequence generator are provided:
 
   chaotic at ``(a, b) = (1.4, 0.3)``.
 
-* :func:`henon_generalised` — the parametric form preferred in
+* :func:`henon_generalised`: the parametric form preferred in
   communications literature,
 
   .. math::
@@ -21,7 +21,7 @@ Four Henon map variants and one chaotic-sequence generator are provided:
 
   equivalent to :func:`henon_standard` with rescaled variables.
 
-* :func:`henon_filtered` — generalised Hénon whose nonlinear input is
+* :func:`henon_filtered`: generalised Hénon whose nonlinear input is
   a weighted combination of two consecutive state samples:
 
   .. math::
@@ -31,11 +31,11 @@ Four Henon map variants and one chaotic-sequence generator are provided:
 
   This is the 2-tap case of the general filtered map.
 
-* :func:`henon_order_n` — general case with an FIR filter of arbitrary
+* :func:`henon_order_n`: general case with an FIR filter of arbitrary
   order acting on the system's state vector. Used by the higher-order
   transmitter/receiver pair and by the Lyapunov sweep.
 
-* :func:`henon_fir_sequence` — generates a chaotic sequence from the
+* :func:`henon_fir_sequence`: generates a chaotic sequence from the
   FIR-filtered Hénon map.
 """
 
@@ -258,7 +258,7 @@ def henon_filtered(
         Hénon parameters.
     c0, c1
         FIR filter coefficients. With ``(c0, c1) = (1, 0)`` the map
-        reduces exactly to :func:`henon_generalised` — this equivalence
+        reduces exactly to :func:`henon_generalised`: this equivalence
         is exercised by ``TestHenonFiltered`` in the test suite.
 
     Returns

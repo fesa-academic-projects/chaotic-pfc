@@ -54,7 +54,7 @@ def psd_normalised(
         frequency resolution.
     fs
         Sampling frequency. Leave at the default ``1.0`` to work in
-        normalised units — the output axis becomes ``ω/π`` directly.
+        normalised units; the output axis becomes ``ω/π`` directly.
     remove_dc
         If ``True`` (default), the DC component of ``x`` is subtracted
         before the FFT to avoid a spurious spike at ``ω = 0``. Set to

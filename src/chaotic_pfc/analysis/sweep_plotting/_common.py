@@ -267,7 +267,7 @@ def _save(fig: Figure, path: str | Path | None) -> None:
     """Save figure with sweep-plotting defaults (dpi=600, fixed bbox).
 
     ``bbox_inches=fig.bbox_inches`` prevents matplotlib from doing a
-    second full render to compute the tight bounding box — every plot
+    second full render to compute the tight bounding box; every plot
     function already calls ``fig.tight_layout()`` before saving.
     """
     _figures_save(

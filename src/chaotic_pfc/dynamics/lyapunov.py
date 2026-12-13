@@ -14,9 +14,9 @@ where b = [b₀, 0, 0] and a = −[1, −2r·cos(w₀), r²]  (pole-filter coeff
 
 Two flavours of computation are provided:
 
-* ``lyapunov_max`` / ``lyapunov_henon2d`` — single perturbed initial
+* ``lyapunov_max`` / ``lyapunov_henon2d``: single perturbed initial
   condition, returning one estimate of the spectrum.
-* ``lyapunov_max_ensemble`` / ``lyapunov_henon2d_ensemble`` — full
+* ``lyapunov_max_ensemble`` / ``lyapunov_henon2d_ensemble``: full
   experimental protocol: sample N_ci initial conditions uniformly
   around the fixed point (±``perturbation``), compute the spectrum for
   each, and aggregate statistics. Results can be exported to CSV via
@@ -56,7 +56,7 @@ from chaotic_pfc.errors import InvalidParameterError
 
 
 class FixedPointInfo(TypedDict):
-    """Result of :func:`fixed_point_stability` — fixed point, eigenvalues, stability."""
+    """Result of :func:`fixed_point_stability`: fixed point, eigenvalues, stability."""
 
     fixed_point: NDArray[np.float64]
     eigenvalues: NDArray[Any]  # real or complex, see np.linalg.eigvals
@@ -672,7 +672,7 @@ def lyapunov_henon2d(
     ----------
     .. [Wolf85] A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano.
        "Determining Lyapunov exponents from a time series."
-       Physica D, vol. 16, pp. 285–317, 1985.
+       Physica D, vol. 16, pp. 285-317, 1985.
     .. [Sprott03] J. C. Sprott. "Chaos and Time-Series Analysis."
        Oxford University Press, 2003.
 

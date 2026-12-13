@@ -1,4 +1,4 @@
-"""Benchmarks for Lyapunov exponent computation — 71% of sweep time."""
+"""Benchmarks for Lyapunov exponent computation, 71% of sweep time."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def test_lyapunov_henon2d_2000_iters(benchmark):
 
 
 def test_lyapunov_ensemble_25_ics(benchmark):
-    """Ensemble Lyapunov with 25 ICs — typical sweep grid point load."""
+    """Ensemble Lyapunov with 25 ICs, typical sweep grid point load."""
     result = benchmark(
         lyapunov_henon2d_ensemble,
         alpha=1.4,

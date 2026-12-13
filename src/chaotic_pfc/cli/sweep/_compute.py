@@ -183,7 +183,7 @@ def run_compute(args: argparse.Namespace) -> int:
         print(f"     Valid points: {valid}/{total} ({100 * valid / total:.1f} %)")
         print(f"     Throughput:   {total / elapsed:.1f} pts/s")
         # In adaptive mode, report how much of the iteration budget the
-        # early-stop saved on average — a useful sanity check that the
+        # early-stop saved on average; a useful sanity check that the
         # tolerance is not too tight (mean ~ Nmap means no real speedup).
         if adaptive and result.n_iters_used is not None:
             ni = result.n_iters_used[~np.isnan(result.n_iters_used)]

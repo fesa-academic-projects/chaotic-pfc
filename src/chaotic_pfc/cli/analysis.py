@@ -63,7 +63,7 @@ def _add_chaotic_plot_parsers(sub: argparse._SubParsersAction[Any]) -> None:
 
     p_cd = sub.add_parser(
         "plot-chaotic-density",
-        help="Chaos density — how many configurations agree at each grid point.",
+        help="Chaos density: how many configurations agree at each grid point.",
     )
     p_cd.add_argument(
         "--sweep-dir",
@@ -202,7 +202,7 @@ def _run_export_tables(args: argparse.Namespace) -> int:
             ),
         ]
 
-        print("  [consolidated — Kaiser best-β only]")
+        print("  [consolidated: Kaiser best-β only]")
         for p in cons_paths:
             lines = p.read_text(encoding="utf-8").count("\n")
             size = p.stat().st_size
@@ -274,7 +274,7 @@ def run(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir)
 
     print("=" * 68)
-    print("  STATISTICAL ANALYSIS — Lyapunov Sweep (Henon FIR)")
+    print("  STATISTICAL ANALYSIS: Lyapunov Sweep (Henon FIR)")
     print("=" * 68)
 
     # ── 1. Summary table ───────────────────────────────────────────────
@@ -330,7 +330,7 @@ def run(args: argparse.Namespace) -> int:
         if n_chaotic > 0:
             valid = cutoff_grid[~np.isnan(cutoff_grid)]
             print(
-                f"             cutoff transition: {valid[0]:.4f}–{valid[-1]:.4f}  (median: {np.median(valid):.4f})"
+                f"             cutoff transition: {valid[0]:.4f}-{valid[-1]:.4f}  (median: {np.median(valid):.4f})"
             )
 
     # ── 5. Spectral robustness ─────────────────────────────────────────
@@ -368,7 +368,7 @@ def run(args: argparse.Namespace) -> int:
         )
 
     # ── 8. Best and optimal ────────────────────────────────────────────
-    _hr("TOP 5 — HIGHEST % CHAOTIC")
+    _hr("TOP 5: HIGHEST % CHAOTIC")
     for rank, row in enumerate(best_chaos_preserving(data_dir, top_n=5), start=1):
         print(
             f"  {rank}. {row['window']:<15} / {row['filter_type']:<10}  {row['pct_chaotic']:>5.1f}%  λ_mean={row['mean_lmax']:.4f}"
@@ -383,7 +383,7 @@ def run(args: argparse.Namespace) -> int:
     # ── 9. Beta sweep ──────────────────────────────────────────────────
     kaiser_dir = data_dir / "kaiser"
     if kaiser_dir.is_dir():
-        _hr("KAISER β-SWEEP — evolution with β")
+        _hr("KAISER β-SWEEP: evolution with β")
         from chaotic_pfc.analysis.stats import beta_summary
 
         bs = beta_summary(kaiser_dir)

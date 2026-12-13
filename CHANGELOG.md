@@ -406,9 +406,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tests/_hypothesis_strategies.py` no longer call the unseeded
   `np.random.default_rng()` (the NaN masks are drawn from Hypothesis), the `ci`
   profile sets `derandomize=True`, and
-  `test_standard_henon_yields_positive_lyapunov_max` — whose premise (λ_max > 0
+  `test_standard_henon_yields_positive_lyapunov_max`, whose premise (λ_max > 0
   for every bounded orbit in the box around (1.4, 0.3)) is false inside the
-  periodic windows — is replaced by a deterministic check of the canonical
+  periodic windows, is replaced by a deterministic check of the canonical
   chaotic point (λ_max ≈ 0.41922) plus the invariants λ1 + λ2 = ln|b| and
   λ1 ≥ λ2 for bounded orbits. This removes an intermittent failure of the test
   suite.
@@ -558,7 +558,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - DCSK and EF-DCSK from project scope (module, CLI, i18n keys, SVG figures,
   documentation pages, README sections, source docstring references).
-- Joblib/loky references from documentation — the codebase never used joblib;
+- Joblib/loky references from documentation: the codebase never used joblib;
   parallelism is via Numba ``prange`` only.
 - Dead WiFi interferer channel code (`channel_urban`).
 - BER mention from `CommConfig` docstring.
@@ -841,11 +841,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - BSD 3-Clause LICENSE and AUTHORS file.
 
 ### Changed
-- CLI unified: standalone scripts (01–08 + run_all.py) replaced by `chaotic-pfc run <subcommand>`.
+- CLI unified: standalone scripts (01-08 + run_all.py) replaced by `chaotic-pfc run <subcommand>`.
 - Codebase reformatted and linted with Ruff; type-checked with mypy.
 - Pre-commit hooks added.
 - NumPy-style docstrings adopted across the entire library.
-- Sweep kernel refactored: in-place buffers, merged n1–n4 into two regimes (n12, nN),
+- Sweep kernel refactored: in-place buffers, merged n1-n4 into two regimes (n12, nN),
   prange load balancing via round-robin task ordering.
 - Sweep kernel made deterministic under `np.random.seed`.
 - CI split into parallel jobs: lint, typecheck, test, pipeline smoke test, docs build.
@@ -862,7 +862,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release: Henon map variants, FIR channel models, Pecora-Carroll synchronisation.
 - Lyapunov exponent computation (single IC) and parameter sweep over `(order, cutoff)` grid.
-- Basic CLI scripts (01–08) for each experiment step.
+- Basic CLI scripts (01-08) for each experiment step.
 
 [Unreleased]: https://github.com/fesa-academic-projects/chaotic-pfc/compare/v0.8.0...HEAD
 [0.8.0]: https://github.com/fesa-academic-projects/chaotic-pfc/releases/tag/v0.8.0

@@ -103,7 +103,7 @@ Tutorial: veja `examples/tour.ipynb` para um passo a passo completo (~1 minuto).
 
 O cálculo de expoentes de Lyapunov foi validado contra valores de
 referência publicados por Wolf et al. (1985) e Sprott (2003) para o
-mapa de Hénon (forma generalizada, α=1,4, β=0,3 — equivalente à forma
+mapa de Hénon (forma generalizada, α=1,4, β=0,3, equivalente à forma
 padrão sob mudança linear de variáveis), com erros
 relativos inferiores a 0,35%. Uma identidade
 analítica (λ₁ + λ₂ = ln|β|) confirma a exatidão em precisão de máquina.

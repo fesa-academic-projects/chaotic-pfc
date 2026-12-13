@@ -1,4 +1,4 @@
-"""tests/test_compat.py — Unit tests for the Numba compatibility layer."""
+"""tests/test_compat.py: Unit tests for the Numba compatibility layer."""
 
 import unittest
 from pathlib import Path

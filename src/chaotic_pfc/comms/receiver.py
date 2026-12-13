@@ -12,7 +12,7 @@ between the driving signal and the local state estimate.
 Two receivers are provided, mirroring
 :mod:`chaotic_pfc.comms.transmitter`:
 
-* :func:`receive` — 2-D Hénon demodulator. The message is recovered via
+* :func:`receive`: 2-D Hénon demodulator. The message is recovered via
 
   .. math::
 
@@ -20,7 +20,7 @@ Two receivers are provided, mirroring
 
   where ``y_1`` is the local 2-D state driven by ``r``.
 
-* :func:`receive_order_n` — higher-order demodulator. Uses the same
+* :func:`receive_order_n`: higher-order demodulator. Uses the same
   FIR filter the transmitter used. The carrier is taken from the
   filtered state ``y[2][n]`` and the message follows the same formula
   with ``y_1`` replaced by ``v = y[2]``.
@@ -74,10 +74,10 @@ def receive(
         :func:`chaotic_pfc.comms.channel.ideal_channel` or
         :func:`chaotic_pfc.comms.channel.fir_channel`.
     mu
-        Modulation depth — must match the value used at the
-        transmitter, otherwise the recovered amplitude is rescaled.
+        Modulation depth: must match the value used at the
+        transmitter; otherwise the recovered amplitude is rescaled.
     alpha, beta
-        Hénon parameters — must match the transmitter's.
+        Hénon parameters: must match the transmitter's.
     y0, z0
         Initial conditions of the local oscillator. A random pair is a
         safe default; synchronisation converges regardless after a
@@ -169,7 +169,7 @@ def receive_order_n(
         Received carrier, shape ``(N,)``.
     fir_coeffs
         FIR feedback coefficients, shape ``(Nc,)``. Must match the
-        ones used at the transmitter — otherwise synchronisation
+        ones used at the transmitter; otherwise synchronisation
         fails.
     mu, alpha, beta
         Must match the transmitter's parameters.

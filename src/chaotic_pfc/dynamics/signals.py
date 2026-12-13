@@ -2,12 +2,12 @@
 
 Three waveforms are provided:
 
-* :func:`binary_message` — a square-wave BPSK-style message taking values
+* :func:`binary_message`: a square-wave BPSK-style message taking values
   in ``{-1, +1}`` with a fixed bit period.
-* :func:`text_message` — an ASCII text encoded as an NRZ BPSK bit stream,
+* :func:`text_message`: an ASCII text encoded as an NRZ BPSK bit stream,
   so the transmitted message looks like real digital data instead of a
   periodic square wave.
-* :func:`sinusoidal_message` — a pure cosine/sine probe useful for
+* :func:`sinusoidal_message`: a pure cosine/sine probe useful for
   spectral-response measurements.
 
 All functions return NumPy arrays of length ``N`` so they can be fed

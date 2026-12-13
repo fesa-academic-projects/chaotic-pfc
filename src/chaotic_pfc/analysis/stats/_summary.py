@@ -30,7 +30,7 @@ def summary_table(
     ``n_orders``, ``n_cutoffs``, ``pct_chaotic``, ``pct_periodic`` (the
     non-chaotic fraction), ``pct_divergent``, ``mean_lmax``, ``max_lmax``, ``beta`` (Kaiser only).
 
-    This is the foundation of all downstream analyses — every other
+    This is the foundation of all downstream analyses; every other
     public function in this module either calls or derives from this table.
 
     Parameters
@@ -141,9 +141,9 @@ def lmax_statistics(
     sweep_result : SweepResult
     region : {"chaotic", "all_finite", "periodic"}
         Subset of grid points to include:
-        * ``"chaotic"`` — only points with :math:`\\lambda_{\\max} > 0` (finite)
-        * ``"all_finite"`` — all finite points (excludes NaN/Inf)
-        * ``"periodic"`` — only points with :math:`\\lambda_{\\max} \\le 0` (finite)
+        * ``"chaotic"``: only points with :math:`\\lambda_{\\max} > 0` (finite)
+        * ``"all_finite"``: all finite points (excludes NaN/Inf)
+        * ``"periodic"``: only points with :math:`\\lambda_{\\max} \\le 0` (finite)
     n_bootstrap : int
         Number of bootstrap resamples (default 1000).
     seed : int

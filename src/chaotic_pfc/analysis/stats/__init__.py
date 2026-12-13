@@ -11,12 +11,12 @@ All public functions that return ``dict`` have corresponding
 :class:`~typing.TypedDict` definitions in this module so that IDE
 autocompletion and mypy can statically verify the result shape:
 
-* :class:`SummaryRow` — one row of :func:`summary_table`
-* :class:`FilterTypeAggregate` — output of :func:`compare_filter_types`
-* :class:`OptimalParams` — one entry of :func:`optimal_parameters`
-* :class:`LmaxDistribution` — output of :func:`lmax_distribution`
-* :class:`CorrelationMatrix` — output of :func:`correlation_matrix`
-* :class:`BootstrapConfidence` — one entry of :func:`bootstrap_confidence`
+* :class:`SummaryRow`: one row of :func:`summary_table`
+* :class:`FilterTypeAggregate`: output of :func:`compare_filter_types`
+* :class:`OptimalParams`: one entry of :func:`optimal_parameters`
+* :class:`LmaxDistribution`: output of :func:`lmax_distribution`
+* :class:`CorrelationMatrix`: output of :func:`correlation_matrix`
+* :class:`BootstrapConfidence`: one entry of :func:`bootstrap_confidence`
 
 .. rubric:: Functions
 

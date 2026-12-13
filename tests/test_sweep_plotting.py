@@ -1,4 +1,4 @@
-"""tests/test_sweep_plotting.py — Tests for the sweep plotting module."""
+"""tests/test_sweep_plotting.py: Tests for the sweep plotting module."""
 
 import unittest
 import warnings
@@ -444,7 +444,7 @@ class TestChaoticRegions(unittest.TestCase):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Fig 2 — plot_classification_interleaved (PolyCollection)
+# Fig 2, plot_classification_interleaved (PolyCollection)
 # ═══════════════════════════════════════════════════════════════════════════
 
 

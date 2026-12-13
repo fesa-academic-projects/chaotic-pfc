@@ -1,4 +1,4 @@
-"""tests/test_signals.py — Unit tests for message signal generators."""
+"""tests/test_signals.py: Unit tests for message signal generators."""
 
 import unittest
 

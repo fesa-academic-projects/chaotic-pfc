@@ -312,5 +312,5 @@ class TestBenettinBlock(unittest.TestCase):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Single-vector estimator (λ_max) — bit-exact comparison vs full spectrum
+# Single-vector estimator (λ_max): bit-exact comparison vs full spectrum
 # ═══════════════════════════════════════════════════════════════════════════

@@ -260,7 +260,7 @@ def plot_sensitivity(
 
     Plots two state trajectories that start from infinitesimally
     different initial conditions, making visually obvious how they
-    diverge exponentially — the classic demonstration of chaos.
+    diverge exponentially, the classic demonstration of chaos.
 
     Parameters
     ----------

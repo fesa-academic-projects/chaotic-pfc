@@ -1,4 +1,4 @@
-"""tests/test_maps.py — Unit tests for Henon map variants and the end-to-end pipeline."""
+"""tests/test_maps.py: Unit tests for Henon map variants and the end-to-end pipeline."""
 
 import unittest
 

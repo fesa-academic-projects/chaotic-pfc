@@ -1,4 +1,4 @@
-"""tests/test_protocols.py — Unit tests for communication protocol classes."""
+"""tests/test_protocols.py: Unit tests for communication protocol classes."""
 
 import unittest
 

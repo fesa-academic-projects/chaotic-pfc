@@ -2,14 +2,14 @@
 
 Nested under ``chaotic-pfc run sweep ...`` with four sub-subcommands:
 
-* ``compute`` — run the actual numerical sweep for one or more
+* ``compute``: run the actual numerical sweep for one or more
   ``(window, filter)`` combinations and save ``.npz`` checkpoints.
   Originally ``scripts/07_henon_sweep_compute.py``.
-* ``plot`` — turn previously saved ``.npz`` checkpoints into the four
+* ``plot``: turn previously saved ``.npz`` checkpoints into the four
   standard classification figures. Originally
   ``scripts/08_henon_sweep_plot.py``.
-* ``beta-sweep`` — run Kaiser β-sweeps across multiple β values.
-* ``plot-3d`` — render an interactive 3-D surface stack of Kaiser β-sweeps.
+* ``beta-sweep``: run Kaiser β-sweeps across multiple β values.
+* ``plot-3d``: render an interactive 3-D surface stack of Kaiser β-sweeps.
 
 The two steps are kept separate so plotting iterations (label sizes,
 colour maps, format changes) do not require rerunning the multi-hour
@@ -32,7 +32,7 @@ from ._plot_3d import _add_plot_3d_parser
 from ._plot_3d import run_plot_3d as run_plot_3d
 
 # ════════════════════════════════════════════════════════════════════════════
-# Parser registration — two levels: sweep → {compute, plot, beta-sweep, plot-3d}
+# Parser registration, two levels: sweep → {compute, plot, beta-sweep, plot-3d}
 # ════════════════════════════════════════════════════════════════════════════
 
 

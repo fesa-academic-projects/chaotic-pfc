@@ -1,4 +1,4 @@
-"""tests/test_compat_cli.py — End-to-end smoke tests for CLI subcommands.
+"""tests/test_compat_cli.py: End-to-end smoke tests for CLI subcommands.
 
 Complements :mod:`tests.test_cli` (parser-level checks) by actually
 executing each subcommand in-process via :func:`chaotic_pfc.cli.main`
@@ -168,7 +168,7 @@ class TestLyapunovSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 
 # ───────────────────────────────────────────────────────────────────────
-# run all — end-to-end pipeline smoke test
+# run all, end-to-end pipeline smoke test
 # ───────────────────────────────────────────────────────────────────────
 
 
@@ -217,11 +217,11 @@ class TestRunAllSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 
 # ───────────────────────────────────────────────────────────────────────
-# Adaptive flag — argument validation
+# Adaptive flag, argument validation
 # ───────────────────────────────────────────────────────────────────────
 #
 # The full happy-path of ``--adaptive`` (an actual sweep with early-stop)
-# is exercised by the unit tests in test_sweep.py — wiring is the only
+# is exercised by the unit tests in test_sweep_orchestration.py; wiring is the only
 # CLI-specific surface here, so we limit smoke coverage to the rejection
 # paths (mutually-exclusive flag combinations).
 
@@ -245,7 +245,7 @@ class TestAdaptiveCliRejection(_IsolatedCwdMixin, unittest.TestCase):
 
 
 # ───────────────────────────────────────────────────────────────────────
-# Adaptive flag — happy-path on the run_compute wiring
+# Adaptive flag, happy-path on the run_compute wiring
 # ───────────────────────────────────────────────────────────────────────
 
 
@@ -279,7 +279,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
         def fake_run_sweep(**kwargs):
             captured.update(kwargs)
             # ``num_taps_grid`` / ``cutoff_grid`` may be None (run_sweep default
-            # path) or an ndarray — avoid ``a or default`` because that
+            # path) or an ndarray; avoid ``a or default`` because that
             # triggers an ambiguous-truth-value error on arrays.
             num_taps_grid = kwargs.get("num_taps_grid")
             if num_taps_grid is None:

@@ -7,7 +7,7 @@ passthrough, ``prange`` falls back to the built-in ``range``, and
 
 This keeps the import-time contract clean: the package installs and
 imports regardless of whether ``pip install chaotic-pfc[fast]`` was
-used. The sweep kernels will run without Numba — just much slower.
+used. The sweep kernels will run without Numba, just much slower.
 """
 
 from __future__ import annotations
@@ -38,12 +38,12 @@ def _njit_slow(*args: Any, **kwargs: Any) -> Any:
 
 
 def _prange_slow(stop: int, *args: Any, **kwargs: Any) -> range:
-    """Fallback for ``numba.prange`` — behaves like ``builtins.range``."""
+    """Fallback for ``numba.prange``: behaves like ``builtins.range``."""
     return builtins.range(stop, *args)
 
 
 def _get_num_threads_slow() -> int:
-    """Fallback for ``numba.get_num_threads`` — single-threaded."""
+    """Fallback for ``numba.get_num_threads``: single-threaded."""
     return 1
 
 

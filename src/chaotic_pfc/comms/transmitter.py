@@ -5,7 +5,7 @@ Hénon oscillator.
 
 Two transmitters are provided, mirroring the two receiver modes:
 
-* :func:`transmit` — 2-D Hénon carrier. The message ``m[n]`` is added
+* :func:`transmit`: 2-D Hénon carrier. The message ``m[n]`` is added
   to the state ``x₁[n]`` before it feeds back into the next iteration,
   so the emitted carrier is
 
@@ -16,7 +16,7 @@ Two transmitters are provided, mirroring the two receiver modes:
   and the updated state becomes
   ``x_1[n+1] = \\alpha - s[n]^2 + \\beta \\, x_2[n]``.
 
-* :func:`transmit_order_n` — higher-order Hénon with an internal FIR
+* :func:`transmit_order_n`: higher-order Hénon with an internal FIR
   filter whose taps form the coefficient vector ``c``. The carrier is
   taken from the filtered state component ``x[2][n]``.
 

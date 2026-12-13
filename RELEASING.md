@@ -79,11 +79,11 @@ git push origin vX.Y.Z
 ```
 
 Pushing the tag triggers the release jobs in CI. They start only after the
-`lint`, `typecheck`, `test` (the 3.13–3.14 matrix) and `baseline` jobs have
+`lint`, `typecheck`, `test` (the 3.13-3.14 matrix) and `baseline` jobs have
 passed on the tag, so a tag can no longer publish untested code. Then:
 
-1. `release-testpypi` builds nothing new — it reuses the `dist` artefact from
-   the `build` job — and publishes the wheel and sdist to
+1. `release-testpypi` builds nothing new: it reuses the `dist` artefact from
+   the `build` job, and publishes the wheel and sdist to
    https://test.pypi.org.
 2. `release-pypi` publishes the **same** artefacts to the real PyPI with OIDC
    Trusted Publishing (no token).
@@ -215,7 +215,7 @@ isolated environment and does not add anything to the lock file or the
 
 ### Zenodo and DOI
 
-Enable the GitHub–Zenodo integration for the repository and keep `main` in the
+Enable the GitHub-Zenodo integration for the repository and keep `main` in the
 release branch list. After the GitHub release, record the version DOI in
 `CITATION.cff`, `codemeta.json`, `docs/citing.rst` and the software entry of
 `articles/jcis/references.bib`.

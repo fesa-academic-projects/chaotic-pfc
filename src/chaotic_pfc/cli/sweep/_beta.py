@@ -140,7 +140,7 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
 
     total_elapsed = time.perf_counter() - total_start
     print(
-        f"\n[beta-sweep] done — {len(betas)} sweep(s) in "
+        f"\n[beta-sweep] done, {len(betas)} sweep(s) in "
         f"{total_elapsed:.1f} s ({total_elapsed / 60:.1f} min)"
     )
     return 0

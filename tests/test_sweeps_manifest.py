@@ -5,7 +5,7 @@ so a corrupted or silently regenerated checkpoint is caught by the normal test
 run (and therefore by CI, which executes the whole suite). The manifest is
 rewritten by ``chaotic-pfc sweeps regenerate``.
 
-These tests always run — unlike the opt-in bit-exact baseline in
+These tests always run, unlike the opt-in bit-exact baseline in
 ``test_sweep_regressions.py`` (``CHAOTIC_PFC_RUN_BASELINE=1``). Set
 ``CHAOTIC_PFC_SWEEPS_DIR`` to point the check at a copy of the tree.
 """

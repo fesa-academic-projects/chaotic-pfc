@@ -1,4 +1,4 @@
-"""tests/test_spectral.py — full coverage of spectral.py plus β-sweep ecosystem.
+"""tests/test_spectral.py: full coverage of spectral.py plus β-sweep ecosystem.
 
 Covers:
 - psd_normalised: all windows, DC removal, normalisation, edge cases
@@ -25,7 +25,7 @@ from chaotic_pfc.config import DEFAULT_CONFIG
 from chaotic_pfc.dynamics.spectral import _WINDOWS, psd_normalised
 
 # ════════════════════════════════════════════════════════════════════════════
-# psd_normalised — all windows, normalisation, edge cases
+# psd_normalised, all windows, normalisation, edge cases
 # ════════════════════════════════════════════════════════════════════════════
 
 
@@ -96,7 +96,7 @@ class TestPsdNormalised(unittest.TestCase):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# config.py — kaiser_beta exposed
+# config.py, kaiser_beta exposed
 # ════════════════════════════════════════════════════════════════════════════
 
 
@@ -107,7 +107,7 @@ class TestConfig(unittest.TestCase):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# sweep.py — kaiser_beta plumbed through
+# sweep.py, kaiser_beta plumbed through
 # ════════════════════════════════════════════════════════════════════════════
 
 
@@ -146,7 +146,7 @@ class TestSweepKaiserBeta(unittest.TestCase):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# CLI helper — β grid construction
+# CLI helper, β grid construction
 # ════════════════════════════════════════════════════════════════════════════
 
 
@@ -175,7 +175,7 @@ class TestBetaValues(unittest.TestCase):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# 3D aggregation — only runs if Plotly is installed
+# 3D aggregation, only runs if Plotly is installed
 # ════════════════════════════════════════════════════════════════════════════
 
 

@@ -66,7 +66,7 @@ class TestFirBank(unittest.TestCase):
         cutoff_grid = np.array([0.3])
         with self.assertRaises(ValueError):
             precompute_fir_bank(np.array([4, 6, 8]), cutoff_grid, "highpass", "hamming")
-        # Mixed odd/even — even values must still be reported.
+        # Mixed odd/even, even values must still be reported.
         with self.assertRaises(ValueError):
             precompute_fir_bank(np.array([3, 4, 5]), cutoff_grid, "highpass", "hamming")
 
@@ -158,5 +158,5 @@ class TestFirBank(unittest.TestCase):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# run_sweep — tiny grid smoke tests
+# run_sweep, tiny grid smoke tests
 # ═══════════════════════════════════════════════════════════════════════════
