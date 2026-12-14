@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 01:09-0300\n"
+"POT-Creation-Date: 2026-12-14 02:02-0300\n"
 "PO-Revision-Date: 2026-10-14 12:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -159,9 +159,7 @@ msgstr "Análise estatística dos resultados da varredura de Lyapunov."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`"
-msgstr ""
-":py:obj:`chaotic_pfc.stats.latex "
-"<chaotic_pfc.stats.latex>`"
+msgstr ":py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "LaTeX table export for chaotic-PFC analysis results."
@@ -173,7 +171,9 @@ msgstr ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`."
-msgstr "Figuras para os mapas de classificação de Lyapunov de :mod:`chaotic_pfc.sweep`."
+msgstr ""
+"Figuras para os mapas de classificação de Lyapunov de "
+":mod:`chaotic_pfc.sweep`."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
@@ -240,40 +240,48 @@ msgid ""
 msgstr ""
 "Dois módulos são ferramentas do repositório, e não parte da API da "
 "biblioteca: ``chaotic_pfc.paper`` (números do manuscrito, auditoria das "
-"fontes e geração de figuras) e ``chaotic_pfc.checkpoints`` (manutenção dos "
-"checkpoints versionados). A interface estável deles é a linha de comando "
-"- ``chaotic-pfc paper …`` e ``chaotic-pfc checkpoints …`` - e suas funções "
-"Python podem mudar entre versões sem aviso."
+"fontes e geração de figuras) e ``chaotic_pfc.checkpoints`` (manutenção "
+"dos checkpoints versionados). A interface estável deles é a linha de "
+"comando - ``chaotic-pfc paper …`` e ``chaotic-pfc checkpoints …`` - e "
+"suas funções Python podem mudar entre versões sem aviso."
 
-#: ../../api/index.rst:59
+#: ../../api/index.rst:58
+msgid ""
+"The manuscript table exporters stay in :mod:`chaotic_pfc.stats.latex`, "
+"and :func:`chaotic_pfc.stats.export_summary_json` stays in "
+":mod:`chaotic_pfc.stats`; neither is re-exported from the top-level "
+"namespace."
+msgstr "Os exportadores de tabelas do manuscrito ficam em :mod:`chaotic_pfc.stats.latex`, e :func:`chaotic_pfc.stats.export_summary_json` fica em :mod:`chaotic_pfc.stats`; nenhum dos dois é reexportado no namespace de topo."
+
+#: ../../api/index.rst:63
 msgid "Sweep catalogue"
 msgstr "Sweep catalogue"
 
-#: ../../api/index.rst:61
+#: ../../api/index.rst:65
 msgid "The sweep package publishes three configuration constants:"
 msgstr "O pacote de varredura publica três constantes de configuração:"
 
-#: ../../api/index.rst:66
+#: ../../api/index.rst:70
 msgid "Constant"
 msgstr "Constant"
 
-#: ../../api/index.rst:67
+#: ../../api/index.rst:71
 msgid "Meaning"
 msgstr "Meaning"
 
-#: ../../api/index.rst:68
+#: ../../api/index.rst:72
 msgid "Values"
 msgstr "Values"
 
-#: ../../api/index.rst:69
+#: ../../api/index.rst:73
 msgid "``WINDOWS``"
 msgstr "``WINDOWS``"
 
-#: ../../api/index.rst:70
+#: ../../api/index.rst:74
 msgid "Supported FIR window keys (lower-case)"
 msgstr "Chaves de janela FIR suportadas (minúsculas)"
 
-#: ../../api/index.rst:71
+#: ../../api/index.rst:75
 msgid ""
 "``hamming``, ``hann``, ``blackman``, ``kaiser``, ``blackmanharris``, "
 "``boxcar``, ``bartlett``"
@@ -281,31 +289,31 @@ msgstr ""
 "``hamming``, ``hann``, ``blackman``, ``kaiser``, ``blackmanharris``, "
 "``boxcar``, ``bartlett``"
 
-#: ../../api/index.rst:72
+#: ../../api/index.rst:76
 msgid "``FILTER_TYPES``"
 msgstr "``FILTER_TYPES``"
 
-#: ../../api/index.rst:73
+#: ../../api/index.rst:77
 msgid "Supported pass-zero configurations"
 msgstr "Configurações de passa-zero suportadas"
 
-#: ../../api/index.rst:74
+#: ../../api/index.rst:78
 msgid "``lowpass``, ``highpass``, ``bandpass``, ``bandstop``"
 msgstr "``lowpass``, ``highpass``, ``bandpass``, ``bandstop``"
 
-#: ../../api/index.rst:75
+#: ../../api/index.rst:79
 msgid "``WINDOW_DISPLAY_NAMES``"
 msgstr "``WINDOW_DISPLAY_NAMES``"
 
-#: ../../api/index.rst:76
+#: ../../api/index.rst:80
 msgid "Human-readable display name for each window key"
 msgstr "Nome de exibição legível para cada chave de janela"
 
-#: ../../api/index.rst:77
+#: ../../api/index.rst:81
 msgid "``hamming`` → ``Hamming``, …"
 msgstr "``hamming`` → ``Hamming``, …"
 
-#: ../../api/index.rst:79
+#: ../../api/index.rst:83
 msgid "Their canonical values, kept in sync with the code:"
 msgstr "Seus valores canônicos, mantidos em sincronia com o código:"
 
@@ -320,6 +328,4 @@ msgstr "Configurações de filtro (passa-zero) suportadas."
 #: chaotic_pfc.sweep._types.WINDOW_DISPLAY_NAMES:1 of
 msgid "Human-readable display names for each :data:`WINDOWS` key."
 msgstr "Human-readable display names for each :data:`WINDOWS` key."
-
-
 

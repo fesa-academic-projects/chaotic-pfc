@@ -1109,7 +1109,7 @@ _EXTENDED_CONSTANTS: dict[str, str] = {
     "40": "sweep.n_z_max",
     "42": "seed",
     "100": "sweep.n_cutoffs",
-    "500": "sweep.n_iter",
+    "500": "sweep.Nitera",
     "1000": "sweep.n_bootstrap",
 }
 

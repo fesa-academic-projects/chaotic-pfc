@@ -841,7 +841,7 @@ def _wilson_interval(count: int, total: int) -> tuple[float, float]:
 def section_review_metrics(out: dict[str, Any]) -> None:
     """Labels from the long-horizon and spectrum review summaries."""
     out["STAT.bonferroni_alpha"] = round_fraction(Fraction(5, 400), 4)
-    out["EST.n_map"] = str(DEFAULT_CONFIG.sweep.n_map)
+    out["EST.Nmap"] = str(DEFAULT_CONFIG.sweep.n_map)
     long_horizon = Path("data/analysis_output/review/long_horizon_summary.json")
     if long_horizon.is_file():
         data = json.loads(long_horizon.read_text())

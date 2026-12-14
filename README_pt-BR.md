@@ -160,7 +160,11 @@ exemplo `a`/`b` → `alpha`/`beta` nos mapas e nas funções de comunicação,
 `orders`/`cutoffs` → `num_taps_grid`/`cutoff_grid` na varredura e nas funções de
 plotagem, `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renomeia o
 `lyapunov_max` 4-D para `lyapunov_max_pole_filtered` e faz `classify` devolver
-códigos `int64`. O `henon_fir_sequence` foi removido; use `henon_order_n` com
+códigos `int64`. Os aliases de palavra-chave da 0.8 `a=`, `b=`, `orders=` e
+`cutoffs=` foram removidos. Os renomes mais usados são `Nitera` → `n_iter`,
+`Nmap` → `n_map`, `SweepResult.h` → `SweepResult.lambda_max` e
+`data_dir` → `sweep_dir`; a tabela `Renamed` completa está no CHANGELOG. O
+`henon_fir_sequence` foi removido; use `henon_order_n` com
 coeficientes FIR pré-calculados. O `load_sweep` não lê mais checkpoints
 pickled legados, as chaves `coef`/`wcorte` nem `trust_legacy_pickle`: abra os
 arquivos antigos com `chaotic-pfc 0.8` e salve de novo. Os campos sem uso de

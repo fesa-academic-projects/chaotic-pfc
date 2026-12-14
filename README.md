@@ -155,7 +155,11 @@ stderr, only on a terminal and not with `--quiet` or `--no-progress`.
 `num_taps_grid`/`cutoff_grid` on the sweep and plotting functions,
 `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renames the 4-D
 `lyapunov_max` → `lyapunov_max_pole_filtered` and makes `classify` return `int64`
-codes. `henon_fir_sequence` was removed; use `henon_order_n` with pre-computed
+codes. The 0.8 keyword aliases `a=`, `b=`, `orders=` and `cutoffs=` were
+removed. The most-used renames are `Nitera` → `n_iter`, `Nmap` → `n_map`,
+`SweepResult.h` → `SweepResult.lambda_max`, and `data_dir` → `sweep_dir`;
+the full `Renamed` table is in the CHANGELOG. `henon_fir_sequence` was
+removed; use `henon_order_n` with pre-computed
 FIR coefficients. `load_sweep` no longer reads legacy pickled checkpoints, the
 `coef`/`wcorte` keys or `trust_legacy_pickle`: open old files with
 `chaotic-pfc 0.8` and save them again. The unused `SweepConfig` fields

@@ -72,6 +72,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `chaotic_pfc.analysis.sweep_plotting_3d` | `chaotic_pfc.plotting.volume3d` |
   | `chaotic_pfc.sweeps` | `chaotic_pfc.checkpoints` |
 
+### Renamed
+- Parameters and fields now follow ``snake_case``; the on-disk ``.npz`` keys
+  and the JSON metadata keys are unchanged.
+
+  | Old | New |
+  |---|---|
+  | `Nitera` | `n_iter` |
+  | `Ndiscard` | `n_discard` |
+  | `Nmap` | `n_map` |
+  | `Nmap_min` | `n_map_min` |
+  | `N` (`binary_message`, `sinusoidal_message`, `text_message`) | `n_samples` |
+  | `Gz` | `dc_gain` |
+  | `SweepResult.h` | `SweepResult.lambda_max` |
+  | `SweepResult.h_std` | `SweepResult.lambda_std` |
+  | `h` (`classify` and the plot helpers) | `lambda_max` |
+  | `h_volume` | `lambda_volume` |
+  | `data_dir` (sweep directories) | `sweep_dir` |
+  | `LyapunovConfig.data_dir` | `LyapunovConfig.output_dir` |
+  | `plotting.figures.C` | `plotting.figures.COLORS` |
+
 ### Added
 - `SweepResult.v_mean` records the per-cell single-vector mean, and every new
   checkpoint stores `chaos_threshold` and `vonly_margin` in its metadata. The
@@ -204,7 +224,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The `chaotic-pfc sweeps` group is now `chaotic-pfc checkpoints`. The
   subcommands (`regenerate`, `compare`, `per-ic`, `stats`) keep their names.
-- The exported colour dictionary `plotting.figures.C` is now `COLORS`.
 - Chaos classification now uses the named boundary
   `LAMBDA_CHAOS_THRESHOLD = 5e-3` instead of zero. The hybrid full-spectrum
   fallback is centred on that boundary (`|lambda - theta| < _VONLY_MARGIN`),
