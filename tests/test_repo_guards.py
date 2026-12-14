@@ -178,3 +178,17 @@ def test_supply_chain_tools_are_pinned_outside_the_lock() -> None:
     assert "sha256sum -c -" in ci
     assert "gitleaks git --redact --exit-code 1" in ci
     assert "gitleaks-action" not in ci
+
+
+def test_readme_html_blocks_are_separated_from_markdown() -> None:
+    """GitHub treats a leading HTML block as raw text unless blank lines delimit it."""
+    failures: list[str] = []
+    for path in (REPO / "README.md", REPO / "README_pt-BR.md"):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for i, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped in {"</p>", "</div>"} and (i + 1 >= len(lines) or lines[i + 1].strip()):
+                failures.append(f"{path.name}:{i + 1}: no blank line after {stripped}")
+            if stripped.startswith("[![") and i > 0 and lines[i - 1].lstrip().startswith("<"):
+                failures.append(f"{path.name}:{i + 1}: badge directly after HTML line")
+    assert not failures, "\n".join(failures)

@@ -1,8 +1,10 @@
 # chaotic-pfc
+
 <p align="right">
   <strong>🇧🇷 Português (Brasil)</strong> |
   <strong><a href="./README.md">🇺🇸 English</a></strong>
 </p>
+
 [![CI](https://github.com/fesa-academic-projects/chaotic-pfc/actions/workflows/ci.yml/badge.svg)](https://github.com/fesa-academic-projects/chaotic-pfc/actions/workflows/ci.yml)
 [![Documentation Status](https://readthedocs.org/projects/chaotic-pfc/badge/?version=latest)](https://chaotic-pfc.readthedocs.io/)
 [![Documentation Status: stable](https://readthedocs.org/projects/chaotic-pfc/badge/?version=stable)](https://chaotic-pfc.readthedocs.io/en/stable/)
@@ -13,20 +15,27 @@
 [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22740317.svg)](https://doi.org/10.5281/zenodo.22740317)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18081/badge)](https://www.bestpractices.dev/projects/18081)
+
 Sistema de comunicação digital caótico baseado em sincronização
 Pecora-Carroll com mapa de Hénon filtrado por FIR.
 Projeto de PFC (*Projeto Final de Curso*).
+
 <p align="center">
   <img src="figures/sweeps/Hamming (lowpass)/fig2_classification_interleaved.svg" width="600" alt="Mapa de classificação de Lyapunov: Hamming lowpass">
 </p>
+
 <p align="center">
   <em>Classificação dos expoentes de Lyapunov por ordem e frequência de corte: periódico (azul), caótico (vermelho), divergente (cinza).</em>
 </p>
+
 ## Por onde começar
+
 - **Pesquisa**: reproduza os checkpoints, números e manuscritos em [Pesquisa](#pesquisa).
 - **Uso**: instale o pacote e execute os experimentos em [Uso](#uso).
 - **Desenvolvimento**: configure as ferramentas, os testes e a estrutura em [Desenvolvimento](#desenvolvimento).
+
 ## Pesquisa
+
 **Artefatos canônicos.** Os checkpoints versionados `data/sweeps/*.npz` e seu
 manifesto `SHA256SUMS` são os dados canônicos da varredura. As tabelas LaTeX em
 `data/analysis_output/tables/{pt,en}/` são a saída de referência da análise. Os
@@ -46,6 +55,7 @@ chaotic-pfc checkpoints compare --old data/sweeps --new /tmp/regen
 chaotic-pfc checkpoints stats
 make regen-sweeps
 ```
+
 O `checkpoints stats` imprime as tabelas por configuração; acrescente
 `--csv CAMINHO` para gravar também o CSV. O cross-check de `tab:best` só roda
 quando `--tex CAMINHO` é informado.
@@ -53,7 +63,7 @@ quando `--tex CAMINHO` é informado.
 Reproduzir os checkpoints byte a byte exige Numba (`pip install -e '.[fast]'`);
 sem ele os expoentes são estatisticamente equivalentes, mas não idênticos, com
 |Δλ₁| ≤ 3,9×10⁻³ na varredura de referência (veja
-`docs/source/algorithms/sweep.rst`). O `make regen-sweeps` recalcula
+[as notas do algoritmo](https://chaotic-pfc.readthedocs.io/pt-br/latest/source/algorithms/sweep.html)). O `make regen-sweeps` recalcula
 `data/sweeps/` em `/tmp/chaotic-pfc-sweeps` e compara o resultado com a árvore
 canônica.
 
@@ -87,21 +97,26 @@ NAME=<label>` gera um PDF de latexdiff.
 **Validação e escopo.** A implementação de Lyapunov é validada contra Wolf et
 al. (1985) e Sprott (2003) para o mapa de Hénon generalizado (α=1,4, β=0,3,
 equivalente ao mapa padrão), com erros relativos abaixo de 0,35%. A identidade
-λ₁ + λ₂ = ln|β| vale em precisão de máquina; veja `docs/validation.rst`. A
+λ₁ + λ₂ = ln|β| vale em precisão de máquina; veja [a página de validação](https://chaotic-pfc.readthedocs.io/pt-br/latest/validation.html). A
 maquinaria é para mapas com Jacobiana analítica (a família de Hénon aqui). Para
 expoentes de séries temporais, use uma biblioteca como
 [nolds](https://github.com/CSchoel/nolds). A varredura cobre apenas filtros FIR;
 IIR é trabalho futuro.
+
 ## Uso
+
 **Instalação.** Requer Python 3.13 ou superior (SPEC 0).
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev,fast]"   # ferramentas de desenvolvimento + Numba
+
 # ou: pip install -e ".[dev]"  # sem Numba
+
 # ou: pip install --require-hashes -r requirements-lock.txt  # ambiente do CI
 ```
+
 O `make paper-pdf` compila dentro da imagem fixada e precisa de Docker ou
 Podman (verificado pelo `make setup`). O `make paper-pdf-local` usa o TeX Live
 do sistema e precisa de pdflatex, bibtex, Inkscape e `-shell-escape`.
@@ -116,6 +131,7 @@ chaotic-pfc run sweep compute --window hamming --filter lowpass
 chaotic-pfc run sweep compute --window hamming --filter lowpass --quick
 chaotic-pfc run sweep plot --window hamming --filter lowpass
 ```
+
 Explore todos os comandos com `chaotic-pfc run --help` e as flags de cada
 subcomando com `chaotic-pfc run <nome> --help`. O tutorial em
 `examples/tour.ipynb` é um passo a passo de cerca de um minuto.
@@ -148,6 +164,7 @@ formam a API pública estável:
 from chaotic_pfc import run_sweep, henon_standard, fir_channel, LyapunovResult
 from chaotic_pfc.plotting.volume3d import plot_3d_beta_volume  # [viz3d]
 ```
+
 Módulos privados com prefixo underscore, como
 `chaotic_pfc.sweep._kernel`, podem mudar sem aviso.
 
@@ -186,11 +203,14 @@ pip install -e ".[docs]"
 cd docs
 make html
 ```
+
 Abra `docs/_build/html/index.html` no navegador. Cada módulo gera
 automaticamente uma página de referência da API a partir das docstrings no
 estilo NumPy. Os catálogos narrativos pt-BR são verificados por
 `tools/check_pt_br_translations.sh`.
+
 ## Desenvolvimento
+
 **Configuração.** O `make setup` cria o virtualenv, instala os extras de
 desenvolvimento e documentação e instala os hooks do pre-commit.
 
@@ -198,6 +218,7 @@ desenvolvimento e documentação e instala os hooks do pre-commit.
 make setup
 pre-commit run --all-files
 ```
+
 **Testes.**
 
 ```bash
@@ -207,11 +228,13 @@ make test
 make test-fast
 make check-all
 ```
+
 A regressão bit a bit da varredura é opt-in:
 
 ```bash
 CHAOTIC_PFC_RUN_BASELINE=1 pytest tests/test_sweep_regressions.py
 ```
+
 **Alvos do Makefile.**
 
 | Alvo | Ação |
@@ -248,8 +271,10 @@ chaotic-pfc/
 ├── Makefile, pyproject.toml, requirements-lock.txt
 └── CONTRIBUTING.md, SECURITY.md, CHANGELOG.md
 ```
+
 Veja [CONTRIBUTING.md](CONTRIBUTING.md) para o fluxo de contribuição e
 [SECURITY.md](SECURITY.md) para a política de segurança.
+
 ## Como citar
 
 Se você utilizar o chaotic-pfc em sua pesquisa, por favor cite:
@@ -271,10 +296,12 @@ Se você utilizar o chaotic-pfc em sua pesquisa, por favor cite:
   note      = {BSD-3-Clause license}
 }
 ```
+
 ## Licença
 
 Distribuído sob os termos da Licença BSD 3-Clause. Veja
 [LICENSE](LICENSE) para o texto completo.
+
 ## Autores
 
 Desenvolvido por alunos da **Faculdade Engenheiro Salvador Arena (FESA)**.
