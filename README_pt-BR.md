@@ -137,7 +137,7 @@ subcomando com `chaotic-pfc run <nome> --help`. O tutorial em
 | `chaotic-pfc run paper-figures` | Figuras SIMAC e JCIS em tamanho final de impressão. |
 | `chaotic-pfc run all` | Pipeline completo, em ordem. |
 
-**API pública e extras.** O namespace `chaotic_pfc` reexporta 75 símbolos que
+**API pública e extras.** O namespace `chaotic_pfc` reexporta os nomes listados em `__all__`, que
 formam a API pública estável:
 
 ```python

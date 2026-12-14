@@ -134,7 +134,7 @@ end-to-end walkthrough of about one minute.
 | `chaotic-pfc run all` | Full pipeline, in order. |
 
 **Public API and optional extras.** The top-level `chaotic_pfc` namespace
-reexports 75 symbols that form the stable public API:
+reexports the names listed in `__all__`, which form the stable public API:
 
 ```python
 from chaotic_pfc import run_sweep, henon_standard, fir_channel, LyapunovResult

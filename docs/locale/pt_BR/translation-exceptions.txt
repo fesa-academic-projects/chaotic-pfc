@@ -26,7 +26,6 @@ Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.analysis.sweep
 :py:obj:`chaotic_pfc.errors <chaotic_pfc.errors>`
 :py:obj:`chaotic_pfc.cli <chaotic_pfc.cli>`
 Public API
-The stable public API is the top-level ``chaotic_pfc`` namespace (its ``__all__`` list: 75 symbols). Each symbol is documented once, in its defining submodule above; import it directly from the package root::
 Sweep catalogue
 Constant
 Meaning

@@ -12,45 +12,95 @@ Package layout
 
 .. code-block:: text
 
-    chaotic_pfc                          # top-level namespace (~75 public symbols)
-    ├── _version.py                      # __version__ (mirrors pyproject.toml / docs/conf.py)
-    ├── _compat.py                       # Numba compatibility layer (no-op fallback)
+    chaotic_pfc                          # top-level namespace (public names in __all__)
+    ├── __init__.py                      # public reexports and __all__
+    ├── __main__.py                      # console entry point
+    ├── _compat.py                       # Numba compatibility layer
+    ├── _figure_io.py                    # shared reproducible figure writer
+    ├── _formulas.py                     # shared Hénon formulas
     ├── _i18n.py                         # bilingual figure labels (pt / en)
+    ├── _output.py                       # CLI output helpers
+    ├── _rounding.py                     # half-up rounding helpers
+    ├── _validate.py                     # shared parameter validation
+    ├── _version.py                      # __version__
     ├── config.py                        # centralised dataclass configuration
-    ├── dynamics/                        # core mathematical machinery
-    │   ├── maps.py                      # Hénon map variants (standard → order-N)
+    ├── errors.py                        # exception and warning hierarchy
+    ├── py.typed                         # PEP 561 marker
+    ├── dynamics/
+    │   ├── __init__.py
     │   ├── lyapunov.py                  # Lyapunov exponents (single-IC + ensemble)
-    │   ├── spectral.py                  # PSD estimation (Welch method)
-    │   └── signals.py                   # message waveform generators
-    ├── comms/                           # chaotic communication pipeline
-    │   ├── protocols.py                 # structural contracts (Transmitter, Channel, Receiver)
-    │   ├── transmitter.py               # chaos-based modulator (Pecora-Carroll)
+    │   ├── maps.py                      # Hénon map variants
+    │   ├── signals.py                   # message waveform generators
+    │   └── spectral.py                  # PSD estimation (Welch method)
+    ├── comms/
+    │   ├── __init__.py
+    │   ├── channel.py                   # ideal, FIR, AWGN and multipath channels
+    │   ├── metrics.py                   # delay-aligned communication metrics
+    │   ├── protocols.py                 # structural contracts
     │   ├── receiver.py                  # chaos-synchronisation demodulator
-    │   └── channel.py                   # transmission models (ideal, FIR)
-    ├── analysis/                        # parameter sweeps and statistical post-processing
+    │   └── transmitter.py               # chaos-based modulator
+    ├── analysis/
+    │   ├── __init__.py
+    │   ├── latex_export.py              # LaTeX table exporters
+    │   ├── stats/                       # statistical analysis package
+    │   │   ├── __init__.py
+    │   │   ├── _common.py
+    │   │   ├── _ranking.py
+    │   │   ├── _statistics.py
+    │   │   ├── _summary.py
+    │   │   └── _types.py
     │   ├── sweep/                       # Lyapunov sweep framework
-    │   │   ├── _types.py                # SweepResult dataclass, filter/window catalogues
-    │   │   ├── _io.py                   # .npz serialisation (save_sweep / load_sweep)
-    │   │   ├── _kernel.py               # Numba-JIT kernels (MGS, prange sweep)
-    │   │   └── _orchestration.py        # high-level orchestration (FIR bank, run_sweep)
-    │   ├── stats.py                     # statistical analysis suite
-    │   ├── sweep_plotting.py            # 2-D classification maps
+    │   │   ├── __init__.py
+    │   │   ├── _io.py                   # .npz serialisation
+    │   │   ├── _kernel.py               # Numba-JIT kernels
+    │   │   ├── _orchestration.py        # FIR bank and run_sweep
+    │   │   ├── _per_ic.py               # per-initial-condition aggregation
+    │   │   ├── _trusted_checkpoints.py  # legacy pickle trust anchor
+    │   │   └── _types.py                # SweepResult and catalogues
+    │   ├── sweep_plotting/              # 2-D classification maps package
+    │   │   ├── __init__.py
+    │   │   ├── _bundle.py
+    │   │   ├── _classification.py
+    │   │   ├── _common.py
+    │   │   └── _density.py
     │   └── sweep_plotting_3d.py         # 3-D Plotly beta-volume (optional)
-    ├── plotting/                        # publication-quality figures
-    │   └── figures.py                   # attractors, SDIC overlay, 4×2 comm grids
-    └── cli/                             # unified command-line interface
-        ├── __init__.py                  # build_parser() + main()
-        ├── _common.py                   # shared helpers (PSD, save/show, backend)
-        ├── run_all.py                   # orchestrate full pipeline
-        ├── attractors.py                # phase-space portraits
-        ├── sensitivity.py               # SDIC visualisation
-        ├── comm_ideal.py                # noiseless channel
-        ├── comm_fir.py                  # FIR low-pass channel
-        ├── comm_order_n.py              # order-N Hénon + FIR channel
-        ├── lyapunov.py                  # Lyapunov spectra
-        ├── sweep/                       # sweep compute / plot / beta-sweep / plot-3d
-        ├── analysis.py                  # statistical report + table/chaotic-region exports
-        └── paper_figures.py             # camera-ready SIMAC/JCIS figures
+    ├── plotting/
+    │   ├── __init__.py
+    │   └── figures.py                   # attractors, SDIC overlay, comm grids
+    ├── paper/
+    │   ├── __init__.py
+    │   ├── audit.py                     # JCIS manuscript audit
+    │   ├── doi_whitelist.txt
+    │   ├── figures.py                   # JCIS figures
+    │   ├── ftt_audit.py                 # FTT number audit
+    │   ├── ftt_figures.py               # FTT figures
+    │   └── numbers.py                   # manuscript numbers
+    ├── sweeps/
+    │   ├── __init__.py
+    │   ├── compare.py                   # compare sweep directories
+    │   ├── per_ic.py                    # per-IC sweep regeneration
+    │   ├── regenerate.py                # regenerate checkpoints
+    │   └── report.py                    # per-configuration statistics
+    └── cli/
+        ├── __init__.py                  # parser and entry point
+        ├── _common.py                   # shared CLI helpers
+        ├── analysis.py                  # statistical reports and table exports
+        ├── attractors.py
+        ├── comm_fir.py
+        ├── comm_ideal.py
+        ├── comm_order_n.py
+        ├── lyapunov.py
+        ├── paper.py                     # paper numbers, audit and figures
+        ├── paper_figures.py             # camera-ready SIMAC/JCIS figures
+        ├── run_all.py
+        ├── sensitivity.py
+        ├── sweeps.py                    # checkpoint maintenance
+        └── sweep/
+            ├── __init__.py
+            ├── _beta.py
+            ├── _compute.py
+            ├── _plot.py
+            └── _plot_3d.py
 
 Data flow
 ---------
@@ -118,8 +168,8 @@ optional Numba dependency:
     └── aggregate (n_initial ICs)         →  mean, std
 
     SweepResult                          →  .npz checkpoint (data/sweeps/)
-    ├── stats.py                          →  comparison, ranking, correlation
-    └── sweep_plotting.py                 →  classification figures (SVG + PNG)
+    ├── analysis/stats/                  →  comparison, ranking, correlation
+    └── analysis/sweep_plotting/         →  classification figures (SVG + PNG)
 
 The sweep hot loop is Numba-JIT compiled. The standalone map and Lyapunov
 helpers are NumPy/Python. The outer loop is a single ``prange`` where tasks

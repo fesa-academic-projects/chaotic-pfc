@@ -42,8 +42,8 @@ NumPy-style docstrings extracted from the source.
 Public API
 ----------
 
-The stable public API is the top-level ``chaotic_pfc`` namespace (its
-``__all__`` list: 75 symbols).  Each symbol is documented once, in its
+The stable public API is the top-level ``chaotic_pfc`` namespace (the names
+listed in ``__all__``).  Each symbol is documented once, in its
 defining submodule above; import it directly from the package root::
 
     from chaotic_pfc import run_sweep, henon_standard, fir_channel
