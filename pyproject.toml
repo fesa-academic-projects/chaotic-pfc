@@ -50,9 +50,10 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/fesa-academic-projects/chaotic-pfc"
-Documentation = "https://chaotic-pfc.readthedocs.io"
+Documentation = "https://chaotic-pfc.readthedocs.io/en/latest/"
 Repository = "https://github.com/fesa-academic-projects/chaotic-pfc"
 Issues = "https://github.com/fesa-academic-projects/chaotic-pfc/issues"
+Changelog = "https://github.com/fesa-academic-projects/chaotic-pfc/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 fast = [
