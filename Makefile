@@ -258,8 +258,10 @@ docs-pt:  ## Build Sphinx HTML documentation (Portuguese)
 
 docs-all: docs docs-pt  ## Build Sphinx HTML documentation (both languages)
 
-docs-strict: check-venv docs-i18n-check  ## Build the docs with -W -n and run the doctests
+docs-strict: check-venv docs-i18n-check  ## Build the docs with -W -n, the RTD formats, and run the doctests
 	cd docs && ../$(SPHINXBUILD) -W -n --keep-going -b html . _build/strict_html -D language=en
+	cd docs && ../$(SPHINXBUILD) -T -W --keep-going -b epub . _build/epub -D language=en
+	cd docs && ../$(SPHINXBUILD) -T -W --keep-going -b singlehtml . _build/singlehtml -D language=en
 	cd docs && ../$(SPHINXBUILD) -b doctest . _build/doctest -D language=en
 
 docs-i18n-check: check-venv  ## Fail when a pt-BR narrative catalogue is stale or untranslated

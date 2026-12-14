@@ -855,6 +855,12 @@ jobs:
       - name: Build HTML documentation (strict)
         run: sphinx-build -W -n --keep-going -b html docs docs/_build/html
 
+      - name: Build EPUB documentation (strict)
+        run: sphinx-build -T -W --keep-going -b epub docs docs/_build/epub
+
+      - name: Build single-page HTML documentation (strict)
+        run: sphinx-build -T -W --keep-going -b singlehtml docs docs/_build/singlehtml
+
       - name: Run the doctests
         run: sphinx-build -b doctest docs docs/_build/doctest
 
