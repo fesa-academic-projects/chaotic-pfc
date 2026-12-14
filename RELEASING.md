@@ -40,27 +40,20 @@ bottom matching the existing pattern:
 
 ### 2. Bump the version
 
-Update the version in two places: `pyproject.toml`
+Update the version in every file that carries it:
 
-```toml
-version = "X.Y.Z"
-```
-
-and `src/chaotic_pfc/_version.py`:
-
-```python
-__version__ = "X.Y.Z"
-```
+- `pyproject.toml`: `project.version`.
+- `src/chaotic_pfc/_version.py`: `__version__`.
+- `CITATION.cff`: `version` and the `DOI of version X` description.
+- `codemeta.json`: `version`.
+- `.zenodo.json`: `version`.
+- `README.md`, `README_pt-BR.md` and `docs/citing.rst`: the `version = {X}` field in the BibTeX entry.
 
 `docs/conf.py` reads the version from the package (`version = release = _pkg_version`),
-so it must **not** be edited by hand. Then update `CITATION.cff`:
+so it must **not** be edited by hand. `tests/test_release_metadata.py` checks that
+the version and the author list stay synchronised across these files.
 
-```yaml
-version: X.Y.Z
-date-released: "2026-06-01"
-```
-
-Commit all three with a message like `release: bump version to X.Y.Z`.
+Commit all of them with a message like `release: bump version to X.Y.Z`.
 
 Before tagging, confirm the manuscript and data checks are green with the CLI
 behind the unchanged `make` targets: `make check-paper` (runs
