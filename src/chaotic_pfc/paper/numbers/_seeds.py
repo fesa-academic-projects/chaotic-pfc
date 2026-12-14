@@ -90,6 +90,148 @@ def _seed_cache_identity(root: Path, sr: SweepResult) -> tuple[str, str, Path | 
     return stem, digest, source
 
 
+def _base_seed_rows(
+    recs: Sequence[SweepResult], ft: str, fx: dict[str, SweepResult]
+) -> list[dict[str, Any]]:
+    """Build the best-Kaiser, best-fixed and special-case rows for one filter."""
+    fixed_best = max(fx.values(), key=lambda r: counts(r)["nc"])
+    kb = best_kaiser(recs, ft)
+    rows: list[dict[str, Any]] = [
+        {"role": "best_kaiser", "name": kaiser_label(kb), "sr": kb},
+        {
+            "role": "best_fixed",
+            "name": WINDOW_DISPLAY_NAMES.get(fixed_best.window, fixed_best.window),
+            "sr": fixed_best,
+        },
+    ]
+    if ft == "bandstop" and fixed_best.window != "hamming":
+        rows.append(
+            {
+                "role": "bandstop_hamming",
+                "name": WINDOW_DISPLAY_NAMES.get("hamming", "Hamming"),
+                "sr": fx["hamming"],
+            }
+        )
+    if ft == "lowpass":
+        beta16 = [
+            r
+            for r in recs
+            if r.filter_type == ft
+            and is_kaiser(r)
+            and abs(float(r.metadata["kaiser_beta"]) - 16.0) < 1e-9
+        ]
+        if beta16:
+            rows.append(
+                {
+                    "role": "lowpass_beta16",
+                    "name": kaiser_label(beta16[0]),
+                    "sr": beta16[0],
+                }
+            )
+    return rows
+
+
+def _add_kaiser_candidates(
+    recs: Sequence[SweepResult],
+    ft: str,
+    rows: list[dict[str, Any]],
+    betas: Sequence[float],
+    role: str,
+) -> None:
+    """Append the requested Kaiser betas that are not already in *rows*."""
+    present = {
+        round(float(row["sr"].metadata["kaiser_beta"]), 6) for row in rows if is_kaiser(row["sr"])
+    }
+    for beta in betas:
+        if round(beta, 6) in present:
+            continue
+        try:
+            sr_beta = kaiser_at_beta(recs, ft, beta)
+        except ValueError:
+            continue
+        rows.append({"role": role, "name": kaiser_label(sr_beta), "sr": sr_beta})
+        present.add(round(beta, 6))
+
+
+def _seed_configs(recs: Sequence[SweepResult]) -> dict[str, list[dict[str, Any]]]:
+    """Build the protocol-D configuration rows for every filter type."""
+    configs: dict[str, list[dict[str, Any]]] = {}
+    for ft in TYPES:
+        rows = _base_seed_rows(recs, ft, fixed_of(recs, ft))
+        _add_kaiser_candidates(recs, ft, rows, GLOBAL_KAISER_BETAS, "global_beta")
+        _add_kaiser_candidates(recs, ft, rows, FILTER_KAISER_BETAS[ft], "filter_beta")
+        configs[ft] = rows
+    return configs
+
+
+def _seed_one(
+    sr: SweepResult,
+    seed: int,
+    cache: Path,
+    cache_stem: str,
+    digest: str,
+    source: Path | None,
+    run_sweep: Any,
+) -> int:
+    """Return ``nc`` for one configuration and seed, using the JSON cache."""
+    f = cache / f"{cache_stem}.seed{seed}.json"
+    if f.exists():
+        return int(json.loads(f.read_text())["nc"])
+    m = sr.metadata
+    res = run_sweep(
+        window=sr.window,
+        filter_type=sr.filter_type,
+        kaiser_beta=float(m["kaiser_beta"]),
+        num_taps_grid=sr.num_taps_grid,
+        cutoff_grid=sr.cutoff_grid,
+        bandwidth=float(m.get("bandwidth", BANDWIDTH)),
+        n_iter=int(m["n_iter"]),
+        n_map=int(m["n_map"]),
+        n_initial=int(m["n_initial"]),
+        alpha=float(m["alpha"]),
+        beta=float(m["beta"]),
+        seed=seed,
+        adaptive=bool(m["adaptive"]),
+        n_map_min=int(m["n_map_min"]),
+        tol=float(m["tol"]),
+        fallback_mode=1,
+        warmup=True,
+    )
+    nc = int(np.count_nonzero(np.asarray(res.lambda_max) > LAMBDA_CHAOS_THRESHOLD))
+    payload: dict[str, Any] = {"nc": nc, "seed": seed, "sha256": digest}
+    if source is not None:
+        payload["source"] = str(source)
+    f.write_text(json.dumps(payload))
+    return nc
+
+
+def _seed_ncs_for_row(
+    root: Path,
+    ft: str,
+    row: dict[str, Any],
+    cache: Path,
+    run_sweep: Any,
+) -> tuple[str, dict[str, Any]]:
+    """Compute the cache key and per-seed counts for one configuration row."""
+    sr = row["sr"]
+    key = f"{ft}.{sr.window}.{float(sr.metadata.get('kaiser_beta', 0)):g}"
+    cache_stem, digest, source = _seed_cache_identity(root, sr)
+    ncs = {
+        seed: _seed_one(sr, seed, cache, cache_stem, digest, source, run_sweep)
+        for seed in SEED_LIST
+    }
+    result = {
+        "ft": ft,
+        "role": row["role"],
+        "label": row["name"],
+        "ncs": ncs,
+        "kaiser": is_kaiser(sr),
+        "beta": float(sr.metadata["kaiser_beta"]) if is_kaiser(sr) else None,
+        "sha256": digest,
+    }
+    return key, result
+
+
 def seed_runs(root: Path, recs: Sequence[SweepResult]) -> dict[str, Any]:
     """Fill the ``SEED.*`` labels with protocol D.
 
@@ -103,115 +245,12 @@ def seed_runs(root: Path, recs: Sequence[SweepResult]) -> dict[str, Any]:
 
     cache = _numbers.CACHE / "seeds"
     cache.mkdir(parents=True, exist_ok=True)
-    configs: dict[str, list[dict[str, Any]]] = {}
-    for ft in TYPES:
-        fx = fixed_of(recs, ft)
-        fixed_best = max(fx.values(), key=lambda r: counts(r)["nc"])
-        kb = best_kaiser(recs, ft)
-        rows: list[dict[str, Any]] = [
-            {"role": "best_kaiser", "name": kaiser_label(kb), "sr": kb},
-            {
-                "role": "best_fixed",
-                "name": WINDOW_DISPLAY_NAMES.get(fixed_best.window, fixed_best.window),
-                "sr": fixed_best,
-            },
-        ]
-        if ft == "bandstop" and fixed_best.window != "hamming":
-            rows.append(
-                {
-                    "role": "bandstop_hamming",
-                    "name": WINDOW_DISPLAY_NAMES.get("hamming", "Hamming"),
-                    "sr": fx["hamming"],
-                }
-            )
-        if ft == "lowpass":
-            beta16 = [
-                r
-                for r in recs
-                if r.filter_type == ft
-                and is_kaiser(r)
-                and abs(float(r.metadata["kaiser_beta"]) - 16.0) < 1e-9
-            ]
-            if beta16:
-                rows.append(
-                    {
-                        "role": "lowpass_beta16",
-                        "name": kaiser_label(beta16[0]),
-                        "sr": beta16[0],
-                    }
-                )
-        present = {
-            round(float(row["sr"].metadata["kaiser_beta"]), 6)
-            for row in rows
-            if is_kaiser(row["sr"])
-        }
-        for beta in GLOBAL_KAISER_BETAS:
-            if round(beta, 6) in present:
-                continue
-            try:
-                sr_beta = kaiser_at_beta(recs, ft, beta)
-            except ValueError:
-                continue
-            rows.append({"role": "global_beta", "name": kaiser_label(sr_beta), "sr": sr_beta})
-            present.add(round(beta, 6))
-        for beta in FILTER_KAISER_BETAS[ft]:
-            if round(beta, 6) in present:
-                continue
-            try:
-                sr_beta = kaiser_at_beta(recs, ft, beta)
-            except ValueError:
-                continue
-            rows.append({"role": "filter_beta", "name": kaiser_label(sr_beta), "sr": sr_beta})
-            present.add(round(beta, 6))
-        configs[ft] = rows
-
+    configs = _seed_configs(recs)
     results: dict[str, Any] = {}
     for ft, rows in configs.items():
         for row in rows:
-            sr = row["sr"]
-            key = f"{ft}.{sr.window}.{float(sr.metadata.get('kaiser_beta', 0)):g}"
-            cache_stem, digest, source = _seed_cache_identity(root, sr)
-            ncs = {}
-            for seed in SEED_LIST:
-                f = cache / f"{cache_stem}.seed{seed}.json"
-                if f.exists():
-                    ncs[seed] = json.loads(f.read_text())["nc"]
-                    continue
-                m = sr.metadata
-                res = run_sweep(
-                    window=sr.window,
-                    filter_type=sr.filter_type,
-                    kaiser_beta=float(m["kaiser_beta"]),
-                    num_taps_grid=sr.num_taps_grid,
-                    cutoff_grid=sr.cutoff_grid,
-                    bandwidth=float(m.get("bandwidth", BANDWIDTH)),
-                    n_iter=int(m["n_iter"]),
-                    n_map=int(m["n_map"]),
-                    n_initial=int(m["n_initial"]),
-                    alpha=float(m["alpha"]),
-                    beta=float(m["beta"]),
-                    seed=seed,
-                    adaptive=bool(m["adaptive"]),
-                    n_map_min=int(m["n_map_min"]),
-                    tol=float(m["tol"]),
-                    fallback_mode=1,
-                    warmup=True,
-                )
-                nc = int(np.count_nonzero(np.asarray(res.lambda_max) > LAMBDA_CHAOS_THRESHOLD))
-                ncs[seed] = nc
-                payload: dict[str, Any] = {"nc": nc, "seed": seed, "sha256": digest}
-                if source is not None:
-                    payload["source"] = str(source)
-                f.write_text(json.dumps(payload))
-            results[key] = {
-                "ft": ft,
-                "role": row["role"],
-                "label": row["name"],
-                "ncs": ncs,
-                "kaiser": is_kaiser(sr),
-                "beta": float(sr.metadata["kaiser_beta"]) if is_kaiser(sr) else None,
-                "sha256": digest,
-            }
+            key, result = _seed_ncs_for_row(root, ft, row, cache, run_sweep)
+            results[key] = result
     return results
 
 
