@@ -29,7 +29,7 @@ from typing import Any
 
 from chaotic_pfc._output import progress
 from chaotic_pfc._version import __version__
-from chaotic_pfc.analysis.sweep import load_sweep, run_sweep, save_sweep
+from chaotic_pfc.sweep import load_sweep, run_sweep, save_sweep
 
 PAPER_BANDWIDTH = 0.05
 _MANIFEST_NAME = "SHA256SUMS"

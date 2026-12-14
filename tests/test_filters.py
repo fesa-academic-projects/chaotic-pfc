@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from scipy.signal import freqz
 
-from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS, precompute_fir_bank
+from chaotic_pfc.sweep import FILTER_TYPES, WINDOWS, precompute_fir_bank
 
 NUMTAPS = 41
 CUTOFF = 0.4

@@ -35,8 +35,8 @@ import numpy as np
 from scipy.signal import firwin
 
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, run_sweep
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, run_sweep
+from chaotic_pfc.sweep._kernel import (
     _burn_in_nN,
     _lyap_online_core,
     _lyap_online_core_v,

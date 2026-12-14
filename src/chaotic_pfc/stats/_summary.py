@@ -9,16 +9,16 @@ from typing import Any
 import numpy as np
 
 from chaotic_pfc._validate import require_positive_int, require_seed
-from chaotic_pfc.analysis.stats._common import (
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.stats._common import (
     _DEFAULT_N_BOOTSTRAP,
     _discover_all,
     _safe_stats,
     pct_round,
     round_half_up,
 )
-from chaotic_pfc.analysis.stats._types import AreaSummary, LmaxStats, SummaryRow
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
-from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.stats._types import AreaSummary, LmaxStats, SummaryRow
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 
 
 def summary_table(
@@ -272,7 +272,7 @@ def load_all_sweeps(
     Returns
     -------
     dict
-        Mapping from ``(filter_type, window_key)`` to :class:`~chaotic_pfc.analysis.sweep.SweepResult`.
+        Mapping from ``(filter_type, window_key)`` to :class:`~chaotic_pfc.sweep.SweepResult`.
     """
     sweep_dir = Path(sweep_dir).resolve()
     paths = sorted(sweep_dir.rglob("variables_lyapunov.npz"))

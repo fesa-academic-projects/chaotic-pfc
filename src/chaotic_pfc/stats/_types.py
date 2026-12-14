@@ -1,4 +1,4 @@
-"""TypedDict return types for :mod:`chaotic_pfc.analysis.stats`."""
+"""TypedDict return types for :mod:`chaotic_pfc.stats`."""
 
 from __future__ import annotations
 

@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, run_sweep
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, run_sweep
 
 # The four baseline configurations (the best Kaiser beta per filter type).
 BASELINE_CONFIGS = (

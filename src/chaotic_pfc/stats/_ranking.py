@@ -8,13 +8,14 @@ from typing import Any
 import numpy as np
 
 from chaotic_pfc._validate import require_positive_int, require_seed
-from chaotic_pfc.analysis.stats._common import _discover_all, round_half_up
-from chaotic_pfc.analysis.stats._summary import (
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.stats._common import _discover_all, round_half_up
+from chaotic_pfc.stats._summary import (
     area_summary,
     lmax_statistics,
     summary_table,
 )
-from chaotic_pfc.analysis.stats._types import (
+from chaotic_pfc.stats._types import (
     ConfigRank,
     FilterTypeAggregate,
     KaiserBetaFilterInfo,
@@ -24,13 +25,12 @@ from chaotic_pfc.analysis.stats._types import (
     SummaryRow,
     SweetSpot,
 )
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     LAMBDA_CHAOS_THRESHOLD,
     WINDOWS,
     SweepResult,
 )
-from chaotic_pfc.errors import InvalidParameterError
 
 
 def rank_configurations(

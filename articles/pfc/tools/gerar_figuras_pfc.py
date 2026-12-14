@@ -35,11 +35,6 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from chaotic_pfc._rounding import round_decimal  # noqa: E402
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep  # noqa: E402
-from chaotic_pfc.analysis.sweep_plotting import (  # noqa: E402
-    plot_chaotic_density_norm,
-    plot_classification_interleaved,
-)
 from chaotic_pfc.comms.channel import fir_channel  # noqa: E402
 from chaotic_pfc.comms.receiver import receive, receive_order_n  # noqa: E402
 from chaotic_pfc.comms.transmitter import transmit, transmit_order_n  # noqa: E402
@@ -47,6 +42,11 @@ from chaotic_pfc.config import DEFAULT_CONFIG as CFG  # noqa: E402
 from chaotic_pfc.dynamics.maps import henon_generalised  # noqa: E402
 from chaotic_pfc.dynamics.signals import text_message  # noqa: E402
 from chaotic_pfc.dynamics.spectral import psd_normalised  # noqa: E402
+from chaotic_pfc.plotting.sweep import (  # noqa: E402
+    plot_chaotic_density_norm,
+    plot_classification_interleaved,
+)
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep  # noqa: E402
 from tools.paper_style import (  # noqa: E402
     LINK_COLORS,
     SERIES,

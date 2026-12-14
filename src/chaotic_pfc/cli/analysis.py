@@ -6,9 +6,9 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from chaotic_pfc.analysis.stats import SummaryRow
-from chaotic_pfc.analysis.sweep import FILTER_TYPES
 from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.stats import SummaryRow
+from chaotic_pfc.sweep import FILTER_TYPES
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
@@ -121,7 +121,16 @@ def _run_export_tables(args: argparse.Namespace) -> int:
     """Generate the four LaTeX analysis tables."""
     from pathlib import Path
 
-    from chaotic_pfc.analysis.latex_export import (
+    from chaotic_pfc.stats import (
+        consolidate_kaiser,
+        kaiser_beta_global,
+        kaiser_beta_optimal,
+        load_all_sweeps,
+        rank_configurations,
+        sweet_spot_per_filter,
+        top_k_per_filter,
+    )
+    from chaotic_pfc.stats.latex import (
         export_consolidated_extended_table,
         export_consolidated_full_ranking,
         export_consolidated_top_k_table,
@@ -130,15 +139,6 @@ def _run_export_tables(args: argparse.Namespace) -> int:
         export_kaiser_beta_optimal_table,
         export_sweet_spots_table,
         export_top_k_table,
-    )
-    from chaotic_pfc.analysis.stats import (
-        consolidate_kaiser,
-        kaiser_beta_global,
-        kaiser_beta_optimal,
-        load_all_sweeps,
-        rank_configurations,
-        sweet_spot_per_filter,
-        top_k_per_filter,
     )
 
     sweep_dir = Path(args.sweep_dir)
@@ -213,10 +213,10 @@ def _run_export_tables(args: argparse.Namespace) -> int:
 
 
 def _run_chaotic_map(args: argparse.Namespace) -> int:
-    """Invoke :func:`~chaotic_pfc.analysis.sweep_plotting.plot_chaotic_map`."""
+    """Invoke :func:`~chaotic_pfc.plotting.sweep.plot_chaotic_map`."""
     import matplotlib.pyplot as plt
 
-    from chaotic_pfc.analysis.sweep_plotting import plot_chaotic_map
+    from chaotic_pfc.plotting.sweep import plot_chaotic_map
 
     fig = plot_chaotic_map(
         args.sweep_dir,
@@ -231,10 +231,10 @@ def _run_chaotic_map(args: argparse.Namespace) -> int:
 
 
 def _run_chaotic_density(args: argparse.Namespace) -> int:
-    """Invoke :func:`~chaotic_pfc.analysis.sweep_plotting.plot_chaotic_density`."""
+    """Invoke :func:`~chaotic_pfc.plotting.sweep.plot_chaotic_density`."""
     import matplotlib.pyplot as plt
 
-    from chaotic_pfc.analysis.sweep_plotting import plot_chaotic_density
+    from chaotic_pfc.plotting.sweep import plot_chaotic_density
 
     fig = plot_chaotic_density(
         args.sweep_dir,
@@ -259,7 +259,7 @@ def _hr(title: str = "", width: int = 68) -> None:
 
 def run(args: argparse.Namespace) -> int:
     """Execute the ``analysis`` experiment."""
-    from chaotic_pfc.analysis.stats import (
+    from chaotic_pfc.stats import (
         best_chaos_preserving,
         bootstrap_confidence,
         chaos_margin,
@@ -287,7 +287,7 @@ def run(args: argparse.Namespace) -> int:
         f"  {'Filter':<12} {'%Chaotic':>8} {'%Non-chaotic':>12} {'%Divergent':>10}  {'λ_max mean':>10}  {'λ_max max':>10}"
     )
     print("  " + "-" * 62)
-    from chaotic_pfc.analysis.stats import summary_table
+    from chaotic_pfc.stats import summary_table
 
     agg: dict[str, list[SummaryRow]] = {}
     for row in summary_table(data_dir):
@@ -384,7 +384,7 @@ def run(args: argparse.Namespace) -> int:
     kaiser_dir = data_dir / "kaiser"
     if kaiser_dir.is_dir():
         _hr("KAISER β-SWEEP: evolution with β")
-        from chaotic_pfc.analysis.stats import beta_summary
+        from chaotic_pfc.stats import beta_summary
 
         bs = beta_summary(kaiser_dir)
         for ft in sorted(bs):

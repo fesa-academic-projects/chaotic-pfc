@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 
 
 def classes(h: np.ndarray) -> np.ndarray:

@@ -38,13 +38,13 @@ Features
   (:mod:`chaotic_pfc.dynamics.lyapunov`).
 * **High-performance parameter sweep**: deterministic parallel Lyapunov sweep
   across the (filter order, cutoff frequency) grid via Numba JIT compilation
-  (:mod:`chaotic_pfc.analysis.sweep`).
+  (:mod:`chaotic_pfc.sweep`).
 * **Modulation**: Pecora-Carroll chaos-based modulation via
   transmitter/receiver synchronisation (:mod:`chaotic_pfc.comms.transmitter`,
   :mod:`chaotic_pfc.comms.receiver`).
 * **Statistical analysis suite**: summary tables, filter-type comparison,
   transition boundaries, Spearman correlation, bootstrap confidence intervals,
-  and optimal-parameter identification (:mod:`chaotic_pfc.analysis.stats`).
+  and optimal-parameter identification (:mod:`chaotic_pfc.stats`).
 * **Publication-quality figures**: SVG outputs with STIX fonts, attractor
   portraits, SDIC visualisation, 4×2 communication grids, and 3-D Plotly
   volumes (:mod:`chaotic_pfc.plotting.figures`).

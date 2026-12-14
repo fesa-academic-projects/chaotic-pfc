@@ -12,7 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
-from chaotic_pfc.analysis.sweep import run_sweep
+from chaotic_pfc.sweep import run_sweep
 
 
 def run(out_dir: Path) -> dict[str, float | int]:

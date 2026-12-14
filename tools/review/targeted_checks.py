@@ -21,8 +21,8 @@ import psd
 from long_horizon import _build, _lambda_at, _post_burn_in
 from scipy.signal import freqz, windows
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, precompute_fir_bank
 from chaotic_pfc.paper.numbers import FIXED, counts, is_kaiser, load_all
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, precompute_fir_bank
 
 TYPES = ("lowpass", "highpass", "bandpass", "bandstop")
 REFERENCE = 0.41922

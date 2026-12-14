@@ -147,7 +147,7 @@ class TestExportTablesSmokeTest(unittest.TestCase):
 
         import numpy as np
 
-        from chaotic_pfc.analysis.sweep import SweepResult, save_sweep
+        from chaotic_pfc.sweep import SweepResult, save_sweep
 
         with tempfile.TemporaryDirectory() as sweep_tmp, tempfile.TemporaryDirectory() as out_tmp:
             # Create one synthetic sweep
@@ -194,7 +194,7 @@ class TestExportTablesSmokeTest(unittest.TestCase):
 
         import numpy as np
 
-        from chaotic_pfc.analysis.sweep import SweepResult, save_sweep
+        from chaotic_pfc.sweep import SweepResult, save_sweep
 
         with tempfile.TemporaryDirectory() as sweep_tmp, tempfile.TemporaryDirectory() as out_tmp:
             rng = np.random.default_rng(0)
@@ -252,7 +252,7 @@ class TestExportTablesSmokeTest(unittest.TestCase):
 
         import numpy as np
 
-        from chaotic_pfc.analysis.sweep import SweepResult, save_sweep
+        from chaotic_pfc.sweep import SweepResult, save_sweep
 
         with tempfile.TemporaryDirectory() as sweep_tmp, tempfile.TemporaryDirectory() as out_tmp:
             result = SweepResult(

@@ -59,6 +59,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Their key set is data-dependent (a filter type or a window may be absent), so a
   fixed-key `TypedDict` would over-constrain them.
 
+### Moved
+- The package layout is flat. The old modules map to the new ones as follows;
+  `chaotic_pfc.analysis` no longer exists.
+
+  | Old module | New module |
+  |---|---|
+  | `chaotic_pfc.analysis.sweep` | `chaotic_pfc.sweep` |
+  | `chaotic_pfc.analysis.stats` | `chaotic_pfc.stats` |
+  | `chaotic_pfc.analysis.latex_export` | `chaotic_pfc.stats.latex` |
+  | `chaotic_pfc.analysis.sweep_plotting` | `chaotic_pfc.plotting.sweep` |
+  | `chaotic_pfc.analysis.sweep_plotting_3d` | `chaotic_pfc.plotting.volume3d` |
+  | `chaotic_pfc.sweeps` | `chaotic_pfc.checkpoints` |
+
 ### Added
 - `SweepResult.v_mean` records the per-cell single-vector mean, and every new
   checkpoint stores `chaos_threshold` and `vonly_margin` in its metadata. The

@@ -41,7 +41,7 @@ def _add_plot_3d_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 def run_plot_3d(args: argparse.Namespace) -> int:
     """Execute ``run sweep plot-3d``."""
-    from chaotic_pfc.analysis.sweep_plotting_3d import (
+    from chaotic_pfc.plotting.volume3d import (
         aggregate_beta_sweeps,
         plot_3d_beta_volume,
     )

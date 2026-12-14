@@ -7,15 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.stats import area_summary
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.plotting.sweep import OrbitClass, classify
+from chaotic_pfc.stats import area_summary
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     SweepResult,
     load_sweep,
     run_sweep,
     save_sweep,
 )
-from chaotic_pfc.analysis.sweep_plotting import OrbitClass, classify
 
 
 def test_threshold_value_is_frozen() -> None:

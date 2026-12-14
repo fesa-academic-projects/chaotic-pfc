@@ -16,7 +16,7 @@ time. This section describes the key internal functions.
 Hénon map iterators
 ~~~~~~~~~~~~~~~~~~~
 
-Two private in-place iterator functions live in ``chaotic_pfc.analysis.sweep._kernel``:
+Two private in-place iterator functions live in ``chaotic_pfc.sweep._kernel``:
 
 ``_henon_n12_inplace(x, x_new, alpha, beta, c)``
   Optimised for 1 or 2 filter taps. Uses a fixed-size unrolled loop over
@@ -143,7 +143,7 @@ the sweep pipeline. For ``N_orders = 40`` orders and
 * Shape ``(N_coef, N_cutoffs)``: the gain matrix maps each filter's
   total gain.
 
-The bank is built by :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`,
+The bank is built by :func:`~chaotic_pfc.sweep.precompute_fir_bank`,
 which calls :func:`scipy.signal.firwin` for each combination. The
 coefficients are stored in **float64** (double precision) to match the
 data type used throughout the Numba kernels.

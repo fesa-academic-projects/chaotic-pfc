@@ -127,9 +127,9 @@ def test_cutoff_grid_permutation_permutes_kernel_columns() -> None:
     guarantees, is: permuting cutoffs, FIR coefficients and perturbations
     together permutes the ``h`` columns bit for bit.
     """
-    from chaotic_pfc.analysis.sweep import precompute_fir_bank
-    from chaotic_pfc.analysis.sweep._kernel import _build_task_order, _sweep_kernel
-    from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+    from chaotic_pfc.sweep import precompute_fir_bank
+    from chaotic_pfc.sweep._kernel import _build_task_order, _sweep_kernel
+    from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
     orders = np.array([2, 3, 4], dtype=np.int64)
     cutoffs = np.array([0.15, 0.35, 0.55, 0.75])

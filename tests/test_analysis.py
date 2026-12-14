@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.stats import (
+from chaotic_pfc.stats import (
     area_summary,
     best_chaos_preserving,
     beta_curve,
@@ -26,7 +26,7 @@ from chaotic_pfc.analysis.stats import (
     top_k_per_filter,
     transition_boundary,
 )
-from chaotic_pfc.analysis.sweep import FILTER_TYPES, SweepResult, save_sweep
+from chaotic_pfc.sweep import FILTER_TYPES, SweepResult, save_sweep
 
 
 class TestAnalysis(unittest.TestCase):
@@ -475,7 +475,7 @@ class TestAnalysis(unittest.TestCase):
     def test_round_half_up_percentages(self):
         """Exact count fractions round half-up from the integers."""
         from chaotic_pfc._rounding import pct
-        from chaotic_pfc.analysis.stats._common import pct_round
+        from chaotic_pfc.stats._common import pct_round
 
         self.assertEqual(pct_round(434, 4000, 1), 10.9)
         self.assertEqual(pct_round(149, 2000, 1), 7.5)

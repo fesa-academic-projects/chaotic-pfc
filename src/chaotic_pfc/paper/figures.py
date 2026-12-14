@@ -22,19 +22,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from chaotic_pfc._rounding import round_decimal
-from chaotic_pfc.analysis.stats import (
+from chaotic_pfc.dynamics.maps import henon_generalised
+from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.plotting.sweep import (
+    chaotic_density_norm_table,
+    plot_chaotic_density_norm,
+)
+from chaotic_pfc.stats import (
     consolidate_kaiser,
     kaiser_beta_global,
     load_all_sweeps,
 )
-from chaotic_pfc.analysis.stats._common import pct as pct
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
-from chaotic_pfc.analysis.sweep_plotting import (
-    chaotic_density_norm_table,
-    plot_chaotic_density_norm,
-)
-from chaotic_pfc.dynamics.maps import henon_generalised
-from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.stats._common import pct as pct
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 
 JCIS_W = 3.50
 
@@ -274,7 +274,7 @@ def fig_chaotic_density_norm(out_dir: Path) -> None:
 
 def fig_classification(out_dir: Path) -> None:
     """Write the four JCIS classification maps."""
-    from chaotic_pfc.analysis.sweep_plotting import plot_classification_interleaved
+    from chaotic_pfc.plotting.sweep import plot_classification_interleaved
 
     kaiser_beta = kaiser_beta_global(load_all_sweeps(DATA_DIR))["beta"]
     for k, (name, stem) in enumerate(jcis_figures(kaiser_beta)):

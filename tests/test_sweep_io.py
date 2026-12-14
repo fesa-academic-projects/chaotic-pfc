@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     SweepResult,
     _build_task_order,

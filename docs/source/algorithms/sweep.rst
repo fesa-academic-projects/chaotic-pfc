@@ -33,7 +33,7 @@ For each grid point :math:`(N_z, \omega_c)`:
 2. A **Lyapunov ensemble** of :math:`N_{\text{CI}}` initial conditions
    estimates :math:`\lambda_{\max}`.
 3. The mean :math:`\lambda_{\max}` (and its standard deviation) is
-   stored in the output :class:`~chaotic_pfc.analysis.sweep.SweepResult`.
+   stored in the output :class:`~chaotic_pfc.sweep.SweepResult`.
 
 The sweep uses a **hybrid estimator**: the default single-vector path
 (described below) runs at :math:`O(N_s)` per iteration; cells whose
@@ -229,7 +229,7 @@ Each ``.npz`` stores ``h`` (the :math:`\lambda_{\max}` grid), ``h_desvio`` (its
 standard deviation), ``num_taps_grid`` and ``cutoff_grid`` (the swept axes),
 ``window``, ``filter_type``, ``metadata`` (including ``bandwidth`` for newly
 generated sweeps) and, for adaptive sweeps, ``n_iters_used``.
-:func:`~chaotic_pfc.analysis.sweep.load_sweep` also accepts the pre-0.9 key
+:func:`~chaotic_pfc.sweep.load_sweep` also accepts the pre-0.9 key
 names ``coef`` and ``wcorte`` (still used by the frozen SIMAC state
 ``f517e0a``), so those files keep loading.
 
@@ -298,7 +298,7 @@ during the burn-in is marked divergent and the remaining conditions are still
 computed, so a point is no longer discarded because a single condition died.
 The hybrid fallback is also applied per condition, on
 ``|lambda - LAMBDA_CHAOS_THRESHOLD| < _VONLY_MARGIN`` of that condition rather
-than on the mean.  :func:`~chaotic_pfc.analysis.sweep.aggregate_ic_classes`
+than on the mean.  :func:`~chaotic_pfc.sweep.aggregate_ic_classes`
 assigns each point the class with the strict majority of its conditions, and a
 tie at the maximum becomes *indeterminate* (class ``3``), counted separately.
 The default mode is unchanged and keeps reproducing the versioned checkpoints
@@ -308,9 +308,9 @@ The original implementation used a sentinel value
 :math:`-1 \times 10^{30}` to mark those points; **Opção B** (applied in
 v0.7.0) replaces it with **NaN**, which propagates correctly through all
 downstream functions:
-:func:`~chaotic_pfc.analysis.stats.area_summary` excludes it from the
+:func:`~chaotic_pfc.stats.area_summary` excludes it from the
 chaotic/periodic counts (third category: *divergent*), and
-:func:`~chaotic_pfc.analysis.stats.lmax_statistics` ignores it when
+:func:`~chaotic_pfc.stats.lmax_statistics` ignores it when
 computing means and confidence intervals.
 
 Reproducibility

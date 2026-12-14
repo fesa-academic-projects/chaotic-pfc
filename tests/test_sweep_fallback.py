@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     WINDOW_DISPLAY_NAMES,
     WINDOWS,
@@ -33,7 +33,7 @@ class TestHybridFallback(unittest.TestCase):
         Its single-vector mean is about 8.7e-3, inside the band centred on
         ``LAMBDA_CHAOS_THRESHOLD``.
         """
-        from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+        from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
         num_taps_grid = np.array([5], dtype=np.int64)
         cutoff_grid = np.array([0.8181754545454546])
@@ -49,7 +49,7 @@ class TestHybridFallback(unittest.TestCase):
 
     def test_fallback_returns_full_spectrum_value(self):
         """Marginal cell: hybrid output equals direct full-spectrum call (assertEqual)."""
-        from chaotic_pfc.analysis.sweep._kernel import (
+        from chaotic_pfc.sweep._kernel import (
             _henon_nN_inplace,
             _lyap_online_nN,
             _sweep_kernel,
@@ -124,8 +124,8 @@ class TestHybridFallback(unittest.TestCase):
 
     def test_near_zero_negative_cell_does_not_fall_back(self):
         """The old band centred on zero no longer triggers near zero."""
-        from chaotic_pfc.analysis.sweep._kernel import _sweep_kernel
-        from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+        from chaotic_pfc.sweep._kernel import _sweep_kernel
+        from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
         num_taps_grid = np.array([10], dtype=np.int64)
         cutoff_grid = np.array([0.212127])
@@ -153,8 +153,8 @@ class TestHybridFallback(unittest.TestCase):
 
     def test_no_fallback_on_non_marginal_cell(self):
         """A cell far from the threshold uses the v-only result directly."""
-        from chaotic_pfc.analysis.sweep._kernel import _sweep_kernel
-        from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+        from chaotic_pfc.sweep._kernel import _sweep_kernel
+        from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
         num_taps_grid = np.array([3], dtype=np.int64)
         cutoff_grid = np.array([0.5])

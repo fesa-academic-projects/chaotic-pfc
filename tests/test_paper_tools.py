@@ -153,9 +153,9 @@ def test_seed_cache_key_invalidates_when_npz_changes(
     """Changing the canonical .npz must force a fresh seed run."""
     import numpy as np
 
-    from chaotic_pfc.analysis import sweep as sweep_pkg
-    from chaotic_pfc.analysis.sweep import SweepResult, load_sweep, save_sweep
+    from chaotic_pfc import sweep as sweep_pkg
     from chaotic_pfc.paper import numbers as paper_numbers
+    from chaotic_pfc.sweep import SweepResult, load_sweep, save_sweep
 
     tree = tmp_path / "sweeps"
     metadata = {
@@ -246,9 +246,9 @@ def test_concordance_excludes_non_finite_filter_coefficients(sweeps_tree: Path) 
     """[30] Hann and Bartlett with two taps cannot enter the six-window vote."""
     import numpy as np
 
-    from chaotic_pfc.analysis.stats._common import pct
-    from chaotic_pfc.analysis.sweep import precompute_fir_bank
     from chaotic_pfc.paper.numbers import FIXED, fixed_of, section_concordance
+    from chaotic_pfc.stats._common import pct
+    from chaotic_pfc.sweep import precompute_fir_bank
 
     recs = load_all(sweeps_tree)
     out: dict[str, object] = {}

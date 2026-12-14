@@ -32,7 +32,7 @@ STEP = 1e-6
 
 def _kernel():
     """Import the kernel only where it is the object under test."""
-    from chaotic_pfc.analysis.sweep import _kernel as K
+    from chaotic_pfc.sweep import _kernel as K
 
     return K
 

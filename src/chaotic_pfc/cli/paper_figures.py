@@ -91,14 +91,14 @@ def run(args: argparse.Namespace) -> int:
     """Execute the ``paper-figures`` experiment."""
     import matplotlib.pyplot as plt
 
-    from chaotic_pfc.analysis.stats import kaiser_beta_global, load_all_sweeps
-    from chaotic_pfc.analysis.sweep import load_sweep
-    from chaotic_pfc.analysis.sweep_plotting import (
+    from chaotic_pfc.plotting.figures import setup_rc
+    from chaotic_pfc.plotting.sweep import (
         make_classification_legend,
         plot_chaotic_density,
         plot_classification_interleaved,
     )
-    from chaotic_pfc.plotting.figures import setup_rc
+    from chaotic_pfc.stats import kaiser_beta_global, load_all_sweeps
+    from chaotic_pfc.sweep import load_sweep
 
     data_dir = Path(args.data_dir)
     out = Path(args.output_dir)

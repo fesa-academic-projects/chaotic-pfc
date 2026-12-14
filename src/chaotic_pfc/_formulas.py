@@ -9,7 +9,7 @@ below).
 
 The modified Gram-Schmidt (MGS) orthogonalisation has two shapes that must stay
 bit-compatible with the versioned sweeps: the in-place, log-accumulating variant
-in :func:`chaotic_pfc.analysis.sweep._kernel._mgs_accumulate` (the reference used
+in :func:`chaotic_pfc.sweep._kernel._mgs_accumulate` (the reference used
 by the full-spectrum fallback) and the NumPy variant in
 ``dynamics.lyapunov._gram_schmidt`` used by the validation wrappers. They are
 kept as two implementations of the same algorithm because the fallback's

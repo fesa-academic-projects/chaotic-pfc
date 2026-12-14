@@ -29,11 +29,11 @@ NumPy-style docstrings extracted from the source.
    chaotic_pfc.comms.receiver
    chaotic_pfc.comms.protocols
    chaotic_pfc.comms.metrics
-   chaotic_pfc.analysis.sweep
-   chaotic_pfc.analysis.stats
-   chaotic_pfc.analysis.latex_export
-   chaotic_pfc.analysis.sweep_plotting
-   chaotic_pfc.analysis.sweep_plotting_3d
+   chaotic_pfc.sweep
+   chaotic_pfc.stats
+   chaotic_pfc.stats.latex
+   chaotic_pfc.plotting.sweep
+   chaotic_pfc.plotting.volume3d
    chaotic_pfc.plotting.figures
    chaotic_pfc.config
    chaotic_pfc.errors
@@ -50,7 +50,7 @@ defining submodule above; import it directly from the package root::
 
 Two modules are repository tooling rather than part of the library API:
 ``chaotic_pfc.paper`` (manuscript numbers, source audit and figure generation)
-and ``chaotic_pfc.sweeps`` (versioned-checkpoint maintenance). Their stable
+and ``chaotic_pfc.checkpoints`` (versioned-checkpoint maintenance). Their stable
 interface is the command line: ``chaotic-pfc paper …`` and
 ``chaotic-pfc sweeps …``, and their Python functions may change between
 releases without notice.
@@ -78,11 +78,11 @@ The sweep package publishes three configuration constants:
 
 Their canonical values, kept in sync with the code:
 
-.. autodata:: chaotic_pfc.analysis.sweep._types.WINDOWS
+.. autodata:: chaotic_pfc.sweep._types.WINDOWS
    :no-index:
 
-.. autodata:: chaotic_pfc.analysis.sweep._types.FILTER_TYPES
+.. autodata:: chaotic_pfc.sweep._types.FILTER_TYPES
    :no-index:
 
-.. autodata:: chaotic_pfc.analysis.sweep._types.WINDOW_DISPLAY_NAMES
+.. autodata:: chaotic_pfc.sweep._types.WINDOW_DISPLAY_NAMES
    :no-index:

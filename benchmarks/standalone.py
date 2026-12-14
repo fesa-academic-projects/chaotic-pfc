@@ -17,7 +17,6 @@ import time
 import numpy as np
 
 from chaotic_pfc._compat import HAS_NUMBA
-from chaotic_pfc.analysis.sweep import precompute_fir_bank
 
 # ── Imports ──────────────────────────────────────────────────────────────
 from chaotic_pfc.dynamics.lyapunov import lyapunov_henon2d, lyapunov_max_pole_filtered
@@ -27,6 +26,7 @@ from chaotic_pfc.dynamics.maps import (
     henon_order_n,
     henon_standard,
 )
+from chaotic_pfc.sweep import precompute_fir_bank
 
 REPEAT = 3
 

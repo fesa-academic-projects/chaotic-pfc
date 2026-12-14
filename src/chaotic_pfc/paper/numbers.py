@@ -34,19 +34,19 @@ import numpy as np
 from chaotic_pfc._output import progress
 from chaotic_pfc._rounding import pct as pct
 from chaotic_pfc._rounding import round_decimal, round_fraction
-from chaotic_pfc.analysis.stats import (
+from chaotic_pfc.config import DEFAULT_CONFIG
+from chaotic_pfc.stats import (
     consolidate_kaiser,
     kaiser_beta_global,
     lmax_statistics,
     load_all_sweeps,
 )
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     load_sweep,
     precompute_fir_bank,
 )
-from chaotic_pfc.analysis.sweep._types import WINDOW_DISPLAY_NAMES, WINDOW_SIDELOBE_DB
-from chaotic_pfc.config import DEFAULT_CONFIG
+from chaotic_pfc.sweep._types import WINDOW_DISPLAY_NAMES, WINDOW_SIDELOBE_DB
 
 TYPES = ("lowpass", "highpass", "bandpass", "bandstop")
 LOW_GAIN = 0.1
@@ -547,7 +547,7 @@ def _fill_density(
 
 def section_density(root: Path, out: dict[str, Any]) -> None:
     """Fill the representative and full density labels."""
-    from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
+    from chaotic_pfc.plotting.sweep import chaotic_density_norm_table
 
     sweeps = load_all_sweeps(root)
     kaiser_beta = kaiser_beta_global(sweeps)["beta"]
@@ -1078,7 +1078,7 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
     repeats Hamming.  It also repeats the four global-β candidates of
     Section IV-E.  The ten seeds are 1 to 9 and 42.
     """
-    from chaotic_pfc.analysis.sweep import run_sweep
+    from chaotic_pfc.sweep import run_sweep
 
     cache = CACHE / "seeds"
     cache.mkdir(parents=True, exist_ok=True)
@@ -1250,8 +1250,8 @@ def seed_statistics(seeds: dict[str, Any]) -> dict[str, str]:
 
 def validation_ns1_exact() -> tuple[float, float]:
     """Return the full-spectrum mean and the maximum tangent-sum residual."""
-    from chaotic_pfc.analysis.sweep._kernel import _henon_n12_inplace, _lyap_online_n12
-    from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+    from chaotic_pfc.sweep._kernel import _henon_n12_inplace, _lyap_online_n12
+    from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
     alpha, beta = 1.4, 0.3
     c = np.array([1.0])
@@ -1284,7 +1284,7 @@ def validation_ns1_exact() -> tuple[float, float]:
 
 def validation_single_vector() -> float:
     """Production single-vector value for the Ns=1 validation."""
-    from chaotic_pfc.analysis.sweep import run_sweep
+    from chaotic_pfc.sweep import run_sweep
 
     result = run_sweep(
         window="hamming",

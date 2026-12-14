@@ -16,15 +16,15 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.sweep import precompute_fir_bank, run_sweep
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep import precompute_fir_bank, run_sweep
+from chaotic_pfc.sweep._kernel import (
     _adaptive_checkpoint,
     _fixed_point_positive,
     _henon_n12_inplace,
     _henon_nN_inplace,
     _lyap_online_core_v,
 )
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 ALPHA, BETA = 1.4, 0.3
 NITERA, NMAP = 500, 3000

@@ -11,9 +11,9 @@ from typing import Any
 import numpy as np
 from scipy.signal import freqz
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, precompute_fir_bank
-from chaotic_pfc.analysis.sweep._types import WINDOW_SIDELOBE_DB
 from chaotic_pfc.paper.numbers import spearman_exact
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, precompute_fir_bank
+from chaotic_pfc.sweep._types import WINDOW_SIDELOBE_DB
 
 FIXED = ("boxcar", "bartlett", "hann", "hamming", "blackman", "blackmanharris")
 KAISER_BETA = 13.5

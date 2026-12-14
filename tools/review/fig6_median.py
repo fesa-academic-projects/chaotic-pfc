@@ -32,9 +32,9 @@ import psd
 import targeted_checks
 from scipy.signal import find_peaks, freqz
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD
 from chaotic_pfc.paper.numbers import best_kaiser, fixed_of, load_all
 from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD
 
 TYPES = ("lowpass", "highpass", "bandpass", "bandstop")
 BAND = (0.125, 0.875)

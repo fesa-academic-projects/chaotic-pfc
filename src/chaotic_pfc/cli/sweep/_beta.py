@@ -14,7 +14,7 @@ from chaotic_pfc._output import progress
 
 def _add_beta_sweep_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     """Register ``run sweep beta-sweep``."""
-    from chaotic_pfc.analysis.sweep import FILTER_TYPES
+    from chaotic_pfc.sweep import FILTER_TYPES
 
     p = subparsers.add_parser(
         "beta-sweep",
@@ -85,7 +85,7 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
     """Execute ``run sweep beta-sweep``."""
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import (
+    from chaotic_pfc.sweep import (
         QuickSweepConfig,
         quick_sweep_params,
         run_sweep,

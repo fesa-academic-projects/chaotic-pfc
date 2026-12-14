@@ -60,13 +60,13 @@ from chaotic_pfc import (
     transmit,
     transmit_order_n,
 )
-from chaotic_pfc.analysis.sweep import SweepResult
+from chaotic_pfc.sweep import SweepResult
 
 pytestmark = pytest.mark.contract
 
 #: Functions that need a real filesystem, Plotly or an interactive renderer.
 EXCLUDED: dict[str, str] = {
-    # Directory I/O: covered by the analysis/sweep/CLI suites with tmp_path.
+    # Directory I/O: covered by the sweep/CLI suites with tmp_path.
     "best_chaos_preserving": "reads a sweep directory",
     "beta_curve": "reads a sweep directory",
     "beta_summary": "reads a sweep directory",

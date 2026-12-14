@@ -46,7 +46,7 @@ rules:
       - pattern-not: round(float(...), ...)
     paths:
       include:
-        - "/src/chaotic_pfc/analysis/stats/**"
+        - "/src/chaotic_pfc/stats/**"
 
   # ── Incident: A1 (N_s recorded as N_z) ───────────────────────────────────
   # num_taps_grid stores the number of coefficients N_s; the filter order is

@@ -138,10 +138,10 @@ reexports the names listed in `__all__`, which form the stable public API:
 
 ```python
 from chaotic_pfc import run_sweep, henon_standard, fir_channel, LyapunovResult
-from chaotic_pfc.analysis.sweep_plotting_3d import plot_3d_beta_volume  # [viz3d]
+from chaotic_pfc.plotting.volume3d import plot_3d_beta_volume  # [viz3d]
 ```
 Private modules with an underscore prefix, such as
-`chaotic_pfc.analysis.sweep._kernel`, may change without notice.
+`chaotic_pfc.sweep._kernel`, may change without notice.
 
 **CLI conventions.** Every command accepts `--quiet`/`-q`, `--verbose`/`-v`,
 `--debug` (or `$CHAOTIC_PFC_DEBUG=1`, which shows the full traceback), `--color
@@ -228,7 +228,7 @@ chaotic-pfc/
 ├── docs/           Sphinx sources and pt-BR catalogues
 ├── examples/       tour.ipynb
 ├── figures/        Versioned SVG figures
-├── src/chaotic_pfc/  Library: dynamics, comms, analysis, plotting, cli
+├── src/chaotic_pfc/  Library: dynamics, comms, sweep, stats, plotting, checkpoints, cli
 ├── tests/          Unit and regression tests
 ├── tools/          Documentation and manuscript helpers
 ├── Makefile, pyproject.toml, requirements-lock.txt

@@ -11,8 +11,8 @@ import numpy as np
 import pytest
 
 from chaotic_pfc._formulas import fixed_point_positive, gram_schmidt_python, henon2d_step
-from chaotic_pfc.analysis.sweep._kernel import _fixed_point_positive, _mgs_accumulate
 from chaotic_pfc.dynamics.lyapunov import _gram_schmidt
+from chaotic_pfc.sweep._kernel import _fixed_point_positive, _mgs_accumulate
 
 GAINS = [0.05, 0.5, 1.0, 2.0]
 

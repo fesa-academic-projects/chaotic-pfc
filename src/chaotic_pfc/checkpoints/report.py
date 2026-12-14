@@ -30,9 +30,9 @@ from typing import Any
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
-from chaotic_pfc.analysis.sweep._types import WINDOW_SIDELOBE_DB
 from chaotic_pfc.paper import audit as audit_paper
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
+from chaotic_pfc.sweep._types import WINDOW_SIDELOBE_DB
 
 CSV_FIELDS = [
     "filter_type",

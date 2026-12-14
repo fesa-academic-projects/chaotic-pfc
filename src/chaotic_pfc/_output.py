@@ -1,6 +1,6 @@
 """Terminal-output helpers shared by the CLI and the paper/sweeps tooling.
 
-They live outside both ``chaotic_pfc.cli`` and ``chaotic_pfc.paper``/``sweeps``
+They live outside both ``chaotic_pfc.cli`` and ``chaotic_pfc.paper``/``checkpoints``
 so the tooling can use them without importing the CLI (which imports the
 tooling) and creating a cycle.
 """

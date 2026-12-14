@@ -142,10 +142,10 @@ formam a API pública estável:
 
 ```python
 from chaotic_pfc import run_sweep, henon_standard, fir_channel, LyapunovResult
-from chaotic_pfc.analysis.sweep_plotting_3d import plot_3d_beta_volume  # [viz3d]
+from chaotic_pfc.plotting.volume3d import plot_3d_beta_volume  # [viz3d]
 ```
 Módulos privados com prefixo underscore, como
-`chaotic_pfc.analysis.sweep._kernel`, podem mudar sem aviso.
+`chaotic_pfc.sweep._kernel`, podem mudar sem aviso.
 
 **Convenções da CLI.** Todo comando aceita `--quiet`/`-q`, `--verbose`/`-v`,
 `--debug` (ou `$CHAOTIC_PFC_DEBUG=1`, que mostra o traceback completo), `--color
@@ -234,7 +234,7 @@ chaotic-pfc/
 ├── docs/           Fontes Sphinx e catálogos pt-BR
 ├── examples/       tour.ipynb
 ├── figures/        Figuras SVG versionadas
-├── src/chaotic_pfc/  Biblioteca: dynamics, comms, analysis, plotting, cli
+├── src/chaotic_pfc/  Biblioteca: dynamics, comms, sweep, stats, plotting, checkpoints, cli
 ├── tests/          Testes unitários e de regressão
 ├── tools/          Ferramentas de documentação e manuscritos
 ├── Makefile, pyproject.toml, requirements-lock.txt

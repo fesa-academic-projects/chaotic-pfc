@@ -112,8 +112,8 @@ def _metadata() -> dict[str, Any]:
 
 
 def _sweep_list() -> list[tuple[str, str, float | None]]:
-    from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS
     from chaotic_pfc.cli.sweep import beta_values
+    from chaotic_pfc.sweep import FILTER_TYPES, WINDOWS
 
     betas = beta_values(0.5, 20.0, 0.5)
     sweeps: list[tuple[str, str, float | None]] = []
@@ -126,7 +126,7 @@ def _sweep_list() -> list[tuple[str, str, float | None]]:
 
 
 def _warmup() -> float:
-    from chaotic_pfc.analysis.sweep import run_sweep
+    from chaotic_pfc.sweep import run_sweep
 
     start = time.perf_counter()
     run_sweep(
@@ -146,7 +146,7 @@ def _warmup() -> float:
 def _run(args: argparse.Namespace) -> int:
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import run_sweep
+    from chaotic_pfc.sweep import run_sweep
 
     sweeps = _sweep_list()
     if len(sweeps) != 184:
@@ -202,7 +202,7 @@ def _run(args: argparse.Namespace) -> int:
     payload: dict[str, Any] = {
         **_metadata(),
         "protocol": {
-            "sweeps": len(sweeps),
+            "checkpoints": len(sweeps),
             "warmup": "one small run_sweep with warmup=True, excluded from the timings",
             "Nitera": 500,
             "Nmap": 3000,
@@ -217,7 +217,7 @@ def _run(args: argparse.Namespace) -> int:
         "sweeps_seconds": round(elapsed_total, 6),
         "total_seconds": round(warmup_seconds + elapsed_total, 6),
         "total_minutes": round((warmup_seconds + elapsed_total) / 60.0, 3),
-        "sweeps": rows,
+        "checkpoints": rows,
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

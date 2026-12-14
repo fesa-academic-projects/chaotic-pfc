@@ -18,10 +18,10 @@ import numpy as np
 from repro import max_difference, reproduce_cell
 
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import load_sweep, precompute_fir_bank
-from chaotic_pfc.analysis.sweep._kernel import _burn_in_n12, _burn_in_nN, _lyap_online_core_v
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
 from chaotic_pfc.paper.numbers import candidates, load_all
+from chaotic_pfc.sweep import load_sweep, precompute_fir_bank
+from chaotic_pfc.sweep._kernel import _burn_in_n12, _burn_in_nN, _lyap_online_core_v
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 HORIZONS = (3_000, 30_000, 300_000)
 N_BAND = 30

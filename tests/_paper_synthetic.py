@@ -14,8 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import save_sweep
-from chaotic_pfc.analysis.sweep._types import SweepResult
+from chaotic_pfc.sweep import save_sweep
+from chaotic_pfc.sweep._types import SweepResult
 
 FILTER_TYPES = ("lowpass", "highpass", "bandpass", "bandstop")
 

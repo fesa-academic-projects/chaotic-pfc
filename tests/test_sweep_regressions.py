@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.sweep import load_sweep, run_sweep
+from chaotic_pfc.sweep import load_sweep, run_sweep
 
 # The 4 frozen-fixture configurations used for the baseline check.
 _BASELINE_CONFIGS = [

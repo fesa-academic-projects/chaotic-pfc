@@ -4,13 +4,13 @@ Three actions are provided:
 
 * ``regenerate``: recompute the versioned ``data/sweeps`` checkpoints with
   the current kernel and rewrite the ``SHA256SUMS`` manifest
-  (``chaotic_pfc.sweeps.regenerate``).
+  (``chaotic_pfc.checkpoints.regenerate``).
 * ``compare``: compare two sweep directories file by file
-  (``chaotic_pfc.sweeps.compare``).
+  (``chaotic_pfc.checkpoints.compare``).
 * ``per-ic``: recompute the sweeps keeping every initial condition
-  (``chaotic_pfc.sweeps.per_ic``).
+  (``chaotic_pfc.checkpoints.per_ic``).
 * ``stats``: per-configuration statistics read from the ``.npz`` checkpoints
-  (``chaotic_pfc.sweeps.report``).
+  (``chaotic_pfc.checkpoints.report``).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from __future__ import annotations
 import argparse
 from typing import Any
 
-from chaotic_pfc.sweeps import compare, per_ic, regenerate, report
+from chaotic_pfc.checkpoints import compare, per_ic, regenerate, report
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:

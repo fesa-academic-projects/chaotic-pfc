@@ -6,18 +6,18 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from chaotic_pfc.analysis.sweep import SweepResult
-from chaotic_pfc.analysis.sweep_plotting._classification import (
+from chaotic_pfc.plotting.sweep._classification import (
     plot_classification_interleaved,
     plot_difficulty_map,
     plot_heatmap_continuous,
 )
-from chaotic_pfc.analysis.sweep_plotting._density import (
+from chaotic_pfc.plotting.sweep._density import (
     CHAOTIC_DENSITY_FILENAME,
     CHAOTIC_MAP_FILENAME,
     plot_chaotic_density,
     plot_chaotic_map,
 )
+from chaotic_pfc.sweep import SweepResult
 
 # Pull in global RC params (STIX fonts, vector SVG, etc.)
 

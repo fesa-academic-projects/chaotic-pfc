@@ -13,18 +13,18 @@ from repro import max_difference, reproduce_grid
 
 from chaotic_pfc._compat import njit
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     load_sweep,
     precompute_fir_bank,
 )
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep._kernel import (
     _burn_in_n12,
     _burn_in_nN,
     _henon_n12_inplace,
     _henon_nN_inplace,
 )
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 BINS = ((0.0, 1e-6), (1e-6, 1e-3), (1e-3, 1e-2), (1e-2, 1e-1), (1e-1, float("inf")))
 

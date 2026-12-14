@@ -14,14 +14,14 @@ from matplotlib.figure import Figure
 from numpy.typing import NDArray
 
 from chaotic_pfc._i18n import t
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
-from chaotic_pfc.analysis.sweep_plotting._common import (
+from chaotic_pfc.plotting.sweep._common import (
     COLOR_CHAOTIC,
     _discover_sweeps,
     _interleaved_expand,
     _save_svg,
     _setup_interleaved_axes,
 )
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 
 # Pull in global RC params (STIX fonts, vector SVG, etc.)
 

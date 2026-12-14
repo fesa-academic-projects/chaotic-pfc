@@ -39,12 +39,12 @@ Symbols glossary
    * - :math:`N_s`
      - Number of FIR filter coefficients (taps)
      - ``_sweep_kernel``,
-       :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`
+       :func:`~chaotic_pfc.sweep.precompute_fir_bank`
 
    * - :math:`N_z = N_s - 1`
      - FIR filter order (number of zeros)
      - ``_sweep_kernel``,
-       :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`
+       :func:`~chaotic_pfc.sweep.precompute_fir_bank`
 
    * - :math:`N`
      - Number of samples in a transmitted sequence
@@ -53,7 +53,7 @@ Symbols glossary
 
    * - :math:`\omega_c`, :math:`f_c`
      - Normalised cutoff frequency, :math:`\omega_c / \pi \in (0, 1)`
-     - :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`,
+     - :func:`~chaotic_pfc.sweep.precompute_fir_bank`,
        :func:`~chaotic_pfc.config.InternalFIRConfig`
 
    * - :math:`c_k`, :math:`b_k`
@@ -100,7 +100,7 @@ Symbols glossary
 
    * - :math:`\beta_K`
      - Kaiser window shape parameter
-     - :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`,
+     - :func:`~chaotic_pfc.sweep.precompute_fir_bank`,
        ``run_beta_sweep``
 
    * - :math:`N_{\text{discard}}`

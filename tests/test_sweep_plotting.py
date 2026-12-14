@@ -16,9 +16,7 @@ from matplotlib.collections import PolyCollection, QuadMesh
 from matplotlib.colors import to_rgba
 from matplotlib.image import AxesImage
 
-from chaotic_pfc.analysis.sweep import SweepResult
-from chaotic_pfc.analysis.sweep._io import save_sweep
-from chaotic_pfc.analysis.sweep_plotting import (
+from chaotic_pfc.plotting.sweep import (
     _YTICKS,
     COLOR_CHAOTIC,
     COLOR_PERIODIC,
@@ -36,6 +34,8 @@ from chaotic_pfc.analysis.sweep_plotting import (
     plot_difficulty_map,
     plot_heatmap_continuous,
 )
+from chaotic_pfc.sweep import SweepResult
+from chaotic_pfc.sweep._io import save_sweep
 
 
 @pytest.fixture(autouse=True)
@@ -275,7 +275,7 @@ class TestDifficultyMap(unittest.TestCase):
         import matplotlib.colors as mcolors
         from matplotlib.collections import QuadMesh
 
-        from chaotic_pfc.analysis.sweep_plotting._common import COLOR_UNBOUNDED
+        from chaotic_pfc.plotting.sweep._common import COLOR_UNBOUNDED
 
         result = _adaptive_result()
         with warnings.catch_warnings():

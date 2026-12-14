@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     WINDOW_DISPLAY_NAMES,
     WINDOWS,
@@ -18,7 +19,6 @@ from chaotic_pfc.analysis.sweep import (
     run_sweep,
     save_sweep,
 )
-from chaotic_pfc.errors import InvalidParameterError
 
 # ═══════════════════════════════════════════════════════════════════════════
 # Catalogue sanity checks
@@ -298,7 +298,7 @@ class TestWarmupKernel(unittest.TestCase):
     def test_warmup_passes_int64_and_inbounds_task_order(self):
         from unittest.mock import patch
 
-        import chaotic_pfc.analysis.sweep._orchestration as orch
+        import chaotic_pfc.sweep._orchestration as orch
 
         captured: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
         real_kernel = orch._sweep_kernel

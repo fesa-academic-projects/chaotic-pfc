@@ -13,20 +13,20 @@ import numpy as np
 from repro import max_difference, reproduce_cell
 
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.paper.numbers import REVIEW_N_POINTS, REVIEW_RANGE
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     load_sweep,
     precompute_fir_bank,
 )
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep._kernel import (
     _burn_in_n12,
     _burn_in_nN,
     _lyap_online_core_v,
     _lyap_online_n12,
     _lyap_online_nN,
 )
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
-from chaotic_pfc.paper.numbers import REVIEW_N_POINTS, REVIEW_RANGE
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 SEED = 42
 N_POINTS = REVIEW_N_POINTS

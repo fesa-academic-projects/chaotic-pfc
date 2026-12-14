@@ -9,7 +9,7 @@ from .._common import add_lang_flag, pick_backend
 
 def _add_plot_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     """Register ``run sweep plot``."""
-    from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS
+    from chaotic_pfc.sweep import FILTER_TYPES, WINDOWS
 
     p = subparsers.add_parser(
         "plot",
@@ -100,9 +100,9 @@ def _render_one(
 
     matplotlib.use("Agg")
 
-    from chaotic_pfc.analysis.sweep import load_sweep
-    from chaotic_pfc.analysis.sweep_plotting import plot_all
     from chaotic_pfc.plotting.figures import setup_rc
+    from chaotic_pfc.plotting.sweep import plot_all
+    from chaotic_pfc.sweep import load_sweep
 
     # The rcParams applied by ``pick_backend()`` live in the *parent*
     # process only. Under the "spawn"/"forkserver" start methods this
@@ -126,8 +126,8 @@ def run_plot(args: argparse.Namespace) -> int:
     """Execute ``run sweep plot``."""
     pick_backend(args.no_display)
 
-    from chaotic_pfc.analysis.sweep import WINDOW_DISPLAY_NAMES, load_sweep
-    from chaotic_pfc.analysis.sweep_plotting import plot_all
+    from chaotic_pfc.plotting.sweep import plot_all
+    from chaotic_pfc.sweep import WINDOW_DISPLAY_NAMES, load_sweep
 
     data_dir = Path(args.data_dir)
     figures_dir = Path(args.figures_dir)

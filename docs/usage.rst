@@ -357,13 +357,14 @@ the run to one generator:
    chaotic-pfc paper figures --out-dir articles/jcis/Figures
 
 Sweep maintenance
------------------
+----------------------
 
 ``chaotic-pfc sweeps`` groups the maintenance commands for the versioned
 checkpoints. ``regenerate`` recomputes them with the current kernel and
 rewrites the ``SHA256SUMS`` manifest (``--manifest-only`` refreshes just the
-manifest), ``compare`` diffs two sweep directories file by file, and ``stats``
-dumps the per-configuration table as CSV:
+manifest), ``compare`` diffs two sweep directories file by file, ``per-ic``
+recomputes them keeping every initial condition, and ``stats`` dumps the
+per-configuration table as CSV:
 
 .. code-block:: bash
 
@@ -371,12 +372,11 @@ dumps the per-configuration table as CSV:
    chaotic-pfc sweeps compare --old /tmp/regen --new data/sweeps
    chaotic-pfc sweeps stats --sweep-dir data/sweeps --csv /tmp/stats.csv
 
-.. warning::
+.. note::
 
-   The commands that read sweep checkpoints (``sweeps regenerate|compare|stats``
-   and ``paper numbers``) load the ``.npz`` files with ``pickle``. Run them
-   only on files you trust, never on checkpoints obtained from an untrusted
-   source.
+   The commands that read sweep checkpoints open every ``.npz`` archive with
+   ``allow_pickle=False``; a pickled object array is rejected. Files written
+   before 0.9 must be opened with ``chaotic-pfc 0.8`` and saved again.
 
 Language support
 ----------------

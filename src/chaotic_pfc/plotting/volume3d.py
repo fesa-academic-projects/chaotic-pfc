@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from .sweep import load_sweep
+from ..sweep import load_sweep
 
 
 def _get_go() -> Any:

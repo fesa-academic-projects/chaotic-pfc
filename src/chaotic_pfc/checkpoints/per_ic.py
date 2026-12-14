@@ -26,14 +26,14 @@ from typing import Any
 import numpy as np
 
 from chaotic_pfc._output import progress
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     aggregate_ic_classes,
     load_sweep,
     run_sweep,
     save_sweep,
 )
-from chaotic_pfc.analysis.sweep._types import _VONLY_MARGIN
+from chaotic_pfc.sweep._types import _VONLY_MARGIN
 
 from .regenerate import PAPER_BANDWIDTH, write_environment, write_manifest
 

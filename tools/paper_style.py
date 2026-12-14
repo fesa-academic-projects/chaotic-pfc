@@ -295,10 +295,10 @@ def install_sweep_palette() -> None:
     """Point the sweep plotting module at :data:`CLASS_COLORS`.
 
     The pipeline keeps its own constants in
-    ``chaotic_pfc.analysis.sweep_plotting._common``; figure scripts call this
+    ``chaotic_pfc.plotting.sweep._common``; figure scripts call this
     once so the whole sweep machinery uses the advisor palette.
     """
-    from chaotic_pfc.analysis.sweep_plotting import _classification, _common
+    from chaotic_pfc.plotting.sweep import _classification, _common
 
     _common.COLOR_CHAOTIC = CLASS_COLORS["chaotic"]
     _common.COLOR_PERIODIC = CLASS_COLORS["nonchaotic"]

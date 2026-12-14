@@ -49,7 +49,10 @@ from typing import Any
 import numpy as np
 
 from chaotic_pfc._output import progress
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.cli.sweep import beta_values
+from chaotic_pfc.config import DEFAULT_CONFIG as cfg
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     WINDOW_DISPLAY_NAMES,
     WINDOWS,
@@ -58,9 +61,6 @@ from chaotic_pfc.analysis.sweep import (
     run_sweep,
     save_sweep,
 )
-from chaotic_pfc.cli.sweep import beta_values
-from chaotic_pfc.config import DEFAULT_CONFIG as cfg
-from chaotic_pfc.errors import InvalidParameterError
 
 from . import attractors, comm_fir, comm_ideal, comm_order_n, lyapunov, sensitivity
 from . import sweep as sweep_mod
@@ -359,7 +359,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 5) Chaotic union figures (10) ─────────────────────────────────────
     _banner("10")
-    from chaotic_pfc.analysis.sweep_plotting import plot_chaotic_all
+    from chaotic_pfc.plotting.sweep import plot_chaotic_all
 
     chaotic_paths = plot_chaotic_all(
         "data/sweeps",
@@ -372,7 +372,16 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 6) Export analysis tables (11) ──────────────────────────────────────
     _banner("11")
-    from chaotic_pfc.analysis.latex_export import (
+    from chaotic_pfc.stats import (
+        consolidate_kaiser,
+        kaiser_beta_global,
+        kaiser_beta_optimal,
+        load_all_sweeps,
+        rank_configurations,
+        sweet_spot_per_filter,
+        top_k_per_filter,
+    )
+    from chaotic_pfc.stats.latex import (
         export_consolidated_extended_table,
         export_consolidated_full_ranking,
         export_consolidated_top_k_table,
@@ -381,15 +390,6 @@ def run(args: argparse.Namespace) -> int:
         export_kaiser_beta_optimal_table,
         export_sweet_spots_table,
         export_top_k_table,
-    )
-    from chaotic_pfc.analysis.stats import (
-        consolidate_kaiser,
-        kaiser_beta_global,
-        kaiser_beta_optimal,
-        load_all_sweeps,
-        rank_configurations,
-        sweet_spot_per_filter,
-        top_k_per_filter,
     )
 
     sweeps = load_all_sweeps("data/sweeps")

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     WINDOW_DISPLAY_NAMES,
     WINDOWS,
@@ -40,7 +40,7 @@ class TestSingleVectorExact(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from chaotic_pfc.analysis.sweep._kernel import (
+        from chaotic_pfc.sweep._kernel import (
             _lyap_online_core_v,
             _lyap_online_n12,
             _lyap_online_nN,
@@ -182,12 +182,12 @@ class TestSingleVectorExact(unittest.TestCase):
         expected: no single IC flips sign, and the v-only estimator tracks
         lyap_sum[0] while the full estimator picks max(lyap_sum[0..Ns-1]).
         """
-        from chaotic_pfc.analysis.sweep._kernel import (
+        from chaotic_pfc.sweep._kernel import (
             _henon_nN_inplace,
             _lyap_online_core_v,
             _lyap_online_nN,
         )
-        from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+        from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
         num_taps_grid = np.array([10], dtype=np.int64)
         cutoff_grid = np.array([0.212127])

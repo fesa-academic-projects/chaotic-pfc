@@ -19,8 +19,8 @@ import numpy as np
 import transient
 from long_horizon import _build, _lambda_at, _post_burn_in
 
-from chaotic_pfc.analysis.sweep import load_sweep
 from chaotic_pfc.paper.numbers import REVIEW_N_PER_TYPE
+from chaotic_pfc.sweep import load_sweep
 
 N_PER_TYPE = REVIEW_N_PER_TYPE
 SEED = 42

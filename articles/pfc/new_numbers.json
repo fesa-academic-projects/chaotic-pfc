@@ -242,7 +242,7 @@
       ]
     },
     "bordas": {
-      "source": "src/chaotic_pfc/analysis/sweep/_orchestration.py (low=max(1e-5,wc-0.025); high=min(1-1e-5,wc+0.025)); grade de 100 cortes",
+      "source": "src/chaotic_pfc/sweep/_orchestration.py (low=max(1e-5,wc-0.025); high=min(1-1e-5,wc+0.025)); grade de 100 cortes",
       "values": [
         360,
         6,

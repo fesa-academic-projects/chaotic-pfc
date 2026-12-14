@@ -254,9 +254,9 @@ def test_spearman_matches_between_report_and_numbers() -> None:
     """sweeps/report.py and paper/numbers.py share WINDOW_SIDELOBE_DB and agree on Spearman rho."""
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep._types import WINDOW_SIDELOBE_DB
+    from chaotic_pfc.checkpoints import report as sweep_report
     from chaotic_pfc.paper import numbers as paper_numbers
-    from chaotic_pfc.sweeps import report as sweep_report
+    from chaotic_pfc.sweep._types import WINDOW_SIDELOBE_DB
 
     assert WINDOW_SIDELOBE_DB["boxcar"] == WINDOW_SIDELOBE_DB["rectangular"] == 13
     assert WINDOW_SIDELOBE_DB["hann"] < WINDOW_SIDELOBE_DB["hamming"]

@@ -10,7 +10,7 @@
         },
         {
           "name": "Filtro FIR",
-          "path": "src/chaotic_pfc/analysis/sweep/_orchestration.py",
+          "path": "src/chaotic_pfc/sweep/_orchestration.py",
           "symbol": "def precompute_fir_bank("
         }
       ]
@@ -85,37 +85,37 @@
         },
         {
           "name": "Transitório",
-          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "path": "src/chaotic_pfc/sweep/_kernel.py",
           "symbol": "def _burn_in_n12("
         },
         {
           "name": "Vetor tangente",
-          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "path": "src/chaotic_pfc/sweep/_kernel.py",
           "symbol": "def _lyap_online_core_v("
         },
         {
           "name": "Parada antecipada",
-          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "path": "src/chaotic_pfc/sweep/_kernel.py",
           "symbol": "def _adaptive_checkpoint("
         },
         {
           "name": "Espectro completo",
-          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "path": "src/chaotic_pfc/sweep/_kernel.py",
           "symbol": "def _mgs_accumulate("
         },
         {
           "name": "Média das condições",
-          "path": "src/chaotic_pfc/analysis/sweep/_kernel.py",
+          "path": "src/chaotic_pfc/sweep/_kernel.py",
           "symbol": "def _samples_summary("
         },
         {
           "name": "Classificação",
-          "path": "src/chaotic_pfc/analysis/sweep_plotting/_common.py",
+          "path": "src/chaotic_pfc/plotting/sweep/_common.py",
           "symbol": "def classify("
         },
         {
           "name": "Limiar",
-          "path": "src/chaotic_pfc/analysis/sweep/_types.py",
+          "path": "src/chaotic_pfc/sweep/_types.py",
           "symbol": "LAMBDA_CHAOS_THRESHOLD"
         }
       ]

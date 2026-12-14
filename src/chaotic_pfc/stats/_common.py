@@ -10,8 +10,8 @@ from numpy.typing import NDArray
 
 from chaotic_pfc._rounding import pct as pct
 from chaotic_pfc._rounding import round_decimal
-from chaotic_pfc.analysis.sweep import SweepResult, load_sweep
 from chaotic_pfc.config import DEFAULT_CONFIG
+from chaotic_pfc.sweep import SweepResult, load_sweep
 
 _DEFAULT_N_BOOTSTRAP = DEFAULT_CONFIG.sweep.n_bootstrap
 

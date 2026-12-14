@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 from scipy.signal import firwin
 
-from chaotic_pfc.analysis.sweep import precompute_fir_bank, run_sweep
+from chaotic_pfc.sweep import precompute_fir_bank, run_sweep
 
 ORDERS = np.array([3, 5])
 CUTOFFS = np.array([0.2, 0.4])

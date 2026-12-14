@@ -23,7 +23,7 @@ from ._types import SweepResult
 
 
 def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool = True) -> Path:
-    """Save a :class:`~chaotic_pfc.analysis.sweep.SweepResult` to a compressed ``.npz``.
+    """Save a :class:`~chaotic_pfc.sweep.SweepResult` to a compressed ``.npz``.
 
     ``metadata`` is stored as a JSON string (``dtype='<U'``) so the resulting
     archive can be loaded with ``allow_pickle=False``.

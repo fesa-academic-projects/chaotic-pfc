@@ -13,8 +13,8 @@ import numpy as np
 from long_horizon import HORIZONS, _build, _lambda_at, _post_burn_in, _rel_for
 from repro import max_difference, reproduce_cell
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 from chaotic_pfc.paper.numbers import REVIEW_N_LOWPASS, candidates, load_all
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 
 SEED = 42
 N_PER_TYPE = 100

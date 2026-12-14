@@ -25,7 +25,7 @@ import math
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import precompute_fir_bank, run_sweep
+from chaotic_pfc.sweep import precompute_fir_bank, run_sweep
 
 
 def _single_tap_sweep(alpha: float, beta: float) -> float:

@@ -7,7 +7,7 @@ from typing import Any
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep._kernel import _build_task_order, _sweep_kernel
+from chaotic_pfc.sweep._kernel import _build_task_order, _sweep_kernel
 
 
 def reproduce_cell(

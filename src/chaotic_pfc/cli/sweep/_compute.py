@@ -11,7 +11,7 @@ from chaotic_pfc._output import progress
 
 def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     """Register ``run sweep compute``."""
-    from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS
+    from chaotic_pfc.sweep import FILTER_TYPES, WINDOWS
 
     p = subparsers.add_parser(
         "compute",
@@ -50,7 +50,7 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         dest="kaiser_beta",
         help="β parameter of the Kaiser window (default: 5.0). Ignored unless --window=kaiser.",
     )
-    # Adaptive Lyapunov early-stop. See chaotic_pfc.analysis.sweep.run_sweep for the
+    # Adaptive Lyapunov early-stop. See chaotic_pfc.sweep.run_sweep for the
     # full criterion. Defaults match the calibrated values documented in
     # docs/internals.rst: Nmap_min=500, tol=1e-3 give a ~3.6× speedup
     # with mean |Δλ| < 0.001 vs. the fixed-Nmap reference.
@@ -100,7 +100,7 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 def _build_combinations(args: argparse.Namespace) -> list[tuple[str, str]]:
     """Flatten ``--all`` or ``--window``/``--filter`` into a list of pairs."""
-    from chaotic_pfc.analysis.sweep import FILTER_TYPES, WINDOWS
+    from chaotic_pfc.sweep import FILTER_TYPES, WINDOWS
 
     if args.all:
         return [(w, f) for w in WINDOWS for f in FILTER_TYPES]
@@ -111,7 +111,7 @@ def run_compute(args: argparse.Namespace) -> int:
     """Execute ``run sweep compute``."""
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import (
+    from chaotic_pfc.sweep import (
         QuickSweepConfig,
         quick_sweep_params,
         run_sweep,

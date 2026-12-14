@@ -194,7 +194,7 @@ ignore = [
 # Table exporters and the manuscript audit build rows element by element inside
 # nested loops with conditional formatting; a comprehension would hide the
 # table schema. Reviewed manually during the A2/A4 fixes.
-"src/chaotic_pfc/analysis/latex_export.py" = ["PERF401"]
+"src/chaotic_pfc/stats/latex.py" = ["PERF401"]
 "src/chaotic_pfc/paper/audit.py" = ["PERF401"]
 "src/chaotic_pfc/paper/numbers.py" = ["PERF401"]
 
@@ -230,9 +230,9 @@ ignore_errors = true
 source_paths = [
     "src/chaotic_pfc/_validate.py",
     "src/chaotic_pfc/comms/metrics.py",
-    "src/chaotic_pfc/analysis/stats/_ranking.py",
-    "src/chaotic_pfc/analysis/stats/_summary.py",
-    "src/chaotic_pfc/analysis/latex_export.py",
+    "src/chaotic_pfc/stats/_ranking.py",
+    "src/chaotic_pfc/stats/_summary.py",
+    "src/chaotic_pfc/stats/latex.py",
 ]
 also_copy = ["src"]
 pytest_add_cli_args = ["-q", "-x"]

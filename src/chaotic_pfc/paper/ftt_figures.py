@@ -23,13 +23,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.signal import firwin, freqz
 
-from chaotic_pfc.analysis.stats import load_all_sweeps
-from chaotic_pfc.analysis.sweep import load_sweep
-from chaotic_pfc.analysis.sweep_plotting import (
-    make_classification_legend,
-    plot_chaotic_density_norm,
-    plot_classification_interleaved,
-)
 from chaotic_pfc.dynamics.maps import henon_generalised
 from chaotic_pfc.paper.numbers import (
     FILTER_KAISER_BETAS,
@@ -40,6 +33,13 @@ from chaotic_pfc.paper.numbers import (
     seed_statistics,
 )
 from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.plotting.sweep import (
+    make_classification_legend,
+    plot_chaotic_density_norm,
+    plot_classification_interleaved,
+)
+from chaotic_pfc.stats import load_all_sweeps
+from chaotic_pfc.sweep import load_sweep
 
 FTT_DIR = Path("articles/ftt/Figures")
 FTT_WIDTH = 7.0

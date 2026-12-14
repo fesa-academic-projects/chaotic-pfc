@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from chaotic_pfc.analysis.latex_export import (
+from chaotic_pfc.stats.latex import (
     export_consolidated_extended_table,
     export_consolidated_full_ranking,
     export_consolidated_top_k_table,

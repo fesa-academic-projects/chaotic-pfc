@@ -12,9 +12,9 @@ from typing import Any
 import numpy as np
 from scipy.signal import freqz
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, precompute_fir_bank
-from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
 from chaotic_pfc.paper.numbers import FIXED, fixed_of, spearman_exact
+from chaotic_pfc.plotting.sweep import chaotic_density_norm_table
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, precompute_fir_bank
 
 ROOT = Path("data/sweeps")
 TYPES = ("lowpass", "highpass", "bandpass", "bandstop")

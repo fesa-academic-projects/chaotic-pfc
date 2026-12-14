@@ -64,7 +64,7 @@ Threats and mitigations
        as JSON, every archive is opened with ``allow_pickle=False``, and a
        pickled array raises ``ValueError`` without running its payload. Files
        written before 0.9 must be opened with ``chaotic-pfc 0.8`` and saved
-       again with :func:`~chaotic_pfc.analysis.sweep.save_sweep`.
+       again with :func:`~chaotic_pfc.sweep.save_sweep`.
    * - Invalid parameter producing ``NaN`` or a cryptic exception
      - Every public function validates its arguments and raises
        ``InvalidParameterError`` (a ``ValueError`` subclass) with the parameter

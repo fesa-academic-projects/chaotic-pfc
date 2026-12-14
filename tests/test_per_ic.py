@@ -13,7 +13,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     CELL_INDETERMINATE,
     aggregate_ic_classes,
     load_sweep,

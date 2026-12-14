@@ -33,9 +33,9 @@ from scipy.signal import firwin
 
 from chaotic_pfc import load_sweep
 from chaotic_pfc._version import __version__
-from chaotic_pfc.analysis.sweep._orchestration import precompute_fir_bank
-from chaotic_pfc.analysis.sweep._types import FILTER_TYPES, WINDOWS
-from chaotic_pfc.sweeps.regenerate import _git_metadata, write_environment
+from chaotic_pfc.checkpoints.regenerate import _git_metadata, write_environment
+from chaotic_pfc.sweep._orchestration import precompute_fir_bank
+from chaotic_pfc.sweep._types import FILTER_TYPES, WINDOWS
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SWEEPS_DIR = Path(os.environ.get("CHAOTIC_PFC_SWEEPS_DIR", REPO_ROOT / "data" / "sweeps")).resolve()
@@ -125,7 +125,7 @@ def test_write_environment_records_stack_and_git(tmp_path, monkeypatch) -> None:
         directory.mkdir()
         (directory / "variables_lyapunov.npz").write_bytes(b"checkpoint")
     monkeypatch.setattr(
-        "chaotic_pfc.sweeps.regenerate._git_metadata",
+        "chaotic_pfc.checkpoints.regenerate._git_metadata",
         lambda: ("0123456789abcdef0123456789abcdef01234567", True),
     )
     path = write_environment(tmp_path, elapsed_seconds=1.25)
@@ -172,7 +172,7 @@ def test_git_metadata_ignores_untracked_and_data_tree(tmp_path, monkeypatch) -> 
     git("add", ".")
     git("-c", "commit.gpgsign=false", "commit", "-m", "initial")
 
-    monkeypatch.setattr("chaotic_pfc.sweeps.regenerate._REPO_ROOT", repo)
+    monkeypatch.setattr("chaotic_pfc.checkpoints.regenerate._REPO_ROOT", repo)
 
     commit, dirty = _git_metadata()
     assert commit

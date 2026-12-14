@@ -18,7 +18,7 @@ Documento de leitura do orientador. Contém apenas o registro das alterações.
 | IV-A (validação) | identidade satisfeita "pelo estimador" sem distinguir qual | validação feita com o estimador de espectro completo; as varreduras usaram o caminho de produção | Execução de validação e `_kernel.py`. |
 | III-E (condições iniciais) | cubo de aresta $\epsilon=0.1$ "around the positive equilibrium point" (centrado) | cubo semiaberto, não centrado: cada componente é deslocada de $\epsilon\,U$ com $U\sim\mathcal{U}[0,1)$, de modo que o estado está em $[p_k^+,p_k^++0.1)$ por componente | `_kernel.py`: `xx[0,k] = 0.1*noise[k] + p_k`, com `noise ~ U[0,1)`. |
 | III-H (reprodutibilidade) | testes verificam a exatidão contra "the reference value of Alligood1996" | testes verificam contra os valores publicados de Wolf et al. e Sprott | `tests/test_scientific_validation.py` compara λ1/λ2 com Wolf1985 e Sprott2003; entrada `Sprott2003` acrescentada ao `.bib` e à whitelist. |
-| IV-G (reprodutibilidade) | script de figuras em `src/chaotic_pfc/sweep_plotting.py` | `src/chaotic_pfc/analysis/sweep_plotting.py` | O arquivo existe em `src/chaotic_pfc/analysis/`. |
+| IV-G (reprodutibilidade) | script de figuras em `src/chaotic_pfc/sweep_plotting.py` | `src/chaotic_pfc/plotting/sweep.py` | O arquivo existe em `src/chaotic_pfc/analysis/`. |
 | IV-G (custo) | $2.8\times10^{10}$ iterações e $3.5\times10^{11}$ operações Jacobiana-base | soma dos horizontes efetivos por célula, cerca de $2\times10^{8}$ (da ordem de $5\times10^{9}$ iterações do mapa contando as 25 condições iniciais por célula); contagem de operações Jacobiana-base removida | Soma de `n_iters_used` nos 124 `.npz` = 2,03×10^8; `n_iters_used` é a média por célula sobre as condições iniciais não divergentes (kernel, `iters_total/count`). |
 | IV-G (hardware/tempo) | i7 de 8ª geração, 6 núcleos/12 threads, 16 GB, cerca de 6 h | Intel Core i7-8550U, 4 núcleos/8 threads, 32 GB; conjunto das 124 varreduras em 489 s (cerca de 8 min), medido de ponta a ponta | `lscpu` (4C/8T), `benchmarks/baseline/README.md` (32 GB), medição direta. |
 | III-B (filtros) | não mencionava coeficientes de filtro não finitos | acrescenta que, nas janelas Hann e Bartlett com filtros passa-baixas e passa-faixa, o projetista devolve coeficientes não finitos em parte da grade, e essas células são classificadas como divergentes por falha de projeto do filtro, não por dinâmica do mapa | `firwin` emite um RuntimeWarning de divisão; 400 células de 372.000 (0,11%) têm coeficientes não finitos. |
@@ -50,7 +50,7 @@ v6: reescrita após a revisão do orientador.
 Os caminhos citados nas tabelas acima referem-se ao estado do repositório na
 época de cada rodada (por exemplo, `tools/report_sweep_stats.py` foi depois
 substituído por `chaotic-pfc sweeps stats`, e `src/chaotic_pfc/sweep_plotting.py`
-por `src/chaotic_pfc/analysis/sweep_plotting/`); permanecem como registro
+por `src/chaotic_pfc/plotting/sweep/`); permanecem como registro
 histórico.
 
 O parágrafo da IV-C sobre o ganho DC (composição medida por tipo de filtro, com

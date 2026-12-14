@@ -19,19 +19,19 @@ from scipy.signal import freqz, welch
 
 from chaotic_pfc._compat import njit
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     load_sweep,
     precompute_fir_bank,
 )
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep._kernel import (
     _burn_in_n12,
     _burn_in_nN,
     _henon_n12_inplace,
     _henon_nN_inplace,
 )
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
-from chaotic_pfc.plotting.figures import setup_rc
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 N_BIG = 2**18
 N_SMALL = 2**16

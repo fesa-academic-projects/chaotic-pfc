@@ -19,8 +19,8 @@ from typing import Any
 import numpy as np
 
 from chaotic_pfc._output import progress
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, run_sweep
 from chaotic_pfc.paper.numbers import FIXED, _seed_cache_identity
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep, run_sweep
 
 SEEDS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 42)
 TYPES = ("lowpass", "highpass", "bandpass", "bandstop")

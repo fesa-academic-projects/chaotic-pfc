@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 from chaotic_pfc._i18n import t
 
 if TYPE_CHECKING:
-    from .stats import ConfigRank, KaiserBetaOptimal, SweetSpot
+    from ._types import ConfigRank, KaiserBetaOptimal, SweetSpot
 
 
 def _fmt(v: float | int, decimals: int = 3) -> str:
@@ -47,7 +47,7 @@ def _window_label(entry: ConfigRank | SweetSpot, lang: str) -> str:
         beta_str = win[len("kaiser_") :]
         base = t("analysis.window.kaiser", lang=lang)
         return f"{base}($\\beta={beta_str}$)"
-    from .sweep import WINDOW_DISPLAY_NAMES
+    from chaotic_pfc.sweep import WINDOW_DISPLAY_NAMES
 
     return WINDOW_DISPLAY_NAMES.get(win, win.capitalize())
 

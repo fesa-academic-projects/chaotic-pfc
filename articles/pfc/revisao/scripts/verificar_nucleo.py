@@ -35,8 +35,8 @@ from pathlib import Path
 import numpy as np
 
 from chaotic_pfc._formulas import fixed_point_positive
-from chaotic_pfc.analysis.sweep import _kernel as K
-from chaotic_pfc.analysis.sweep._types import (
+from chaotic_pfc.sweep import _kernel as K
+from chaotic_pfc.sweep._types import (
     _ADAPTIVE_CHECKPOINT_EVERY,
     _ADAPTIVE_STREAK,
     _BENETTIN_K,

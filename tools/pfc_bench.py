@@ -158,7 +158,7 @@ def _bench_lyapunov_ensemble() -> int:
 def _bench_fir_bank() -> int:
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import precompute_fir_bank
+    from chaotic_pfc.sweep import precompute_fir_bank
 
     bank, _gains = precompute_fir_bank(
         np.arange(2, 42),
@@ -172,7 +172,7 @@ def _bench_fir_bank() -> int:
 def _bench_mini_sweep() -> int:
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import run_sweep
+    from chaotic_pfc.sweep import run_sweep
 
     result = run_sweep(
         window="hamming",
@@ -192,8 +192,8 @@ def _bench_sweep_lowpass_hamming_4000() -> dict[str, Any]:
     """Run the canonical 4,000-point lowpass Hamming sweep."""
     import numpy as np
 
-    from chaotic_pfc.analysis.sweep import run_sweep
-    from chaotic_pfc.analysis.sweep_plotting._common import classify
+    from chaotic_pfc.plotting.sweep._common import classify
+    from chaotic_pfc.sweep import run_sweep
 
     result = run_sweep(
         window="hamming",

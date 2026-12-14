@@ -24,8 +24,8 @@ import numpy as np
 import pytest
 from scipy.signal import firwin
 
-from chaotic_pfc.analysis.sweep import _kernel as K
 from chaotic_pfc.config import InternalFIRConfig
+from chaotic_pfc.sweep import _kernel as K
 
 NS_VALUES = (1, 2, 3, 4, 5, 8, 12)
 STEPS = (1e-4, 1e-5, 1e-6, 1e-7)

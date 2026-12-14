@@ -4,7 +4,7 @@
 Le os checkpoints versionados em ``data/sweeps`` (nenhuma varredura nova) e
 classifica cada celula exatamente como o artigo: ``NaN`` em ``h`` e divergente,
 ``h > theta`` e caotica, o resto e nao caotica, com ``theta`` vindo de
-``chaotic_pfc.analysis.sweep.LAMBDA_CHAOS_THRESHOLD`` (5e-3).
+``chaotic_pfc.sweep.LAMBDA_CHAOS_THRESHOLD`` (5e-3).
 
 Para cada configuracao ``rho_c = N_c / N_grade``. A influencia de um fator e a
 amplitude de ``rho_c`` ao variar so aquele fator com os outros fixos, media
@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD as THETA
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD as THETA
 
 ROOT = Path(__file__).resolve().parents[4]
 SWEEPS = ROOT / "data/sweeps"

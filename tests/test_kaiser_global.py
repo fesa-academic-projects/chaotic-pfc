@@ -5,13 +5,13 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.stats import (
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.plotting.sweep import chaotic_density_norm_table
+from chaotic_pfc.stats import (
     consolidate_kaiser,
     kaiser_beta_global,
 )
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, save_sweep
-from chaotic_pfc.analysis.sweep_plotting import chaotic_density_norm_table
-from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, save_sweep
 
 FILTERS = ("lowpass", "highpass", "bandpass", "bandstop")
 

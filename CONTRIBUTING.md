@@ -88,7 +88,7 @@ python benchmarks/standalone.py
 
 ### Public API
 
-The canonical public API is what `from chaotic_pfc import ...` exposes via `chaotic_pfc/__init__.py`. Anything reached via a leading-underscore submodule (e.g. `chaotic_pfc.analysis.sweep._kernel`) is implementation detail and may change without notice.
+The canonical public API is what `from chaotic_pfc import ...` exposes via `chaotic_pfc/__init__.py`. Anything reached via a leading-underscore submodule (e.g. `chaotic_pfc.sweep._kernel`) is implementation detail and may change without notice.
 
 When adding a function intended for public use, expose it through the appropriate subpackage `__init__.py` and include it in the top-level reexport. When adding implementation helpers, prefix them with an underscore and do not reexport them.
 

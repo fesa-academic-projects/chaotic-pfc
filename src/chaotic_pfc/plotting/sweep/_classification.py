@@ -12,8 +12,7 @@ from matplotlib.figure import Figure
 from numpy.typing import NDArray
 
 from chaotic_pfc._i18n import t
-from chaotic_pfc.analysis.sweep import SweepResult
-from chaotic_pfc.analysis.sweep_plotting._common import (
+from chaotic_pfc.plotting.sweep._common import (
     _YTICKS,
     COLOR_CHAOTIC,
     COLOR_PERIODIC,
@@ -27,6 +26,7 @@ from chaotic_pfc.analysis.sweep_plotting._common import (
     _unpack,
     classify,
 )
+from chaotic_pfc.sweep import SweepResult
 
 # Pull in global RC params (STIX fonts, vector SVG, etc.)
 
@@ -100,7 +100,7 @@ def plot_heatmap_continuous(
     Parameters
     ----------
     result
-        :class:`~chaotic_pfc.analysis.sweep.SweepResult` to plot.  Mutually exclusive with the
+        :class:`~chaotic_pfc.sweep.SweepResult` to plot.  Mutually exclusive with the
         ``(h, num_taps_grid, cutoff_grid)`` triple.
     h
         Lyapunov grid, shape ``(len(num_taps_grid), len(cutoff_grid))``.
@@ -256,7 +256,7 @@ def plot_classification_interleaved(
     Parameters
     ----------
     result
-        :class:`~chaotic_pfc.analysis.sweep.SweepResult` to plot.  Mutually exclusive with the
+        :class:`~chaotic_pfc.sweep.SweepResult` to plot.  Mutually exclusive with the
         ``(h, num_taps_grid, cutoff_grid)`` triple.
     h
         Lyapunov grid, shape ``(len(num_taps_grid), len(cutoff_grid))``.
@@ -416,7 +416,7 @@ def plot_difficulty_map(
     Parameters
     ----------
     result
-        A :class:`~chaotic_pfc.analysis.sweep.SweepResult` produced with
+        A :class:`~chaotic_pfc.sweep.SweepResult` produced with
         ``adaptive=True``. The function relies on
         ``result.n_iters_used`` and on ``result.metadata['Nmap_min']``
         / ``result.metadata['Nmap']`` for the colour-bar limits.
@@ -437,7 +437,7 @@ def plot_difficulty_map(
         would be a single colour, which is misleading rather than
         informative). The error message points the user to the
         ``adaptive=True`` flag in
-        :func:`~chaotic_pfc.analysis.sweep.run_sweep`.
+        :func:`~chaotic_pfc.sweep.run_sweep`.
     """
     if result.n_iters_used is None:
         raise ValueError(

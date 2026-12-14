@@ -39,33 +39,37 @@ Package layout
     │   ├── protocols.py                 # structural contracts
     │   ├── receiver.py                  # chaos-synchronisation demodulator
     │   └── transmitter.py               # chaos-based modulator
-    ├── analysis/
+    ├── sweep/                           # Lyapunov sweep framework
     │   ├── __init__.py
-    │   ├── latex_export.py              # LaTeX table exporters
-    │   ├── stats/                       # statistical analysis package
-    │   │   ├── __init__.py
-    │   │   ├── _common.py
-    │   │   ├── _ranking.py
-    │   │   ├── _statistics.py
-    │   │   ├── _summary.py
-    │   │   └── _types.py
-    │   ├── sweep/                       # Lyapunov sweep framework
-    │   │   ├── __init__.py
-    │   │   ├── _io.py                   # .npz serialisation
-    │   │   ├── _kernel.py               # Numba-JIT kernels
-    │   │   ├── _orchestration.py        # FIR bank and run_sweep
-    │   │   ├── _per_ic.py               # per-initial-condition aggregation
-    │   │   └── _types.py                # SweepResult and catalogues
-    │   ├── sweep_plotting/              # 2-D classification maps package
+    │   ├── _io.py                       # .npz serialisation
+    │   ├── _kernel.py                   # Numba-JIT kernels
+    │   ├── _orchestration.py            # FIR bank and run_sweep
+    │   ├── _per_ic.py                   # per-initial-condition aggregation
+    │   └── _types.py                    # SweepResult and catalogues
+    ├── stats/                           # statistical analysis package
+    │   ├── __init__.py
+    │   ├── _common.py
+    │   ├── _ranking.py
+    │   ├── _statistics.py
+    │   ├── _summary.py
+    │   ├── _types.py
+    │   └── latex.py                     # LaTeX table exporters
+    ├── plotting/
+    │   ├── __init__.py
+    │   ├── figures.py                   # attractors, SDIC overlay, comm grids
+    │   ├── sweep/                       # 2-D classification maps package
     │   │   ├── __init__.py
     │   │   ├── _bundle.py
     │   │   ├── _classification.py
     │   │   ├── _common.py
     │   │   └── _density.py
-    │   └── sweep_plotting_3d.py         # 3-D Plotly beta-volume (optional)
-    ├── plotting/
+    │   └── volume3d.py                  # 3-D Plotly beta-volume (optional)
+    ├── checkpoints/
     │   ├── __init__.py
-    │   └── figures.py                   # attractors, SDIC overlay, comm grids
+    │   ├── compare.py                   # compare sweep directories
+    │   ├── per_ic.py                    # per-IC sweep regeneration
+    │   ├── regenerate.py                # regenerate checkpoints
+    │   └── report.py                    # per-configuration statistics
     ├── paper/
     │   ├── __init__.py
     │   ├── audit.py                     # JCIS manuscript audit
@@ -74,17 +78,12 @@ Package layout
     │   ├── ftt_audit.py                 # FTT number audit
     │   ├── ftt_figures.py               # FTT figures
     │   └── numbers.py                   # manuscript numbers
-    ├── sweeps/
-    │   ├── __init__.py
-    │   ├── compare.py                   # compare sweep directories
-    │   ├── per_ic.py                    # per-IC sweep regeneration
-    │   ├── regenerate.py                # regenerate checkpoints
-    │   └── report.py                    # per-configuration statistics
     └── cli/
         ├── __init__.py                  # parser and entry point
         ├── _common.py                   # shared CLI helpers
         ├── analysis.py                  # statistical reports and table exports
         ├── attractors.py
+        ├── checkpoints.py               # checkpoint maintenance
         ├── comm_fir.py
         ├── comm_ideal.py
         ├── comm_order_n.py
@@ -93,7 +92,6 @@ Package layout
         ├── paper_figures.py             # camera-ready SIMAC/JCIS figures
         ├── run_all.py
         ├── sensitivity.py
-        ├── sweeps.py                    # checkpoint maintenance
         └── sweep/
             ├── __init__.py
             ├── _beta.py
@@ -167,8 +165,8 @@ optional Numba dependency:
     └── aggregate (n_initial ICs)         →  mean, std
 
     SweepResult                          →  .npz checkpoint (data/sweeps/)
-    ├── analysis/stats/                  →  comparison, ranking, correlation
-    └── analysis/sweep_plotting/         →  classification figures (SVG + PNG)
+    ├── stats/                  →  comparison, ranking, correlation
+    └── plotting/sweep/         →  classification figures (SVG + PNG)
 
 The sweep hot loop is Numba-JIT compiled. The standalone map and Lyapunov
 helpers are NumPy/Python. The outer loop is a single ``prange`` where tasks
@@ -201,7 +199,7 @@ seed produces bit-exact identical results.
 
 **Lazy optional imports.** 3-D visualisation requires ``plotly``
 installed via the ``[viz3d]`` extra. The import is deferred until
-:mod:`chaotic_pfc.analysis.sweep_plotting_3d` is actually used, so
+:mod:`chaotic_pfc.plotting.volume3d` is actually used, so
 ``import chaotic_pfc`` always succeeds. The same pattern applies to
 :samp:`scipy.signal.firwin` imports within dataclass methods.
 

@@ -9,25 +9,25 @@ import numpy as np
 from numpy.typing import NDArray
 
 from chaotic_pfc._validate import require_positive_int, require_seed
-from chaotic_pfc.analysis.stats._common import (
+from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.stats._common import (
     _discover_all,
     _safe_stats,
     pct_round,
     round_half_up,
 )
-from chaotic_pfc.analysis.stats._types import (
+from chaotic_pfc.stats._types import (
     BetaPoint,
     BootstrapConfidence,
     CorrelationMatrix,
     LmaxDistribution,
 )
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     LAMBDA_CHAOS_THRESHOLD,
     WINDOWS,
     load_sweep,
 )
-from chaotic_pfc.errors import InvalidParameterError
 
 
 def beta_summary(

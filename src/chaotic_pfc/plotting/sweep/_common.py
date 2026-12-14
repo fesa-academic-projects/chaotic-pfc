@@ -18,8 +18,8 @@ from numpy.typing import NDArray
 # Pull in global RC params (STIX fonts, vector SVG, etc.)
 from chaotic_pfc._figure_io import save_figure as _figures_save
 from chaotic_pfc._i18n import t
-from chaotic_pfc.analysis.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 from chaotic_pfc.errors import InvalidParameterError
+from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 
 # ═══════════════════════════════════════════════════════════════════════════
 # Palette and discrete classification

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import (
+from chaotic_pfc.sweep import (
     FILTER_TYPES,
     WINDOW_DISPLAY_NAMES,
     WINDOWS,
@@ -28,7 +28,7 @@ class TestKernelFunctions(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from chaotic_pfc.analysis.sweep._kernel import (
+        from chaotic_pfc.sweep._kernel import (
             _henon_n12_inplace,
             _henon_nN_inplace,
             _mgs_accumulate,
@@ -163,7 +163,7 @@ class TestBenettinBlock(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from chaotic_pfc.analysis.sweep._kernel import (
+        from chaotic_pfc.sweep._kernel import (
             _lyap_online_core,
             _lyap_online_n12,
             _lyap_online_nN,

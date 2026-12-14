@@ -13,16 +13,16 @@ import numpy as np
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
-from chaotic_pfc.analysis.stats import (
+from chaotic_pfc.dynamics.lyapunov import lyapunov_henon2d
+from chaotic_pfc.dynamics.maps import henon_filtered, henon_standard
+from chaotic_pfc.dynamics.signals import binary_message, sinusoidal_message
+from chaotic_pfc.stats import (
     AreaSummary,
     area_summary,
     consolidate_kaiser,
     lmax_statistics,
 )
-from chaotic_pfc.analysis.sweep import SweepResult
-from chaotic_pfc.dynamics.lyapunov import lyapunov_henon2d
-from chaotic_pfc.dynamics.maps import henon_filtered, henon_standard
-from chaotic_pfc.dynamics.signals import binary_message, sinusoidal_message
+from chaotic_pfc.sweep import SweepResult
 
 from ._hypothesis_strategies import (
     lowpass_fir_params,
@@ -239,7 +239,7 @@ class TestConsolidateKaiserInvariants(unittest.TestCase):
     @unittest.skipUnless(HAS_SWEEPS_DATA, "integration test requires non-empty data/sweeps")
     def test_kaiser_entries_per_filter(self):
         """After consolidation, each filter type has at most 1 Kaiser entry."""
-        from chaotic_pfc.analysis.stats import load_all_sweeps
+        from chaotic_pfc.stats import load_all_sweeps
 
         sweeps = load_all_sweeps("data/sweeps")
         consolidated = consolidate_kaiser(sweeps)
@@ -253,7 +253,7 @@ class TestConsolidateKaiserInvariants(unittest.TestCase):
     @unittest.skipUnless(HAS_SWEEPS_DATA, "integration test requires non-empty data/sweeps")
     def test_non_kaiser_windows_preserved(self):
         """Non-Kaiser windows are passed through unchanged."""
-        from chaotic_pfc.analysis.stats import load_all_sweeps
+        from chaotic_pfc.stats import load_all_sweeps
 
         sweeps = load_all_sweeps("data/sweeps")
         consolidated = consolidate_kaiser(sweeps)

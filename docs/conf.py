@@ -165,7 +165,7 @@ from chaotic_pfc import (
     text_message,
     transmit,
 )
-from chaotic_pfc.analysis.sweep import load_sweep, save_sweep
+from chaotic_pfc.sweep import load_sweep, save_sweep
 """
 
 # ─────────────────────────────────────────────────────────────────────────

@@ -9,8 +9,8 @@ repeat it here and check it against the positive root of
 import numpy as np
 import pytest
 
-from chaotic_pfc.analysis.sweep import load_sweep, precompute_fir_bank, run_sweep, save_sweep
-from chaotic_pfc.analysis.sweep._kernel import (
+from chaotic_pfc.sweep import load_sweep, precompute_fir_bank, run_sweep, save_sweep
+from chaotic_pfc.sweep._kernel import (
     _adaptive_checkpoint,
     _fixed_point_positive,
     _henon_n12_inplace,
@@ -20,7 +20,7 @@ from chaotic_pfc.analysis.sweep._kernel import (
     _lyap_online_nN,
     _sweep_kernel,
 )
-from chaotic_pfc.analysis.sweep._orchestration import _precompute_perturbations
+from chaotic_pfc.sweep._orchestration import _precompute_perturbations
 
 ALPHA, BETA = 1.4, 0.3
 NITERA, NMAP = 500, 3000
@@ -175,7 +175,7 @@ def test_fixed_point_is_fixed_by_henon_map(gain):
 
 @pytest.mark.parametrize("Ns", [2, 3, 5, 12])
 def test_column0_equals_single_vector(Ns):
-    from chaotic_pfc.analysis.sweep import precompute_fir_bank as bank_fn
+    from chaotic_pfc.sweep import precompute_fir_bank as bank_fn
 
     num_taps_grid = np.array([Ns], dtype=np.int64)
     cutoff_grid = np.array([0.3])

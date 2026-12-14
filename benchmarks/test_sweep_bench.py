@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from chaotic_pfc.analysis.sweep import run_sweep
+from chaotic_pfc.sweep import run_sweep
 
 
 def test_mini_sweep_30_points(benchmark):
