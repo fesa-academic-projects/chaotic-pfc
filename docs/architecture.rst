@@ -77,7 +77,16 @@ Package layout
     │   ├── figures.py                   # JCIS figures
     │   ├── ftt_audit.py                 # FTT number audit
     │   ├── ftt_figures.py               # FTT figures
-    │   └── numbers.py                   # manuscript numbers
+    │   └── numbers/                     # manuscript numbers package
+    │       ├── __init__.py
+    │       ├── _cost.py
+    │       ├── _kaiser.py
+    │       ├── _phase_b.py
+    │       ├── _records.py
+    │       ├── _sections.py
+    │       ├── _seeds.py
+    │       ├── _sensitivity.py
+    │       └── _validation.py
     └── cli/
         ├── __init__.py                  # parser and entry point
         ├── _common.py                   # shared CLI helpers
