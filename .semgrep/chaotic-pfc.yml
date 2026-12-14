@@ -1,22 +1,17 @@
 rules:
   # ── Incident: E3 (unsafe checkpoint deserialisation) ──────────────────────
   # np.load(..., allow_pickle=True) on a third-party .npz executes arbitrary
-  # Python while unpickling. Only the legacy loader, after SHA-256 manifest
-  # verification, may enable pickle.
+  # Python while unpickling. Checkpoints are never loaded with pickle.
   - id: chaotic-pfc-allow-pickle
     languages: [python]
     message: >-
       allow_pickle=True can execute arbitrary code from an untrusted .npz file.
       Incident: the checkpoint loader used to unpickle metadata without
-      integrity verification (fixed in E3). Use allow_pickle=False, or route
-      legacy files through _load_legacy_pickled_metadata after SHA-256
-      verification.
+      integrity verification (fixed in E3). Use allow_pickle=False; pickled
+      checkpoints are rejected and must be re-saved with chaotic-pfc 0.8.
     severity: ERROR
     patterns:
       - pattern: np.load(..., allow_pickle=True, ...)
-      - pattern-not-inside: |
-          def _load_legacy_pickled_metadata(...):
-              ...
     paths:
       include:
         - "/src/**"
@@ -69,29 +64,6 @@ rules:
       include:
         - "/src/**"
 
-
-  # ── Incident: F1 (forged SHA256SUMS bypassed the legacy loader) ───────────
-  # A manifest delivered next to the data shares the attacker's trust domain and
-  # can list the hash of a hostile .npz. The trust anchor must be compiled into
-  # the package (_trusted_checkpoints.py), never read at run time.
-  - id: chaotic-pfc-read-sha256sums
-    languages: [python]
-    message: >-
-      Do not read SHA256SUMS at run time inside the package. Incident: a forged
-      manifest in the working directory authorised arbitrary pickle execution
-      (fixed by compiling the trusted digests into _trusted_checkpoints.py).
-    severity: ERROR
-    patterns:
-      - pattern-either:
-          - pattern: open($PATH, ...)
-          - pattern: Path($PATH).read_text(...)
-          - pattern: Path($PATH).read_bytes(...)
-      - metavariable-regex:
-          metavariable: $PATH
-          regex: (?i).*sha256sums.*
-    paths:
-      include:
-        - "/src/**"
 
   # ── Incident: silent failure handling ────────────────────────────────────
   - id: chaotic-pfc-except-pass

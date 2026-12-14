@@ -160,7 +160,10 @@ exemplo `a`/`b` → `alpha`/`beta` nos mapas e nas funções de comunicação,
 `orders`/`cutoffs` → `num_taps_grid`/`cutoff_grid` na varredura e nas funções de
 plotagem, `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renomeia o
 `lyapunov_max` 4-D para `lyapunov_max_pole_filtered` e faz `classify` devolver
-códigos `int64`. Os campos sem uso de `SweepConfig` `order_lo`, `order_hi`,
+códigos `int64`. O `load_sweep` não lê mais checkpoints
+pickled legados, as chaves `coef`/`wcorte` nem `trust_legacy_pickle`: abra os
+arquivos antigos com `chaotic-pfc 0.8` e salve de novo. Os campos sem uso de
+`SweepConfig` `order_lo`, `order_hi`,
 `default_window`, `default_filter_type` e `fig_fmts` foram removidos; eles não
 eram lidos pelo código de varredura nem de plotagem. A tabela completa
 antigo→novo está no [CHANGELOG](./CHANGELOG.md#unreleased).

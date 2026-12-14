@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 23:38-0300\n"
+"POT-Creation-Date: 2026-12-14 00:39-0300\n"
 "PO-Revision-Date: 2026-12-12 23:38-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -32,7 +32,12 @@ msgid ""
 " occurrence (O) and detection (D) are scored from 1 (best) to 10 (worst),"
 " and the risk priority number is ``RPN = S x O x D`` before the "
 "mitigation."
-msgstr "Esta página registra os modos de falha relevantes para o ``chaotic-pfc`` e as camadas que os detectam. Ela segue a estrutura FMEA: severidade (S), ocorrência (O) e detecção (D) recebem notas de 1 (melhor) a 10 (pior), e o número de prioridade de risco é ``RPN = S x O x D`` antes da mitigação."
+msgstr ""
+"Esta página registra os modos de falha relevantes para o ``chaotic-pfc`` "
+"e as camadas que os detectam. Ela segue a estrutura FMEA: severidade (S),"
+" ocorrência (O) e detecção (D) recebem notas de 1 (melhor) a 10 (pior), e"
+" o número de prioridade de risco é ``RPN = S x O x D`` antes da "
+"mitigação."
 
 #: ../../reliability.rst:12
 msgid "FMEA"
@@ -100,13 +105,17 @@ msgstr "216"
 msgid ""
 "Bounds derived from ``len(cutoff_grid)``; warmup uses the same dtype and "
 "slice"
-msgstr "Limites derivados de ``len(cutoff_grid)``; o warmup usa o mesmo dtype e o mesmo recorte"
+msgstr ""
+"Limites derivados de ``len(cutoff_grid)``; o warmup usa o mesmo dtype e o"
+" mesmo recorte"
 
 #: ../../reliability.rst:34
 msgid ""
 "``test_contract.py`` and ``test_kernel_paths.py`` with "
 "``NUMBA_DISABLE_JIT=1``; ``test_sweep_orchestration`` warmup spy"
-msgstr "``test_contract.py`` e ``test_kernel_paths.py`` com ``NUMBA_DISABLE_JIT=1``; espião de warmup em ``test_sweep_orchestration``"
+msgstr ""
+"``test_contract.py`` e ``test_kernel_paths.py`` com "
+"``NUMBA_DISABLE_JIT=1``; espião de warmup em ``test_sweep_orchestration``"
 
 #: ../../reliability.rst:36
 msgid "Silent type conversion (``3.7`` to ``3``)"
@@ -243,15 +252,19 @@ msgstr "360"
 
 #: ../../reliability.rst:82
 msgid ""
-"JSON metadata; digest checked against a compiled trust anchor; the same "
-"bytes are hashed and loaded (no TOCTOU)"
-msgstr "Metadados JSON; digest conferido com uma âncora de confiança compilada; os mesmos bytes são usados no hash e no carregamento (sem TOCTOU)"
+"JSON metadata; the archive is always opened with ``allow_pickle=False`` "
+"and a pickled array raises ``ValueError``"
+msgstr ""
+"Metadados JSON; o arquivo é sempre aberto com ``allow_pickle=False`` e um"
+" array pickled gera ``ValueError``"
 
 #: ../../reliability.rst:84
 msgid ""
-"``test_sweep_io.py`` forged-manifest and malicious-payload tests; Semgrep"
-" ``allow-pickle`` and ``read-sha256sums``"
-msgstr "Testes de manifesto forjado e carga maliciosa em ``test_sweep_io.py``; Semgrep ``allow-pickle`` e ``read-sha256sums``"
+"``test_sweep_io.py`` object-array and malicious-payload tests; Semgrep "
+"``allow-pickle``"
+msgstr ""
+"Testes de array de objeto e de carga maliciosa em ``test_sweep_io.py``;"
+" Semgrep ``allow-pickle``"
 
 #: ../../reliability.rst:86
 msgid "Partial LaTeX installation"
@@ -345,7 +358,9 @@ msgstr "Aliases de palavra-chave com avisos; fuzzing de contrato sobre ``__all__
 msgid ""
 "``test_contract.py``; ``test_maps``/``test_sweep_orchestration`` alias "
 "tests"
-msgstr "``test_contract.py``; testes de alias em ``test_maps``/``test_sweep_orchestration``"
+msgstr ""
+"``test_contract.py``; testes de alias em "
+"``test_maps``/``test_sweep_orchestration``"
 
 #: ../../reliability.rst:129
 msgid "Lessons from Therac-25 and Ariane 501"
@@ -356,7 +371,10 @@ msgid ""
 "Therac-25 (Leveson and Turner, *IEEE Computer*, 1993) and Ariane 501 "
 "(Lions et al., *Inquiry Board Report*, 1996) are the reference incidents "
 "for this project."
-msgstr "O Therac-25 (Leveson e Turner, *IEEE Computer*, 1993) e o Ariane 501 (Lions et al., *Inquiry Board Report*, 1996) são os incidentes de referência deste projeto."
+msgstr ""
+"O Therac-25 (Leveson e Turner, *IEEE Computer*, 1993) e o Ariane 501 "
+"(Lions et al., *Inquiry Board Report*, 1996) são os incidentes de "
+"referência deste projeto."
 
 #: ../../reliability.rst:139
 msgid "Lesson"
@@ -378,13 +396,18 @@ msgstr "Código reutilizado fora de seu domínio validado"
 msgid ""
 "Ariane 501 converted a 64-bit horizontal bias with a 16-bit routine "
 "designed for a different range and then reused the value."
-msgstr "O Ariane 501 converteu um viés horizontal de 64 bits com uma rotina de 16 bits projetada para outra faixa e depois reutilizou o valor."
+msgstr ""
+"O Ariane 501 converteu um viés horizontal de 64 bits com uma rotina de 16"
+" bits projetada para outra faixa e depois reutilizou o valor."
 
 #: ../../reliability.rst:145
 msgid ""
 "Domain checks (``chaotic_pfc._validate``), explicit ``on_divergence``, "
 "and the metamorphic tests that pin each estimator's assumptions."
-msgstr "Verificações de domínio (``chaotic_pfc._validate``), ``on_divergence`` explícito e os testes metamórficos que fixam as premissas de cada estimador."
+msgstr ""
+"Verificações de domínio (``chaotic_pfc._validate``), ``on_divergence`` "
+"explícito e os testes metamórficos que fixam as premissas de cada "
+"estimador."
 
 #: ../../reliability.rst:148
 msgid "No independent check of a computed value"
@@ -394,13 +417,17 @@ msgstr "Nenhuma verificação independente de um valor calculado"
 msgid ""
 "Ariane trusted a value without a second check. Therac trusted a flag "
 "without verifying the machine state."
-msgstr "O Ariane confiou em um valor sem uma segunda checagem. O Therac confiou em um sinalizador sem verificar o estado da máquina."
+msgstr ""
+"O Ariane confiou em um valor sem uma segunda checagem. O Therac confiou "
+"em um sinalizador sem verificar o estado da máquina."
 
 #: ../../reliability.rst:151
 msgid ""
 "Metamorphic identities (spectrum sum equals ``mean(log|det J|)``), the "
 "analytical ``ln|beta|`` identity, and ``mpmath`` at 50 digits."
-msgstr "Identidades metamórficas (a soma do espectro é igual a ``mean(log|det J|)``), a identidade analítica ``ln|beta|`` e ``mpmath`` com 50 dígitos."
+msgstr ""
+"Identidades metamórficas (a soma do espectro é igual a ``mean(log|det "
+"J|)``), a identidade analítica ``ln|beta|`` e ``mpmath`` com 50 dígitos."
 
 #: ../../reliability.rst:153
 msgid "Silent recovery hid a fault"
@@ -410,82 +437,115 @@ msgstr "A recuperação silenciosa escondeu uma falha"
 msgid ""
 "Therac displayed \"Malfunction 54\" and continued; Ariane's exception "
 "handler was not exercised in flight."
-msgstr "O Therac exibiu \"Malfunction 54\" e continuou; o tratador de exceções do Ariane não foi exercitado em voo."
+msgstr ""
+"O Therac exibiu \"Malfunction 54\" e continuou; o tratador de exceções do"
+" Ariane não foi exercitado em voo."
 
 #: ../../reliability.rst:156
 msgid ""
-"``InvalidParameterError``, ``DivergenceError`` and ``UntrustedDataError``"
-" are explicit; ``-W error::RuntimeWarning`` makes silent NaNs fail the "
-"build."
-msgstr "``InvalidParameterError``, ``DivergenceError`` e ``UntrustedDataError`` são explícitos; ``-W error::RuntimeWarning`` faz NaNs silenciosos falharem o build."
+"``InvalidParameterError`` and ``DivergenceError`` are explicit; ``-W "
+"error::RuntimeWarning`` makes silent NaNs fail the build."
+msgstr ""
+"``InvalidParameterError`` e ``DivergenceError`` são explícitos; ``-W"
+" error::RuntimeWarning`` faz NaNs silenciosos falharem o build."
 
-#: ../../reliability.rst:159
+#: ../../reliability.rst:158
 msgid "Inadequate testing of boundary states"
 msgstr "Testes inadequados de estados de fronteira"
 
-#: ../../reliability.rst:160
+#: ../../reliability.rst:159
 msgid ""
 "Both systems were tested for nominal inputs, not for out-of-range or "
 "concurrent states."
-msgstr "Ambos os sistemas foram testados com entradas nominais, não com estados fora de faixa ou concorrentes."
+msgstr ""
+"Ambos os sistemas foram testados com entradas nominais, não com estados "
+"fora de faixa ou concorrentes."
 
-#: ../../reliability.rst:162
+#: ../../reliability.rst:161
 msgid ""
 "Hypothesis contract fuzzing (single and paired mutations) and the "
 "``NUMBA_DISABLE_JIT=1`` job."
-msgstr "Fuzzing de contrato com Hypothesis (mutações simples e pareadas) e o job ``NUMBA_DISABLE_JIT=1``."
+msgstr ""
+"Fuzzing de contrato com Hypothesis (mutações simples e pareadas) e o job "
+"``NUMBA_DISABLE_JIT=1``."
 
-#: ../../reliability.rst:164
+#: ../../reliability.rst:163
 msgid "Configuration and documentation drift"
 msgstr "Deriva de configuração e documentação"
 
-#: ../../reliability.rst:165
+#: ../../reliability.rst:164
 msgid "Therac's hardware and software changed without a matching safety analysis."
-msgstr "O hardware e o software do Therac mudaram sem uma análise de segurança correspondente."
+msgstr ""
+"O hardware e o software do Therac mudaram sem uma análise de segurança "
+"correspondente."
 
-#: ../../reliability.rst:167
+#: ../../reliability.rst:166
 msgid ""
 "Golden files, the manuscript audit, Semgrep rules per incident, and "
 "literal ``CHANGELOG`` entries."
-msgstr "Golden files, a auditoria do manuscrito, regras do Semgrep por incidente e entradas literais no ``CHANGELOG``."
+msgstr ""
+"Golden files, a auditoria do manuscrito, regras do Semgrep por incidente "
+"e entradas literais no ``CHANGELOG``."
 
-#: ../../reliability.rst:169
+#: ../../reliability.rst:168
 msgid "No traceability from requirement to code"
 msgstr "Sem rastreabilidade do requisito ao código"
 
-#: ../../reliability.rst:170
+#: ../../reliability.rst:169
 msgid "Reviewers could not map a requirement to the line that implemented it."
-msgstr "Os revisores não conseguiam mapear um requisito para a linha que o implementava."
+msgstr ""
+"Os revisores não conseguiam mapear um requisito para a linha que o "
+"implementava."
 
-#: ../../reliability.rst:171
+#: ../../reliability.rst:170
 msgid ""
 "Each FMEA row points to the test or job that detects it; each Semgrep "
 "rule names its incident."
-msgstr "Cada linha da FMEA aponta para o teste ou job que a detecta; cada regra do Semgrep nomeia seu incidente."
+msgstr ""
+"Cada linha da FMEA aponta para o teste ou job que a detecta; cada regra "
+"do Semgrep nomeia seu incidente."
 
-#: ../../reliability.rst:173
+#: ../../reliability.rst:172
 msgid "Single point of failure in the process"
 msgstr "Ponto único de falha no processo"
 
-#: ../../reliability.rst:174
+#: ../../reliability.rst:173
 msgid "One team, one toolchain, one assumption."
 msgstr "Uma equipe, uma cadeia de ferramentas, uma premissa."
 
-#: ../../reliability.rst:175
+#: ../../reliability.rst:174
 msgid ""
 "Independent layers: unit, contract, metamorphic, mutation, static "
 "analysis, artefact compilation and supply-chain audit."
-msgstr "Camadas independentes: unitários, contrato, metamórficos, mutação, análise estática, compilação de artefatos e auditoria da cadeia de suprimentos."
+msgstr ""
+"Camadas independentes: unitários, contrato, metamórficos, mutação, "
+"análise estática, compilação de artefatos e auditoria da cadeia de "
+"suprimentos."
 
-#: ../../reliability.rst:179
+#: ../../reliability.rst:178
 msgid "How to use this page"
 msgstr "Como usar esta página"
 
-#: ../../reliability.rst:181
+#: ../../reliability.rst:180
 msgid ""
 "When adding a new numerical module, add a row to the FMEA table with at "
 "least one detection mechanism, and a contract baseline in "
 "``tests/test_contract.py``. When fixing a defect, add a Semgrep rule that"
 " remembers the failure mode."
-msgstr "Ao adicionar um novo módulo numérico, inclua uma linha na tabela FMEA com pelo menos um mecanismo de detecção e um baseline de contrato em ``tests/test_contract.py``. Ao corrigir um defeito, adicione uma regra do Semgrep que lembre o modo de falha."
+msgstr ""
+"Ao adicionar um novo módulo numérico, inclua uma linha na tabela FMEA com"
+" pelo menos um mecanismo de detecção e um baseline de contrato em "
+"``tests/test_contract.py``. Ao corrigir um defeito, adicione uma regra do"
+" Semgrep que lembre o modo de falha."
+
+#~ msgid ""
+#~ "JSON metadata; digest checked against a"
+#~ " compiled trust anchor; the same "
+#~ "bytes are hashed and loaded (no "
+#~ "TOCTOU)"
+#~ msgstr ""
+#~ "Metadados JSON; digest conferido com uma"
+#~ " âncora de confiança compilada; os "
+#~ "mesmos bytes são usados no hash e"
+#~ " no carregamento (sem TOCTOU)"
 

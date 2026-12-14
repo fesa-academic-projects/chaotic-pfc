@@ -79,10 +79,10 @@ FMEA
      - 4
      - 9
      - 360
-     - JSON metadata; digest checked against a compiled trust anchor; the same
-       bytes are hashed and loaded (no TOCTOU)
-     - ``test_sweep_io.py`` forged-manifest and malicious-payload tests; Semgrep
-       ``allow-pickle`` and ``read-sha256sums``
+     - JSON metadata; the archive is always opened with
+       ``allow_pickle=False`` and a pickled array raises ``ValueError``
+     - ``test_sweep_io.py`` object-array and malicious-payload tests; Semgrep
+       ``allow-pickle``
    * - Partial LaTeX installation
      - Figure generation fails or falls back silently
      - 5
@@ -153,9 +153,8 @@ project.
    * - Silent recovery hid a fault
      - Therac displayed "Malfunction 54" and continued; Ariane's exception
        handler was not exercised in flight.
-     - ``InvalidParameterError``, ``DivergenceError`` and
-       ``UntrustedDataError`` are explicit; ``-W error::RuntimeWarning`` makes
-       silent NaNs fail the build.
+     - ``InvalidParameterError`` and ``DivergenceError`` are explicit;
+       ``-W error::RuntimeWarning`` makes silent NaNs fail the build.
    * - Inadequate testing of boundary states
      - Both systems were tested for nominal inputs, not for out-of-range or
        concurrent states.

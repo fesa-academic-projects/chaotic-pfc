@@ -55,7 +55,6 @@ Package layout
     │   │   ├── _kernel.py               # Numba-JIT kernels
     │   │   ├── _orchestration.py        # FIR bank and run_sweep
     │   │   ├── _per_ic.py               # per-initial-condition aggregation
-    │   │   ├── _trusted_checkpoints.py  # legacy pickle trust anchor
     │   │   └── _types.py                # SweepResult and catalogues
     │   ├── sweep_plotting/              # 2-D classification maps package
     │   │   ├── __init__.py

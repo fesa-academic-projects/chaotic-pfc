@@ -35,8 +35,7 @@ Trust boundaries and attack surfaces
        :class:`~chaotic_pfc.errors.InvalidParameterError`
    * - ``.npz`` checkpoints
      - A file produced by a third party
-     - ``allow_pickle=False`` plus SHA-256 manifest verification
-       (:class:`~chaotic_pfc.errors.UntrustedDataError`)
+     - ``allow_pickle=False``; a pickled object array raises ``ValueError``
    * - Manuscript and table files
      - ``.tex``, ``.bib`` and SVG sources
      - Deterministic audit, golden files and LaTeX compilation in CI
@@ -60,20 +59,12 @@ Threats and mitigations
 
    * - Threat
      - Mitigation
-   * - Malicious pickle in a checkpoint (code execution)
-     - New saves store metadata as JSON. Legacy pickled files are opened only
-       when their SHA-256 digest is listed in a frozenset compiled into
-       ``analysis/sweep/_trusted_checkpoints.py``, or when the caller explicitly
-       passes ``trust_legacy_pickle=True``.
-   * - Forged manifest shipped with the data
-     - The trusted digests are compiled into the package. No ``SHA256SUMS``
-       file is read at run time, so a manifest delivered next to a hostile
-       checkpoint cannot authorise it. A Semgrep rule fails the build on any
-       run-time read of ``SHA256SUMS`` inside ``src/``.
-   * - Time of check versus time of use (TOCTOU) in the loader
-     - The file is read once into memory, the digest is computed over those
-       bytes, and every archive read uses a ``BytesIO`` view of the same bytes.
-       Replacing the path after hashing has no effect.
+   * - A pickled object array in a checkpoint
+     - Checkpoints are never deserialised with pickle. ``metadata`` is stored
+       as JSON, every archive is opened with ``allow_pickle=False``, and a
+       pickled array raises ``ValueError`` without running its payload. Files
+       written before 0.9 must be opened with ``chaotic-pfc 0.8`` and saved
+       again with :func:`~chaotic_pfc.analysis.sweep.save_sweep`.
    * - Invalid parameter producing ``NaN`` or a cryptic exception
      - Every public function validates its arguments and raises
        ``InvalidParameterError`` (a ``ValueError`` subclass) with the parameter
@@ -86,7 +77,7 @@ Threats and mitigations
        are handled with a local ``np.errstate`` at the source.
    * - Unsafe deserialisation added later
      - A Semgrep rule fails the build on ``np.load(..., allow_pickle=True)``
-       outside the verified legacy loader.
+       inside ``src/``.
    * - Out-of-bounds access in a Numba kernel
      - The contract suite and the kernel tests also run with
        ``NUMBA_DISABLE_JIT=1``, where an out-of-bounds index raises
@@ -115,8 +106,7 @@ Security layers, in order of defence
 1. **Validate at the boundary** (:mod:`chaotic_pfc.errors` and
    ``chaotic_pfc._validate``).
 2. **State the divergence policy** explicitly (``on_divergence``).
-3. **Verify integrity before trust** (JSON metadata, a compiled SHA-256 trust
-   anchor, one read of the bytes for hashing and loading).
+3. **Never deserialise pickle** (JSON metadata and ``allow_pickle=False``).
 4. **Fuzz the contract** (``tests/test_contract.py``, short and deep profiles).
 5. **Pin numerical references** (metamorphic identities, ``mpmath``).
 6. **Prove determinism** across Numba thread counts.

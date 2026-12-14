@@ -97,7 +97,6 @@ from chaotic_pfc.errors import (
     DivergenceError,
     DivergenceWarning,
     InvalidParameterError,
-    UntrustedDataError,
 )
 
 __all__ = [
@@ -119,7 +118,6 @@ __all__ = [
     "Receiver",
     "SweepResult",
     "Transmitter",
-    "UntrustedDataError",
     "__version__",
     "area_summary",
     "awgn",

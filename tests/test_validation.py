@@ -11,7 +11,6 @@ from chaotic_pfc import (
     DivergenceError,
     DivergenceWarning,
     InvalidParameterError,
-    UntrustedDataError,
     awgn,
     binary_message,
     channel_impulsive,
@@ -52,8 +51,6 @@ class TestErrorHierarchy(unittest.TestCase):
     def test_inheritance(self):
         self.assertTrue(issubclass(InvalidParameterError, ChaoticPFCError))
         self.assertTrue(issubclass(InvalidParameterError, ValueError))
-        self.assertTrue(issubclass(UntrustedDataError, ChaoticPFCError))
-        self.assertTrue(issubclass(UntrustedDataError, ValueError))
         self.assertTrue(issubclass(DivergenceError, ChaoticPFCError))
         self.assertTrue(issubclass(DivergenceWarning, UserWarning))
 

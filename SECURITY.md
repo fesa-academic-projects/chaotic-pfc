@@ -20,9 +20,9 @@ API:
 - public parameters are validated at the boundary and raise
   `InvalidParameterError` (a `ValueError` subclass);
 - divergence is explicit: `on_divergence="nan" | "warn" | "raise"`;
-- checkpoints are opened with `allow_pickle=False`; legacy pickled metadata is
-  only read after SHA-256 verification against a repository manifest, or with
-  `trust_legacy_pickle=True`;
+- checkpoints are always opened with `allow_pickle=False`; a pickled object
+  array is rejected with a `ValueError` and is never deserialised. Files from
+  before 0.9 must be opened with `chaotic-pfc 0.8` and saved again;
 - the Pecora-Carroll chaotic scheme is **not** a replacement for standard
   cryptography.
 

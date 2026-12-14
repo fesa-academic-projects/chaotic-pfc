@@ -8,11 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Breaking
-- The ``.npz`` sweep checkpoints now use the API vocabulary: the ``coef`` key
+- The ``.npz`` sweep checkpoints use the API vocabulary: the ``coef`` key
   (number of coefficients) is ``num_taps_grid`` and ``wcorte`` is
-  ``cutoff_grid``. ``load_sweep`` still reads the old keys, so checkpoints from
-  earlier versions (including the frozen SIMAC state ``f517e0a``) load
-  unchanged.
+  ``cutoff_grid``. ``load_sweep`` no longer reads the old keys or legacy
+  pickled metadata: such files are rejected and must be opened with
+  ``chaotic-pfc 0.8`` and saved again.
 - `requires-python` is now `>=3.13` (SPEC 0): Python 3.12 is no longer
   supported. The dependency floors are NumPy 2.2, SciPy 1.15 and Matplotlib
   3.11, and a CI job installs exactly those minimums and runs the suite.
@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `HenonConfig` | `a`, `b` | `alpha`, `beta` |
   | `run_sweep`, `precompute_fir_bank` | `orders`, `cutoffs` | `num_taps_grid`, `cutoff_grid` |
   | `plot_classification_interleaved`, `plot_heatmap_continuous` | `orders`, `cutoffs` | `num_taps_grid`, `cutoff_grid` |
-  | `SweepResult` (attributes) | `.orders`, `.cutoffs` | `.num_taps_grid`, `.cutoff_grid` (the `.npz` keys `coef`/`wcorte` are unchanged in 0.9) |
+  | `SweepResult` (attributes) | `.orders`, `.cutoffs` | `.num_taps_grid`, `.cutoff_grid` (the `.npz` keys are `num_taps_grid`/`cutoff_grid`) |
   | `beta_summary` | `dict[str, dict[float, dict]]` | `dict[str, dict[float, BetaPoint]]` (`BetaPoint` TypedDict) |
   | `quick_sweep_params` | positional 4-tuple | `QuickSweepParams` NamedTuple (`num_taps_grid_lp`, `num_taps_grid_hp`, `cutoff_grid`, `params`) with `params` a `QuickSweepConfig` TypedDict |
   | `QuickSweepParams` (fields) | `.orders_lp`, `.orders_hp` | `.num_taps_grid_lp`, `.num_taps_grid_hp` |
@@ -105,7 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   across `henon_*`, `lyapunov_*`, `transmit*`, `receive*` and `run_sweep` (where
   `"warn"` and `"raise"` apply only when all grid cells diverge).
 - `chaotic_pfc.errors` (`ChaoticPFCError`, `InvalidParameterError`,
-  `UntrustedDataError`, `DivergenceError`, `DivergenceWarning`) and boundary
+  `DivergenceError`, `DivergenceWarning`) and boundary
   validation (`chaotic_pfc._validate`) across all public API functions in
   `chaotic_pfc.__all__`.
 - A `minimums` CI job installs the SPEC 0 floors (Python 3.13, NumPy 2.2,
@@ -223,12 +223,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cutoffs=)` emit `DeprecationWarning`, reject a simultaneous old/new pair, and
   are scheduled for removal in 1.0; the policy is documented in
   `CONTRIBUTING.md`.
-- `save_sweep` now serialises `metadata` as a JSON string (`dtype='<U'`) rather
-  than a pickled `object` array, and `load_sweep` opens archives with
-  `allow_pickle=False` ("verified integrity before trust"): legacy pickled
-  `metadata` is only deserialised when the file's SHA-256 matches a trusted
-  `SHA256SUMS` manifest or `trust_legacy_pickle=True` is passed, raising
-  `UntrustedDataError` otherwise. `sweeps.report` delegates to `load_sweep`.
+- `save_sweep` serialises `metadata` as a JSON string (`dtype='<U'`) rather
+  than a pickled `object` array, and `load_sweep` always opens archives with
+  `allow_pickle=False`. A pickled object array is rejected with `ValueError`
+  and is never deserialised. `sweeps.report` delegates to `load_sweep`.
 - `run_sweep` now records `bandwidth` in `SweepResult.metadata` for newly
   generated sweeps, and `chaotic_pfc.paper.numbers` reads `bandwidth` from
   metadata with a `0.05` fallback for the existing checkpoints.
@@ -311,6 +309,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   alter the file.
 
 ### Removed
+- Legacy pickle support in `load_sweep`: `trust_legacy_pickle`, the compiled
+  `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
+  `UntrustedDataError` were removed. Checkpoints are always opened with
+  `allow_pickle=False`.
 - The unused `SweepConfig` fields `order_lo`, `order_hi`, `default_window`,
   `default_filter_type`, and `fig_fmts`.
 - The unused `fig_comm_bandlimited` and `fig_comm_ideal` paper figure helpers
@@ -322,12 +324,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fails when a required check has no matching `pull_request` job without
   `paths` filters. `RELEASING.md` documents that the review-count rule needs
   more than one active maintainer or explicit bypass actors.
-- The legacy checkpoint loader no longer reads `SHA256SUMS` at run time: the
-  trusted digests are compiled into
-  `analysis/sweep/_trusted_checkpoints.py`, so a forged manifest shipped next
-  to a hostile `.npz` cannot authorise pickle execution. The file is read once,
-  hashed and loaded from the same bytes, closing the TOCTOU gap. A Semgrep rule
-  forbids run-time manifest reads in `src/`.
+- The checkpoint loader never deserialises pickles: it opens every archive with
+  `allow_pickle=False` and raises a clear `ValueError` for a pickled object
+  array, without running its payload. A Semgrep rule forbids
+  `allow_pickle=True` in `src/`.
 - `lmax_statistics` short-circuits constant samples (zero variance) instead of
   letting scipy's BCa emit an invalid-divide `RuntimeWarning`, and wraps the
   remaining BCa arithmetic in `np.errstate`.

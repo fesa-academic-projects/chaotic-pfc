@@ -1,27 +1,14 @@
-"""Sweep I/O: save, load, and path-inference helpers.
+"""Sweep I/O: save, load, and result helpers.
 
-Security design ("verified integrity before trust"):
-
-* New checkpoints written by :func:`save_sweep` serialise ``metadata`` as a JSON
-  string array (``dtype='<U'``) and are loaded with ``allow_pickle=False``.
-* Legacy checkpoints that stored ``metadata`` as a pickled ``dtype=object``
-  array are deserialised only when their SHA-256 digest is listed in
-  ``chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256``,
-  a set compiled into the package. No ``SHA256SUMS`` file is read at run time:
-  a manifest delivered next to the data lives in the same trust domain as the
-  data and could be forged. The caller can still opt out explicitly with
-  ``trust_legacy_pickle=True``.
-* The file is read once into memory, the digest is computed over those bytes,
-  and every ``np.load`` call reads a ``BytesIO`` view of the same bytes. This
-  removes the time-of-check/time-of-use gap between hashing and loading.
-* Any other pickled ``.npz`` raises
-  :class:`~chaotic_pfc.errors.UntrustedDataError`.
+Checkpoints never use pickle: ``metadata`` is stored as a JSON string, and
+every archive is opened with ``allow_pickle=False``. A file that stores a
+pickled object array is rejected with ``ValueError`` and is never
+deserialised. Files written before 0.9 must be opened with ``chaotic-pfc
+0.8`` and saved again with :func:`save_sweep`.
 """
 
 from __future__ import annotations
 
-import hashlib
-import io
 import json
 import warnings
 from pathlib import Path
@@ -29,26 +16,10 @@ from typing import Any
 
 import numpy as np
 
-from chaotic_pfc.errors import InvalidParameterError, UntrustedDataError
+from chaotic_pfc.errors import InvalidParameterError
 
 from ._per_ic import aggregate_ic_classes
-from ._trusted_checkpoints import TRUSTED_CHECKPOINT_SHA256
-from ._types import FILTER_TYPES, WINDOW_DISPLAY_NAMES, SweepResult
-
-
-def _load_legacy_pickled_metadata(blob: bytes, path: Path) -> dict[str, Any]:
-    """Read legacy object-array metadata from already verified bytes."""
-    with np.load(io.BytesIO(blob), allow_pickle=True) as data:
-        raw = data["metadata"]
-    try:
-        return dict(raw.tolist())
-    except (TypeError, ValueError):
-        warnings.warn(
-            f"corrupted metadata in {path}, using empty dict",
-            RuntimeWarning,
-            stacklevel=3,
-        )
-        return {}
+from ._types import SweepResult
 
 
 def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool = True) -> Path:
@@ -100,35 +71,25 @@ def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool =
     return path
 
 
-def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepResult:
+def load_sweep(path: str | Path) -> SweepResult:
     """Load a sweep from ``.npz`` produced by :func:`save_sweep`.
 
-    Follows the "verified integrity before trust" rule: the file is read once
-    into memory, the digest is computed over those bytes, and every archive
-    read uses a ``BytesIO`` view of the same bytes. If ``metadata`` is a legacy
-    pickled object array, it is deserialised only when the digest is listed in
-    the compiled trust anchor
-    ``chaotic_pfc.analysis.sweep._trusted_checkpoints.TRUSTED_CHECKPOINT_SHA256``
-    or when ``trust_legacy_pickle=True`` is explicitly passed.
+    The archive is always opened with ``allow_pickle=False``. A checkpoint
+    that stores a pickled object array is rejected with ``ValueError`` and is
+    never deserialised; open it with ``chaotic-pfc 0.8`` and save it again.
 
     Parameters
     ----------
     path
         Path to the ``.npz`` checkpoint.
-    trust_legacy_pickle
-        When ``True``, allow deserialising legacy pickled ``metadata`` from a
-        file whose digest is not in the compiled trust anchor (emits a
-        :class:`UserWarning`).
 
     Raises
     ------
     InvalidParameterError
-        If *path* or *trust_legacy_pickle* has an invalid type.
-    UntrustedDataError
-        If the archive contains pickled object arrays and is neither in the
-        compiled trust anchor nor loaded with ``trust_legacy_pickle=True``.
+        If *path* is not a non-empty path.
     ValueError
-        If the archive is unreadable or missing required fields.
+        If the archive is unreadable, stores a pickled object array, or is
+        missing a required entry.
 
     Examples
     --------
@@ -148,23 +109,9 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
     """
     if not isinstance(path, (str, Path)) or not str(path).strip():
         raise InvalidParameterError("path must be a non-empty path")
-    if not isinstance(trust_legacy_pickle, bool):
-        raise InvalidParameterError(
-            f"trust_legacy_pickle must be a bool, got {trust_legacy_pickle!r}"
-        )
     path = Path(path)
     try:
-        blob = path.read_bytes()
-    except OSError as exc:
-        raise ValueError(
-            f"invalid or corrupted checkpoint: {path} "
-            f"(regenerate it with `chaotic-pfc sweeps regenerate`): {exc}"
-        ) from exc
-    digest = hashlib.sha256(blob).hexdigest().lower()
-
-    try:
-        data = np.load(io.BytesIO(blob), allow_pickle=False)
-        files = data.files
+        data = np.load(path, allow_pickle=False)
     except Exception as exc:  # unreadable or not an .npz archive
         raise ValueError(
             f"invalid or corrupted checkpoint: {path} "
@@ -172,79 +119,51 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
         ) from exc
 
     with data:
+        files = data.files
         try:
-            if "window" in files and "filter_type" in files:
-                window = str(data["window"])
-                filter_type = str(data["filter_type"])
-            else:
-                try:
-                    window, filter_type = _infer_config_from_path(path)
-                except ValueError:
-                    raise ValueError(
-                        f"cannot determine window/filter_type for {path}; "
-                        f"the .npz file has no 'window'/'filter_type' entries "
-                        f"and the parent directory name does not match any known "
-                        f"<(filter_type)> pattern"
-                    ) from None
-
+            window = str(data["window"])
+            filter_type = str(data["filter_type"])
             n_iters_used = data["n_iters_used"] if "n_iters_used" in files else None
             v_mean = data["v_mean"] if "v_mean" in files else None
             ic_lambda = data["ic_lambda"] if "ic_lambda" in files else None
             ic_class = data["ic_class"] if "ic_class" in files else None
             ic_fallback = data["ic_fallback"] if "ic_fallback" in files else None
-            num_taps_grid = data["num_taps_grid"] if "num_taps_grid" in files else data["coef"]
-            cutoff_grid = data["cutoff_grid"] if "cutoff_grid" in files else data["wcorte"]
+            num_taps_grid = data["num_taps_grid"]
+            cutoff_grid = data["cutoff_grid"]
             h = data["h"]
             h_std = data["h_desvio"]
+            raw_meta = data["metadata"] if "metadata" in files else None
+        except KeyError as exc:
+            raise ValueError(
+                f"invalid or corrupted checkpoint: {path} "
+                f"(regenerate it with `chaotic-pfc sweeps regenerate`): "
+                f"missing required entry {exc}"
+            ) from exc
         except ValueError as exc:
             if "allow_pickle=False" in str(exc):
-                raise UntrustedDataError(
-                    f"Refusing to deserialise pickled object array in {path}: "
-                    "non-metadata fields must never use pickle."
+                raise ValueError(
+                    f"invalid or corrupted checkpoint: {path} "
+                    f"(regenerate it with `chaotic-pfc sweeps regenerate`): "
+                    "the archive stores a pickled object array; open it with "
+                    "chaotic-pfc 0.8 and save it again with save_sweep()"
                 ) from exc
             raise
 
-        metadata: dict[str, Any] = {}
-        need_legacy_pickle = False
-        if "metadata" in files:
-            try:
-                raw_meta = data["metadata"]
-            except ValueError as exc:
-                if "allow_pickle=False" in str(exc):
-                    need_legacy_pickle = True
-                else:
-                    raise
+    metadata: dict[str, Any] = {}
+    if raw_meta is not None:
+        try:
+            if raw_meta.ndim == 0:
+                parsed = json.loads(str(raw_meta.item()))
+                if not isinstance(parsed, dict):
+                    raise ValueError("JSON metadata is not an object")
+                metadata = parsed
             else:
-                try:
-                    if raw_meta.ndim == 0:
-                        parsed = json.loads(str(raw_meta.item()))
-                        if not isinstance(parsed, dict):
-                            raise ValueError("JSON metadata is not an object")
-                        metadata = parsed
-                    else:
-                        metadata = dict(raw_meta.tolist())
-                except (TypeError, ValueError, json.JSONDecodeError):
-                    warnings.warn(
-                        f"corrupted metadata in {path}, using empty dict",
-                        RuntimeWarning,
-                        stacklevel=2,
-                    )
-
-    if need_legacy_pickle:
-        if digest in TRUSTED_CHECKPOINT_SHA256:
-            metadata = _load_legacy_pickled_metadata(blob, path)
-        elif trust_legacy_pickle:
+                metadata = dict(raw_meta.tolist())
+        except (TypeError, ValueError, json.JSONDecodeError):
             warnings.warn(
-                f"Loading untrusted pickled metadata from {path} with trust_legacy_pickle=True",
-                UserWarning,
+                f"corrupted metadata in {path}, using empty dict",
+                RuntimeWarning,
                 stacklevel=2,
-            )
-            metadata = _load_legacy_pickled_metadata(blob, path)
-        else:
-            raise UntrustedDataError(
-                f"Refusing to deserialise pickled object array in {path}: "
-                "file SHA-256 is not in the compiled trust anchor. "
-                "Re-save with save_sweep() or pass trust_legacy_pickle=True if you trust the source."
             )
 
     return SweepResult(
@@ -260,24 +179,4 @@ def load_sweep(path: str | Path, *, trust_legacy_pickle: bool = False) -> SweepR
         ic_class=ic_class,
         ic_fallback=ic_fallback,
         metadata=metadata,
-    )
-
-
-def _infer_config_from_path(path: Path) -> tuple[str, str]:
-    """Infer (window, filter_type) from a directory name like ``Hamming (lowpass)``.
-
-    Raises
-    ------
-    ValueError
-        If the parent directory name does not match any known
-        ``<display_name> (<filter_type>)`` pattern.
-    """
-    name = path.parent.name
-    for key, pretty in WINDOW_DISPLAY_NAMES.items():
-        for ft in FILTER_TYPES:
-            if name == f"{pretty} ({ft})":
-                return key, ft
-    raise ValueError(
-        f"cannot infer (window, filter_type) from directory name {name!r}; "
-        f"expected pattern '<display_name> (<filter_type>)'"
     )

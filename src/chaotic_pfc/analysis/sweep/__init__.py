@@ -20,7 +20,7 @@ The public API is small:
 
 from __future__ import annotations
 
-from ._io import _infer_config_from_path, load_sweep, save_sweep  # noqa: F401
+from ._io import load_sweep, save_sweep
 from ._kernel import _build_task_order  # noqa: F401
 from ._orchestration import (
     QuickSweepConfig,

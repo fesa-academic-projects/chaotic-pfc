@@ -12,7 +12,6 @@ from chaotic_pfc.analysis.sweep import (
     WINDOWS,
     SweepResult,
     _build_task_order,
-    _infer_config_from_path,
     load_sweep,
     precompute_fir_bank,
     quick_sweep_params,
