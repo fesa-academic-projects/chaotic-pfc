@@ -26,7 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 import numpy as np
 
@@ -60,9 +60,33 @@ def _percentile(values: np.ndarray, q: float) -> float:
     return float(np.percentile(values, q)) if values.size else float("nan")
 
 
-def load_configs(sweep_dir: Path) -> list[dict[str, Any]]:
+class ConfigStats(TypedDict):
+    """Per-configuration statistics read from one checkpoint."""
+
+    path: str
+    filter_type: str
+    window: str
+    kaiser_beta: float | None
+    N_grid: int
+    N_chaotic: int
+    N_non_chaotic: int
+    N_divergent: int
+    N_bounded: int
+    rho_cond_pct: float
+    rho_abs_pct: float
+    n_fallback: int
+    n_fallback_frac: float
+    niters_min: float
+    niters_q1: float
+    niters_median: float
+    niters_q3: float
+    niters_max: float
+    niters_at_cap_frac: float
+
+
+def load_configs(sweep_dir: Path) -> list[ConfigStats]:
     """Load the per-configuration statistics from the checkpoints."""
-    configs: list[dict[str, Any]] = []
+    configs: list[ConfigStats] = []
     for path in sorted(sweep_dir.rglob("variables_lyapunov.npz")):
         sr = load_sweep(path)
         md = sr.metadata
@@ -112,12 +136,12 @@ def load_configs(sweep_dir: Path) -> list[dict[str, Any]]:
     return configs
 
 
-def _sort_key(config: dict[str, Any]) -> Any:
+def _sort_key(config: ConfigStats) -> tuple[str, str, float]:
     beta = config["kaiser_beta"]
     return (config["filter_type"], config["window"], -1.0 if beta is None else float(beta))
 
 
-def print_table(configs: list[dict[str, Any]]) -> None:
+def print_table(configs: list[ConfigStats]) -> None:
     """Print the per-configuration statistics table."""
     header = (
         f"{'filter':<9} {'window':<15} {'beta':>5} {'N_grid':>6} {'N_chaotic':>9} "
@@ -136,7 +160,7 @@ def print_table(configs: list[dict[str, Any]]) -> None:
         )
 
 
-def write_csv(configs: list[dict[str, Any]], path: Path) -> None:
+def write_csv(configs: list[ConfigStats], path: Path) -> None:
     """Write the statistics table as CSV."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
@@ -161,7 +185,7 @@ def _norm_window(name: str) -> str:
     return "boxcar" if key == "rectangular" else key
 
 
-def _match_config(row: dict[str, Any], configs: list[dict[str, Any]]) -> dict[str, Any] | None:
+def _match_config(row: dict[str, Any], configs: list[ConfigStats]) -> ConfigStats | None:
     filt = row.get("filter_key", row["filter"].lower())
     window = row["window"]
     if window.startswith("Kaiser"):
@@ -183,7 +207,7 @@ def _match_config(row: dict[str, Any], configs: list[dict[str, Any]]) -> dict[st
     return None
 
 
-def print_by_filter(configs: list[dict[str, Any]]) -> None:
+def print_by_filter(configs: list[ConfigStats]) -> None:
     """Print the per-filter-type aggregation."""
     print("\naggregate divergent fraction by filter type (G ~ 1 vs G ~ 0 groups):")
     header = (
@@ -208,7 +232,7 @@ def print_by_filter(configs: list[dict[str, Any]]) -> None:
         )
 
 
-def print_iters_distribution(configs: list[dict[str, Any]]) -> None:
+def print_iters_distribution(configs: list[ConfigStats]) -> None:
     """Print the distribution of iterations used."""
     print("\nn_iters_used distribution per configuration (sorted by fraction at the n_map cap):")
     header = (
@@ -249,7 +273,7 @@ def _exact_spearman_p(x: np.ndarray, y: np.ndarray) -> tuple[float, int]:
     return extreme / total, total
 
 
-def report_attenuation_correlation(configs: list[dict[str, Any]]) -> None:
+def report_attenuation_correlation(configs: list[ConfigStats]) -> None:
     """Print the attenuation/exponent correlation."""
     print(
         "\nSpearman: Table I stopband attenuation versus measured coverage, "
@@ -290,7 +314,7 @@ def report_attenuation_correlation(configs: list[dict[str, Any]]) -> None:
     print(f"  total tests: {tests} (note the multiplicity in the caption)")
 
 
-def cross_check(tex_path: Path, configs: list[dict[str, Any]]) -> dict[str, Any]:
+def cross_check(tex_path: Path, configs: list[ConfigStats]) -> dict[str, Any]:
     """Cross-check the tables against the checkpoints."""
     best, ranking = _article_rows(tex_path)
     issues: list[str] = []

@@ -24,6 +24,7 @@ import math
 import os
 import sys
 import warnings
+from collections.abc import Sequence
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -44,6 +45,7 @@ from chaotic_pfc.stats import (
 )
 from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
+    SweepResult,
     load_sweep,
     precompute_fir_bank,
 )
@@ -114,19 +116,19 @@ def fmt(x: Any, places: int) -> str:
 # ── loading and counts ──────────────────────────────────────────────────────
 
 
-def load_all(root: Path, args: Any = None) -> list[Any]:
+def load_all(root: Path, args: argparse.Namespace | None = None) -> list[SweepResult]:
     """Load every sweep checkpoint under ``root`` (reporting progress to stderr)."""
     paths = sorted(root.rglob("variables_lyapunov.npz"))
     if not paths:
         raise FileNotFoundError(f"no checkpoints under {root}")
-    records: list[Any] = []
+    records: list[SweepResult] = []
     for k, path in enumerate(paths, 1):
         records.append(load_sweep(path))
         progress(k, len(paths), path.parent.name, args)
     return records
 
 
-def counts(sr: Any) -> dict[str, Any]:
+def counts(sr: SweepResult) -> dict[str, Any]:
     """Return the chaotic/non-chaotic/divergent counts of a sweep."""
     h = np.asarray(sr.lambda_max, dtype=np.float64)
     nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
@@ -135,18 +137,18 @@ def counts(sr: Any) -> dict[str, Any]:
     return {"nc": nc, "nper": nper, "nb": nc + nper, "ndiv": ndiv, "n": h.size}
 
 
-def chaotic_values(sr: Any) -> np.ndarray:
+def chaotic_values(sr: SweepResult) -> np.ndarray:
     """Return the λ_max values of the chaotic grid points."""
     h = np.asarray(sr.lambda_max, dtype=np.float64)
     return h[h > LAMBDA_CHAOS_THRESHOLD]
 
 
-def is_kaiser(sr: Any) -> bool:
+def is_kaiser(sr: SweepResult) -> bool:
     """Return whether the sweep used the Kaiser window."""
     return bool(sr.window == "kaiser")
 
 
-def fixed_of(recs: Any, ft: str) -> dict[str, Any]:
+def fixed_of(recs: Sequence[SweepResult], ft: str) -> dict[str, SweepResult]:
     """Return the fixed-window sweeps for a filter type."""
     out = {}
     for w, _name, _ in FIXED:
@@ -157,7 +159,7 @@ def fixed_of(recs: Any, ft: str) -> dict[str, Any]:
     return out
 
 
-def best_kaiser(recs: Any, ft: str) -> Any:
+def best_kaiser(recs: Sequence[SweepResult], ft: str) -> SweepResult:
     """Return the best Kaiser-β sweep for a filter type."""
     cands = [r for r in recs if r.filter_type == ft and is_kaiser(r)]
     if not cands:
@@ -165,7 +167,7 @@ def best_kaiser(recs: Any, ft: str) -> Any:
     return max(cands, key=lambda r: (counts(r)["nc"], -float(r.metadata["kaiser_beta"])))
 
 
-def kaiser_at_beta(recs: Any, ft: str, beta: float) -> Any:
+def kaiser_at_beta(recs: Sequence[SweepResult], ft: str, beta: float) -> SweepResult:
     """Return the Kaiser sweep at a numeric β for a filter type."""
     target = float(beta)
     cands = [
@@ -180,7 +182,7 @@ def kaiser_at_beta(recs: Any, ft: str, beta: float) -> Any:
     return cands[0]
 
 
-def kaiser_map(recs: Any) -> dict[tuple[str, str], Any]:
+def kaiser_map(recs: Sequence[SweepResult]) -> dict[tuple[str, str], SweepResult]:
     """Return the Kaiser sweeps keyed by filter type and numeric β."""
     return {
         (r.filter_type, f"kaiser_{float(r.metadata['kaiser_beta']):.2f}"): r
@@ -189,12 +191,14 @@ def kaiser_map(recs: Any) -> dict[tuple[str, str], Any]:
     }
 
 
-def kaiser_label(sr: Any) -> str:
+def kaiser_label(sr: SweepResult) -> str:
     """Format the Kaiser-β label used in the tables."""
     return f"Kaiser ($\\beta_K={float(sr.metadata['kaiser_beta']):.1f}$)"
 
 
-def candidates(recs: Any, ft: str, kaiser_beta: float | None = None) -> list[Any]:
+def candidates(
+    recs: Sequence[SweepResult], ft: str, kaiser_beta: float | None = None
+) -> list[dict[str, Any]]:
     """Six fixed windows plus a Kaiser choice: the 7 rows per type.
 
     Without ``kaiser_beta`` the per-filter best Kaiser is kept, which is the
@@ -202,7 +206,7 @@ def candidates(recs: Any, ft: str, kaiser_beta: float | None = None) -> list[Any
     requested numeric β is used instead.
     """
     fx = fixed_of(recs, ft)
-    rows = []
+    rows: list[dict[str, Any]] = []
     for w, name, db in FIXED:
         rows.append({"name": name, "sr": fx[w], "db": db})
     kb = best_kaiser(recs, ft) if kaiser_beta is None else kaiser_at_beta(recs, ft, kaiser_beta)
@@ -212,7 +216,7 @@ def candidates(recs: Any, ft: str, kaiser_beta: float | None = None) -> list[Any
     return rows
 
 
-def table2_row(row: Any) -> dict[str, Any]:
+def table2_row(row: dict[str, Any]) -> dict[str, Any]:
     """Table II/III entry, with raw chaotic-region mean and standard deviation."""
     sr = row["sr"]
     c = counts(sr)
@@ -232,7 +236,7 @@ def table2_row(row: Any) -> dict[str, Any]:
 # ── sections ────────────────────────────────────────────────────────────────
 
 
-def section_recalc(recs: Any, out: dict[str, Any]) -> None:
+def section_recalc(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``RECALC.*`` labels (fallback recomputation)."""
     out["GRID.n_sweeps"] = str(N_SWEEPS)
     out["GRID.odd_sweeps"] = str(ODD_SWEEPS)
@@ -271,7 +275,7 @@ def section_recalc(recs: Any, out: dict[str, Any]) -> None:
     out["RECALC.cap_configs"] = str(cap_cfgs)
 
 
-def section_table2_table3(recs: Any, out: dict[str, Any]) -> dict[str, Any]:
+def section_table2_table3(recs: Sequence[SweepResult], out: dict[str, Any]) -> dict[str, Any]:
     """Fill the ``T2.*``/``T3.*`` labels and return the best rows."""
     kaiser_beta = kaiser_beta_global(kaiser_map(recs))["beta"]
     best = {}
@@ -351,7 +355,7 @@ def _rankdata(a: np.ndarray) -> np.ndarray:
     return np.asarray(rankdata(a, method="average"))
 
 
-def section_spearman(recs: Any, out: dict[str, Any]) -> None:
+def section_spearman(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``SPEARMAN.*`` labels."""
     db = np.array([d for _, _, d in FIXED], dtype=np.float64)
     for ft in TYPES:
@@ -363,7 +367,7 @@ def section_spearman(recs: Any, out: dict[str, Any]) -> None:
             out["SP.bandstop.abs_rho"] = fmt(abs(r), 2)
 
 
-def section_totals(recs: Any, out: dict[str, Any]) -> None:
+def section_totals(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``TOTALS.*`` labels."""
     tot_c = tot_p = tot_d = 0
     for ft in TYPES:
@@ -569,7 +573,7 @@ def section_density(root: Path, out: dict[str, Any]) -> None:
     _fill_density(out, "DEN_FULL.", nz_full, wc_full, percent_full, n_cont_full)
 
 
-def section_concordance(recs: Any, out: dict[str, Any]) -> None:
+def section_concordance(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``CONCORDANCE.*`` labels."""
     for ft in TYPES:
         fx = fixed_of(recs, ft)
@@ -614,7 +618,7 @@ def section_concordance(recs: Any, out: dict[str, Any]) -> None:
             )
 
 
-def section_kaiser(recs: Any, out: dict[str, Any]) -> None:
+def section_kaiser(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``KAISER.*`` labels."""
     for ft in TYPES:
         cands = sorted(
@@ -669,7 +673,7 @@ def section_kaiser(recs: Any, out: dict[str, Any]) -> None:
     out["KAI.global.pct_chaotic"] = fmt(global_beta["pct_chaotic"], 3)
 
 
-def _kaiser_pairs(recs: Any, ft: str) -> list[Any]:
+def _kaiser_pairs(recs: Sequence[SweepResult], ft: str) -> list[tuple[float, SweepResult]]:
     return [
         (float(r.metadata["kaiser_beta"]), r) for r in recs if r.filter_type == ft and is_kaiser(r)
     ]
@@ -723,7 +727,7 @@ def _three_db_width(w: np.ndarray, magnitude: np.ndarray) -> float:
     return float(w[right] - w[left])
 
 
-def section_width_spearman(recs: Any, out: dict[str, Any]) -> None:
+def section_width_spearman(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Speed of the realized bandpass width against N_c over the fixed windows."""
     from scipy.signal import freqz
 
@@ -766,10 +770,12 @@ def section_width_spearman(recs: Any, out: dict[str, Any]) -> None:
     out["WIDTH.bandpass.Nz10_max"] = fmt(max(widths), 2)
 
 
-def section_robustness(recs: Any, best: dict[str, Any], out: dict[str, Any]) -> None:
+def section_robustness(
+    recs: Sequence[SweepResult], best: dict[str, Any], out: dict[str, Any]
+) -> None:
     """Fill the ``ROBUST.*`` labels."""
 
-    def frac(sr: Any, fn: Any) -> tuple[int, int]:
+    def frac(sr: SweepResult, fn: Any) -> tuple[int, int]:
         h = np.asarray(sr.lambda_max, dtype=np.float64)
         s = np.asarray(sr.lambda_std, dtype=np.float64)
         ch = h > LAMBDA_CHAOS_THRESHOLD
@@ -911,7 +917,7 @@ def section_review_metrics(out: dict[str, Any]) -> None:
             out[f"{prefix}.p90"] = fmt(row["p90"], 3)
 
 
-def section_cost(recs: Any, out: dict[str, Any]) -> None:
+def section_cost(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Fill the ``COST.*`` labels."""
     total = 0.0
     for r in recs:
@@ -927,7 +933,7 @@ def section_cost(recs: Any, out: dict[str, Any]) -> None:
 # ── DC-gain analysis ────────────────────────────────────────────────────────
 
 
-def _abs_gain(sr: Any) -> np.ndarray:
+def _abs_gain(sr: SweepResult) -> np.ndarray:
     """|G| per grid point, G = sum of the FIR coefficients (DC gain)."""
     beta = float(sr.metadata.get("kaiser_beta", 5.0))
     bw = float(sr.metadata.get("bandwidth", BANDWIDTH))
@@ -942,7 +948,9 @@ def _abs_gain(sr: Any) -> np.ndarray:
     return np.abs(gains)
 
 
-def _gain_band_table(recs: Any, filter_type: str, out: dict[str, Any], key: str) -> None:
+def _gain_band_table(
+    recs: Sequence[SweepResult], filter_type: str, out: dict[str, Any], key: str
+) -> None:
     """Count |G| >= 0.1 points per N_z x (omega_c/pi band)."""
     nz_vals = sorted(
         {
@@ -973,7 +981,7 @@ def _gain_band_table(recs: Any, filter_type: str, out: dict[str, Any], key: str)
     out[key] = "\n".join(lines)
 
 
-def section_gain(recs: Any, out: dict[str, Any]) -> None:
+def section_gain(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """DC-gain (G = sum of coefficients) composition analysis."""
     n_low = n_per_low = n_cha_low = 0
     hp_cha_total = hp_cha_low = 0
@@ -1019,7 +1027,7 @@ def section_gain(recs: Any, out: dict[str, Any]) -> None:
 # ── slow quantities (extras) ────────────────────────────────────────────────
 
 
-def _sweep_source_path(root: Path, sr: Any) -> Path | None:
+def _sweep_source_path(root: Path, sr: SweepResult) -> Path | None:
     """Return the canonical ``.npz`` path of *sr* under *root*, if present."""
     if sr.window == "kaiser":
         beta = float(sr.metadata.get("kaiser_beta", 0.0))
@@ -1030,7 +1038,7 @@ def _sweep_source_path(root: Path, sr: Any) -> Path | None:
     return path if path.is_file() else None
 
 
-def _sweep_content_sha256(sr: Any) -> str:
+def _sweep_content_sha256(sr: SweepResult) -> str:
     """Hash the in-memory sweep when no canonical file can be located."""
     digest = hashlib.sha256()
     for label, value in (
@@ -1042,7 +1050,7 @@ def _sweep_content_sha256(sr: Any) -> str:
         digest.update(b"\0")
         digest.update(str(value).encode("utf-8"))
         digest.update(b"\0")
-    for label, value in (
+    for label, array in (
         ("lambda_max", sr.lambda_max),
         ("lambda_std", sr.lambda_std),
         ("num_taps_grid", sr.num_taps_grid),
@@ -1052,18 +1060,18 @@ def _sweep_content_sha256(sr: Any) -> str:
     ):
         digest.update(label.encode("utf-8"))
         digest.update(b"\0")
-        if value is None:
+        if array is None:
             digest.update(b"none")
         else:
-            array = np.ascontiguousarray(value)
-            digest.update(str(array.dtype).encode("utf-8"))
-            digest.update(str(array.shape).encode("utf-8"))
-            digest.update(array.tobytes())
+            contiguous = np.ascontiguousarray(array)
+            digest.update(str(contiguous.dtype).encode("utf-8"))
+            digest.update(str(contiguous.shape).encode("utf-8"))
+            digest.update(contiguous.tobytes())
         digest.update(b"\0")
     return digest.hexdigest()
 
 
-def _seed_cache_identity(root: Path, sr: Any) -> tuple[str, str, Path | None]:
+def _seed_cache_identity(root: Path, sr: SweepResult) -> tuple[str, str, Path | None]:
     """Return the provenance-keyed cache stem, digest and source path."""
     source = _sweep_source_path(root, sr)
     if source is not None:
@@ -1075,7 +1083,7 @@ def _seed_cache_identity(root: Path, sr: Any) -> tuple[str, str, Path | None]:
     return stem, digest, source
 
 
-def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
+def seed_runs(root: Path, recs: Sequence[SweepResult]) -> dict[str, Any]:
     """Fill the ``SEED.*`` labels with protocol D.
 
     Protocol D repeats, for every filter type, the best Kaiser configuration
@@ -1092,7 +1100,7 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
         fx = fixed_of(recs, ft)
         fixed_best = max(fx.values(), key=lambda r: counts(r)["nc"])
         kb = best_kaiser(recs, ft)
-        rows = [
+        rows: list[dict[str, Any]] = [
             {"role": "best_kaiser", "name": kaiser_label(kb), "sr": kb},
             {
                 "role": "best_fixed",
@@ -1317,7 +1325,7 @@ def pct_float(num: float, den: float, places: int) -> str:
 # ── driver ──────────────────────────────────────────────────────────────────
 
 
-def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
+def section_phase_b_numbers(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """Labels for the numerical statements added in the final revision."""
     kaiser_beta = kaiser_beta_global(kaiser_map(recs))["beta"]
     all_h = np.concatenate([np.asarray(r.lambda_max, dtype=np.float64).ravel() for r in recs])
@@ -1428,7 +1436,7 @@ def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
             out["HAM.nz_divergence_most"] = str(int(hnz[int(divergent_most[0])]))
 
 
-def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
+def compute(root: Path, extras: bool, args: argparse.Namespace | None = None) -> dict[str, Any]:
     """Compute every manuscript quantity and return the label mapping."""
     recs = load_all(root, args)
     out: dict[str, Any] = {}
@@ -1514,13 +1522,13 @@ def compare(old: dict[str, Any], new: dict[str, Any]) -> None:
 SENS_THRESHOLDS = (0.0, 1e-3, 5e-3)
 
 
-def counts_at(sr: Any, thr: float) -> int:
+def counts_at(sr: SweepResult, thr: float) -> int:
     """Return the number of points above ``thr``."""
     h = np.asarray(sr.lambda_max, dtype=np.float64)
     return int(np.count_nonzero(h > thr))
 
 
-def candidates_at(recs: Any, ft: str, thr: float) -> list[Any]:
+def candidates_at(recs: Sequence[SweepResult], ft: str, thr: float) -> list[dict[str, Any]]:
     """Return the fixed-window rows above ``thr``."""
     fx = fixed_of(recs, ft)
     rows = [
@@ -1532,7 +1540,7 @@ def candidates_at(recs: Any, ft: str, thr: float) -> list[Any]:
     return rows
 
 
-def sensitivity_report(recs: Any) -> str:
+def sensitivity_report(recs: Sequence[SweepResult]) -> str:
     """Return the threshold sensitivity report as text."""
     per: dict[float, Any] = {}
     for thr in SENS_THRESHOLDS:
