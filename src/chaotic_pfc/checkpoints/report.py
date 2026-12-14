@@ -358,10 +358,12 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "--sweep-dir", default="data/sweeps", help="Root directory of the sweep checkpoints."
     )
     parser.add_argument(
-        "--tex", default="articles/jcis/article.tex", help="Manuscript .tex to cross-check against."
+        "--tex",
+        default=None,
+        help="Manuscript .tex to cross-check against (enables the tab:best cross-check).",
     )
     parser.add_argument(
-        "--csv", required=True, help="CSV output path (keep it out of version control)."
+        "--csv", default=None, help="Optional CSV output path (keep it out of version control)."
     )
     parser.set_defaults(_run=run)
 
@@ -371,8 +373,11 @@ def run(args: argparse.Namespace) -> int:
     configs = load_configs(Path(args.sweep_dir))
     configs.sort(key=_sort_key)
     print_table(configs)
-    write_csv(configs, Path(args.csv))
-    print(f"\n{len(configs)} configurations; CSV written to {args.csv}")
+    if args.csv is not None:
+        write_csv(configs, Path(args.csv))
+        print(f"\n{len(configs)} configurations; CSV written to {args.csv}")
+    else:
+        print(f"\n{len(configs)} configurations")
 
     total_nan = sum(cfg["N_divergent"] for cfg in configs)
     total_fb = sum(cfg["n_fallback"] for cfg in configs)
@@ -387,16 +392,17 @@ def run(args: argparse.Namespace) -> int:
     print_iters_distribution(configs)
     report_attenuation_correlation(configs)
 
-    coverage = cross_check(Path(args.tex), configs)
-    print("\ncross-check against Tables II and III (article vs checkpoint):")
-    print(
-        f"  matched {coverage['matched_best']}/{coverage['total_best']} rows from tab:best, "
-        f"{coverage['matched_rank']}/{coverage['total_rank']} rows from tab:ranking"
-    )
-    if coverage["issues"]:
-        for issue in coverage["issues"]:
-            print(f"  {issue}")
-        print("  cross-check FAILED")
-        return 1
-    print("  no divergence on N_chaotic and rho_cond for the matched rows.")
+    if args.tex is not None:
+        coverage = cross_check(Path(args.tex), configs)
+        print("\ncross-check against Tables II and III (article vs checkpoint):")
+        print(
+            f"  matched {coverage['matched_best']}/{coverage['total_best']} rows from tab:best, "
+            f"{coverage['matched_rank']}/{coverage['total_rank']} rows from tab:ranking"
+        )
+        if coverage["issues"]:
+            for issue in coverage["issues"]:
+                print(f"  {issue}")
+            print("  cross-check FAILED")
+            return 1
+        print("  no divergence on N_chaotic and rho_cond for the matched rows.")
     return 0

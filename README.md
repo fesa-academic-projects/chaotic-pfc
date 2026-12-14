@@ -44,6 +44,10 @@ chaotic-pfc checkpoints compare --old data/sweeps --new /tmp/regen
 chaotic-pfc checkpoints stats
 make regen-sweeps
 ```
+`checkpoints stats` prints the per-configuration tables; add `--csv PATH` to
+also write the CSV. The `tab:best` cross-check runs only when `--tex PATH` is
+given.
+
 Reproducing the checkpoints byte for byte requires Numba
 (`pip install -e '.[fast]'`); without it the exponents are statistically
 equivalent but not identical, with |Δλ₁| ≤ 3.9×10⁻³ in the reference sweep (see

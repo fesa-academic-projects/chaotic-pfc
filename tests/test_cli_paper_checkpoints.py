@@ -197,6 +197,15 @@ def test_sweeps_compare_bad_checkpoint_fails(
 # ── checkpoints stats ────────────────────────────────────────────────────────────
 
 
+def test_sweeps_stats_without_csv(capsys: pytest.CaptureFixture[str]) -> None:
+    """--csv is optional: without it the tables are printed and no file is written."""
+    rc = main(["checkpoints", "stats", "--sweep-dir", str(REPO / "data" / "sweeps")])
+    assert rc == 0
+    captured = capsys.readouterr().out
+    assert "CSV written" not in captured
+    assert "configurations" in captured
+
+
 def test_sweeps_stats_success(tmp_path: Path) -> None:
     """The stats command does not require tables in the manuscript."""
     tex = tmp_path / "empty.tex"
