@@ -324,6 +324,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   alter the file.
 
 ### Removed
+- The 0.8 keyword aliases: `a=`/`b=` on `henon_standard` and
+  `orders=`/`cutoffs=` on `run_sweep`. Pass `alpha=`/`beta=` and
+  `num_taps_grid=`/`cutoff_grid=` instead.
 - Legacy pickle support in `load_sweep`: `trust_legacy_pickle`, the compiled
   `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
   `UntrustedDataError` were removed. Checkpoints are always opened with

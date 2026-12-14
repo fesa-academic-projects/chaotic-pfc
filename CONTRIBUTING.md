@@ -13,22 +13,9 @@ This document describes the development workflow, project conventions, and tooli
 
 ### Deprecation policy
 
-Renamed parameters keep a keyword-only alias for one minor cycle, emit a
-`DeprecationWarning`, and are removed at the next major release (1.0). Passing
-both the old and the new name raises `InvalidParameterError` instead of
-silently picking one.
-
-Current aliases (0.9, removal in 1.0):
-
-| Function | Deprecated | Replacement |
-|---|---|---|
-| `henon_standard` | `a=`, `b=` | `alpha=`, `beta=` |
-| `run_sweep` | `orders=`, `cutoffs=` | `num_taps_grid=`, `cutoff_grid=` |
-
-`lyapunov_max` is **not** aliased: its meaning changed from the 4-D
-pole-filtered estimator to the generic map estimator, so a keyword shim would
-silently compute something different. Use `lyapunov_max_pole_filtered` for the
-4-D system.
+Renamed parameters and functions do not keep aliases. Breaking changes are
+listed in the `CHANGELOG` and summarized in the migration notes of the README,
+so callers update the call site instead of relying on a silent shim.
 
 ## 2. Project conventions
 
