@@ -83,6 +83,12 @@ def receive(
         safe default; synchronisation converges regardless after a
         short transient.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     ndarray, shape (N,)
@@ -179,6 +185,12 @@ def receive_order_n(
     seed
         Seed for the RNG used when ``y0=None``. Has no effect when
         ``y0`` is provided.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------

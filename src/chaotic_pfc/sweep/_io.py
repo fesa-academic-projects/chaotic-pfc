@@ -43,6 +43,17 @@ def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool =
     ``(Ncoef, Ncut, n_initial)`` float64 exponents, which dominate the file
     size; the classes and counts are enough to reproduce the aggregation.
 
+    Parameters
+    ----------
+    result
+        Sweep result to serialise.
+    path
+        Destination ``.npz`` path; parent directories are created.
+    store_ic_lambda
+        When ``False`` and the result has per-condition data, omit the
+        ``(Ncoef, Ncut, n_initial)`` float64 exponents. The classes and
+        counts are still stored.
+
     Raises
     ------
     InvalidParameterError

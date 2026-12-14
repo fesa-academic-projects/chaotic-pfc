@@ -171,7 +171,16 @@ class QuickSweepConfig(TypedDict):
 class QuickSweepParams(NamedTuple):
     """Return value of :func:`quick_sweep_params`.
 
-    Fields replace the previous positional four-tuple.
+    Parameters
+    ----------
+    num_taps_grid_lp
+        Lowpass tap counts of the quick sweep.
+    num_taps_grid_hp
+        Highpass tap counts of the quick sweep.
+    cutoff_grid
+        Cutoff frequencies of the quick sweep.
+    params
+        Iteration and grid parameters of the quick sweep.
     """
 
     num_taps_grid_lp: NDArray[np.int64]
@@ -480,10 +489,6 @@ def run_sweep(
         ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
         ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
         Individual divergent cells are normal and never trigger the policy.
-    orders, cutoffs
-        Deprecated aliases of ``num_taps_grid`` and ``cutoff_grid`` kept for
-        the 0.8 API (removal in 1.0). Passing both an alias and its
-        replacement raises :class:`~chaotic_pfc.errors.InvalidParameterError`.
 
     Returns
     -------

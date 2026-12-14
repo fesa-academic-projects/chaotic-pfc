@@ -197,12 +197,24 @@ def _gram_schmidt(Z: NDArray[np.float64]) -> tuple[NDArray[np.float64], NDArray[
 class LyapunovResult:
     """Result of a single-IC Lyapunov exponent computation (2-D or 4-D).
 
-    Fields populated by :func:`lyapunov_max` (4-D):
-        lyapunov_max, all_exponents, fixed_point, eigenvalues, stable
-
-    Fields populated by :func:`lyapunov_henon2d` (2-D):
-        lyapunov_max, all_exponents, fixed_point_p, fixed_point_n,
-        eigenvalues_p, eigenvalues_n, stable_p, stable_n
+    Parameters
+    ----------
+    lyapunov_max
+        Largest Lyapunov exponent.
+    all_exponents
+        Full Lyapunov spectrum.
+    fixed_point
+        Fixed point of the 4-D pole-filtered map, when computed.
+    eigenvalues
+        Eigenvalues of the Jacobian at ``fixed_point``, when computed.
+    stable
+        Whether every eigenvalue at ``fixed_point`` has modulus below one.
+    fixed_point_p, fixed_point_n
+        Positive and negative fixed points of the 2-D map, when computed.
+    eigenvalues_p, eigenvalues_n
+        Jacobians at the positive and negative fixed points, when computed.
+    stable_p, stable_n
+        Stability of the positive and negative fixed points, when computed.
     """
 
     lyapunov_max: float
@@ -305,6 +317,12 @@ def lyapunov_spectrum(
     n_discard
         Number of burn-in iterations discarded before the QR loop.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     ndarray, shape (dim,)
@@ -375,10 +393,29 @@ def lyapunov_max(
     n_discard: int = 1000,
     on_divergence: DivergencePolicy = "nan",
 ) -> float:
-    """Largest Lyapunov exponent of an arbitrary map (see :func:`lyapunov_spectrum`).
+    """
+    Largest Lyapunov exponent of an arbitrary map (see :func:`lyapunov_spectrum`).
 
-    Returns ``NaN`` if the state or the tangent product ``J @ W`` becomes
-    non-finite during the burn-in or the QR loop.
+    Parameters
+    ----------
+    iterate, jacobian
+        Map and its Jacobian, both callables over a one-dimensional state array.
+    x0
+        Initial state.
+    n_iter
+        Number of QR iterations after the transient.
+    n_discard
+        Number of transient iterations discarded before accumulation.
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
+    Returns
+    -------
+    float
+        Largest Lyapunov exponent, or ``NaN`` when the state or the tangent
+        product becomes non-finite during the burn-in or the QR loop.
 
     Raises
     ------
@@ -451,6 +488,12 @@ def lyapunov_max_pole_filtered(
         with ``U ∈ [-1, 1]`` per component.
     seed
         RNG seed for the initial-condition perturbation.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------
@@ -653,6 +696,12 @@ def lyapunov_henon2d(
     seed
         RNG seed for the IC perturbation.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     LyapunovResult
@@ -751,7 +800,7 @@ def lyapunov_henon2d(
 class EnsembleResult:
     """Outcome of the ensemble Lyapunov protocol.
 
-    Attributes
+    Parameters
     ----------
     fixed_point : ndarray, shape (dim,)
         Fixed point used as the sampling centre.
@@ -946,6 +995,12 @@ def lyapunov_max_ensemble(
     seed
         RNG seed for IC sampling.  ``None`` uses the global unseeded RNG.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     EnsembleResult
@@ -1044,6 +1099,12 @@ def lyapunov_henon2d_ensemble(
         Number of independent initial conditions to sample.
     seed
         RNG seed for IC sampling.  ``None`` uses the global unseeded RNG.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------

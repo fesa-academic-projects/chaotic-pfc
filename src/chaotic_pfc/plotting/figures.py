@@ -303,6 +303,19 @@ class PlotGridOptions:
     """Optional styling parameters for :func:`plot_comm_grid`.
 
     All fields have sensible defaults; only override what you need.
+
+    Parameters
+    ----------
+    time_window
+        Sample slice shown in the time-domain panels.
+    suptitle
+        Figure suptitle; empty means no title.
+    y_lim_msg, y_lim_sig, y_lim_mhat
+        Y limits of the message, transmitted-signal and recovered-message panels.
+    h_channel
+        Optional channel impulse response overlaid on the spectrum panels.
+    save_path
+        Optional output path; ``None`` keeps the figure in memory.
     """
 
     time_window: slice = field(default_factory=lambda: slice(0, 300))

@@ -70,6 +70,12 @@ def transmit(
     x0, y0
         Initial conditions of the transmitter's internal state.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     ndarray, shape (N,)
@@ -167,6 +173,12 @@ def transmit_order_n(
     seed
         Seed for the RNG that produces ``x0`` when ``x0=None``. Has no
         effect if ``x0`` is provided.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------

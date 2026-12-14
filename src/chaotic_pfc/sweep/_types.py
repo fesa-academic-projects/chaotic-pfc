@@ -96,9 +96,9 @@ _VONLY_MARGIN: float = 5e-3
 class SweepResult:
     """Result of a single (window, filter) sweep.
 
-    Attributes
+    Parameters
     ----------
-    h : ndarray, shape (Ncoef, Ncut)
+    lambda_max : ndarray, shape (Ncoef, Ncut)
         Mean of lambda_max across ``n_initial`` random ICs, per grid point.
         NaN where the trajectory diverged for all ICs.
     lambda_std : ndarray, shape (Ncoef, Ncut)

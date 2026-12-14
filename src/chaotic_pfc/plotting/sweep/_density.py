@@ -93,6 +93,17 @@ def plot_chaotic_map(
         Interleaved-column parameters.
     lang
         Language for labels (``"pt"`` or ``"en"``).
+    figsize
+        Figure size in inches.
+    label_fontsize, tick_fontsize, title_fontsize
+        Font sizes of the axis labels, tick labels and title.
+    show_title
+        Whether to draw the figure title.
+    ytick_step, xtick_step
+        Spacing of the y ticks (in normalized cutoff units) and x ticks.
+    strict
+        If ``True``, every checkpoint must share the same grid; ``False``
+        keeps the points present in at least one sweep.
 
     Returns
     -------
@@ -190,6 +201,21 @@ def plot_chaotic_density(
         Interleaved-column parameters.
     lang
         Language for labels (``"pt"`` or ``"en"``).
+    figsize
+        Figure size in inches.
+    label_fontsize, tick_fontsize, title_fontsize
+        Font sizes of the axis labels, tick labels and title.
+    cbar_fontsize
+        Font size of the colour-bar label and ticks.
+    show_title
+        Whether to draw the figure title.
+    marker_size
+        Marker size of the maximum-density marker.
+    ytick_step, xtick_step
+        Spacing of the y ticks (in normalized cutoff units) and x ticks.
+    strict
+        If ``True``, every checkpoint must share the same grid; ``False``
+        keeps the points present in at least one sweep.
 
     Returns
     -------

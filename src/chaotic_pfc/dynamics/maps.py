@@ -73,10 +73,16 @@ def henon_standard(
         ``steps + 1`` (initial condition included).
     x0, y0
         Initial conditions of the two state variables.
-    alpha
+    alpha, beta
         Hénon parameters. The canonical chaotic regime is
         ``(alpha, beta) = (1.4, 0.3)``; smaller ``alpha`` yields periodic
         orbits, larger ``alpha`` yields unbounded trajectories for most ICs.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------
@@ -148,6 +154,12 @@ def henon_generalised(
     alpha, beta
         Hénon parameters. Chaotic regime at ``(α, β) = (1.4, 0.3)``.
 
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
+
     Returns
     -------
     X, Y : ndarray, shape (steps + 1,)
@@ -217,6 +229,12 @@ def henon_filtered(
         FIR filter coefficients. With ``(c0, c1) = (1, 0)`` the map
         reduces exactly to :func:`henon_generalised`: this equivalence
         is exercised by ``TestHenonFiltered`` in the test suite.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------
@@ -348,6 +366,12 @@ def henon_order_n(
     seed
         RNG seed used when ``x0=None`` to pick the random initial
         condition. Has no effect if ``x0`` is provided.
+
+
+    on_divergence : {"nan", "warn", "raise"}
+        Policy when the trajectory diverges: ``"nan"`` returns NaN,
+        ``"warn"`` emits :class:`~chaotic_pfc.errors.DivergenceWarning`, and
+        ``"raise"`` raises :class:`~chaotic_pfc.errors.DivergenceError`.
 
     Returns
     -------

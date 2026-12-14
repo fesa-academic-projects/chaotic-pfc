@@ -47,6 +47,8 @@ def plot_chaotic_all(
         If True, close each figure after saving.
     lang
         Language for labels (``"pt"`` or ``"en"``).
+    strict
+        If ``True``, every checkpoint must share the same grid.
 
     Returns
     -------
