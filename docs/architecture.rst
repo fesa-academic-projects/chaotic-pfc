@@ -213,8 +213,8 @@ installed via the ``[viz3d]`` extra. The import is deferred until
 :samp:`scipy.signal.firwin` imports within dataclass methods.
 
 **Structural protocols.** :mod:`chaotic_pfc.comms.protocols` defines
-``typing.Protocol`` classes: ``Transmitter``, ``Channel``,
-``Receiver``: as structural contracts. Concrete implementations
+``typing.Protocol`` classes (``Transmitter``, ``Channel``,
+``Receiver``) as structural contracts. Concrete implementations
 (``transmit``, ``ideal_channel``, ``receive``, etc.) satisfy these
 protocols by duck typing. This provides mypy-level documentation of the
 communication pipeline's interface without runtime overhead.
@@ -222,7 +222,7 @@ communication pipeline's interface without runtime overhead.
 **Shallow config hierarchy.** All defaults reside in
 :mod:`chaotic_pfc.config` as dataclasses. The hierarchy is
 intentionally shallow: every sub-config has only primitive fields
-or nested dataclasses of primitives: enabling trivial copying
+or nested dataclasses of primitives, which enables trivial copying
 (``dataclasses.replace``), test isolation, and serialisation
 (``dataclasses.asdict``).
 

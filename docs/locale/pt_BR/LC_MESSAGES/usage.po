@@ -290,11 +290,11 @@ msgstr ""
 
 #: ../../usage.rst:191
 msgid ""
-"**Classification interleaved**: discrete map: periodic (blue), chaotic "
-"(red), unbounded (grey)."
+"**Classification interleaved**: discrete map with periodic (blue), chaotic "
+"(red), and unbounded (grey) cells."
 msgstr ""
-"**Classificação intercalada** - mapa discreto: periódico (azul), caótico "
-"(vermelho), ilimitado (cinza)."
+"**Classificação intercalada**: mapa discreto com células periódicas (azul), "
+"caóticas (vermelho) e ilimitadas (cinza)."
 
 #: ../../usage.rst:193
 msgid ""

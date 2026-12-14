@@ -155,35 +155,35 @@ msgstr ""
 "``import chaotic_pfc`` sempre funciona. O mesmo padrão se aplica a "
 "importações de :samp:`scipy.signal.firwin` dentro de métodos de dataclasses."
 
-#: ../../architecture.rst:206
+#: ../../architecture.rst:215
 msgid ""
 "**Structural protocols.** :mod:`chaotic_pfc.comms.protocols` defines "
-"``typing.Protocol`` classes: ``Transmitter``, ``Channel``, ``Receiver``: as "
+"``typing.Protocol`` classes (``Transmitter``, ``Channel``, ``Receiver``) as "
 "structural contracts. Concrete implementations (``transmit``, "
 "``ideal_channel``, ``receive``, etc.) satisfy these protocols by duck "
 "typing. This provides mypy-level documentation of the communication "
 "pipeline's interface without runtime overhead."
 msgstr ""
 "**Protocolos estruturais.** :mod:`chaotic_pfc.comms.protocols` define "
-"classes ``typing.Protocol``: ``Transmitter``, ``Channel``, ``Receiver``: "
+"classes ``typing.Protocol`` (``Transmitter``, ``Channel``, ``Receiver``) "
 "como contratos estruturais. Implementações concretas (``transmit``, "
 "``ideal_channel``, ``receive``, etc.) satisfazem esses protocolos por duck "
 "typing. Isso fornece documentação em nível mypy da interface do pipeline de "
 "comunicação sem sobrecarga em tempo de execução."
 
-#: ../../architecture.rst:213
+#: ../../architecture.rst:222
 msgid ""
 "**Shallow config hierarchy.** All defaults reside in :mod:`chaotic_pfc."
 "config` as dataclasses. The hierarchy is intentionally shallow: every sub-"
-"config has only primitive fields or nested dataclasses of primitives: "
-"enabling trivial copying (``dataclasses.replace``), test isolation, and "
+"config has only primitive fields or nested dataclasses of primitives, which "
+"enables trivial copying (``dataclasses.replace``), test isolation, and "
 "serialisation (``dataclasses.asdict``)."
 msgstr ""
 "**Hierarquia de configuração rasa.** Todos os padrões residem em :mod:"
 "`chaotic_pfc.config` como dataclasses. A hierarquia é intencionalmente rasa: "
 "cada sub-config possui apenas campos primitivos ou dataclasses aninhadas de "
-"primitivos: permitindo cópia trivial (``dataclasses.replace``), isolamento "
-"de testes e serialização (``dataclasses.asdict``)."
+"primitivos, o que permite cópia trivial (``dataclasses.replace``), "
+"isolamento de testes e serialização (``dataclasses.asdict``)."
 
 #: ../../architecture.rst:220
 #, python-brace-format

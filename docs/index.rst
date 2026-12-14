@@ -2,14 +2,14 @@ chaotic-pfc documentation
 =========================
 
 A scientific computing library implementing a complete chaos-based
-digital communication system using the Hénon map: providing
-physical-layer security through chaotic carriers.
+digital communication system using the Hénon map, with reproducible
+Lyapunov-exponent analysis of the filtered Hénon dynamics.
 
 The project models an end-to-end pipeline: message generation, chaotic
 modulation at the transmitter, propagation through ideal or FIR
 band-limited channels, and demodulation through chaos synchronisation at
-the receiver: backed by a rigorous Lyapunov-exponent analysis of the
-underlying nonlinear dynamics. The library also includes a full
+the receiver. It is backed by a rigorous Lyapunov-exponent analysis of
+the underlying nonlinear dynamics. The library also includes a full
 numerical study that classifies regions of the (filter order, cutoff
 frequency) parameter space as chaotic, periodic, or divergent.
 
@@ -17,9 +17,11 @@ frequency) parameter space as chaotic, periodic, or divergent.
    :class: note
 
    Undergraduate final project (PFC) in Engineering at FESA (Faculdade
-   Engenheiro Salvador Arena), Brazil. Developed as part of the scientific
-   article *"Sistemas de comunicação baseados em mapas de Hénon utilizando
-   filtro FIR"* (2026).
+   Engenheiro Salvador Arena), Brazil. Developed as part of the approved
+   PFC article *"Análise da preservação do regime caótico no mapa de Hénon
+   com filtros FIR"* (2026) and the companion JCIS manuscript *"Analysis of
+   the Chaotic Regime in the Filtered Hénon Map: Effect of FIR Filter Type
+   and Design Window"* (2026).
 
 Features
 --------
@@ -39,9 +41,6 @@ Features
 * **High-performance parameter sweep**: deterministic parallel Lyapunov sweep
   across the (filter order, cutoff frequency) grid via Numba JIT compilation
   (:mod:`chaotic_pfc.sweep`).
-* **Modulation**: Pecora-Carroll chaos-based modulation via
-  transmitter/receiver synchronisation (:mod:`chaotic_pfc.comms.transmitter`,
-  :mod:`chaotic_pfc.comms.receiver`).
 * **Statistical analysis suite**: summary tables, filter-type comparison,
   transition boundaries, Spearman correlation, bootstrap confidence intervals,
   and optimal-parameter identification (:mod:`chaotic_pfc.stats`).
@@ -64,7 +63,8 @@ Requires **Python 3.13+**.
 
 The package imports and runs *without* Numba installed: kernels fall back
 to pure Python via ``chaotic_pfc._compat``. Install the ``[fast]`` extra
-for 20x to 50x speedup on the parameter sweep.
+for Numba JIT compilation; the benchmark baseline records the measured
+speedups for each load.
 
 Quick start
 -----------
@@ -74,8 +74,9 @@ Quick start
    chaotic-pfc run all --no-display --quick-sweep
 
 The ``--quick-sweep`` flag runs the full pipeline with a reduced
-Lyapunov grid: seconds of compute time rather than hours: sufficient
-to smoke-test every component. Remove it to execute the full-resolution sweep.
+Lyapunov grid, taking seconds of compute time rather than hours, and is
+sufficient to smoke-test every component. Remove it to execute the
+full-resolution sweep.
 
 Key experiments
 ---------------

@@ -188,8 +188,8 @@ Produces (per combination):
 
 * **Heatmap**: continuous :math:`\lambda_{\max}` over
   :math:`(N_z, \omega_c / \pi)`.
-* **Classification interleaved**: discrete map: periodic (blue),
-  chaotic (red), unbounded (grey).
+* **Classification interleaved**: discrete map with periodic (blue),
+  chaotic (red), and unbounded (grey) cells.
 * **Difficulty map**: adaptive iteration count per grid point
   (only for adaptive sweeps).
 * **Beta curves**: :math:`\lambda_{\max}` evolution across Kaiser

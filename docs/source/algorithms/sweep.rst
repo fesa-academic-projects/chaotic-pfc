@@ -274,8 +274,8 @@ the version used, ``tests/test_sweep_environment.py`` pins a fingerprint of the
 coefficient banks, and a SciPy change that altered ``firwin`` would shift the
 checkpoints.
 
-Divergence handling (Opção B)
------------------------------
+Divergence handling (Option B)
+------------------------------
 
 An orbit is taken as unbounded when its state becomes non-finite (NaN or
 infinity); from that iteration on every term of the exponent is
@@ -306,7 +306,7 @@ The default mode is unchanged and keeps reproducing the versioned checkpoints
 bit for bit.
 
 The original implementation used a sentinel value
-:math:`-1 \times 10^{30}` to mark those points; **Opção B** (applied in
+:math:`-1 \times 10^{30}` to mark those points; **Option B** (applied in
 v0.7.0) replaces it with **NaN**, which propagates correctly through all
 downstream functions:
 :func:`~chaotic_pfc.stats.area_summary` excludes it from the

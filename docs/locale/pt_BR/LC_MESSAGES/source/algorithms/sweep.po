@@ -636,8 +636,8 @@ msgstr ""
 "fingerprint dos bancos de coeficientes, e uma mudança no SciPy que alterasse "
 "o firwin deslocaria os checkpoints."
 
-#: ../../source/algorithms/sweep.rst:278
-msgid "Divergence handling (Opção B)"
+#: ../../source/algorithms/sweep.rst:277
+msgid "Divergence handling (Option B)"
 msgstr "Tratamento de divergência (Opção B)"
 
 #: ../../source/algorithms/sweep.rst:280
@@ -714,7 +714,7 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "The original implementation used a sentinel value :math:`-1 \\times 10^{30}` "
-"to mark those points; **Opção B** (applied in v0.7.0) replaces it with "
+"to mark those points; **Option B** (applied in v0.7.0) replaces it with "
 "**NaN**, which propagates correctly through all downstream functions: :func:"
 "`~chaotic_pfc.stats.area_summary` excludes it from the chaotic/periodic "
 "counts (third category: *divergent*), and :func:`~chaotic_pfc.stats."
