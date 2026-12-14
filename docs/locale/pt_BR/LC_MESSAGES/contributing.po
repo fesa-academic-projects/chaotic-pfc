@@ -25,18 +25,17 @@ msgstr "Contribuição"
 
 #: ../../contributing.rst:6
 msgid ""
-"Thank you for your interest in contributing to ``chaotic-pfc``. This page"
-" outlines the contribution workflow and project conventions."
+"Thank you for your interest in contributing to ``chaotic-pfc``. This page "
+"outlines the contribution workflow and project conventions."
 msgstr ""
-"Obrigado pelo seu interesse em contribuir com o ``chaotic-pfc``. Esta "
-"página descreve o fluxo de trabalho de contribuição e as convenções do "
-"projeto."
+"Obrigado pelo seu interesse em contribuir com o ``chaotic-pfc``. Esta página "
+"descreve o fluxo de trabalho de contribuição e as convenções do projeto."
 
 #: ../../contributing.rst:9
 msgid "For environment setup and tooling details, see :doc:`development`."
 msgstr ""
-"Para detalhes de configuração do ambiente e ferramentas, veja "
-":doc:`development`."
+"Para detalhes de configuração do ambiente e ferramentas, veja :doc:"
+"`development`."
 
 #: ../../contributing.rst:12
 msgid "Development workflow"
@@ -56,9 +55,11 @@ msgstr "Comece uma correção de bug com um teste que reproduza o bug."
 
 #: ../../contributing.rst:17
 msgid ""
-"Refactoring must not change behaviour, and the tests must pass before and"
-" after."
-msgstr "Refatorações não devem mudar o comportamento, e os testes devem passar antes e depois."
+"Refactoring must not change behaviour, and the tests must pass before and "
+"after."
+msgstr ""
+"Refatorações não devem mudar o comportamento, e os testes devem passar antes "
+"e depois."
 
 #: ../../contributing.rst:18
 msgid "Do not reformat code that the change does not touch."
@@ -94,7 +95,8 @@ msgstr "``fix`` - correção de bug."
 
 #: ../../contributing.rst:57
 msgid "``refactor``: code restructuring without behaviour change."
-msgstr "``refactor`` - reestruturação de código sem alteração de comportamento."
+msgstr ""
+"``refactor`` - reestruturação de código sem alteração de comportamento."
 
 #: ../../contributing.rst:58
 msgid "``test``: adding or updating tests."
@@ -144,8 +146,8 @@ msgstr "Antes de enviar um pull request, assegure:"
 
 #: ../../contributing.rst:92
 msgid ""
-"All checks are enforced by CI. The pull request will not be merged until "
-"the CI pipeline is green."
+"All checks are enforced by CI. The pull request will not be merged until the "
+"CI pipeline is green."
 msgstr ""
 "Todas as verificações são aplicadas pelo CI. O pull request não será "
 "mesclado até que o pipeline de CI esteja verde."
@@ -185,8 +187,7 @@ msgstr "Use crases para referências de código."
 #: ../../contributing.rst:155
 msgid "Use ``:class:``, ``:func:``, ``:mod:`` for Sphinx cross-references."
 msgstr ""
-"Use ``:class:``, ``:func:``, ``:mod:`` para referências cruzadas do "
-"Sphinx."
+"Use ``:class:``, ``:func:``, ``:mod:`` para referências cruzadas do Sphinx."
 
 #: ../../contributing.rst:156
 msgid "Avoid vague language like \"process the data\"."
@@ -199,19 +200,21 @@ msgstr "API pública"
 #: ../../contributing.rst:161
 msgid ""
 "The canonical public API is defined in ``chaotic_pfc.__init__`` via the "
-"``__all__`` list. All names in ``__all__`` are re-exported at the top "
-"level:"
-msgstr "A API pública canônica é definida em ``chaotic_pfc.__init__`` via a lista ``__all__``. Todos os nomes em ``__all__`` são reexportados no nível superior:"
+"``__all__`` list. All names in ``__all__`` are re-exported at the top level:"
+msgstr ""
+"A API pública canônica é definida em ``chaotic_pfc.__init__`` via a lista "
+"``__all__``. Todos os nomes em ``__all__`` são reexportados no nível "
+"superior:"
 
 #: ../../contributing.rst:169
 msgid ""
-"Modules whose names begin with ``_`` (e.g. ``_compat.py``, "
-"``_kernel.py``) contain implementation details and may change without "
-"notice. To add a new public function:"
+"Modules whose names begin with ``_`` (e.g. ``_compat.py``, ``_kernel.py``) "
+"contain implementation details and may change without notice. To add a new "
+"public function:"
 msgstr ""
-"Módulos cujos nomes começam com ``_`` (ex.: ``_compat.py``, "
-"``_kernel.py``) contêm detalhes de implementação e podem mudar sem aviso."
-" Para adicionar uma nova função pública:"
+"Módulos cujos nomes começam com ``_`` (ex.: ``_compat.py``, ``_kernel.py``) "
+"contêm detalhes de implementação e podem mudar sem aviso. Para adicionar uma "
+"nova função pública:"
 
 #: ../../contributing.rst:173
 msgid "Define it in the appropriate subpackage module."
@@ -243,9 +246,11 @@ msgstr "``[fast]`` - **numba** para aceleração JIT."
 
 #: ../../contributing.rst:184
 msgid ""
-"``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, "
-"**hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**."
-msgstr "``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**."
+"``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, "
+"**ruff**, **mypy**, **pre-commit**, **mutmut**."
+msgstr ""
+"``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, "
+"**ruff**, **mypy**, **pre-commit**, **mutmut**."
 
 #: ../../contributing.rst:185
 msgid "``[test]``: **mpmath**, **sympy**."
@@ -253,9 +258,11 @@ msgstr "``[test]``: **mpmath**, **sympy**."
 
 #: ../../contributing.rst:186
 msgid ""
-"``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**,"
-" **jupyter**."
-msgstr "``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, **jupyter**."
+"``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, "
+"**jupyter**."
+msgstr ""
+"``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, "
+"**jupyter**."
 
 #: ../../contributing.rst:187
 msgid "``[viz3d]``: **plotly** for 3-D visualisation."
@@ -263,9 +270,9 @@ msgstr "``[viz3d]`` - **plotly** para visualização 3-D."
 
 #: ../../contributing.rst:189
 msgid ""
-"Optional modules must be importable without their extras. Use lazy "
-"imports:"
-msgstr "Módulos opcionais devem ser importáveis sem seus extras. Use lazy imports:"
+"Optional modules must be importable without their extras. Use lazy imports:"
+msgstr ""
+"Módulos opcionais devem ser importáveis sem seus extras. Use lazy imports:"
 
 #: ../../contributing.rst:204
 msgid "Versioning"
@@ -289,7 +296,8 @@ msgstr "**PATCH** - correções de bugs compatíveis com versões anteriores."
 
 #: ../../contributing.rst:212
 msgid "The version is stored in the following files, which must stay in sync:"
-msgstr "A versão é armazenada nos seguintes arquivos, que devem ficar em sincronia:"
+msgstr ""
+"A versão é armazenada nos seguintes arquivos, que devem ficar em sincronia:"
 
 #: ../../contributing.rst:214
 msgid "``pyproject.toml``: ``project.version`` field."
@@ -314,26 +322,28 @@ msgstr "``.zenodo.json``: campo ``version``."
 #: ../../contributing.rst:219
 #, python-brace-format
 msgid ""
-"``README.md``, ``README_pt-BR.md`` and ``docs/citing.rst``: ``version = "
-"{X}`` in the BibTeX entry."
-msgstr "``README.md``, ``README_pt-BR.md`` e ``docs/citing.rst``: ``version = {X}`` na entrada BibTeX."
+"``README.md``, ``README_pt-BR.md`` and ``docs/citing.rst``: ``version = {X}"
+"`` in the BibTeX entry."
+msgstr ""
+"``README.md``, ``README_pt-BR.md`` e ``docs/citing.rst``: ``version = {X}`` "
+"na entrada BibTeX."
 
 #: ../../contributing.rst:221
 msgid ""
-"``docs/conf.py`` reads ``_pkg_version`` from the package automatically "
-"and must not be edited by hand."
+"``docs/conf.py`` reads ``_pkg_version`` from the package automatically and "
+"must not be edited by hand."
 msgstr ""
-"``docs/conf.py`` lê ``_pkg_version`` do pacote automaticamente e não deve"
-" ser editado à mão."
+"``docs/conf.py`` lê ``_pkg_version`` do pacote automaticamente e não deve "
+"ser editado à mão."
 
 #: ../../contributing.rst:223
 msgid ""
-"The ``[Unreleased]`` section of ``CHANGELOG.md`` is renamed to the "
-"version number and date on release. See ``RELEASING.md`` in the "
-"repository root for the full release process."
+"The ``[Unreleased]`` section of ``CHANGELOG.md`` is renamed to the version "
+"number and date on release. See ``RELEASING.md`` in the repository root for "
+"the full release process."
 msgstr ""
-"A seção ``[Unreleased]`` do ``CHANGELOG.md`` é renomeada para o número da"
-" versão e data no lançamento. Consulte ``RELEASING.md`` na raiz do "
+"A seção ``[Unreleased]`` do ``CHANGELOG.md`` é renomeada para o número da "
+"versão e data no lançamento. Consulte ``RELEASING.md`` na raiz do "
 "repositório para o processo completo de lançamento."
 
 #: ../../contributing.rst:228
@@ -346,8 +356,8 @@ msgstr "Use GitHub Issues para:"
 
 #: ../../contributing.rst:232
 msgid ""
-"Bug reports: include reproduction steps, expected behaviour, and "
-"environment details (Python version, OS, Numba version)."
+"Bug reports: include reproduction steps, expected behaviour, and environment "
+"details (Python version, OS, Numba version)."
 msgstr ""
 "Relatos de bugs: inclua passos de reprodução, comportamento esperado e "
 "detalhes do ambiente (versão do Python, SO, versão do Numba)."
@@ -355,8 +365,7 @@ msgstr ""
 #: ../../contributing.rst:234
 msgid "Feature requests: describe the use case and proposed solution."
 msgstr ""
-"Solicitações de funcionalidades: descreva o caso de uso e a solução "
-"proposta."
+"Solicitações de funcionalidades: descreva o caso de uso e a solução proposta."
 
 #: ../../contributing.rst:235
 msgid "Documentation issues: point to the specific page and section."
@@ -407,83 +416,3 @@ msgstr "CHANGELOG.md é atualizado em ``[Unreleased]``."
 #: ../../contributing.rst:251
 msgid "Commit messages follow Conventional Commits."
 msgstr "Mensagens de commit seguem Conventional Commits."
-
-#~ msgid "Philosophy"
-#~ msgstr "Filosofia"
-
-#~ msgid ""
-#~ "**Think before coding.** Before implementing,"
-#~ " state your assumptions, surface multiple"
-#~ " interpretations of the task, and "
-#~ "clarify any ambiguity. If a simpler "
-#~ "alternative exists, mention it before "
-#~ "reaching for complexity."
-#~ msgstr ""
-#~ "**Pense antes de codificar.** Antes de"
-#~ " implementar, declare suas premissas, "
-#~ "apresente múltiplas interpretações da tarefa"
-#~ " e esclareça qualquer ambiguidade. Se "
-#~ "existir uma alternativa mais simples, "
-#~ "mencione-a antes de buscar complexidade."
-
-#~ msgid "**Simplicity first.** Write the minimum code necessary:"
-#~ msgstr "**Simplicidade primeiro.** Escreva o mínimo de código necessário:"
-
-#~ msgid "No features that weren't requested."
-#~ msgstr "Nenhuma funcionalidade não solicitada."
-
-#~ msgid "No single-use abstractions (\"in case we need it later\")."
-#~ msgstr "Nenhuma abstração de uso único (\"caso precisemos depois\")."
-
-#~ msgid "No spurious configurability for hypothetical scenarios."
-#~ msgstr "Nenhuma configurabilidade espúria para cenários hipotéticos."
-
-#~ msgid "No error handling for states proven impossible by the call chain."
-#~ msgstr ""
-#~ "Sem tratamento de erro para estados "
-#~ "comprovadamente impossíveis pela cadeia de "
-#~ "chamadas."
-
-#~ msgid ""
-#~ "If a 200-line implementation can become"
-#~ " 50 lines with the same correctness,"
-#~ " rewrite it. The test: would a "
-#~ "senior engineer call the result "
-#~ "overcomplicated?"
-#~ msgstr ""
-#~ "Se uma implementação de 200 linhas "
-#~ "pode se tornar 50 linhas com a "
-#~ "mesma corretude, reescreva-a. O teste: "
-#~ "um engenheiro sênior consideraria o "
-#~ "resultado excessivamente complicado?"
-
-#~ msgid "**Surgical changes.** Touch only what the task requires:"
-#~ msgstr "**Mudanças cirúrgicas.** Toque apenas no que a tarefa exige:"
-
-#~ msgid "Do not improve adjacent code you were not asked to change."
-#~ msgstr "Não melhore código adjacente que você não foi solicitado a alterar."
-
-#~ msgid "Do not refactor unbroken code."
-#~ msgstr "Não refatore código que não está quebrado."
-
-#~ msgid "Match the existing style even if you would write it differently."
-#~ msgstr "Siga o estilo existente mesmo que você escreveria diferente."
-
-#~ msgid "Dead code unrelated to the task: mention it, do not delete it."
-#~ msgstr "Código morto não relacionado à tarefa: mencione-o, não o exclua."
-
-#~ msgid "Clean up only orphans your own changes created."
-#~ msgstr "Limpe apenas órfãos que suas próprias alterações criaram."
-
-#~ msgid ""
-#~ "**Goal-driven execution.** Transform tasks "
-#~ "into verifiable goals. For multi-step"
-#~ " tasks, write a plan with explicit"
-#~ " verification checks before writing code."
-#~ msgstr ""
-#~ "**Execução orientada a objetivos.** Transforme"
-#~ " tarefas em metas verificáveis. Para "
-#~ "tarefas de múltiplas etapas, escreva um"
-#~ " plano com verificações explícitas antes"
-#~ " de escrever código."
-

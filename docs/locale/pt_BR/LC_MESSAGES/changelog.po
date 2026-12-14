@@ -25,18 +25,18 @@ msgstr ""
 msgid "Changelog"
 msgstr "Registro de alterações"
 
-
 #: ../../changelog.rst:6
 msgid ""
 "The project changelog is maintained in the repository root with `Keep a "
 "Changelog <https://keepachangelog.com/en/1.1.0/>`_ conventions:"
-msgstr "O registro de alterações do projeto é mantido na raiz do repositório com as convenções do `Keep a Changelog <https://keepachangelog.com/en/1.1.0/>`_:"
-
+msgstr ""
+"O registro de alterações do projeto é mantido na raiz do repositório com as "
+"convenções do `Keep a Changelog <https://keepachangelog.com/en/1.1.0/>`_:"
 
 #: ../../changelog.rst:15
 msgid ""
 "It records every notable change, grouped by release, including the "
 "``Unreleased`` section for the current development cycle."
-msgstr "Ele registra cada alteração notável, agrupada por versão, incluindo a seção ``Unreleased`` do ciclo de desenvolvimento atual."
-
-
+msgstr ""
+"Ele registra cada alteração notável, agrupada por versão, incluindo a seção "
+"``Unreleased`` do ciclo de desenvolvimento atual."

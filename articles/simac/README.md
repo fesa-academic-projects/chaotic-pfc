@@ -1,4 +1,4 @@
-# VIII SIMAC — registro congelado
+# VIII SIMAC: registro congelado
 
 ## Situação
 
@@ -9,7 +9,7 @@ Trabalho aprovado no **VIII SIMAC** como *trabalho em andamento*. Esta é a
 caracterização do espaço de parâmetros por tipo de filtro e janela de projeto*.
 
 Os **PDFs** (`simac_identificado.pdf`, `simac_nao_identificado.pdf`) são o
-**registro oficial** — o texto aprovado. Os `.docx`
+**registro oficial**: o texto aprovado. Os `.docx`
 (`simac_identificado.docx`, `simac_nao_identificado.docx`) foram reconstruídos
 em **2026-10-12** a partir dos PDFs, reproduzindo o layout e a paginação, para
 permitir eventuais consultas de texto; **não substituem os PDFs** como fonte de
@@ -49,7 +49,7 @@ chaotic-pfc paper numbers --sweeps /tmp/simac/data/sweeps --json /tmp/simac.json
 
 As 124 varreduras foram depois regeneradas com o ponto fixo racionalizado
 (regeneração 0.9.0 com o ponto fixo sem cancelamento), de modo que os `.npz` versionados **não** reproduzem os números do
-SIMAC — daí o `ac34be3` (meio caminho) e o estado atual divergirem nos últimos
+SIMAC; daí o `ac34be3` (meio caminho) e o estado atual divergirem nos últimos
 dígitos.
 
 As figuras podem ser reproduzidas com
@@ -57,7 +57,7 @@ As figuras podem ser reproduzidas com
 observando que elas usam os `.npz` **atuais**, não os de `f517e0a`.
 
 Nada em `tools/`, no `Makefile`, no `check-paper` ou no CI processa
-`articles/simac/` — é um registro congelado, sem gerador nem verificação.
+`articles/simac/`: é um registro congelado, sem gerador nem verificação.
 
 ## Errata
 

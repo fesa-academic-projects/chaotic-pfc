@@ -25,11 +25,15 @@ msgstr "Testes baseados em propriedades"
 
 #: ../../testing.rst:6
 msgid ""
-"In addition to traditional example-based unit tests, ``chaotic-pfc`` uses"
-" `Hypothesis <https://hypothesis.readthedocs.io>`__ to verify "
-"**mathematical invariants**: properties that must hold across the entire "
-"input domain, not just for a few hand-picked examples."
-msgstr "Além dos testes unitários tradicionais baseados em exemplos, o ``chaotic-pfc`` usa `Hypothesis <https://hypothesis.readthedocs.io>`__ para verificar **invariantes matemáticos** - propriedades que devem valer em todo o domínio de entrada, não apenas para alguns exemplos escolhidos a mão."
+"In addition to traditional example-based unit tests, ``chaotic-pfc`` uses "
+"`Hypothesis <https://hypothesis.readthedocs.io>`__ to verify **mathematical "
+"invariants**: properties that must hold across the entire input domain, not "
+"just for a few hand-picked examples."
+msgstr ""
+"Além dos testes unitários tradicionais baseados em exemplos, o ``chaotic-"
+"pfc`` usa `Hypothesis <https://hypothesis.readthedocs.io>`__ para verificar "
+"**invariantes matemáticos** - propriedades que devem valer em todo o domínio "
+"de entrada, não apenas para alguns exemplos escolhidos a mão."
 
 #: ../../testing.rst:12
 msgid "What is property-based testing?"
@@ -45,11 +49,14 @@ msgstr "você escreve:"
 
 #: ../../testing.rst:31
 msgid ""
-"Hypothesis generates hundreds of random ``(a, b, n)`` tuples and checks "
-"the invariant for every one. When a counterexample is found, Hypothesis "
+"Hypothesis generates hundreds of random ``(a, b, n)`` tuples and checks the "
+"invariant for every one. When a counterexample is found, Hypothesis "
 "**shrinks** it to the simplest failing case and prints a minimal "
 "reproduction."
-msgstr "O Hypothesis gera centenas de tuplas ``(a, b, n)`` aleatórias e verifica o invariante para cada uma. Quando um contraexemplo é encontrado, o Hypothesis o **reduz** ao caso mais simples que falha e imprime uma reprodução mínima."
+msgstr ""
+"O Hypothesis gera centenas de tuplas ``(a, b, n)`` aleatórias e verifica o "
+"invariante para cada uma. Quando um contraexemplo é encontrado, o Hypothesis "
+"o **reduz** ao caso mais simples que falha e imprime uma reprodução mínima."
 
 #: ../../testing.rst:37
 msgid "Properties currently tested"
@@ -69,9 +76,11 @@ msgstr "``henon_standard``"
 
 #: ../../testing.rst:45
 msgid ""
-"Output is either all-finite or diverges monotonically (once NaN appears, "
-"it never recovers)."
-msgstr "A saída ou é toda finita ou diverge monotonicamente (uma vez que NaN aparece, ele nunca se recupera)."
+"Output is either all-finite or diverges monotonically (once NaN appears, it "
+"never recovers)."
+msgstr ""
+"A saída ou é toda finita ou diverge monotonicamente (uma vez que NaN "
+"aparece, ele nunca se recupera)."
 
 #: ../../testing.rst:47
 msgid "Output length equals ``n + 1``."
@@ -91,7 +100,9 @@ msgstr "``lyapunov_henon2d``"
 
 #: ../../testing.rst:51
 msgid "For (a,b) very near (1.4, 0.3), if orbit stays bounded, λ_max > 0."
-msgstr "Para (a,b) muito próximos de (1.4, 0.3), se a órbita permanece limitada, λ_max > 0."
+msgstr ""
+"Para (a,b) muito próximos de (1.4, 0.3), se a órbita permanece limitada, "
+"λ_max > 0."
 
 #: ../../testing.rst:53
 msgid "λ₁ + λ₂ = ln(b) for any bounded orbit (analytical identity)."
@@ -120,7 +131,8 @@ msgstr "``area_summary``"
 
 #: ../../testing.rst:59
 msgid "n_chaotic + n_periodic + n_divergent = n_total (counting invariant)."
-msgstr "n_chaotic + n_periodic + n_divergent = n_total (invariante de contagem)."
+msgstr ""
+"n_chaotic + n_periodic + n_divergent = n_total (invariante de contagem)."
 
 #: ../../testing.rst:60
 msgid "``lmax_statistics``"
@@ -148,9 +160,10 @@ msgstr "Execução local vs. CI"
 
 #: ../../testing.rst:70
 msgid ""
-"Two Hypothesis profiles control the trade-off between speed and "
-"thoroughness:"
-msgstr "Dois perfis do Hypothesis controlam o compromisso entre velocidade e abrangência:"
+"Two Hypothesis profiles control the trade-off between speed and thoroughness:"
+msgstr ""
+"Dois perfis do Hypothesis controlam o compromisso entre velocidade e "
+"abrangência:"
 
 #: ../../testing.rst:76
 msgid "Profile"
@@ -192,7 +205,9 @@ msgstr "Pipeline de CI"
 msgid ""
 "The CI workflow (``.github/workflows/ci.yml``) uses ``--hypothesis-"
 "profile=ci`` automatically."
-msgstr "O workflow de CI (``.github/workflows/ci.yml``) usa ``--hypothesis-profile=ci`` automaticamente."
+msgstr ""
+"O workflow de CI (``.github/workflows/ci.yml``) usa ``--hypothesis-"
+"profile=ci`` automaticamente."
 
 #: ../../testing.rst:101
 msgid "Custom strategies"
@@ -200,7 +215,9 @@ msgstr "Estratégias personalizadas"
 
 #: ../../testing.rst:103
 msgid "Reusable input generators live in ``tests/_hypothesis_strategies.py``:"
-msgstr "Geradores de entrada reutilizáveis residem em ``tests/_hypothesis_strategies.py``:"
+msgstr ""
+"Geradores de entrada reutilizáveis residem em ``tests/_hypothesis_strategies."
+"py``:"
 
 #: ../../testing.rst:105
 msgid "``safe_henon_params()``: (a, b) in bounded-chaos regime"
@@ -212,7 +229,8 @@ msgstr "``finite_initial_conditions(dim)`` - vetores de CI que evitam overflow"
 
 #: ../../testing.rst:107
 msgid "``lowpass_fir_params()``: (N_filter, wc) for stable lowpass FIR"
-msgstr "``lowpass_fir_params()`` - (N_filter, wc) para FIR passa-baixas estável"
+msgstr ""
+"``lowpass_fir_params()`` - (N_filter, wc) para FIR passa-baixas estável"
 
 #: ../../testing.rst:108
 msgid "``finite_ndarrays(shape)``: arbitrary finite arrays"
@@ -232,11 +250,15 @@ msgstr "Adicionando um novo teste de propriedade"
 
 #: ../../testing.rst:115
 msgid "Decide the invariant : what MUST be true for ALL valid inputs?"
-msgstr "Decida o invariante: o que DEVE ser verdade para TODAS as entradas válidas?"
+msgstr ""
+"Decida o invariante: o que DEVE ser verdade para TODAS as entradas válidas?"
 
 #: ../../testing.rst:116
-msgid "Write a strategy (or reuse an existing one) that generates valid inputs."
-msgstr "Escreva uma estratégia (ou reutilize uma existente) que gere entradas válidas."
+msgid ""
+"Write a strategy (or reuse an existing one) that generates valid inputs."
+msgstr ""
+"Escreva uma estratégia (ou reutilize uma existente) que gere entradas "
+"válidas."
 
 #: ../../testing.rst:117
 msgid "Decorate the test method with ``@given(...)``."
@@ -244,21 +266,30 @@ msgstr "Decore o método de teste com ``@given(...)``."
 
 #: ../../testing.rst:118
 msgid "Use ``@settings(max_examples=N, deadline=Ms)`` to bound runtime."
-msgstr "Use ``@settings(max_examples=N, deadline=Ms)`` para limitar o tempo de execução."
+msgstr ""
+"Use ``@settings(max_examples=N, deadline=Ms)`` para limitar o tempo de "
+"execução."
 
 #: ../../testing.rst:119
 msgid ""
-"Run Hypothesis; if it finds a counterexample, investigate whether it is a"
-" bug in the code or a flaw in the property formulation."
-msgstr "Execute o Hypothesis; se ele encontrar um contraexemplo, investigue se é um bug no código ou uma falha na formulação da propriedade."
+"Run Hypothesis; if it finds a counterexample, investigate whether it is a "
+"bug in the code or a flaw in the property formulation."
+msgstr ""
+"Execute o Hypothesis; se ele encontrar um contraexemplo, investigue se é um "
+"bug no código ou uma falha na formulação da propriedade."
 
 #: ../../testing.rst:124
 msgid ""
-"Property-based tests **complement** example-based tests. They do not "
-"replace them.  Example tests document expected behaviour for specific, "
-"meaningful cases; property tests guard against regressions in edge cases "
-"that humans would never write manually."
-msgstr "Testes baseados em propriedades **complementam** os testes baseados em exemplos. Eles não os substituem.  Testes de exemplo documentam o comportamento esperado para casos específicos e significativos; testes de propriedade protegem contra regressões em casos de borda que humanos nunca escreveriam manualmente."
+"Property-based tests **complement** example-based tests. They do not replace "
+"them.  Example tests document expected behaviour for specific, meaningful "
+"cases; property tests guard against regressions in edge cases that humans "
+"would never write manually."
+msgstr ""
+"Testes baseados em propriedades **complementam** os testes baseados em "
+"exemplos. Eles não os substituem.  Testes de exemplo documentam o "
+"comportamento esperado para casos específicos e significativos; testes de "
+"propriedade protegem contra regressões em casos de borda que humanos nunca "
+"escreveriam manualmente."
 
 #: ../../testing.rst:130
 msgid "Fuzzing"
@@ -266,10 +297,13 @@ msgstr "Fuzzing"
 
 #: ../../testing.rst:132
 msgid ""
-"Fuzzing does not apply to this package: it parses no untrusted input. The"
-" relevant input space is numerical and is covered by the Hypothesis "
-"property tests above (``tests/test_properties.py``)."
-msgstr "Fuzzing não se aplica a este pacote: ele não analisa entradas não confiáveis. O espaço de entrada relevante é numérico e é coberto pelos testes de propriedade com Hypothesis acima (``tests/test_properties.py``)."
+"Fuzzing does not apply to this package: it parses no untrusted input. The "
+"relevant input space is numerical and is covered by the Hypothesis property "
+"tests above (``tests/test_properties.py``)."
+msgstr ""
+"Fuzzing não se aplica a este pacote: ele não analisa entradas não "
+"confiáveis. O espaço de entrada relevante é numérico e é coberto pelos "
+"testes de propriedade com Hypothesis acima (``tests/test_properties.py``)."
 
 #: ../../testing.rst:137
 msgid "Performance benchmarks"
@@ -278,9 +312,12 @@ msgstr "Benchmarks de desempenho"
 #: ../../testing.rst:139
 msgid ""
 "In addition to correctness tests, ``chaotic-pfc`` includes a `pytest-"
-"benchmark <https://pytest-benchmark.readthedocs.io>`__ suite measuring "
-"hot-path performance and comparing against a committed baseline."
-msgstr "Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte `pytest-benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o desempenho dos caminhos críticos e compara com uma linha de base versionada."
+"benchmark <https://pytest-benchmark.readthedocs.io>`__ suite measuring hot-"
+"path performance and comparing against a committed baseline."
+msgstr ""
+"Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte `pytest-"
+"benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o desempenho "
+"dos caminhos críticos e compara com uma linha de base versionada."
 
 #: ../../testing.rst:146
 msgid "Benchmark"
@@ -406,5 +443,6 @@ msgstr "~2330"
 msgid ""
 "The CI ``benchmark`` job runs only on pull requests.  The 25% threshold "
 "accounts for hardware variance in shared GitHub runners."
-msgstr "O job ``benchmark`` do CI executa apenas em pull requests.  O limiar de 25% considera a variância de hardware nos runners compartilhados do GitHub."
-
+msgstr ""
+"O job ``benchmark`` do CI executa apenas em pull requests.  O limiar de 25% "
+"considera a variância de hardware nos runners compartilhados do GitHub."

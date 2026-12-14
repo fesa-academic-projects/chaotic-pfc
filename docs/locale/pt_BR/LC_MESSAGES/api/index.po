@@ -25,31 +25,31 @@ msgstr "Referência da API"
 
 #: ../../api/index.rst:7
 msgid ""
-"The API reference below is auto-generated from the source code docstrings"
-" and is maintained in English only. This is consistent with the practice "
-"adopted by major scientific Python projects (NumPy, SciPy, scikit-learn) "
-"and reflects the technical audience of the reference material. Narrative "
+"The API reference below is auto-generated from the source code docstrings "
+"and is maintained in English only. This is consistent with the practice "
+"adopted by major scientific Python projects (NumPy, SciPy, scikit-learn) and "
+"reflects the technical audience of the reference material. Narrative "
 "documentation (tutorial, background, usage, algorithms) is available in "
 "Portuguese."
 msgstr ""
-"A referência de API abaixo é gerada automaticamente a partir das "
-"docstrings do código-fonte e é mantida apenas em inglês. Essa decisão "
-"acompanha a prática adotada pelos principais projetos científicos em "
-"Python (NumPy, SciPy, scikit-learn) e reflete o público técnico do "
-"material de referência. A documentação narrativa (tutorial, "
-"fundamentação, uso, algoritmos) está disponível em português."
+"A referência de API abaixo é gerada automaticamente a partir das docstrings "
+"do código-fonte e é mantida apenas em inglês. Essa decisão acompanha a "
+"prática adotada pelos principais projetos científicos em Python (NumPy, "
+"SciPy, scikit-learn) e reflete o público técnico do material de referência. "
+"A documentação narrativa (tutorial, fundamentação, uso, algoritmos) está "
+"disponível em português."
 
 #: ../../api/index.rst:14
 msgid ""
-"This page documents every public module in the ``chaotic_pfc`` package. "
-"Each link below opens the module's reference, listing its functions, "
-"classes, and dataclasses with full signatures and NumPy-style docstrings "
-"extracted from the source."
+"This page documents every public module in the ``chaotic_pfc`` package. Each "
+"link below opens the module's reference, listing its functions, classes, and "
+"dataclasses with full signatures and NumPy-style docstrings extracted from "
+"the source."
 msgstr ""
-"This page documents every public module in the ``chaotic_pfc`` package. "
-"Each link below opens the module's reference, listing its functions, "
-"classes, and dataclasses with full signatures and NumPy-style docstrings "
-"extracted from the source."
+"This page documents every public module in the ``chaotic_pfc`` package. Each "
+"link below opens the module's reference, listing its functions, classes, and "
+"dataclasses with full signatures and NumPy-style docstrings extracted from "
+"the source."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`"
@@ -57,11 +57,10 @@ msgstr ":py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ""
-"Hénon map variants used as chaotic oscillators in the communication "
-"system."
+"Hénon map variants used as chaotic oscillators in the communication system."
 msgstr ""
-"Variantes do mapa de Hénon usadas como osciladores caóticos no sistema de"
-" comunicação."
+"Variantes do mapa de Hénon usadas como osciladores caóticos no sistema de "
+"comunicação."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.dynamics.signals <chaotic_pfc.dynamics.signals>`"
@@ -72,22 +71,22 @@ msgid ""
 "Generators for the information-bearing messages of the communication "
 "pipeline."
 msgstr ""
-"Geradores das mensagens portadoras de informação do pipeline de "
-"comunicação."
+"Geradores das mensagens portadoras de informação do pipeline de comunicação."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`"
-msgstr ":py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`"
+msgstr ""
+":py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Lyapunov exponent computation for the Hénon and pole-filtered maps."
 msgstr ""
-"Cálculo de expoentes de Lyapunov para os mapas de Hénon e filtrados por "
-"polo."
+"Cálculo de expoentes de Lyapunov para os mapas de Hénon e filtrados por polo."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`"
-msgstr ":py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`"
+msgstr ""
+":py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Power-spectral-density estimation utilities used by the plotting layer."
@@ -97,7 +96,8 @@ msgstr ""
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`"
-msgstr ":py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`"
+msgstr ""
+":py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Chaos-based modulator implementing the transmitter protocol."
@@ -108,8 +108,10 @@ msgid ":py:obj:`chaotic_pfc.comms.channel <chaotic_pfc.comms.channel>`"
 msgstr ":py:obj:`chaotic_pfc.comms.channel <chaotic_pfc.comms.channel>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid "Transmission-channel models between the chaotic transmitter and receiver."
-msgstr "Modelos de canal de transmissão entre o transmissor caótico e o receptor."
+msgid ""
+"Transmission-channel models between the chaotic transmitter and receiver."
+msgstr ""
+"Modelos de canal de transmissão entre o transmissor caótico e o receptor."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`"
@@ -118,8 +120,7 @@ msgstr ":py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`"
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Chaos-synchronisation demodulator implementing the receiver protocol."
 msgstr ""
-"Demodulador por sincronização de caos que implementa o protocolo do "
-"receptor."
+"Demodulador por sincronização de caos que implementa o protocolo do receptor."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.comms.protocols <chaotic_pfc.comms.protocols>`"
@@ -143,8 +144,7 @@ msgstr ":py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ""
-"Parameter-sweep computation of Lyapunov exponents for the filtered Henon "
-"map."
+"Parameter-sweep computation of Lyapunov exponents for the filtered Henon map."
 msgstr ""
 "Cálculo por varredura de parâmetros dos expoentes de Lyapunov do mapa de "
 "Hénon filtrado."
@@ -170,14 +170,16 @@ msgid ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
 msgstr ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid "Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`."
+msgid ""
+"Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`."
 msgstr ""
-"Figuras para os mapas de classificação de Lyapunov de "
-":mod:`chaotic_pfc.sweep`."
+"Figuras para os mapas de classificação de Lyapunov de :mod:`chaotic_pfc."
+"sweep`."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
-msgstr ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
+msgstr ""
+":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Plotly-based 3-D visualisation of a stack of Kaiser β-sweeps."
@@ -221,12 +223,12 @@ msgstr "Public API"
 
 #: ../../api/index.rst:45
 msgid ""
-"The stable public API is the top-level ``chaotic_pfc`` namespace (the "
-"names listed in ``__all__``).  Each symbol is documented once, in its "
-"defining submodule above; import it directly from the package root::"
+"The stable public API is the top-level ``chaotic_pfc`` namespace (the names "
+"listed in ``__all__``).  Each symbol is documented once, in its defining "
+"submodule above; import it directly from the package root::"
 msgstr ""
-"A API pública estável é o namespace de nível superior ``chaotic_pfc`` (os"
-" nomes listados em ``__all__``). Cada símbolo é documentado uma vez, no "
+"A API pública estável é o namespace de nível superior ``chaotic_pfc`` (os "
+"nomes listados em ``__all__``). Cada símbolo é documentado uma vez, no "
 "subpacote que o define acima; importe-o diretamente da raiz do pacote::"
 
 #: ../../api/index.rst:51
@@ -235,23 +237,25 @@ msgid ""
 "``chaotic_pfc.paper`` (manuscript numbers, source audit and figure "
 "generation) and ``chaotic_pfc.checkpoints`` (versioned-checkpoint "
 "maintenance). Their stable interface is the command line: ``chaotic-pfc "
-"paper …`` and ``chaotic-pfc checkpoints …``, and their Python functions "
-"may change between releases without notice."
+"paper …`` and ``chaotic-pfc checkpoints …``, and their Python functions may "
+"change between releases without notice."
 msgstr ""
 "Dois módulos são ferramentas do repositório, e não parte da API da "
 "biblioteca: ``chaotic_pfc.paper`` (números do manuscrito, auditoria das "
-"fontes e geração de figuras) e ``chaotic_pfc.checkpoints`` (manutenção "
-"dos checkpoints versionados). A interface estável deles é a linha de "
-"comando - ``chaotic-pfc paper …`` e ``chaotic-pfc checkpoints …`` - e "
-"suas funções Python podem mudar entre versões sem aviso."
+"fontes e geração de figuras) e ``chaotic_pfc.checkpoints`` (manutenção dos "
+"checkpoints versionados). A interface estável deles é a linha de comando - "
+"``chaotic-pfc paper …`` e ``chaotic-pfc checkpoints …`` - e suas funções "
+"Python podem mudar entre versões sem aviso."
 
 #: ../../api/index.rst:58
 msgid ""
-"The manuscript table exporters stay in :mod:`chaotic_pfc.stats.latex`, "
-"and :func:`chaotic_pfc.stats.export_summary_json` stays in "
-":mod:`chaotic_pfc.stats`; neither is re-exported from the top-level "
-"namespace."
-msgstr "Os exportadores de tabelas do manuscrito ficam em :mod:`chaotic_pfc.stats.latex`, e :func:`chaotic_pfc.stats.export_summary_json` fica em :mod:`chaotic_pfc.stats`; nenhum dos dois é reexportado no namespace de topo."
+"The manuscript table exporters stay in :mod:`chaotic_pfc.stats.latex`, and :"
+"func:`chaotic_pfc.stats.export_summary_json` stays in :mod:`chaotic_pfc."
+"stats`; neither is re-exported from the top-level namespace."
+msgstr ""
+"Os exportadores de tabelas do manuscrito ficam em :mod:`chaotic_pfc.stats."
+"latex`, e :func:`chaotic_pfc.stats.export_summary_json` fica em :mod:"
+"`chaotic_pfc.stats`; nenhum dos dois é reexportado no namespace de topo."
 
 #: ../../api/index.rst:63
 msgid "Sweep catalogue"
@@ -328,4 +332,3 @@ msgstr "Configurações de filtro (passa-zero) suportadas."
 #: chaotic_pfc.sweep._types.WINDOW_DISPLAY_NAMES:1 of
 msgid "Human-readable display names for each :data:`WINDOWS` key."
 msgstr "Human-readable display names for each :data:`WINDOWS` key."
-

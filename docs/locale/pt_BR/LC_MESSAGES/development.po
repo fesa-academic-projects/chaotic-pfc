@@ -25,9 +25,11 @@ msgstr "Desenvolvimento"
 
 #: ../../development.rst:6
 msgid ""
-"This page covers the development environment setup, tooling, and workflow"
-" for contributing to ``chaotic-pfc``."
-msgstr "Esta página aborda a configuração do ambiente de desenvolvimento, ferramentas e fluxo de trabalho para contribuir com o ``chaotic-pfc``."
+"This page covers the development environment setup, tooling, and workflow "
+"for contributing to ``chaotic-pfc``."
+msgstr ""
+"Esta página aborda a configuração do ambiente de desenvolvimento, "
+"ferramentas e fluxo de trabalho para contribuir com o ``chaotic-pfc``."
 
 #: ../../development.rst:10
 msgid "Environment setup"
@@ -139,9 +141,11 @@ msgstr "Testes"
 
 #: ../../development.rst:97
 msgid ""
-"Tests live under ``tests/`` and mirror the source structure. Every source"
-" module has a corresponding test file."
-msgstr "Os testes residem em ``tests/`` e espelham a estrutura do código-fonte. Cada módulo fonte possui um arquivo de teste correspondente."
+"Tests live under ``tests/`` and mirror the source structure. Every source "
+"module has a corresponding test file."
+msgstr ""
+"Os testes residem em ``tests/`` e espelham a estrutura do código-fonte. Cada "
+"módulo fonte possui um arquivo de teste correspondente."
 
 #: ../../development.rst:117
 msgid "**Test categories:**"
@@ -149,11 +153,14 @@ msgstr "**Categorias de teste:**"
 
 #: ../../development.rst:119
 msgid "**Unit tests**: verify individual functions with known inputs/outputs."
-msgstr "**Testes unitários**: verificam funções individuais com entradas/saídas conhecidas."
+msgstr ""
+"**Testes unitários**: verificam funções individuais com entradas/saídas "
+"conhecidas."
 
 #: ../../development.rst:120
 msgid "**Integration tests**: test the communication pipeline end-to-end."
-msgstr "**Testes de integração** - testam o pipeline de comunicação ponta a ponta."
+msgstr ""
+"**Testes de integração** - testam o pipeline de comunicação ponta a ponta."
 
 #: ../../development.rst:121
 msgid "**Smoke tests**: run the full CLI with ``--quick-sweep``."
@@ -163,16 +170,22 @@ msgstr "**Testes de fumaça** - executam a CLI completa com ``--quick-sweep``."
 msgid ""
 "**Slow tests**: marked with ``@pytest.mark.slow``, run full-resolution "
 "sweeps. Skipped by ``make test-fast``."
-msgstr "**Testes lentos** - marcados com ``@pytest.mark.slow``, executam varreduras de resolução completa. Ignorados por ``make test-fast``."
+msgstr ""
+"**Testes lentos** - marcados com ``@pytest.mark.slow``, executam varreduras "
+"de resolução completa. Ignorados por ``make test-fast``."
 
 #: ../../development.rst:125
 msgid ""
 "Numba-compiled kernels are tested directly (not mocked).  They are "
 "statistically equivalent to, but not bit-identical with, the pure-Python "
-"fallback (see :ref:`the backend-dependence note <backend-dependence>`). "
-"The versioned ``.npz`` checkpoints are reproduced exactly only with "
-"Numba."
-msgstr "Os kernels compilados com Numba são testados diretamente (sem mocks).  Eles são estatisticamente equivalentes, mas não bit a bit idênticos, ao fallback em Python puro (ver :ref:`a nota de dependência de backend <backend-dependence>`). Os checkpoints ``.npz`` versionados são reproduzidos exatamente apenas com Numba."
+"fallback (see :ref:`the backend-dependence note <backend-dependence>`). The "
+"versioned ``.npz`` checkpoints are reproduced exactly only with Numba."
+msgstr ""
+"Os kernels compilados com Numba são testados diretamente (sem mocks).  Eles "
+"são estatisticamente equivalentes, mas não bit a bit idênticos, ao fallback "
+"em Python puro (ver :ref:`a nota de dependência de backend <backend-"
+"dependence>`). Os checkpoints ``.npz`` versionados são reproduzidos "
+"exatamente apenas com Numba."
 
 #: ../../development.rst:132
 msgid "CI/CD"
@@ -200,9 +213,10 @@ msgstr "**Testes** - ``pytest`` (suíte completa) com ``--cov``."
 
 #: ../../development.rst:140
 msgid ""
-"**Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-"
+"**Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-sweep``."
+msgstr ""
+"**Teste de fumaça do pipeline** - ``chaotic-pfc run all --no-display --quick-"
 "sweep``."
-msgstr "**Teste de fumaça do pipeline** - ``chaotic-pfc run all --no-display --quick-sweep``."
 
 #: ../../development.rst:141
 msgid "**Codecov upload**: coverage report to Codecov."
@@ -210,9 +224,11 @@ msgstr "**Upload Codecov** - relatório de cobertura para Codecov."
 
 #: ../../development.rst:143
 msgid ""
-"On ``git tag v*`` push, an additional **release** job builds and "
-"publishes the wheel and sdist to TestPyPI via OIDC trusted publishing."
-msgstr "No push ``git tag v*``, um job adicional de **release** constrói e publica o wheel e sdist no TestPyPI via publicação confiável OIDC."
+"On ``git tag v*`` push, an additional **release** job builds and publishes "
+"the wheel and sdist to TestPyPI via OIDC trusted publishing."
+msgstr ""
+"No push ``git tag v*``, um job adicional de **release** constrói e publica o "
+"wheel e sdist no TestPyPI via publicação confiável OIDC."
 
 #: ../../development.rst:147
 msgid "Documentation"
@@ -220,10 +236,13 @@ msgstr "Documentação"
 
 #: ../../development.rst:149
 msgid ""
-"The documentation is built with Sphinx and hosted on Read the Docs. "
-"Output goes to ``docs/_build/html/`` (English) and "
-"``docs/_build/html/pt_BR/`` (Portuguese)."
-msgstr "A documentação é construída com Sphinx e hospedada no Read the Docs. A saída vai para ``docs/_build/html/`` (inglês) e ``docs/_build/html/pt_BR/`` (português)."
+"The documentation is built with Sphinx and hosted on Read the Docs. Output "
+"goes to ``docs/_build/html/`` (English) and ``docs/_build/html/pt_BR/`` "
+"(Portuguese)."
+msgstr ""
+"A documentação é construída com Sphinx e hospedada no Read the Docs. A saída "
+"vai para ``docs/_build/html/`` (inglês) e ``docs/_build/html/pt_BR/`` "
+"(português)."
 
 #: ../../development.rst:180
 msgid "To update translations after changing English sources:"
@@ -232,11 +251,15 @@ msgstr "Para atualizar as traduções após alterar as fontes em inglês:"
 #: ../../development.rst:189
 msgid ""
 "Documentation sources are in ``docs/`` as reStructuredText (``.rst``). "
-"Translations (Brazilian Portuguese) are in "
-"``docs/locale/pt_BR/LC_MESSAGES/`` as Gettext ``.po`` files. API "
-"reference pages are **not** translated: they stay in English because they"
-" are auto-generated from Python docstrings."
-msgstr "As fontes da documentação estão em ``docs/`` como reStructuredText (``.rst``). As traduções (português do Brasil) estão em ``docs/locale/pt_BR/LC_MESSAGES/`` como arquivos Gettext ``.po``. As páginas de referência da API **não** são traduzidas: permanecem em inglês porque são geradas automaticamente a partir das docstrings do Python."
+"Translations (Brazilian Portuguese) are in ``docs/locale/pt_BR/LC_MESSAGES/"
+"`` as Gettext ``.po`` files. API reference pages are **not** translated: "
+"they stay in English because they are auto-generated from Python docstrings."
+msgstr ""
+"As fontes da documentação estão em ``docs/`` como reStructuredText (``."
+"rst``). As traduções (português do Brasil) estão em ``docs/locale/pt_BR/"
+"LC_MESSAGES/`` como arquivos Gettext ``.po``. As páginas de referência da "
+"API **não** são traduzidas: permanecem em inglês porque são geradas "
+"automaticamente a partir das docstrings do Python."
 
 #: ../../development.rst:196
 msgid "Code style"
@@ -294,7 +317,9 @@ msgstr "Mensagens de commit"
 msgid ""
 "Conventional Commits (``feat``, ``fix``, ``docs``, ``test``, ``chore``, "
 "``ci``, ``refactor``)"
-msgstr "Conventional Commits (``feat``, ``fix``, ``docs``, ``test``, ``chore``, ``ci``, ``refactor``)"
+msgstr ""
+"Conventional Commits (``feat``, ``fix``, ``docs``, ``test``, ``chore``, "
+"``ci``, ``refactor``)"
 
 #: ../../development.rst:215
 msgid "Language"
@@ -303,5 +328,3 @@ msgstr "Idioma"
 #: ../../development.rst:216
 msgid "Code and docstrings in English; figure labels bilingual (pt / en)"
 msgstr "Código e docstrings em inglês; rótulos de figuras bilíngues (pt / en)"
-
-
