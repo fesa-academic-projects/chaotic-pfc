@@ -36,7 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | Function | Old | New |
   |---|---|---|
   | `henon_standard` | `a`, `b` | `alpha`, `beta` |
-  | `henon_fir_sequence` | `a`, `b`, `n_taps`, `wc` | `alpha`, `beta`, `num_taps`, `cutoff` |
   | `henon_order_n` | `a`, `b` | `alpha`, `beta` |
   | `transmit`, `transmit_order_n` | `a`, `b` | `alpha`, `beta` |
   | `receive`, `receive_order_n` | `a`, `b` | `alpha`, `beta` |
@@ -313,6 +312,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
   `UntrustedDataError` were removed. Checkpoints are always opened with
   `allow_pickle=False`.
+- `henon_fir_sequence`, deprecated since 0.8. Use `henon_order_n` with
+  pre-computed FIR coefficients.
 - The unused `SweepConfig` fields `order_lo`, `order_hi`, `default_window`,
   `default_filter_type`, and `fig_fmts`.
 - The unused `fig_comm_bandlimited` and `fig_comm_ideal` paper figure helpers
@@ -331,7 +332,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `lmax_statistics` short-circuits constant samples (zero variance) instead of
   letting scipy's BCa emit an invalid-divide `RuntimeWarning`, and wraps the
   remaining BCa arithmetic in `np.errstate`.
-- `precompute_fir_bank`, `fir_channel` and `henon_fir_sequence` silence the
+- `precompute_fir_bank` and `fir_channel` silence the
   expected `firwin` invalid-divide for two-tap Hann/Bartlett windows at the
   source (those cells are classified as divergent on purpose).
 - The sweep-plotting tests close every pyplot figure, eliminating the

@@ -155,7 +155,8 @@ stderr, only on a terminal and not with `--quiet` or `--no-progress`.
 `num_taps_grid`/`cutoff_grid` on the sweep and plotting functions,
 `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renames the 4-D
 `lyapunov_max` → `lyapunov_max_pole_filtered` and makes `classify` return `int64`
-codes. `load_sweep` no longer reads legacy pickled checkpoints, the
+codes. `henon_fir_sequence` was removed; use `henon_order_n` with pre-computed
+FIR coefficients. `load_sweep` no longer reads legacy pickled checkpoints, the
 `coef`/`wcorte` keys or `trust_legacy_pickle`: open old files with
 `chaotic-pfc 0.8` and save them again. The unused `SweepConfig` fields
 `order_lo`, `order_hi`, `default_window`,

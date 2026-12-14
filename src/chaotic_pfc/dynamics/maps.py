@@ -34,9 +34,6 @@ Four Henon map variants and one chaotic-sequence generator are provided:
 * :func:`henon_order_n`: general case with an FIR filter of arbitrary
   order acting on the system's state vector. Used by the higher-order
   transmitter/receiver pair and by the Lyapunov sweep.
-
-* :func:`henon_fir_sequence`: generates a chaotic sequence from the
-  FIR-filtered Hénon map.
 """
 
 from __future__ import annotations
@@ -45,7 +42,6 @@ import warnings
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.signal import firwin
 
 from chaotic_pfc._validate import (
     DivergencePolicy,
@@ -53,7 +49,6 @@ from chaotic_pfc._validate import (
     require_1d_nonempty,
     require_divergence_policy,
     require_finite,
-    require_in_range,
     require_positive_int,
     require_seed,
 )
@@ -449,108 +444,3 @@ def henon_order_n(
             f"henon_order_n(Nc={Nc}, alpha={alpha}, beta={beta}) diverged at step {first_step}",
         )
     return state, output
-
-
-# ── FIR-filtered Hénon sequence generator ──────────────────────────────────
-
-
-def henon_fir_sequence(
-    N: int,
-    *,
-    alpha: float = 1.4,
-    beta: float = 0.3,
-    num_taps: int = 5,
-    cutoff: float = 0.9091,
-    window: str = "hamming",
-    on_divergence: DivergencePolicy = "nan",
-) -> NDArray[np.float64]:
-    r"""Generate a chaotic sequence from the FIR-filtered Hénon map.
-
-    Iterates the generalised Hénon form ``x[n+1] = a - xf[n]^2 + b * y[n]``,
-    ``y[n+1] = x[n]``, where ``xf`` is the current output of an FIR filter
-    applied to the state history.
-
-    Parameters
-    ----------
-    N
-        Number of samples to produce.
-    alpha, beta
-        Hénon map parameters (default: 1.4, 0.3).
-    num_taps
-        FIR filter order (number of coefficients).
-    cutoff
-        Normalised cutoff frequency in (0, 1).
-    window
-        SciPy window name (e.g. ``"hamming"``, ``"kaiser"``).
-
-    Returns
-    -------
-    ndarray, shape (N,)
-        Chaotic samples.
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``N`` or ``num_taps`` is not a positive integer, ``cutoff`` is
-        outside ``(0, 1)``, ``window`` is invalid, or ``alpha``/``beta``
-        is non-finite.
-    ValueError
-        If the trajectory diverges (\\|x\\| > 100) or produces NaN/Inf.
-
-    Notes
-    -----
-    Deprecated since 0.8.0: no longer used internally.  For filtered
-    chaotic sequences, prefer :func:`henon_order_n` with pre-computed
-    FIR coefficients.
-    """
-    N = require_positive_int("N", N, min_value=1)
-    alpha = require_finite("alpha", alpha)
-    beta = require_finite("beta", beta)
-    num_taps = require_positive_int("num_taps", num_taps, min_value=1)
-    cutoff = require_in_range("cutoff", cutoff, 0.0, 1.0, closed="neither")
-    policy = require_divergence_policy(on_divergence)
-    if not isinstance(window, str):
-        raise InvalidParameterError(f"window must be a string, got {window!r}")
-    warnings.warn(
-        "henon_fir_sequence is deprecated and will be removed in a "
-        "future version.  Use henon_order_n with pre-computed FIR "
-        "coefficients instead.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    try:
-        # Two-tap Hann/Bartlett windows produce an all-zero filter and scipy
-        # divides by a zero gain; the non-finite coefficients are rejected below.
-        with np.errstate(invalid="ignore", divide="ignore"):
-            h = firwin(num_taps, cutoff, window=window)
-    except Exception as exc:
-        raise InvalidParameterError(f"invalid FIR filter design parameters: {exc}") from exc
-    if not np.all(np.isfinite(h)):
-        raise InvalidParameterError(
-            f"firwin produced non-finite coefficients for num_taps={num_taps}, window={window!r}"
-        )
-    buf = np.full(num_taps, 0.1)
-    x_val, y_val = 0.1, 0.1
-    seq = np.empty(N)
-
-    write_idx = 0
-    with np.errstate(over="ignore", invalid="ignore"):
-        for n in range(N):
-            xf = 0.0
-            for k in range(num_taps):
-                xf += h[k] * buf[(write_idx - 1 - k) % num_taps]
-            xn = alpha - xf * xf + beta * y_val
-            yn = x_val
-            if not np.isfinite(xn) or abs(xn) > 100:
-                seq[n:] = np.nan
-                handle_divergence(
-                    policy,
-                    f"henon_fir_sequence(alpha={alpha}, beta={beta}) diverged at n={n}",
-                )
-                break
-            buf[write_idx] = xn
-            write_idx = (write_idx + 1) % num_taps
-            x_val, y_val = xn, yn
-            seq[n] = xn
-
-    return seq

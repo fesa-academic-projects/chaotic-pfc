@@ -15,7 +15,6 @@ from .lyapunov import (
 )
 from .maps import (
     henon_filtered,
-    henon_fir_sequence,
     henon_generalised,
     henon_order_n,
     henon_standard,
@@ -29,7 +28,6 @@ __all__ = [
     "binary_message",
     "fixed_point_stability",
     "henon_filtered",
-    "henon_fir_sequence",
     "henon_generalised",
     "henon_order_n",
     "henon_standard",

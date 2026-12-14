@@ -34,7 +34,6 @@ from chaotic_pfc import (
     consolidate_kaiser,
     fir_channel,
     henon_filtered,
-    henon_fir_sequence,
     henon_generalised,
     henon_order_n,
     henon_standard,
@@ -212,7 +211,6 @@ def _baselines() -> dict[str, dict[str, Any]]:
         "fir_channel": {"s": sig, "num_taps": 5, "cutoff": 0.5},
         "fixed_point_stability": {"alpha": 1.4, "beta": 0.3},
         "henon_filtered": {"steps": 8},
-        "henon_fir_sequence": {"N": 8},
         "henon_generalised": {"steps": 8},
         "henon_order_n": {"steps": 8, "fir_coeffs": coeffs},
         "henon_standard": {"steps": 8},
@@ -302,8 +300,7 @@ CALLABLE_PARAMS = frozenset({"iterate", "jacobian", "fir_design"})
 
 def _invoke(func: Any, kwargs: dict[str, Any]) -> Any:
     with warnings.catch_warnings():
-        # ``henon_fir_sequence`` is deprecated on purpose; the deprecation is
-        # tested in tests/test_maps.py, not part of this contract.
+        # The renamed parameters still warn through the deprecated aliases.
         warnings.simplefilter("ignore", DeprecationWarning)
         return func(**kwargs)
 

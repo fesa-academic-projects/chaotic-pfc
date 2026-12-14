@@ -85,7 +85,6 @@ from chaotic_pfc.dynamics.lyapunov import (
 )
 from chaotic_pfc.dynamics.maps import (
     henon_filtered,
-    henon_fir_sequence,
     henon_generalised,
     henon_order_n,
     henon_standard,
@@ -145,7 +144,6 @@ __all__ = [
     "fir_channel",
     "fixed_point_stability",
     "henon_filtered",
-    "henon_fir_sequence",
     "henon_generalised",
     "henon_order_n",
     "henon_standard",
