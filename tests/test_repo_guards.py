@@ -192,3 +192,32 @@ def test_readme_html_blocks_are_separated_from_markdown() -> None:
             if stripped.startswith("[![") and i > 0 and lines[i - 1].lstrip().startswith("<"):
                 failures.append(f"{path.name}:{i + 1}: badge directly after HTML line")
     assert not failures, "\n".join(failures)
+
+
+def _requirement_pins(path: Path) -> dict[str, str]:
+    """Return the ``{normalised name: version}`` pins declared in *path*."""
+    pins: dict[str, str] = {}
+    pattern = re.compile(r"^([A-Za-z0-9][A-Za-z0-9_.-]*)(?:\[[^\]]*\])?==([^\s;\\]+)")
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line[0].isspace() or line.startswith("#"):
+            continue
+        match = pattern.match(line)
+        if match:
+            name = re.sub(r"[-_.]+", "-", match.group(1)).lower()
+            pins[name] = match.group(2)
+    return pins
+
+
+def test_shared_lock_pins_agree_across_requirements_files() -> None:
+    """The scientific stack must resolve to the same release in every lock file."""
+    lock = _requirement_pins(REPO / "requirements-lock.txt")
+    ci = _requirement_pins(REPO / "requirements-ci.txt")
+    tools = _requirement_pins(REPO / "requirements-tools.txt")
+    shared = sorted(set(lock) & set(ci) & set(tools))
+    assert {"click", "ruff"} <= set(shared)
+    mismatches = [
+        f"{name}: lock={lock[name]}, ci={ci[name]}, tools={tools[name]}"
+        for name in shared
+        if not (lock[name] == ci[name] == tools[name])
+    ]
+    assert not mismatches, "shared lock pins disagree:\n" + "\n".join(mismatches)
