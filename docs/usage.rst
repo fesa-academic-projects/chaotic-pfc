@@ -333,7 +333,7 @@ JSON files and ``--sensitivity`` prints the threshold sensitivity report:
 
 .. code-block:: bash
 
-   chaotic-pfc paper numbers --sweeps data/sweeps --json numbers.json
+   chaotic-pfc paper numbers --sweep-dir data/sweeps --json numbers.json
 
 ``chaotic-pfc paper audit`` is the deterministic consistency check behind
 ``make check-paper``: it cross-checks the manuscript against the bibliography,
@@ -348,12 +348,12 @@ the inserted figures and the identity tables, prints a
 ``chaotic-pfc paper figures`` regenerates the JCIS figures that the other
 commands do not produce (the signals, communication and Kaiser-β panels, the
 normalised density map and the classification maps), writing deterministic
-SVGs to ``--out-dir`` (default ``articles/jcis/Figures``); ``--only`` restricts
+SVGs to ``--output-dir`` (default ``articles/jcis/Figures``); ``--only`` restricts
 the run to one generator:
 
 .. code-block:: bash
 
-   chaotic-pfc paper figures --out-dir articles/jcis/Figures
+   chaotic-pfc paper figures --output-dir articles/jcis/Figures
 
 Checkpoint maintenance
 ----------------------

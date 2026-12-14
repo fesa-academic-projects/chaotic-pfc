@@ -1300,7 +1300,7 @@ def run_checks(args: argparse.Namespace) -> dict[str, CheckResult]:
     numbers_map: dict[str, Any] | None = None
     if args.numbers_json:
         numbers_map = json.loads(Path(args.numbers_json).read_text())
-    elif args.sweeps:
+    elif args.sweep_dir:
         from chaotic_pfc.paper import numbers as numbers_module
 
         with warnings.catch_warnings():
@@ -1309,14 +1309,14 @@ def run_checks(args: argparse.Namespace) -> dict[str, CheckResult]:
                 message="invalid value encountered in divide",
                 category=RuntimeWarning,
             )
-            numbers_map = numbers_module.compute(Path(args.sweeps), True, args)
+            numbers_map = numbers_module.compute(Path(args.sweep_dir), True, args)
     if numbers_map is None:
         results["C8"] = CheckResult(
-            [Finding("WARN", "C8", "no --sweeps or --numbers-json given; check skipped")],
+            [Finding("WARN", "C8", "no --sweep-dir or --numbers-json given; check skipped")],
             "skipped (no paper numbers)",
         )
         results["C9"] = CheckResult(
-            [Finding("WARN", "C9", "no --sweeps or --numbers-json given; check skipped")],
+            [Finding("WARN", "C9", "no --sweep-dir or --numbers-json given; check skipped")],
             "skipped (no paper numbers)",
         )
     else:
@@ -1372,7 +1372,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     parser.add_argument("--log", help="Path to the LaTeX .log file (optional).")
     parser.add_argument("--blg", help="Path to the BibTeX .blg file (optional).")
     parser.add_argument(
-        "--sweeps",
+        "--sweep-dir",
         type=Path,
         help="Sweep root; computes the paper numbers in-process for check C8.",
     )

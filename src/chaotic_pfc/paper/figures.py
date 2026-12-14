@@ -2,7 +2,7 @@
 
 Writes ``fig_henon_signals``, the four classification maps,
 ``fig_kaiser_beta`` and ``fig_chaotic_density_norm`` as SVG files in
-``--out-dir`` (default ``articles/jcis/Figures``). Every number is computed
+``--output-dir`` (default ``articles/jcis/Figures``). Every number is computed
 from the ``chaotic_pfc`` package and the versioned sweeps in ``data/sweeps``;
 the numbers quoted in the paper are printed so that they can be checked
 against the text.
@@ -310,10 +310,10 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         description="Generate the JCIS figures that other commands do not produce.",
     )
     parser.add_argument(
-        "--out-dir",
+        "--output-dir",
         default="articles/jcis/Figures",
         type=Path,
-        help="Output directory for the SVGs.",
+        help="Output directory for the SVGs (default: articles/jcis/Figures).",
     )
     parser.add_argument(
         "--only",
@@ -330,6 +330,6 @@ def run(args: argparse.Namespace) -> int:
     plt.rcParams["svg.hashsalt"] = SVG_SALT
     names = list(GENERATORS) if args.only == "all" else [args.only]
     for name in names:
-        GENERATORS[name](args.out_dir, args)
-    info(f"figures written to {args.out_dir}", args)
+        GENERATORS[name](args.output_dir, args)
+    info(f"figures written to {args.output_dir}", args)
     return 0

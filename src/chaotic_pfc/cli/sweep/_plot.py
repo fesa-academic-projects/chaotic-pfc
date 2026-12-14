@@ -20,25 +20,25 @@ def _add_plot_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "--window",
         choices=WINDOWS,
         default="hamming",
-        help="FIR window (default: hamming)",
+        help="FIR window (default: hamming).",
     )
     p.add_argument(
         "--filter",
         choices=FILTER_TYPES,
         default="lowpass",
         dest="filter_type",
-        help="Filter pass-zero configuration (default: lowpass)",
+        help="Filter pass-zero configuration (default: lowpass).",
     )
-    p.add_argument("--all", action="store_true", help="Plot every .npz found under --sweep-dir")
+    p.add_argument("--all", action="store_true", help="Plot every .npz found under --sweep-dir.")
     p.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root directory with .npz files (default: data/sweeps)",
+        help="Root directory with .npz files (default: data/sweeps).",
     )
     p.add_argument(
         "--figures-dir",
         default="figures/sweeps",
-        help="Root directory for output figures (default: figures/sweeps)",
+        help="Root directory for output figures (default: figures/sweeps).",
     )
     p.add_argument(
         "--fmt",

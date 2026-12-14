@@ -90,7 +90,7 @@ class TestSensitivitySmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 class TestCommIdealSmoke(_IsolatedCwdMixin, unittest.TestCase):
     def test_save_runs(self):
-        code = main(["run", "comm-ideal", "--save", "--no-display", "--N", "2000"])
+        code = main(["run", "comm-ideal", "--save", "--no-display", "--n-samples", "2000"])
         self.assertEqual(code, 0)
         self.assertHasFigure()
 
@@ -101,7 +101,7 @@ class TestCommIdealSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "comm-ideal",
                 "--save",
                 "--no-display",
-                "--N",
+                "--n-samples",
                 "2000",
                 "--mu",
                 "0.02",
@@ -112,7 +112,7 @@ class TestCommIdealSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 class TestCommFirSmoke(_IsolatedCwdMixin, unittest.TestCase):
     def test_default_flags(self):
-        code = main(["run", "comm-fir", "--save", "--no-display", "--N", "2000"])
+        code = main(["run", "comm-fir", "--save", "--no-display", "--n-samples", "2000"])
         self.assertEqual(code, 0)
         self.assertHasFigure()
 
@@ -123,7 +123,7 @@ class TestCommFirSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "comm-fir",
                 "--save",
                 "--no-display",
-                "--N",
+                "--n-samples",
                 "2000",
                 "--cutoff",
                 "0.3",
@@ -136,7 +136,7 @@ class TestCommFirSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 class TestCommOrderNSmoke(_IsolatedCwdMixin, unittest.TestCase):
     def test_save_runs(self):
-        code = main(["run", "comm-order-n", "--save", "--no-display", "--N", "2000"])
+        code = main(["run", "comm-order-n", "--save", "--no-display", "--n-samples", "2000"])
         self.assertEqual(code, 0)
         self.assertHasFigure()
 
@@ -194,12 +194,12 @@ class TestRunAllSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
         ns = DEFAULT_CONFIG.to_namespace()
         required = [
-            "N",
+            "n_samples",
             "mu",
             "period",
             "cutoff",
             "num_taps",
-            "Nc",
+            "internal_num_taps",
             "internal_cutoff",
             "steps",
             "epsilon",

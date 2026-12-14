@@ -49,28 +49,28 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "--n-ci",
         type=int,
         default=20,
-        help="Number of ICs for parts C and D (default: 20)",
+        help="Number of ICs for parts C and D (default: 20).",
     )
     p.add_argument(
         "--perturbation",
         type=float,
         default=0.1,
-        help="Half-width of sampling box around fixed point (default: 0.1 = +/-10%%)",
+        help="Half-width of sampling box around fixed point (default: 0.1 = +/-10%%).",
     )
     p.add_argument(
         "--output-dir",
         default="data/lyapunov",
-        help="Directory for CSV output (default: data/lyapunov)",
+        help="Directory for CSV output (default: data/lyapunov).",
     )
     p.add_argument(
         "--save",
         action="store_true",
-        help="Write per-IC tables to CSV under --output-dir",
+        help="Write per-IC tables to CSV under --output-dir.",
     )
     p.add_argument(
         "--no-display",
         action="store_true",
-        help="(accepted for CLI consistency; this command has no UI)",
+        help="Accepted for CLI consistency; this command has no UI.",
     )
     p.set_defaults(_run=run)
 

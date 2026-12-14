@@ -22,33 +22,33 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "--window",
         choices=WINDOWS,
         default="hamming",
-        help="FIR window (default: hamming)",
+        help="FIR window (default: hamming).",
     )
     p.add_argument(
         "--filter",
         choices=FILTER_TYPES,
         default="lowpass",
         dest="filter_type",
-        help="Filter pass-zero configuration (default: lowpass)",
+        help="Filter pass-zero configuration (default: lowpass).",
     )
-    p.add_argument("--all", action="store_true", help="Run every (window, filter) combination")
+    p.add_argument("--all", action="store_true", help="Run every (window, filter) combination.")
     p.add_argument(
         "--bandwidth",
         type=float,
         default=0.05,
-        help="Band width for bandpass/bandstop filters, as fraction of Nyquist (default: 0.05)",
+        help="Band width for bandpass/bandstop filters, as fraction of Nyquist (default: 0.05).",
     )
     p.add_argument(
         "--quick",
         action="store_true",
-        help="Run a tiny sweep for smoke-testing (~seconds)",
+        help="Run a tiny sweep for smoke-testing (~seconds).",
     )
     p.add_argument(
         "--kaiser-beta",
         type=float,
         default=5.0,
         dest="kaiser_beta",
-        help="β parameter of the Kaiser window (default: 5.0). Ignored unless --window=kaiser.",
+        help="Shape parameter β of the Kaiser window (default: 5.0). Ignored unless --window=kaiser.",
     )
     # Adaptive Lyapunov early-stop. See chaotic_pfc.sweep.run_sweep for the
     # full criterion. Defaults match the calibrated values documented in
@@ -88,7 +88,7 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     p.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root directory for .npz output (default: data/sweeps)",
+        help="Root directory for .npz output (default: data/sweeps).",
     )
     p.set_defaults(_run=run_compute)
 

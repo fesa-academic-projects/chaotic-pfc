@@ -113,7 +113,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         action="store_true",
         help=(
             "Enable adaptive Lyapunov early-stop in the sweep step. "
-            "Typical speedup: 3-4× on the full sweep. Mean \\|Δλ\\| vs the "
+            "Typical speedup: 3-4× on the full sweep. Mean |Δλ| vs the "
             "fixed-n_map reference is < 0.001. Mutually exclusive with "
             "--quick-sweep."
         ),

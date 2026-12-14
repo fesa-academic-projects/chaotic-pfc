@@ -355,7 +355,9 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         description="Per-configuration statistics read from the .npz checkpoints.",
     )
     parser.add_argument(
-        "--sweep-dir", default="data/sweeps", help="Root directory of the sweep checkpoints."
+        "--sweep-dir",
+        default="data/sweeps",
+        help="Root directory of the sweep checkpoints (default: data/sweeps).",
     )
     parser.add_argument(
         "--tex",

@@ -260,13 +260,13 @@ class ExperimentConfig:
         from :data:`DEFAULT_CONFIG`.
         """
         return argparse.Namespace(
-            N=self.comm.N,
+            n_samples=self.comm.N,
             mu=self.comm.mu,
             period=self.comm.message_period,
             text=self.comm.message_text,
             cutoff=self.channel.cutoff,
             num_taps=self.channel.num_taps,
-            Nc=self.internal_fir.num_taps,
+            internal_num_taps=self.internal_fir.num_taps,
             internal_cutoff=self.internal_fir.cutoff,
             steps=50,
             epsilon=1e-4,

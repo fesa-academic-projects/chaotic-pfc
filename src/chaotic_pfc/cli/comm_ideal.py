@@ -25,7 +25,12 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Transmitter/receiver over an ideal (noiseless) channel.",
         description="Full communication pipeline over an ideal (noiseless) channel.",
     )
-    p.add_argument("--N", type=int, default=cfg.comm.N, help="Number of samples (default: config).")
+    p.add_argument(
+        "--n-samples",
+        type=int,
+        default=cfg.comm.N,
+        help="Number of samples (default: config).",
+    )
     p.add_argument(
         "--mu", type=float, default=cfg.comm.mu, help="Modulation depth (default: config)."
     )
@@ -66,7 +71,7 @@ def run(args: argparse.Namespace) -> int:
     if args.save:
         fdir.mkdir(parents=True, exist_ok=True)
 
-    m = text_message(args.text, args.N, bit_period=args.period)
+    m = text_message(args.text, args.n_samples, bit_period=args.period)
     s = transmit(m, mu=args.mu, alpha=alpha, beta=beta, x0=0.0, y0=0.0)
     r = ideal_channel(s)
 
@@ -74,7 +79,9 @@ def run(args: argparse.Namespace) -> int:
     m_hat = receive(r, mu=args.mu, alpha=alpha, beta=beta, y0=rng.random(), z0=rng.random())
 
     mse = np.mean((m[tr:] - m_hat[tr:]) ** 2)
-    print(f"[03] Ideal channel  |  N={args.N:,}  mu={args.mu}  T={args.period}  text={args.text!r}")
+    print(
+        f"[03] Ideal channel  |  N={args.n_samples:,}  mu={args.mu}  T={args.period}  text={args.text!r}"
+    )
     print(f"    MSE (n > {tr}): {mse:.4e}")
     report_comm_metrics(m, m_hat, args=args, transient=tr, bit_period=args.period, delay=0)
 
@@ -84,7 +91,7 @@ def run(args: argparse.Namespace) -> int:
     save_path = str(fdir / f"comm_ideal.{fmt}") if args.save else None
 
     fig = plot_comm_grid(
-        np.arange(args.N),
+        np.arange(args.n_samples),
         m,
         s,
         r,

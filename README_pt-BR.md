@@ -71,7 +71,7 @@ canônica.
 
 | Comando | Finalidade |
 |---|---|
-| `chaotic-pfc paper numbers` | Recalcula cada número do manuscrito: `chaotic-pfc paper numbers --sweeps data/sweeps --json numbers.json`. |
+| `chaotic-pfc paper numbers` | Recalcula cada número do manuscrito: `chaotic-pfc paper numbers --sweep-dir data/sweeps --json numbers.json`. |
 | `chaotic-pfc paper audit` | Confere `articles/jcis/article.tex` com a bibliografia, as figuras e as tabelas de identidade. |
 | `chaotic-pfc paper figures` | Gera as figuras do JCIS não produzidas em outro lugar (`make jcis-figures`). |
 | `make check-paper` | Audita as fontes do JCIS contra o repositório. |

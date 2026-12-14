@@ -68,7 +68,7 @@ in `/tmp/chaotic-pfc-sweeps` and compares the result with the canonical tree.
 
 | Command | Purpose |
 |---|---|
-| `chaotic-pfc paper numbers` | Recompute every manuscript number: `chaotic-pfc paper numbers --sweeps data/sweeps --json numbers.json`. |
+| `chaotic-pfc paper numbers` | Recompute every manuscript number: `chaotic-pfc paper numbers --sweep-dir data/sweeps --json numbers.json`. |
 | `chaotic-pfc paper audit` | Cross-check `articles/jcis/article.tex` against the bibliography, figures and identity tables. |
 | `chaotic-pfc paper figures` | Generate the JCIS figures not produced elsewhere (`make jcis-figures`). |
 | `make check-paper` | Audit the JCIS manuscript sources against the repository. |

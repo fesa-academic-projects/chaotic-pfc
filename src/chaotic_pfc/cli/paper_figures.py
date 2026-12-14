@@ -65,24 +65,24 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     p.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root sweep directory (default: data/sweeps)",
+        help="Root sweep directory (default: data/sweeps).",
     )
     p.add_argument(
         "--output-dir",
         default="paper-figures",
-        help="Output directory (default: paper-figures)",
+        help="Output directory (default: paper-figures).",
     )
     p.add_argument(
         "--formats",
         nargs="+",
         default=list(FORMATS),
-        help="Output formats to emit (default: pdf svg)",
+        help="Output formats to emit (default: pdf svg).",
     )
     p.add_argument(
         "--only",
         choices=["all", "simac", "jcis"],
         default="all",
-        help="Limit generation to one manuscript (default: all)",
+        help="Limit generation to one manuscript (default: all).",
     )
     p.set_defaults(_run=run)
 

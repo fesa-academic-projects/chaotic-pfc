@@ -122,14 +122,14 @@ def check_text_numbers_ftt(
 def _load_numbers(args: argparse.Namespace) -> dict[str, Any]:
     if args.numbers_json is not None:
         return cast(dict[str, Any], json.loads(Path(args.numbers_json).read_text(encoding="utf-8")))
-    return compute(Path(args.sweeps), extras=True)
+    return compute(Path(args.sweep_dir), extras=True)
 
 
 def main() -> int:
     """Run the minimal FTT number check and return its exit status."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tex", type=Path, default=Path("articles/ftt/artigo.tex"))
-    parser.add_argument("--sweeps", type=Path, default=Path("data/sweeps"))
+    parser.add_argument("--sweep-dir", type=Path, default=Path("data/sweeps"))
     parser.add_argument("--numbers-json", type=Path, default=None)
     parser.add_argument(
         "--sections",

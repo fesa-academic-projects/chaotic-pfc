@@ -18,23 +18,23 @@ def _add_plot_3d_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     p.add_argument(
         "--sweep-dir",
         default="data/sweeps/kaiser",
-        help="Root directory with per-β .npz files (default: data/sweeps/kaiser)",
+        help="Root directory with per-β .npz files (default: data/sweeps/kaiser).",
     )
     p.add_argument(
         "--figures-dir",
         default="figures/sweeps",
-        help="Root directory for the output HTML (default: figures/sweeps)",
+        help="Root directory for the output HTML (default: figures/sweeps).",
     )
     p.add_argument(
         "--filter-type",
         default="lowpass",
         dest="filter_type",
-        help="Filter type subdirectory under --sweep-dir (default: lowpass)",
+        help="Filter type subdirectory under --sweep-dir (default: lowpass).",
     )
     p.add_argument(
         "--all",
         action="store_true",
-        help="Generate 3-D plots for every filter type found under --sweep-dir",
+        help="Generate 3-D plots for every filter type found under --sweep-dir.",
     )
     p.set_defaults(_run=run_plot_3d)
 

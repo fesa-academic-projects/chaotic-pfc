@@ -38,7 +38,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     """Register the ``run sweep`` group with its own sub-subcommands."""
     sweep_parser = subparsers.add_parser(
         "sweep",
-        help="(Run or plot) a 2-D (filter order, cutoff) Lyapunov sweep.",
+        help="Run or plot a 2-D (filter order, cutoff) Lyapunov sweep.",
         description="Run a 2-D (filter order, cutoff) Lyapunov sweep or plot a saved one.",
     )
     sweep_subparsers = sweep_parser.add_subparsers(

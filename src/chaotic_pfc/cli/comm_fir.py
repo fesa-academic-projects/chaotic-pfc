@@ -25,7 +25,12 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Transmitter/receiver over a band-limited FIR channel.",
         description="Chaotic communication through an FIR low-pass channel.",
     )
-    p.add_argument("--N", type=int, default=cfg.comm.N, help="Number of samples (default: config).")
+    p.add_argument(
+        "--n-samples",
+        type=int,
+        default=cfg.comm.N,
+        help="Number of samples (default: config).",
+    )
     p.add_argument(
         "--mu", type=float, default=cfg.comm.mu, help="Modulation depth (default: config)."
     )
@@ -78,7 +83,7 @@ def run(args: argparse.Namespace) -> int:
     if args.save:
         fdir.mkdir(parents=True, exist_ok=True)
 
-    m = text_message(args.text, args.N, bit_period=args.period)
+    m = text_message(args.text, args.n_samples, bit_period=args.period)
     s = transmit(m, mu=args.mu, alpha=alpha, beta=beta, x0=0.0, y0=0.0)
     r, h = fir_channel(s, cutoff=args.cutoff, num_taps=args.num_taps)
 
@@ -87,7 +92,7 @@ def run(args: argparse.Namespace) -> int:
 
     mse = np.mean((m[tr:] - m_hat[tr:]) ** 2)
     print(
-        f"[04] FIR channel  |  N={args.N:,}  mu={args.mu}  wc/pi={args.cutoff}  taps={args.num_taps}  text={args.text!r}"
+        f"[04] FIR channel  |  N={args.n_samples:,}  mu={args.mu}  wc/pi={args.cutoff}  taps={args.num_taps}  text={args.text!r}"
     )
     print(f"    MSE (n > {tr}): {mse:.4e}")
     report_comm_metrics(
@@ -105,7 +110,7 @@ def run(args: argparse.Namespace) -> int:
     )
 
     fig = plot_comm_grid(
-        np.arange(args.N),
+        np.arange(args.n_samples),
         m,
         s,
         r,

@@ -135,7 +135,9 @@ def test_paper_audit_missing_input_fails(
 
 
 def test_paper_figures_success(tmp_path: Path) -> None:
-    assert main(["paper", "figures", "--only", "classification", "--out-dir", str(tmp_path)]) == 0
+    assert (
+        main(["paper", "figures", "--only", "classification", "--output-dir", str(tmp_path)]) == 0
+    )
     assert len(list(tmp_path.glob("*.svg"))) == 4
 
 

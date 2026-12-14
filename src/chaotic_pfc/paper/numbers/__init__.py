@@ -6,7 +6,7 @@ integer counts and rounded with ``decimal.ROUND_HALF_UP``.
 
 Usage::
 
-    chaotic-pfc paper numbers --sweeps DIR --json OUT.json
+    chaotic-pfc paper numbers --sweep-dir DIR --json OUT.json
     chaotic-pfc paper numbers --compare OLD.json NEW.json
 
 The slow quantities (seed runs, the Ns=1 validation) are computed by
@@ -238,12 +238,12 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Recompute every manuscript number from the versioned sweeps.",
         description="Recompute every manuscript number from the versioned sweeps.",
     )
-    parser.add_argument("--sweeps", type=Path, help="Root directory of the sweep checkpoints.")
+    parser.add_argument("--sweep-dir", type=Path, help="Root directory of the sweep checkpoints.")
     parser.add_argument(
         "--json", type=Path, help="Write the computed numbers as JSON to this path."
     )
     parser.add_argument(
-        "--extras", action="store_true", help="also run seeds and the Ns=1 validation"
+        "--extras", action="store_true", help="Also run seeds and the Ns=1 validation."
     )
     parser.add_argument(
         "--compare",
@@ -253,7 +253,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Compare two previously written JSON files.",
     )
     parser.add_argument(
-        "--sensitivity", action="store_true", help="print the threshold sensitivity report"
+        "--sensitivity", action="store_true", help="Print the threshold sensitivity report."
     )
     parser.set_defaults(_run=run)
 
@@ -266,12 +266,12 @@ def run(args: argparse.Namespace) -> int:
         compare(old, new)
         return 0
     if args.sensitivity:
-        if not args.sweeps:
-            raise SystemExit("--sweeps is required with --sensitivity")
-        print(sensitivity_report(load_all(args.sweeps, args)))
+        if not args.sweep_dir:
+            raise SystemExit("--sweep-dir is required with --sensitivity")
+        print(sensitivity_report(load_all(args.sweep_dir, args)))
         return 0
-    if not args.sweeps or not args.json:
-        raise SystemExit("--sweeps and --json are required unless --compare is given")
+    if not args.sweep_dir or not args.json:
+        raise SystemExit("--sweep-dir and --json are required unless --compare is given")
     # ``firwin`` emits "invalid value encountered in divide" for the Hann and
     # Bartlett lowpass/bandpass cells whose coefficients are non-finite; those
     # cells are classified as divergent on purpose (see the algorithm docs).
@@ -279,7 +279,7 @@ def run(args: argparse.Namespace) -> int:
         warnings.filterwarnings(
             "ignore", message="invalid value encountered in divide", category=RuntimeWarning
         )
-        out = compute(args.sweeps, args.extras, args)
+        out = compute(args.sweep_dir, args.extras, args)
     if not getattr(args, "quiet", False):
         print(
             "note: non-finite FIR coefficients (Hann/Bartlett lowpass/bandpass) "

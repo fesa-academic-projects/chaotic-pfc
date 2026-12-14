@@ -117,7 +117,7 @@ pfc-pdf:  ## Build the PFC article with XeLaTeX and biber
 
 pfc-check: check-venv  ## Recompute and check the PFC numbers and diagrams
 	mkdir -p $(PFC_BUILD)
-	$(PYTHON) -m chaotic_pfc paper numbers --sweeps $(PFC_SWEEPS) --json $(PFC_NUMBERS)
+	$(PYTHON) -m chaotic_pfc paper numbers --sweep-dir $(PFC_SWEEPS) --json $(PFC_NUMBERS)
 	$(PYTHON) $(PFC_CHECK_NUMBERS) --pdf $(PFC_PDF) --numbers $(PFC_NUMBERS) --new $(PFC_NEW_NUMBERS)
 	$(PYTHON) $(PFC_CHECK_DIAGRAMS)
 	$(PYTHON) $(PFC_CHECK_ABSTRACT) --pdf $(PFC_PDF)
@@ -125,10 +125,10 @@ pfc-check: check-venv  ## Recompute and check the PFC numbers and diagrams
 	$(PYTHON) $(PFC_CHECK_ELEMENTS) --tex $(PFC_DIR)/$(PFC_TEX)
 
 check-paper: check-venv  ## Audit the JCIS manuscript sources against the repository
-	$(PYTHON) -m chaotic_pfc paper audit --tex $(PAPER_TEX) --bib $(PAPER_BIB) --figures $(PAPER_DIR)/Figures --all-figures --sweeps data/sweeps
+	$(PYTHON) -m chaotic_pfc paper audit --tex $(PAPER_TEX) --bib $(PAPER_BIB) --figures $(PAPER_DIR)/Figures --all-figures --sweep-dir data/sweeps
 
 check-paper-ftt: check-venv  ## Audit the FTT numbers against the paper labels (C8 only)
-	$(PYTHON) -m chaotic_pfc.paper.ftt_audit --tex $(FTT_DIR)/artigo.tex --sweeps data/sweeps
+	$(PYTHON) -m chaotic_pfc.paper.ftt_audit --tex $(FTT_DIR)/artigo.tex --sweep-dir data/sweeps
 
 SWEEP_SCRATCH ?= /tmp/chaotic-pfc-sweeps
 regen-sweeps: check-venv  ## Recompute data/sweeps in a scratch tree and compare it
@@ -137,10 +137,10 @@ regen-sweeps: check-venv  ## Recompute data/sweeps in a scratch tree and compare
 	$(PYTHON) -m chaotic_pfc checkpoints compare --old data/sweeps --new $(SWEEP_SCRATCH)
 
 jcis-figures: check-venv  ## Regenerate the JCIS figures not produced by other commands
-	$(PYTHON) -m chaotic_pfc paper figures --out-dir $(PAPER_FIGURES_OUT)
+	$(PYTHON) -m chaotic_pfc paper figures --output-dir $(PAPER_FIGURES_OUT)
 
 ftt-figures: check-venv  ## Regenerate the FTT figures from the versioned sweeps
-	$(PYTHON) -m chaotic_pfc.paper.ftt_figures --sweep-dir data/sweeps --out-dir $(FTT_FIGURES_OUT)
+	$(PYTHON) -m chaotic_pfc.paper.ftt_figures --sweep-dir data/sweeps --output-dir $(FTT_FIGURES_OUT)
 
 # Canonical manuscript build: the PDF is compiled inside the pinned TeX Live
 # image, so the versioned artefact is reproducible and matches the CI job. Other

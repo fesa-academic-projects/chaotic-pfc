@@ -105,7 +105,7 @@ def add_lang_flag(parser: argparse.ArgumentParser) -> None:
         "--lang",
         choices=["pt", "en"],
         default=os.environ.get("CHAOTIC_PFC_LANG", "pt"),
-        help="Language for figure titles and labels (default: pt or $CHAOTIC_PFC_LANG)",
+        help="Language for figure titles and labels (default: pt or $CHAOTIC_PFC_LANG).",
     )
 
 

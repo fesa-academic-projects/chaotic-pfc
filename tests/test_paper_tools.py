@@ -68,7 +68,7 @@ def test_compute_covers_every_section(sweeps_tree: Path) -> None:
 
 def test_compute_cli_writes_json(sweeps_tree: Path, tmp_path: Path) -> None:
     target = tmp_path / "numbers.json"
-    assert main(["paper", "numbers", "--sweeps", str(sweeps_tree), "--json", str(target)]) == 0
+    assert main(["paper", "numbers", "--sweep-dir", str(sweeps_tree), "--json", str(target)]) == 0
     payload = json.loads(target.read_text(encoding="utf-8"))
     assert payload["TOT.chaotic"] == compute(sweeps_tree, extras=False)["TOT.chaotic"]
 
@@ -87,7 +87,7 @@ def test_paper_numbers_missing_sweeps_fails(
         [
             "paper",
             "numbers",
-            "--sweeps",
+            "--sweep-dir",
             str(tmp_path / "empty"),
             "--json",
             str(tmp_path / "out.json"),

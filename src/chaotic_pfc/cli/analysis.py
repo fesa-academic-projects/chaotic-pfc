@@ -31,12 +31,12 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
     # Default: run statistical analysis (backward compatible)
     p.add_argument(
-        "--sweep-dir", default="data/sweeps", help="Root sweep directory (default: data/sweeps)"
+        "--sweep-dir", default="data/sweeps", help="Root sweep directory (default: data/sweeps)."
     )
     p.add_argument(
         "--json",
         default="data/analysis_summary.json",
-        help="Output JSON path (default: data/analysis_summary.json)",
+        help="Output JSON path (default: data/analysis_summary.json).",
     )
     p.set_defaults(_run=run)
 
@@ -50,15 +50,15 @@ def _add_chaotic_plot_parsers(sub: argparse._SubParsersAction[Any]) -> None:
     p_cm.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root sweep directory (default: data/sweeps)",
+        help="Root sweep directory (default: data/sweeps).",
     )
     p_cm.add_argument(
         "--output",
         default="figures/sweeps/fig_chaotic_map",
-        help="Output stem (default: figures/sweeps/fig_chaotic_map)",
+        help="Output stem (default: figures/sweeps/fig_chaotic_map).",
     )
-    p_cm.add_argument("--color", default="red", help="Colour for chaotic cells (default: red)")
-    p_cm.add_argument("--lang", default="pt", choices=["pt", "en"], help="Language (default: pt)")
+    p_cm.add_argument("--color", default="red", help="Colour for chaotic cells (default: red).")
+    p_cm.add_argument("--lang", default="pt", choices=["pt", "en"], help="Language (default: pt).")
     p_cm.set_defaults(_run=_run_chaotic_map)
 
     p_cd = sub.add_parser(
@@ -68,15 +68,15 @@ def _add_chaotic_plot_parsers(sub: argparse._SubParsersAction[Any]) -> None:
     p_cd.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root sweep directory (default: data/sweeps)",
+        help="Root sweep directory (default: data/sweeps).",
     )
     p_cd.add_argument(
         "--output",
         default="figures/sweeps/fig_chaotic_density",
-        help="Output stem (default: figures/sweeps/fig_chaotic_density)",
+        help="Output stem (default: figures/sweeps/fig_chaotic_density).",
     )
-    p_cd.add_argument("--cmap", default="viridis", help="Colormap (default: viridis)")
-    p_cd.add_argument("--lang", default="pt", choices=["pt", "en"], help="Language (default: pt)")
+    p_cd.add_argument("--cmap", default="viridis", help="Colormap (default: viridis).")
+    p_cd.add_argument("--lang", default="pt", choices=["pt", "en"], help="Language (default: pt).")
     p_cd.set_defaults(_run=_run_chaotic_density)
 
 
@@ -89,30 +89,30 @@ def _add_export_tables_parser(sub: argparse._SubParsersAction[Any]) -> None:
     p_et.add_argument(
         "--sweep-dir",
         default="data/sweeps",
-        help="Root sweep directory (default: data/sweeps)",
+        help="Root sweep directory (default: data/sweeps).",
     )
     p_et.add_argument(
         "--output-dir",
         default="data/analysis_output/tables",
-        help="Output directory for .tex files (default: data/analysis_output/tables)",
+        help="Output directory for .tex files (default: data/analysis_output/tables).",
     )
     p_et.add_argument(
         "--lang",
         default="all",
         choices=["all", "pt", "en"],
-        help="Language(s) to generate: all (default), pt, en",
+        help="Language(s) to generate: all (default), pt, en.",
     )
     p_et.add_argument(
         "--format",
         default="latex",
         choices=["latex"],
-        help="Output format (default: latex; csv/json reserved for future)",
+        help="Output format (default: latex; csv/json reserved for future).",
     )
     p_et.add_argument(
         "--bootstrap-seed",
         type=int,
         default=42,
-        help="RNG seed for bootstrap CI (default: 42)",
+        help="RNG seed for bootstrap CI (default: 42).",
     )
     p_et.set_defaults(_run=_run_export_tables)
 

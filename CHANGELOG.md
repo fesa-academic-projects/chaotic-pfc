@@ -74,7 +74,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Renamed
 - Parameters and fields now follow ``snake_case``; the on-disk ``.npz`` keys
-  and the JSON metadata keys are unchanged.
+  and the JSON metadata keys are unchanged. CLI flags use descriptive
+  kebab-case names and the old spellings are rejected without aliases.
 
   | Old | New |
   |---|---|
@@ -83,6 +84,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `Nmap` | `n_map` |
   | `Nmap_min` | `n_map_min` |
   | `N` (`binary_message`, `sinusoidal_message`, `text_message`) | `n_samples` |
+  | `--N` (`run comm-ideal`, `run comm-fir`, `run comm-order-n`) | `--n-samples` |
+  | `--Nc` (`run comm-order-n`) | `--internal-num-taps` |
+  | `--sweeps` (`paper numbers`, `paper audit`, `paper.ftt_audit`) | `--sweep-dir` |
+  | `--out-dir` (`paper figures`, `paper.ftt_figures`) | `--output-dir` |
   | `Gz` | `dc_gain` |
   | `SweepResult.h` | `SweepResult.lambda_max` |
   | `SweepResult.h_std` | `SweepResult.lambda_std` |
@@ -158,12 +163,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `articles/simac/SHA256SUMS` pins the two frozen SIMAC PDFs and the two
   reconstructed `.docx` files, with `tests/test_simac_manifest.py` validating
   the manifest on every test run.
-- Audit check **C8** (`chaotic-pfc paper audit --sweeps data/sweeps`) verifies
+- Audit check **C8** (`chaotic-pfc paper audit --sweep-dir data/sweeps`) verifies
   that every number cited in the Results and the Final Remarks matches a
   `paper numbers` label (compared as half-up roundings), with a documented list
   of intentional ignores (map/harness constants, figure-layout lengths,
   publication years, values derived inline). `make check-paper` passes
-  `--sweeps data/sweeps`, so the check runs in the manuscript-audit CI job.
+  `--sweep-dir data/sweeps`, so the check runs in the manuscript-audit CI job.
 - `chaotic-pfc paper numbers|audit|figures` and
   `chaotic-pfc sweeps regenerate|compare|stats`: the manuscript and sweep
   tooling now lives in the package (`chaotic_pfc.paper`, `chaotic_pfc.sweeps`)

@@ -1,4 +1,4 @@
-"""Communication using N-th order Henon with internal FIR filter."""
+"""Communication using N-th order Hénon with internal FIR filter."""
 
 from __future__ import annotations
 
@@ -22,10 +22,15 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
     p = subparsers.add_parser(
         "comm-order-n",
-        help="Transmitter/receiver using an N-th order Henon with internal FIR.",
-        description="Communication using N-th order Henon with internal FIR filter.",
+        help="Transmitter/receiver using an N-th order Hénon with internal FIR.",
+        description="Communication using N-th order Hénon with internal FIR filter.",
     )
-    p.add_argument("--N", type=int, default=cfg.comm.N, help="Number of samples (default: config).")
+    p.add_argument(
+        "--n-samples",
+        type=int,
+        default=cfg.comm.N,
+        help="Number of samples (default: config).",
+    )
     p.add_argument(
         "--mu", type=float, default=cfg.comm.mu, help="Modulation depth (default: config)."
     )
@@ -41,24 +46,24 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="ASCII message text encoded as ±1 bits (default: 'hello').",
     )
     p.add_argument(
-        "--cutoff", type=float, default=cfg.channel.cutoff, help="External channel cutoff"
+        "--cutoff", type=float, default=cfg.channel.cutoff, help="External channel cutoff."
     )
     p.add_argument(
-        "--num-taps", type=int, default=cfg.channel.num_taps, help="External channel taps"
+        "--num-taps", type=int, default=cfg.channel.num_taps, help="External channel taps."
     )
     p.add_argument(
         "--internal-cutoff",
         type=float,
         default=cfg.internal_fir.cutoff,
         dest="internal_cutoff",
-        help="Internal FIR cutoff inside the Hénon oscillator",
+        help="Internal FIR cutoff inside the Hénon oscillator.",
     )
     p.add_argument(
-        "--Nc",
+        "--internal-num-taps",
         type=int,
         default=cfg.internal_fir.num_taps,
-        dest="Nc",
-        help="Internal FIR order (number of coefficients inside the oscillator)",
+        dest="internal_num_taps",
+        help="Internal FIR order (number of coefficients inside the oscillator).",
     )
     add_save_display_flags(p)
     add_lang_flag(p)
@@ -84,7 +89,11 @@ def run(args: argparse.Namespace) -> int:
     fmt = cfg.plot.fmt
 
     c = firwin(
-        numtaps=args.Nc, cutoff=args.internal_cutoff, window="hamming", pass_zero=True, fs=2.0
+        numtaps=args.internal_num_taps,
+        cutoff=args.internal_cutoff,
+        window="hamming",
+        pass_zero=True,
+        fs=2.0,
     )
     Nc = len(c)
 
@@ -96,13 +105,15 @@ def run(args: argparse.Namespace) -> int:
     x0 = 0.5 * rng.random(Nc)
     y0 = 0.5 * rng.random(Nc)
 
-    m = text_message(args.text, args.N, bit_period=args.period)
+    m = text_message(args.text, args.n_samples, bit_period=args.period)
     s, _ = transmit_order_n(m, c, mu=args.mu, alpha=alpha, beta=beta, x0=x0)
     r, h = fir_channel(s, cutoff=args.cutoff, num_taps=args.num_taps)
     m_hat, _ = receive_order_n(r, c, mu=args.mu, alpha=alpha, beta=beta, y0=y0)
 
     mse = np.mean((m[cfg.comm.transient :] - m_hat[cfg.comm.transient :]) ** 2)
-    print(f"[05] N-th order Henon  |  N={args.N:,}  mu={args.mu}  Nc={Nc}  text={args.text!r}")
+    print(
+        f"[05] N-th order Hénon  |  N={args.n_samples:,}  mu={args.mu}  Nc={Nc}  text={args.text!r}"
+    )
     print(f"    MSE (n > {cfg.comm.transient}): {mse:.4e}")
     report_comm_metrics(
         m,
@@ -124,7 +135,7 @@ def run(args: argparse.Namespace) -> int:
     )
 
     fig = plot_comm_grid(
-        np.arange(args.N),
+        np.arange(args.n_samples),
         m,
         s,
         r,

@@ -30,38 +30,38 @@ def _add_beta_sweep_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         choices=FILTER_TYPES,
         default="lowpass",
         dest="filter_type",
-        help="Filter pass-zero configuration (default: lowpass)",
+        help="Filter pass-zero configuration (default: lowpass).",
     )
     p.add_argument(
         "--beta-min",
         type=float,
         default=0.5,
         dest="beta_min",
-        help="Inclusive lower bound of β range (default: 0.5)",
+        help="Inclusive lower bound of β range (default: 0.5).",
     )
     p.add_argument(
         "--beta-max",
         type=float,
         default=20.0,
         dest="beta_max",
-        help="Inclusive upper bound of β range (default: 20.0)",
+        help="Inclusive upper bound of β range (default: 20.0).",
     )
     p.add_argument(
         "--beta-step",
         type=float,
         default=0.5,
         dest="beta_step",
-        help="Step between consecutive β values (default: 0.5 → 40 values)",
+        help="Step between consecutive β values (default: 0.5 → 40 values).",
     )
     p.add_argument(
         "--quick",
         action="store_true",
-        help="Run tiny sweeps for smoke-testing (~seconds per β)",
+        help="Run tiny sweeps for smoke-testing (~seconds per β).",
     )
     p.add_argument(
         "--sweep-dir",
         default="data/sweeps/kaiser",
-        help="Root directory for .npz output (default: data/sweeps/kaiser)",
+        help="Root directory for .npz output (default: data/sweeps/kaiser).",
     )
     p.set_defaults(_run=run_beta_sweep)
 
