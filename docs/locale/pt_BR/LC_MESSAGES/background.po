@@ -187,7 +187,7 @@ msgstr "Para o par de parâmetros"
 
 #: ../../background.rst:80
 msgid "(\\alpha, \\beta) = (1.4, 0.3)"
-msgstr "(\\alpha, \\beta) = (1{,}4; 0{,}3)"
+msgstr "(\\alpha, \\beta) = (1{,}4, 0{,}3)"
 
 #: ../../background.rst:84
 msgid "the map exhibits a **strange attractor** with:"
@@ -247,7 +247,7 @@ msgid ""
 "with the canonical chaotic regime at :math:`(1.4, 0.3)`."
 msgstr ""
 "Para :math:`1{,}06 \\lesssim \\alpha \\lesssim 1{,}43`: o sistema é caótico, "
-"com o regime caótico canônico em :math:`(1{,}4; 0{,}3)`."
+"com o regime caótico canônico em :math:`(1{,}4, 0{,}3)`."
 
 #: ../../background.rst:103
 msgid ""

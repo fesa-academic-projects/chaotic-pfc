@@ -141,7 +141,7 @@ msgstr ":math:`[0, \\omega_c]`"
 #: ../../source/algorithms/fir_design.rst:58
 #: ../../source/algorithms/fir_design.rst:60
 msgid ":math:`(\\omega_c, \\pi]`"
-msgstr ":math:`(\\omega_c, \\\\pi]`"
+msgstr ":math:`(\\omega_c, \\pi]`"
 
 #: ../../source/algorithms/fir_design.rst:59
 msgid "``highpass``"
@@ -154,7 +154,7 @@ msgstr "``bandpass``"
 #: ../../source/algorithms/fir_design.rst:63
 #: ../../source/algorithms/fir_design.rst:67
 msgid ":math:`[\\omega_c - \\Delta/2,\\; \\omega_c + \\Delta/2]`"
-msgstr ":math:`[\\omega_c - \\\\Delta/2,\\; \\omega_c + \\\\Delta/2]`"
+msgstr ":math:`[\\omega_c - \\Delta/2,\\; \\omega_c + \\Delta/2]`"
 
 #: ../../source/algorithms/fir_design.rst:64
 #: ../../source/algorithms/fir_design.rst:66

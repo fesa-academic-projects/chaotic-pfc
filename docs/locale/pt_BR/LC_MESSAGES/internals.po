@@ -79,7 +79,7 @@ msgid ""
 "General-purpose for :math:`N \\ge 3` taps. Uses a parametric loop over the "
 "filter coefficients."
 msgstr ""
-"**Propósito geral** para :math:`N \\ge 3` coeficientes. Utiliza um laço "
+"Propósito geral para :math:`N \\ge 3` coeficientes. Utiliza um laço "
 "paramétrico sobre os coeficientes do filtro."
 
 #: ../../internals.rst:29
@@ -166,11 +166,11 @@ msgid ""
 "available for the difficulty-map visualisation."
 msgstr ""
 "Se esta condição for satisfeita por ``_ADAPTIVE_STREAK = 2`` pontos de "
-"verificação consecutivos *e* ``n_iter_min`` iterações tiverem transcorrido, "
-"o kernel sinaliza término antecipado e retorna ``(cur, streak, n_done, "
-"True)``. Caso contrário, retorna ``(cur, streak, n_used, False)``. O número "
-"real de iterações utilizadas é registrado no atributo ``n_iters_used`` do "
-"``SweepResult``, disponível para a visualização do mapa de dificuldade."
+"verificação consecutivos *e* ``n_iter_min`` iterações tiverem transcorrido, o "
+"kernel sinaliza término antecipado e retorna ``(cur, streak, n_done, True)``. "
+"Caso contrário, retorna ``(cur, streak, n_used, False)``. O número real de "
+"iterações utilizadas é registrado no atributo ``SweepResult`` "
+"``n_iters_used``, disponível para a visualização do mapa de dificuldade."
 
 #: ../../internals.rst:74
 msgid "Lyapunov estimator kernels"
@@ -532,7 +532,7 @@ msgstr ""
 
 #: ../../internals.rst:218
 msgid "Simple dictionary-based lookup via chaotic_pfc._i18n.t."
-msgstr "Busca simples baseada em dicionário via ``chaotic_pfc._i18n.t``."
+msgstr "Busca simples baseada em dicionário via chaotic_pfc._i18n.t."
 
 #: ../../internals.rst:219
 msgid ""

@@ -184,7 +184,7 @@ msgid ""
 "\\beta`.  Consequently, the sum of the Lyapunov exponents must satisfy"
 msgstr ""
 "Para o mapa de Hénon, o determinante Jacobiano é constante: :math:`\\det J = "
-"-b`.  Consequentemente, a soma dos expoentes de Lyapunov deve satisfazer"
+"-\\beta`.  Consequentemente, a soma dos expoentes de Lyapunov deve satisfazer"
 
 #: ../../validation.rst:69
 msgid "\\lambda_1 + \\lambda_2 = \\ln|\\det J| = \\ln \\beta."
@@ -197,8 +197,8 @@ msgid ""
 "external reference ; it is a mathematical theorem."
 msgstr ""
 "Esta identidade é válida para **qualquer** par de parâmetros dissipativos :"
-"math:`(a, b)` para o qual a órbita permanece limitada.  Ela **não** depende "
-"de nenhuma referência externa, é um teorema matemático."
+"math:`(\\alpha, \\beta)` para o qual a órbita permanece limitada.  Ela **não** "
+"depende de nenhuma referência externa, é um teorema matemático."
 
 #: ../../validation.rst:77
 msgid "The test suite verifies this identity at three parameter sets:"
@@ -276,8 +276,7 @@ msgid ""
 "attractor.  The test suite uses only parameter sets known to produce bounded "
 "orbits in the long-time limit."
 msgstr ""
-"**Divergência de órbita.**  Nem todo par :math:`(a, b)` produz um atrator "
-"limitado.  A suíte de testes usa apenas conjuntos de parâmetros conhecidos "
+"atrator.  A suíte de testes usa apenas conjuntos de parâmetros conhecidos "
 "por produzir órbitas limitadas no limite de tempo longo."
 
 #: ../../validation.rst:116

@@ -130,6 +130,8 @@ Kaiser
 Adjustable via :math:`\beta`
 p^{+} = \frac{2\alpha}{(1-\beta) + \sqrt{(1-\beta)^2 + 4\alpha G^2}},
 F. J. Harris, "On the use of windows for harmonic analysis with the discrete Fourier transform," *Proceedings of the IEEE*, vol. 66, no. 1, pp. 51-83, 1978.
+:math:`(\omega_c, \pi]`
+:math:`[\omega_c - \Delta/2,\; \omega_c + \Delta/2]`
 
 # source/algorithms/lyapunov.po
 Replace :math:`W \leftarrow Q`.
