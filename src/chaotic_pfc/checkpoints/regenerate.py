@@ -27,7 +27,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from chaotic_pfc._output import progress
+from chaotic_pfc._output import info, progress
 from chaotic_pfc._version import __version__
 from chaotic_pfc.sweep import load_sweep, run_sweep, save_sweep
 
@@ -198,10 +198,10 @@ def regenerate(src: Path, dst: Path, args: Any = None) -> None:
         save_sweep(result, out)
         progress(k, len(paths), str(path.relative_to(src)), args)
     elapsed = time.monotonic() - started
-    print(f"wrote {write_manifest(dst)}", flush=True)
-    print(
+    info(f"wrote {write_manifest(dst)}", args)
+    info(
         f"wrote {write_environment(dst, checkpoints=len(paths), elapsed_seconds=elapsed)}",
-        flush=True,
+        args,
     )
 
 
@@ -242,12 +242,12 @@ def run(args: argparse.Namespace) -> int:
         paths = sorted(args.src.rglob("variables_lyapunov.npz"))
         if not paths:
             raise FileNotFoundError(f"no checkpoints under {args.src}")
-        print(f"would regenerate {len(paths)} checkpoint(s) from {args.src}")
+        info(f"would regenerate {len(paths)} checkpoint(s) from {args.src}", args)
         if args.dst is not None:
-            print(f"  -> {args.dst}")
+            info(f"  -> {args.dst}", args)
         return 0
     if args.manifest_only:
-        print(f"wrote {write_manifest(args.src)}")
+        info(f"wrote {write_manifest(args.src)}", args)
         return 0
     if args.dst is None:
         raise SystemExit("--dst is required unless --manifest-only is given")

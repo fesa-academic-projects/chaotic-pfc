@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.signal import firwin, freqz
 
+from chaotic_pfc._output import info
 from chaotic_pfc.dynamics.maps import henon_generalised
 from chaotic_pfc.paper.numbers import (
     FILTER_KAISER_BETAS,
@@ -467,7 +468,7 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=FTT_DIR)
     args = parser.parse_args()
     run(args.sweep_dir, args.out_dir)
-    print(f"figures written to {args.out_dir}")
+    info(f"figures written to {args.out_dir}", args)
     return 0
 
 

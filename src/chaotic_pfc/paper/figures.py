@@ -21,6 +21,7 @@ from typing import Any, TypedDict
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chaotic_pfc._output import info
 from chaotic_pfc._rounding import round_decimal
 from chaotic_pfc.dynamics.maps import henon_generalised
 from chaotic_pfc.plotting.figures import setup_rc
@@ -134,7 +135,7 @@ def _first_index(mask: np.ndarray) -> int | None:
     return int(idx[0]) if idx.size else None
 
 
-def fig_henon_signals(out_dir: Path) -> None:
+def fig_henon_signals(out_dir: Path, args: argparse.Namespace | None = None) -> None:
     """Write the Hénon signal panels."""
     n_steps = 99
     rows = {}
@@ -147,19 +148,21 @@ def fig_henon_signals(out_dir: Path) -> None:
     delta_a = np.abs(xa1 - xa2)
     n_01 = _first_index(delta_a > 0.1)
     n_1 = _first_index(delta_a >= 1.0)
-    print(f"[fig_henon_signals] (a) alpha={alpha_a}: first n with |dx1| > 0.1: {n_01}")
-    print(f"[fig_henon_signals] (a) alpha={alpha_a}: first n with |dx1| >= 1: {n_1}")
+    info(f"[fig_henon_signals] (a) alpha={alpha_a}: first n with |dx1| > 0.1: {n_01}", args)
+    info(f"[fig_henon_signals] (a) alpha={alpha_a}: first n with |dx1| >= 1: {n_1}", args)
 
     alpha_b, xb1, xb2 = rows["b"]
-    print(
+    info(
         f"[fig_henon_signals] (b) alpha={alpha_b}: period-2 values "
         f"x1(98)={_fixed(xb1[98], 4)}, "
         f"x1(99)={_fixed(xb1[99], 4)}; x1(96)={_fixed(xb1[96], 4)} "
-        f"(same orbit: {np.isclose(xb1[96], xb1[98])})"
+        f"(same orbit: {np.isclose(xb1[96], xb1[98])})",
+        args,
     )
-    print(
+    info(
         f"[fig_henon_signals] (b) alpha={alpha_b}: max|dx1| over n in [50, 99] = "
-        f"{_sci(np.max(np.abs(xb1[50:] - xb2[50:])), 3)}"
+        f"{_sci(np.max(np.abs(xb1[50:] - xb2[50:])), 3)}",
+        args,
     )
 
     fig, axes = plt.subplots(2, 1, figsize=(JCIS_W, 4.6), sharex=True)
@@ -192,7 +195,7 @@ def fig_henon_signals(out_dir: Path) -> None:
     _save(fig, out_dir / "fig_henon_signals.svg")
 
 
-def fig_kaiser_beta(out_dir: Path) -> None:
+def fig_kaiser_beta(out_dir: Path, args: argparse.Namespace | None = None) -> None:
     """Write the Kaiser-β Lyapunov curve."""
     fig, ax = plt.subplots(figsize=(JCIS_W, 2.30))
     markers = {"lowpass": "o", "highpass": "o", "bandpass": "o", "bandstop": "o"}
@@ -223,10 +226,16 @@ def fig_kaiser_beta(out_dir: Path) -> None:
             color=line.get_color(),
             label=r"rectangular ($\beta_K=0$)" if ft == "lowpass" else "_nolegend_",
         )
-        print(f"[fig_kaiser_beta] {ft}: " + " ".join(f"{b:g}:{printed}" for b, _, printed in rows))
-        print(f"[fig_kaiser_beta] {ft}: rectangular={pct(nc_rect, h_rect.size, 1)}%")
+        info(
+            f"[fig_kaiser_beta] {ft}: " + " ".join(f"{b:g}:{printed}" for b, _, printed in rows),
+            args,
+        )
+        info(f"[fig_kaiser_beta] {ft}: rectangular={pct(nc_rect, h_rect.size, 1)}%", args)
         best = int(np.argmax(rho))
-        print(f"[fig_kaiser_beta] {ft}: max rho_abs={rows[best][2]}% at beta_K={betas[best]:g}")
+        info(
+            f"[fig_kaiser_beta] {ft}: max rho_abs={rows[best][2]}% at beta_K={betas[best]:g}",
+            args,
+        )
     ax.set_xlabel(r"$\beta_K$", fontsize=9.0)
     ax.set_ylabel(r"$\rho_c^{\mathrm{abs}}$ (\%)", fontsize=9.0)
     ax.set_xlim(-0.5, 20.5)
@@ -237,7 +246,7 @@ def fig_kaiser_beta(out_dir: Path) -> None:
     _save(fig, out_dir / "fig_kaiser_beta.svg")
 
 
-def fig_chaotic_density_norm(out_dir: Path) -> None:
+def fig_chaotic_density_norm(out_dir: Path, args: argparse.Namespace | None = None) -> None:
     """Write the normalised chaotic-density map for the representatives."""
     sweeps = load_all_sweeps(DATA_DIR)
     kaiser_beta = kaiser_beta_global(sweeps)["beta"]
@@ -250,10 +259,11 @@ def fig_chaotic_density_norm(out_dir: Path) -> None:
         k, j = np.unravel_index(np.argmax(sub), sub.shape)
         n = int(n_containing[k])
         count = round(float(percent[k, j]) * n / 100.0)
-        print(
+        info(
             f"[fig_chaotic_density_norm] max over Nz {parity}: Nz={Nz[k]}, "
             f"omega_c/pi={_fixed(cutoff_grid[j], 4)}, {pct(count, n, 1)}%, "
-            f"k={count} of n={n}"
+            f"k={count} of n={n}",
+            args,
         )
     fig = plot_chaotic_density_norm(
         DATA_DIR,
@@ -272,7 +282,7 @@ def fig_chaotic_density_norm(out_dir: Path) -> None:
     _save(fig, out_dir / "fig_chaotic_density_norm.svg")
 
 
-def fig_classification(out_dir: Path) -> None:
+def fig_classification(out_dir: Path, args: argparse.Namespace | None = None) -> None:
     """Write the four JCIS classification maps."""
     from chaotic_pfc.plotting.sweep import plot_classification_interleaved
 
@@ -320,6 +330,6 @@ def run(args: argparse.Namespace) -> int:
     plt.rcParams["svg.hashsalt"] = SVG_SALT
     names = list(GENERATORS) if args.only == "all" else [args.only]
     for name in names:
-        GENERATORS[name](args.out_dir)
-    print(f"figures written to {args.out_dir}")
+        GENERATORS[name](args.out_dir, args)
+    info(f"figures written to {args.out_dir}", args)
     return 0

@@ -363,6 +363,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `validation_ns1` from `paper.numbers`.
 
 ### Fixed
+- `--quiet` now suppresses the status messages of `checkpoints` and the
+  figure generators; requested reports and tables still go to stdout.
 - The `main` ruleset now names the real job contexts
   (`Compile every exported table`, `Analyze (python)`), and a repository test
   fails when a required check has no matching `pull_request` job without

@@ -25,7 +25,7 @@ from typing import Any
 
 import numpy as np
 
-from chaotic_pfc._output import progress
+from chaotic_pfc._output import info, progress
 from chaotic_pfc.sweep import (
     LAMBDA_CHAOS_THRESHOLD,
     aggregate_ic_classes,
@@ -157,12 +157,12 @@ def regenerate_per_ic(src: Path, dst: Path, args: Any = None) -> dict[str, Any]:
     (dst / _SUMMARY_NAME).write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"wrote {write_manifest(dst)}", flush=True)
-    print(
+    info(f"wrote {write_manifest(dst)}", args)
+    info(
         f"wrote {write_environment(dst, checkpoints=len(paths), elapsed_seconds=elapsed, description=DESCRIPTION)}",
-        flush=True,
+        args,
     )
-    print(f"wrote {dst / _SUMMARY_NAME}", flush=True)
+    info(f"wrote {dst / _SUMMARY_NAME}", args)
     return summary
 
 
@@ -212,7 +212,7 @@ def run(args: argparse.Namespace) -> int:
         paths = sorted(args.src.rglob("variables_lyapunov.npz"))
         if not paths:
             raise FileNotFoundError(f"no checkpoints under {args.src}")
-        print(f"would recompute {len(paths)} checkpoint(s) from {args.src} into {args.dst}")
+        info(f"would recompute {len(paths)} checkpoint(s) from {args.src} into {args.dst}", args)
         return 0
     regenerate_per_ic(args.src, args.dst, args=args)
     return 0
