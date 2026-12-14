@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from chaotic_pfc.errors import InvalidParameterError
-from chaotic_pfc.stats import SummaryRow
+from chaotic_pfc.stats import CorrelationMatrix, SummaryRow
 from chaotic_pfc.sweep import FILTER_TYPES
 
 
@@ -257,42 +257,26 @@ def _hr(title: str = "", width: int = 68) -> None:
         print("─" * width)
 
 
-def run(args: argparse.Namespace) -> int:
-    """Execute the ``analysis`` experiment."""
-    from chaotic_pfc.stats import (
-        best_chaos_preserving,
-        bootstrap_confidence,
-        chaos_margin,
-        compare_filter_types,
-        correlation_matrix,
-        export_summary_json,
-        lmax_distribution,
-        optimal_parameters,
-        transition_boundary,
-    )
+def _section_summary(sweep_dir: Path, args: argparse.Namespace) -> None:
+    """Write the full summary table and print its path."""
+    from chaotic_pfc.stats import export_summary_json
 
-    sweep_dir = Path(args.sweep_dir)
-
-    print("=" * 68)
-    print("  STATISTICAL ANALYSIS: Lyapunov Sweep (Henon FIR)")
-    print("=" * 68)
-
-    # ── 1. Summary table ───────────────────────────────────────────────
     path = export_summary_json(sweep_dir, args.json)
     print(f"  Full table  →  {path}")
 
-    # ── 2. Filter type comparison ──────────────────────────────────────
+
+def _section_filter_comparison(sweep_dir: Path) -> None:
+    """Print the per-filter-type aggregate table."""
+    from chaotic_pfc.stats import summary_table
+
     _hr("FILTER TYPE COMPARISON")
     print(
         f"  {'Filter':<12} {'%Chaotic':>8} {'%Non-chaotic':>12} {'%Divergent':>10}  {'λ_max mean':>10}  {'λ_max max':>10}"
     )
     print("  " + "-" * 62)
-    from chaotic_pfc.stats import summary_table
-
     agg: dict[str, list[SummaryRow]] = {}
     for row in summary_table(sweep_dir):
         agg.setdefault(row["filter_type"], []).append(row)
-
     for ft in FILTER_TYPES:
         entries = agg.get(ft, [])
         if not entries:
@@ -306,7 +290,11 @@ def run(args: argparse.Namespace) -> int:
             f"  {ft:<12} {pct_c:>7.1f}% {pct_p:>11.1f}% {pct_d:>9.1f}%  {mn_l:>10.4f}  {mx_l:>10.4f}"
         )
 
-    # ── 3. Distribution ────────────────────────────────────────────────
+
+def _section_distribution(sweep_dir: Path) -> None:
+    """Print the λ_max distribution per filter type."""
+    from chaotic_pfc.stats import lmax_distribution
+
     _hr("λ_max DISTRIBUTION BY FILTER")
     dist = lmax_distribution(sweep_dir)
     for ft in FILTER_TYPES:
@@ -316,8 +304,12 @@ def run(args: argparse.Namespace) -> int:
             f"skewness={d['skewness']:>7.4f}"
         )
 
-    # ── 4. Transition boundaries ───────────────────────────────────────
+
+def _section_transition(sweep_dir: Path) -> None:
+    """Print the first chaotic cutoff per filter order."""
     import numpy as np
+
+    from chaotic_pfc.stats import transition_boundary
 
     _hr("TRANSITION BOUNDARY (1st chaotic cutoff per order)")
     for ft in FILTER_TYPES:
@@ -333,7 +325,13 @@ def run(args: argparse.Namespace) -> int:
                 f"             cutoff transition: {valid[0]:.4f}-{valid[-1]:.4f}  (median: {np.median(valid):.4f})"
             )
 
-    # ── 5. Spectral robustness ─────────────────────────────────────────
+
+def _section_robustness(sweep_dir: Path) -> None:
+    """Print the width of the chaotic region per filter type."""
+    import numpy as np
+
+    from chaotic_pfc.stats import chaos_margin
+
     _hr("SPECTRAL ROBUSTNESS (chaotic region width)")
     for ft in FILTER_TYPES:
         num_taps_grid, widths = chaos_margin(sweep_dir, filter_type=ft)
@@ -347,14 +345,23 @@ def run(args: argparse.Namespace) -> int:
             f"mean width={np.mean(widths):.4f}  max={np.max(widths):.4f}"
         )
 
-    # ── 6. Correlation ─────────────────────────────────────────────────
+
+def _section_correlation(sweep_dir: Path) -> CorrelationMatrix:
+    """Print and return the Spearman correlation summary."""
+    from chaotic_pfc.stats import correlation_matrix
+
     _hr("SPEARMAN CORRELATION")
     corr = correlation_matrix(sweep_dir)
     print(f"  n = {corr['n']:,} finite points")
     print(f"  ρ(order,  λ_max) = {corr['order_vs_lmax']:+.4f}")
     print(f"  ρ(cutoff, λ_max) = {corr['cutoff_vs_lmax']:+.4f}")
+    return corr
 
-    # ── 7. Bootstrap CI ────────────────────────────────────────────────
+
+def _section_bootstrap(sweep_dir: Path) -> None:
+    """Print the bootstrap confidence interval of the λ_max mean."""
+    from chaotic_pfc.stats import bootstrap_confidence
+
     _hr("BOOTSTRAP 95% CI (λ_max mean)")
     ci = bootstrap_confidence(sweep_dir)
     print(f"  {'Filter':<12} {'Mean':>8} {'CI 2.5%':>9} {'CI 97.5%':>9} {'n':>7}")
@@ -367,44 +374,53 @@ def run(args: argparse.Namespace) -> int:
             f"  {ft:<12} {d_ci['mean']:>8.4f} {d_ci['ci_low']:>9.4f} {d_ci['ci_high']:>9.4f} {d_ci['n']:>7,}"
         )
 
-    # ── 8. Best and optimal ────────────────────────────────────────────
+
+def _section_best_optimal(sweep_dir: Path) -> None:
+    """Print the top chaotic and top optimal configurations."""
+    from chaotic_pfc.stats import best_chaos_preserving, optimal_parameters
+
     _hr("TOP 5: HIGHEST % CHAOTIC")
     for rank, row in enumerate(best_chaos_preserving(sweep_dir, top_n=5), start=1):
         print(
             f"  {rank}. {row['window']:<15} / {row['filter_type']:<10}  {row['pct_chaotic']:>5.1f}%  λ_mean={row['mean_lmax']:.4f}"
         )
-
     _hr("OPTIMAL PARAMETERS (highest finite λ_max)")
     for rank, opt_row in enumerate(optimal_parameters(sweep_dir, top_n=5), start=1):
         print(
             f"  {rank}. {opt_row['window']:<15} / {opt_row['filter_type']:<10}  order={opt_row['order']:>3}  ωc={opt_row['cutoff']:.4f}  λ_max={opt_row['lmax']:.6f}"
         )
 
-    # ── 9. Beta sweep ──────────────────────────────────────────────────
+
+def _section_beta(sweep_dir: Path) -> None:
+    """Print the Kaiser β evolution when a β-sweep directory exists."""
     kaiser_dir = sweep_dir / "kaiser"
-    if kaiser_dir.is_dir():
-        _hr("KAISER β-SWEEP: evolution with β")
-        from chaotic_pfc.stats import beta_summary
+    if not kaiser_dir.is_dir():
+        return
+    from chaotic_pfc.stats import beta_summary
 
-        bs = beta_summary(kaiser_dir)
-        for ft in sorted(bs):
-            betas = sorted(bs[ft])
-            if len(betas) < 2:
-                continue
-            first = bs[ft][betas[0]]["pct_chaotic"]
-            last = bs[ft][betas[-1]]["pct_chaotic"]
-            arrow = "↑" if last > first else "↓"
-            print(
-                f"  {ft:<12}  β={betas[0]:.1f} → {betas[-1]:.1f}  "
-                f"{first:>5.1f}% → {last:>5.1f}%  ({arrow} {abs(last - first):.1f}pp)"
-            )
+    _hr("KAISER β-SWEEP: evolution with β")
+    bs = beta_summary(kaiser_dir)
+    for ft in sorted(bs):
+        betas = sorted(bs[ft])
+        if len(betas) < 2:
+            continue
+        first = bs[ft][betas[0]]["pct_chaotic"]
+        last = bs[ft][betas[-1]]["pct_chaotic"]
+        arrow = "↑" if last > first else "↓"
+        print(
+            f"  {ft:<12}  β={betas[0]:.1f} → {betas[-1]:.1f}  "
+            f"{first:>5.1f}% → {last:>5.1f}%  ({arrow} {abs(last - first):.1f}pp)"
+        )
 
-    # ── 10. Interpretation ─────────────────────────────────────────────
+
+def _section_interpretation(corr: CorrelationMatrix, sweep_dir: Path) -> None:
+    """Print the closing interpretation of the report."""
+    from chaotic_pfc.stats import compare_filter_types
+
     _hr("INTERPRETATION")
     cmp = compare_filter_types(sweep_dir)
     best_ft = max((ft for ft in cmp if cmp[ft]), key=lambda ft: cmp[ft]["mean_pct_chaotic"])
     worst_ft = min((ft for ft in cmp if cmp[ft]), key=lambda ft: cmp[ft]["mean_pct_chaotic"])
-
     print(f"  • {best_ft} best preserves chaos ({cmp[best_ft]['mean_pct_chaotic']}% of grid)")
     print(f"  • {worst_ft} most suppresses ({cmp[worst_ft]['mean_pct_chaotic']}% chaotic)")
     print(
@@ -414,6 +430,25 @@ def run(args: argparse.Namespace) -> int:
         f"  • cutoff × λ_max correlation: {corr['cutoff_vs_lmax']:+.4f} (higher cutoff_grid {'increase' if corr['cutoff_vs_lmax'] > 0 else 'decrease'} λ_max)"
     )
     print("  • Positive skew in distributions → long tails of high λ_max (strong chaos in islands)")
+
+
+def run(args: argparse.Namespace) -> int:
+    """Execute the ``analysis`` experiment."""
+    sweep_dir = Path(args.sweep_dir)
+    print("=" * 68)
+    print("  STATISTICAL ANALYSIS: Lyapunov Sweep (Henon FIR)")
+    print("=" * 68)
+
+    _section_summary(sweep_dir, args)
+    _section_filter_comparison(sweep_dir)
+    _section_distribution(sweep_dir)
+    _section_transition(sweep_dir)
+    _section_robustness(sweep_dir)
+    corr = _section_correlation(sweep_dir)
+    _section_bootstrap(sweep_dir)
+    _section_best_optimal(sweep_dir)
+    _section_beta(sweep_dir)
+    _section_interpretation(corr, sweep_dir)
 
     print(f"\n{'=' * 68}")
     print("  Analysis complete.")
