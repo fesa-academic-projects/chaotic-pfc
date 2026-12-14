@@ -244,9 +244,11 @@ Se você utilizar o chaotic-pfc em sua pesquisa, por favor cite:
 
 ```bibtex
 @software{chaoticPFC2026,
-  author    = {Silva, Kau\^e de Souza and Pereira, Roger Freitas and
-               Soares, Marcos Felipe Correa and Santos, Guilherme Rodrigues dos and
-               Borges, Vin\'icius da Silva},
+  author    = {Freitas Pereira, Roger and
+               de Souza Silva, Kau\^e and
+               Correa Soares, Marcos Felipe and
+               Rodrigues dos Santos, Guilherme and
+               da Silva Borges, Vin\'icius},
   title     = {chaotic-pfc: Parametric Characterization of the Filtered
                H\'enon Map},
   year      = {2026},

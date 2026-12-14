@@ -26,15 +26,15 @@
   "author": [
     {
       "@type": "Person",
-      "givenName": "Kauê",
-      "familyName": "de Souza Silva",
-      "@id": "https://orcid.org/0009-0009-1283-0996"
-    },
-    {
-      "@type": "Person",
       "givenName": "Roger",
       "familyName": "Freitas Pereira",
       "@id": "https://orcid.org/0009-0000-5624-7422"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Kauê",
+      "familyName": "de Souza Silva",
+      "@id": "https://orcid.org/0009-0009-1283-0996"
     },
     {
       "@type": "Person",

@@ -22,8 +22,8 @@ keywords = [
     "fir-filter",
 ]
 authors = [
-    { name = "Kauê de Souza Silva", email = "kaue.moelas.com@gmail.com" },
     { name = "Roger Freitas Pereira", email = "roger_freitas@live.com" },
+    { name = "Kauê de Souza Silva", email = "kaue.moelas.com@gmail.com" },
     { name = "Marcos Felipe Correa Soares", email = "marcosfelipe.soares2014@gmail.com" },
     { name = "Guilherme Rodrigues dos Santos", email = "guilhermerodriguess130@gmail.com" },
     { name = "Vinícius da Silva Borges" },
