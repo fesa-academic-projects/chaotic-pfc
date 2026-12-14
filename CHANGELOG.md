@@ -204,6 +204,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The `chaotic-pfc sweeps` group is now `chaotic-pfc checkpoints`. The
   subcommands (`regenerate`, `compare`, `per-ic`, `stats`) keep their names.
+- The exported colour dictionary `plotting.figures.C` is now `COLORS`.
 - Chaos classification now uses the named boundary
   `LAMBDA_CHAOS_THRESHOLD = 5e-3` instead of zero. The hybrid full-spectrum
   fallback is centred on that boundary (`|lambda - theta| < _VONLY_MARGIN`),

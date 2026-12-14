@@ -165,7 +165,7 @@ def setup_rc() -> None:
 
 # ── Colour palette ──────────────────────────────────────────────────────────
 
-C = {
+COLORS = {
     "msg_t": "#0073BD",  # blue (time-domain message)
     "msg_f": "#804000",  # brown (freq-domain message)
     "sig_t": "#E00000",  # red (time-domain signal)
@@ -231,7 +231,7 @@ def plot_attractor(
         inspect or further annotate it before showing / closing.
     """
     fig, ax = plt.subplots(figsize=(6, 5))
-    ax.plot(X, Y, ".", color=C["traj"], alpha=0.8, markersize=0.5, rasterized=True)
+    ax.plot(X, Y, ".", color=COLORS["traj"], alpha=0.8, markersize=0.5, rasterized=True)
     if title:
         ax.set_title(title, fontsize=13)
     ax.set_xlabel(xlabel, fontsize=12)
@@ -421,19 +421,35 @@ def plot_comm_grid(
             m,
             r"$(a)\; m[n]$",
             r"$(e)\; \mathcal{M}(\omega)$",
-            C["msg_t"],
-            C["msg_f"],
+            COLORS["msg_t"],
+            COLORS["msg_f"],
             True,
             y_lim_msg,
         ),
-        (s, r"$(b)\; s[n]$", r"$(f)\; S(\omega)$", C["sig_t"], C["sig_f"], False, y_lim_sig),
-        (r, r"$(c)\; r[n]$", r"$(g)\; R(\omega)$", C["sig_t"], C["sig_f"], False, y_lim_sig),
+        (
+            s,
+            r"$(b)\; s[n]$",
+            r"$(f)\; S(\omega)$",
+            COLORS["sig_t"],
+            COLORS["sig_f"],
+            False,
+            y_lim_sig,
+        ),
+        (
+            r,
+            r"$(c)\; r[n]$",
+            r"$(g)\; R(\omega)$",
+            COLORS["sig_t"],
+            COLORS["sig_f"],
+            False,
+            y_lim_sig,
+        ),
         (
             m_hat,
             r"$(d)\; \hat{m}[n]$",
             r"$(h)\; \hat{\mathcal{M}}(\omega)$",
-            C["msg_t"],
-            C["msg_f"],
+            COLORS["msg_t"],
+            COLORS["msg_f"],
             True,
             y_lim_mhat,
         ),

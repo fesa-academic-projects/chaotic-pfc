@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .figures import (
-    C,
+    COLORS,
     PlotGridOptions,
     latex_available,
     plot_attractor,
@@ -13,7 +13,7 @@ from .figures import (
 )
 
 __all__ = [
-    "C",
+    "COLORS",
     "PlotGridOptions",
     "latex_available",
     "plot_attractor",
