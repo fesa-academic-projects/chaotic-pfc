@@ -140,9 +140,9 @@ msgid ""
 "\\times N_{\\text{CI}} \\times N_{\\text{itera}}\n"
 "\\times \\left[ O(N_s) + f \\cdot O(N_s^2 + N_s^3/K) \\right]"
 msgstr ""
-"\\text{cost} \\approx N_{\\text{orders}} \\times N_{\\text{cutoffs}}n\\times "
-"N_{\\text{CI}} \\times N_{\\text{itera}}n\\times \\left[ O(N_s) + f \\cdot "
-"O(N_s^2 + N_s^3/K) \\right]"
+"\\text{cost} \\approx N_{\\text{orders}} \\times N_{\\text{cutoffs}}\n"
+"\\times N_{\\text{CI}} \\times N_{\\text{itera}}\n"
+"\\times \\left[ O(N_s) + f \\cdot O(N_s^2 + N_s^3/K) \\right]"
 
 #: ../../source/algorithms/sweep.rst:58
 msgid "Parallel architecture"
@@ -223,8 +223,8 @@ msgid ""
 "\\left| \\bar{\\lambda}_k - \\bar{\\lambda}_{k-K} \\right|\n"
 "< \\varepsilon \\quad \\text{for } M \\text{ consecutive checkpoints}"
 msgstr ""
-"\\left| \\bar{\\lambda}_k - \\bar{\\lambda}_{k-K} \\right|\\n< \\varepsilon "
-"\\quad \\text{para } M \\text{ pontos de verificação consecutivos}"
+"\\left| \\bar{\\lambda}_k - \\bar{\\lambda}_{k-K} \\right|\n"
+"< \\varepsilon \\quad \\text{for } M \\text{ consecutive checkpoints}"
 
 #: ../../source/algorithms/sweep.rst:98
 #, python-brace-format

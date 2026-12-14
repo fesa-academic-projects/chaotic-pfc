@@ -51,6 +51,8 @@ M. S. Baptista. "Chaos-based communication systems: Current trends and challenge
 V. S. Borges, M. Eisencraft. "A filtered Hénon map." Chaos, Solitons and Fractals, vol. 165, 2022.
 V. S. Borges, R. Silva, M. Eisencraft. "Stability analysis of the filtered Hénon map." (preprint), 2024.
 L. M. Pecora, T. L. Carroll. "Synchronization in chaotic systems." Physical Review Letters, v. 64, n. 8, p. 821, 1990.
+\lambda_{\max} = \lim_{n \to \infty} \frac{1}{n}n\sum_{k=1}^{n} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_0 \|}
+\|\mathbf{x}(t) - \hat{\mathbf{x}}(t)\| \to 0n\quad \text{as} \quad t \to \infty
 
 # changelog.po
 
@@ -131,9 +133,11 @@ F. J. Harris, "On the use of windows for harmonic analysis with the discrete Fou
 
 # source/algorithms/lyapunov.po
 Replace :math:`W \leftarrow Q`.
+\lambda_{\max}n= \lim_{N \to \infty} \frac{1}{N}n \sum_{k=1}^{N} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_{k-1} \|},
 
 # source/algorithms/sweep.po
 \text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{itera}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
+\left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
 
 # symbols.po
 :math:`\alpha`

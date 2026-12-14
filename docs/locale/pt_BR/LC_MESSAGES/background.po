@@ -159,7 +159,8 @@ msgid ""
 "x_1[n+1] &= \\alpha - x_1[n]^2 + \\beta \\, x_2[n] \\\\\n"
 "x_2[n+1] &= x_1[n]"
 msgstr ""
-"x_1[n+1] &= \\alpha - x_1[n]^2 + \\beta \\, x_2[n] \\\\nx_2[n+1] &= x_1[n]"
+"x_1[n+1] &= \\alpha - x_1[n]^2 + \\beta \\, x_2[n] \\\\\n"
+"x_2[n+1] &= x_1[n]"
 
 #: ../../background.rst:68
 #, python-brace-format
@@ -532,9 +533,9 @@ msgid ""
 "\\sum_{k=1}^{n} \\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\n"
 "                          {\\| \\delta \\mathbf{x}_0 \\|}"
 msgstr ""
-"\\lambda_{\\max} = \\lim_{n \\to \\infty} \\frac{1}{n}\\n\\sum_{k=1}^{n} "
-"\\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\\n                          {\\| "
-"\\delta \\mathbf{x}_0 \\|}"
+"\\lambda_{\\max} = \\lim_{n \\to \\infty} \\frac{1}{n}\n"
+"\\sum_{k=1}^{n} \\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\n"
+"                          {\\| \\delta \\mathbf{x}_0 \\|}"
 
 #: ../../background.rst:238
 #, python-brace-format
@@ -808,8 +809,8 @@ msgid ""
 "\\|\\mathbf{x}(t) - \\hat{\\mathbf{x}}(t)\\| \\to 0\n"
 "\\quad \\text{as} \\quad t \\to \\infty"
 msgstr ""
-"\\|\\mathbf{x}(t) - \\hat{\\mathbf{x}}(t)\\| \\to 0\\n\\quad \\text{as} "
-"\\quad t \\to \\infty"
+"\\|\\mathbf{x}(t) - \\hat{\\mathbf{x}}(t)\\| \\to 0\n"
+"\\quad \\text{as} \\quad t \\to \\infty"
 
 #: ../../background.rst:358
 msgid "where :math:`\\hat{\\mathbf{x}}(t)` is the receiver state."
@@ -840,7 +841,8 @@ msgid ""
 "y_1[n+1] &= \\alpha - r[n]^2 + \\beta \\, y_2[n] \\\\\n"
 "y_2[n+1] &= y_1[n]"
 msgstr ""
-"y_1[n+1] &= \\alpha - r[n]^2 + \\beta \\, y_2[n] \\\\ny_2[n+1] &= y_1[n]"
+"y_1[n+1] &= \\alpha - r[n]^2 + \\beta \\, y_2[n] \\\\\n"
+"y_2[n+1] &= y_1[n]"
 
 #: ../../background.rst:375
 msgid ""

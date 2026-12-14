@@ -9,6 +9,8 @@ auto-generated ``api/generated``) and reports:
 * an entry whose ``msgstr`` still equals its ``msgid`` and is **not** listed in
   ``docs/locale/pt_BR/translation-exceptions.txt`` (a genuinely identical entry:
   code, maths, tool names, bibliographic entries, bilingual glossary cells);
+* a translated entry whose newline count differs from the ``msgid``, or whose
+  ``msgstr`` contains a literal backslash-n where the ``msgid`` does not;
 * a forbidden term in a translated string (the glossary lists the forms to
   avoid); the glossary page itself is exempt because it quotes them.
 """
@@ -38,6 +40,16 @@ FORBIDDEN = (
 )
 # The glossary page quotes the forbidden forms on purpose.
 FORBIDDEN_EXEMPT = {"symbols.po"}
+
+
+_PO_ESCAPES = {"\\": "\\", '"': '"', "n": "\n", "r": "\r", "t": "\t"}
+
+
+def _decode(text: str) -> str:
+    """Decode one level of PO string escapes without corrupting UTF-8."""
+    return re.sub(
+        r"\\(.)", lambda match: _PO_ESCAPES.get(match.group(1), "\\" + match.group(1)), text
+    )
 
 
 def _unescape(text: str) -> str:
@@ -81,6 +93,21 @@ def main() -> int:
                 label = "untranslated prose" if prose else "untranslated"
                 print(f"{label}: {rel}: {normalised_id[:80]}", file=sys.stderr)
                 failures += 1
+            if msgstr:
+                decoded_id = _decode(msgid)
+                decoded_str = _decode(msgstr)
+                if decoded_str.count("\n") != decoded_id.count("\n"):
+                    print(
+                        f"newline mismatch: {rel}: {normalised_id[:80]}",
+                        file=sys.stderr,
+                    )
+                    failures += 1
+                if "\\n" in decoded_str and "\\n" not in decoded_id:
+                    print(
+                        f"literal backslash-n: {rel}: {normalised_id[:80]}",
+                        file=sys.stderr,
+                    )
+                    failures += 1
             if rel not in FORBIDDEN_EXEMPT:
                 for pattern in FORBIDDEN:
                     if re.search(pattern, msgstr, flags=re.IGNORECASE):

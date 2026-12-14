@@ -73,9 +73,10 @@ msgid ""
 "  \\sum_{k=1}^{N} \\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\n"
 "                            {\\| \\delta \\mathbf{x}_{k-1} \\|},"
 msgstr ""
-"\\lambda_{\\max}\\n= \\lim_{N \\to \\infty} \\frac{1}{N}\\n  \\sum_{k=1}^{N} "
-"\\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\\n                            "
-"{\\| \\delta \\mathbf{x}_{k-1} \\|},"
+"\\lambda_{\\max}\n"
+"= \\lim_{N \\to \\infty} \\frac{1}{N}\n"
+"  \\sum_{k=1}^{N} \\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\n"
+"                            {\\| \\delta \\mathbf{x}_{k-1} \\|},"
 
 #: ../../source/algorithms/lyapunov.rst:35
 #, python-brace-format
