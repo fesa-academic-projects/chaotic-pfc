@@ -193,7 +193,7 @@ def fig_fir_responses(out_dir: Path) -> None:
     _save(fig, out_dir, "fig_fir_respostas")
 
 
-def fig_classification_maps(root: Path, out_dir: Path) -> None:
+def fig_classification_maps(sweep_dir: Path, out_dir: Path) -> None:
     """Classification maps of the per-filter best Kaiser and the rectangular bandstop."""
     _style()
     maps = (
@@ -203,7 +203,7 @@ def fig_classification_maps(root: Path, out_dir: Path) -> None:
         ("Rectangular (bandstop)", "rectangular_bandstop_classification_interleaved"),
     )
     for name, stem in maps:
-        sweep = load_sweep(root / name / "variables_lyapunov.npz")
+        sweep = load_sweep(sweep_dir / name / "variables_lyapunov.npz")
         fig = plot_classification_interleaved(
             sweep,
             lang="pt",
@@ -219,11 +219,11 @@ def fig_classification_maps(root: Path, out_dir: Path) -> None:
     _save(legend, out_dir, "legenda_classificacao")
 
 
-def fig_density(root: Path, out_dir: Path) -> None:
+def fig_density(sweep_dir: Path, out_dir: Path) -> None:
     """Aggregate chaotic density in viridis."""
     _style()
     fig = plot_chaotic_density_norm(
-        root,
+        sweep_dir,
         lang="pt",
         figsize=(4.9, 2.8),
         label_fontsize=9.0,
@@ -237,13 +237,13 @@ def fig_density(root: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "fig_chaotic_density_norm")
 
 
-def _labels(root: Path) -> dict[str, str]:
+def _labels(sweep_dir: Path) -> dict[str, str]:
     """Return the reference and seed labels needed by the figures."""
-    sweeps = load_all_sweeps(root)
+    sweeps = load_all_sweeps(sweep_dir)
     recs = list(sweeps.values())
     labels: dict[str, str] = {}
     section_kaiser(recs, labels)
-    seeds = seed_runs(root, recs)
+    seeds = seed_runs(sweep_dir, recs)
     labels.update(seed_statistics(seeds))
     return labels
 
@@ -275,9 +275,9 @@ def _global_curve(sweeps: dict[tuple[str, str], Any]) -> list[tuple[float, float
     return sorted((beta, 100.0 * nc / n) for beta, (nc, n) in by_beta.items())
 
 
-def fig_kaiser_curves(root: Path, out_dir: Path, labels: dict[str, str]) -> None:
+def fig_kaiser_curves(sweep_dir: Path, out_dir: Path, labels: dict[str, str]) -> None:
     """Fig. 3: chaotic fraction against beta_K for the four filters."""
-    sweeps = load_all_sweeps(root)
+    sweeps = load_all_sweeps(sweep_dir)
     _style()
     fig, ax = plt.subplots(figsize=(FTT_WIDTH, 3.25))
     for ft in FILTERS:
@@ -354,9 +354,9 @@ def fig_kaiser_curves(root: Path, out_dir: Path, labels: dict[str, str]) -> None
     _save(fig, out_dir, "fig3_kaiser_curves")
 
 
-def fig_global_plateau(root: Path, out_dir: Path, labels: dict[str, str]) -> None:
+def fig_global_plateau(sweep_dir: Path, out_dir: Path, labels: dict[str, str]) -> None:
     """Fig. 5: global chaotic fraction and the seed plateau."""
-    sweeps = load_all_sweeps(root)
+    sweeps = load_all_sweeps(sweep_dir)
     curve = _global_curve(sweeps)
     betas = np.array([row[0] for row in curve])
     fraction = np.array([row[1] for row in curve])
@@ -430,9 +430,9 @@ def fig_global_plateau(root: Path, out_dir: Path, labels: dict[str, str]) -> Non
     _save(fig, out_dir, "fig5_global_plateau")
 
 
-def fig_bandstop_b0p5(root: Path, out_dir: Path) -> None:
+def fig_bandstop_b0p5(sweep_dir: Path, out_dir: Path) -> None:
     """Classification map of the Kaiser beta_K = 0.5 bandstop filter."""
-    sweep = load_sweep(root / "kaiser" / "bandstop" / "beta_0.50" / "variables_lyapunov.npz")
+    sweep = load_sweep(sweep_dir / "kaiser" / "bandstop" / "beta_0.50" / "variables_lyapunov.npz")
     _style()
     fig = plot_classification_interleaved(
         sweep,
@@ -448,16 +448,16 @@ def fig_bandstop_b0p5(root: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "kaiser_b0p5_bandstop_classification_interleaved")
 
 
-def run(root: Path, out_dir: Path) -> None:
+def run(sweep_dir: Path, out_dir: Path) -> None:
     """Generate the three FTT figures under *out_dir*."""
-    labels = _labels(root)
+    labels = _labels(sweep_dir)
     fig_henon_signals(out_dir)
     fig_fir_responses(out_dir)
-    fig_classification_maps(root, out_dir)
-    fig_density(root, out_dir)
-    fig_kaiser_curves(root, out_dir, labels)
-    fig_global_plateau(root, out_dir, labels)
-    fig_bandstop_b0p5(root, out_dir)
+    fig_classification_maps(sweep_dir, out_dir)
+    fig_density(sweep_dir, out_dir)
+    fig_kaiser_curves(sweep_dir, out_dir, labels)
+    fig_global_plateau(sweep_dir, out_dir, labels)
+    fig_bandstop_b0p5(sweep_dir, out_dir)
 
 
 def main() -> int:
