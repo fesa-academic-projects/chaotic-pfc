@@ -115,7 +115,7 @@ def load_sweep(path: str | Path) -> SweepResult:
     except Exception as exc:  # unreadable or not an .npz archive
         raise ValueError(
             f"invalid or corrupted checkpoint: {path} "
-            f"(regenerate it with `chaotic-pfc sweeps regenerate`): {exc}"
+            f"(regenerate it with `chaotic-pfc checkpoints regenerate`): {exc}"
         ) from exc
 
     with data:
@@ -136,14 +136,14 @@ def load_sweep(path: str | Path) -> SweepResult:
         except KeyError as exc:
             raise ValueError(
                 f"invalid or corrupted checkpoint: {path} "
-                f"(regenerate it with `chaotic-pfc sweeps regenerate`): "
+                f"(regenerate it with `chaotic-pfc checkpoints regenerate`): "
                 f"missing required entry {exc}"
             ) from exc
         except ValueError as exc:
             if "allow_pickle=False" in str(exc):
                 raise ValueError(
                     f"invalid or corrupted checkpoint: {path} "
-                    f"(regenerate it with `chaotic-pfc sweeps regenerate`): "
+                    f"(regenerate it with `chaotic-pfc checkpoints regenerate`): "
                     "the archive stores a pickled object array; open it with "
                     "chaotic-pfc 0.8 and save it again with save_sweep()"
                 ) from exc

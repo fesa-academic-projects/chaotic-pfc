@@ -86,7 +86,7 @@ def test_dry_run_writes_nothing(tmp_path: Path, capsys: pytest.CaptureFixture[st
     (src / "Hamming (lowpass)").mkdir(parents=True)
     (src / "Hamming (lowpass)" / "variables_lyapunov.npz").write_bytes(b"placeholder")
     dst = tmp_path / "dst"
-    rc = main(["sweeps", "regenerate", "--src", str(src), "--dst", str(dst), "--dry-run"])
+    rc = main(["checkpoints", "regenerate", "--src", str(src), "--dst", str(dst), "--dry-run"])
     assert rc == 0
     assert not dst.exists()
     assert "would regenerate 1 checkpoint" in capsys.readouterr().out
@@ -99,7 +99,7 @@ def test_corrupted_checkpoint_message(tmp_path: Path, capsys: pytest.CaptureFixt
     bad = tmp_path / "Hamming (lowpass)"
     bad.mkdir(parents=True)
     (bad / "variables_lyapunov.npz").write_bytes(b"not an npz archive")
-    rc = main(["sweeps", "compare", "--old", str(tmp_path), "--new", str(tmp_path)])
+    rc = main(["checkpoints", "compare", "--old", str(tmp_path), "--new", str(tmp_path)])
     assert rc == 1
     err = capsys.readouterr().err
     assert "invalid or corrupted checkpoint" in err

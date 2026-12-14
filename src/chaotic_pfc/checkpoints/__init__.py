@@ -1,6 +1,6 @@
-"""Sweep maintenance: regenerate, compare and report on the checkpoints.
+"""Checkpoint maintenance: regenerate, compare and report on the checkpoints.
 
-Exposed through the CLI as ``chaotic-pfc sweeps regenerate|compare|stats``.
+Exposed through the CLI as ``chaotic-pfc checkpoints regenerate|compare|stats``.
 """
 
 from __future__ import annotations

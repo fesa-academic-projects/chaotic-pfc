@@ -79,7 +79,7 @@ def compare(old_dir: Path, new_dir: Path) -> None:
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
-    """Register ``chaotic-pfc sweeps compare``."""
+    """Register ``chaotic-pfc checkpoints compare``."""
     parser = subparsers.add_parser(
         "compare",
         help="Compare two sweep directories file by file.",
@@ -95,6 +95,6 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    """Execute ``chaotic-pfc sweeps compare``."""
+    """Execute ``chaotic-pfc checkpoints compare``."""
     compare(args.old, args.new)
     return 0

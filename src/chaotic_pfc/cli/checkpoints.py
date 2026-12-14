@@ -1,4 +1,4 @@
-"""``chaotic-pfc sweeps``: maintenance for the versioned sweep checkpoints.
+"""``chaotic-pfc checkpoints``: maintenance for the versioned sweep checkpoints.
 
 Three actions are provided:
 
@@ -24,12 +24,12 @@ from chaotic_pfc.checkpoints import compare, per_ic, regenerate, report
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     """Register the top-level ``sweeps`` group and its actions."""
     parser = subparsers.add_parser(
-        "sweeps",
-        help="Sweep maintenance (regenerate, compare, report).",
+        "checkpoints",
+        help="Checkpoint maintenance (regenerate, compare, report).",
         description="Maintenance tooling for the versioned sweep checkpoints.",
     )
     actions = parser.add_subparsers(
-        dest="sweeps_action",
+        dest="checkpoints_action",
         title="actions",
         metavar="<action>",
         required=True,

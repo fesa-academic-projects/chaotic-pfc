@@ -52,7 +52,7 @@ Two modules are repository tooling rather than part of the library API:
 ``chaotic_pfc.paper`` (manuscript numbers, source audit and figure generation)
 and ``chaotic_pfc.checkpoints`` (versioned-checkpoint maintenance). Their stable
 interface is the command line: ``chaotic-pfc paper …`` and
-``chaotic-pfc sweeps …``, and their Python functions may change between
+``chaotic-pfc checkpoints …``, and their Python functions may change between
 releases without notice.
 
 Sweep catalogue

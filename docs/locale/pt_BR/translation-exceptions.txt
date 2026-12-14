@@ -15,12 +15,12 @@ This page documents every public module in the ``chaotic_pfc`` package. Each lin
 :py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`
 :py:obj:`chaotic_pfc.comms.protocols <chaotic_pfc.comms.protocols>`
 :py:obj:`chaotic_pfc.comms.metrics <chaotic_pfc.comms.metrics>`
-:py:obj:`chaotic_pfc.analysis.sweep <chaotic_pfc.analysis.sweep>`
-:py:obj:`chaotic_pfc.analysis.stats <chaotic_pfc.analysis.stats>`
-:py:obj:`chaotic_pfc.analysis.latex_export <chaotic_pfc.analysis.latex_export>`
-:py:obj:`chaotic_pfc.analysis.sweep_plotting <chaotic_pfc.analysis.sweep_plotting>`
-Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.analysis.sweep`.
-:py:obj:`chaotic_pfc.analysis.sweep_plotting_3d <chaotic_pfc.analysis.sweep_plotting_3d>`
+:py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`
+:py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`
+:py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`
+:py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`
+Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`.
+:py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`
 :py:obj:`chaotic_pfc.plotting.figures <chaotic_pfc.plotting.figures>`
 :py:obj:`chaotic_pfc.config <chaotic_pfc.config>`
 :py:obj:`chaotic_pfc.errors <chaotic_pfc.errors>`
@@ -41,8 +41,10 @@ Human-readable display names for each :data:`WINDOWS` key.
 # architecture.po
 ``dynamics``
 ``comms``
-``analysis``
+``sweep``
+``stats``
 ``plotting``
+``checkpoints``
 ``cli``
 ``config``
 
@@ -158,12 +160,12 @@ Replace :math:`W \leftarrow Q`.
 :math:`\mu`
 :func:`~chaotic_pfc.comms.transmitter.transmit`, :func:`~chaotic_pfc.comms.receiver.receive`
 :math:`N_s`
-``_sweep_kernel``, :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`
+``_sweep_kernel``, :func:`~chaotic_pfc.sweep.precompute_fir_bank`
 :math:`N_z = N_s - 1`
 :math:`N`
 :func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.comms.transmitter.transmit`
 :math:`\omega_c`, :math:`f_c`
-:func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, :func:`~chaotic_pfc.config.InternalFIRConfig`
+:func:`~chaotic_pfc.sweep.precompute_fir_bank`, :func:`~chaotic_pfc.config.InternalFIRConfig`
 :math:`c_k`, :math:`b_k`
 :func:`~chaotic_pfc.dynamics.maps.henon_order_n`, ``_henon_nN_inplace``
 :math:`G`
@@ -182,7 +184,7 @@ Replace :math:`W \leftarrow Q`.
 :math:`\hat{m}[n]`
 :func:`~chaotic_pfc.comms.receiver.receive`
 :math:`\beta_K`
-:func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, ``run_beta_sweep``
+:func:`~chaotic_pfc.sweep.precompute_fir_bank`, ``run_beta_sweep``
 :math:`N_{\text{discard}}`
 :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, :func:`~chaotic_pfc.config.LyapunovConfig`
 :math:`N_{\text{IC}}`

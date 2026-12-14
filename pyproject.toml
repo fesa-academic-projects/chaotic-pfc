@@ -242,5 +242,5 @@ pytest_add_cli_args_test_selection = [
     "tests/test_channel.py",
     "tests/test_analysis.py",
     "tests/test_properties.py",
-    "tests/test_latex_export.py",
+    "tests/test_stats_latex.py",
 ]

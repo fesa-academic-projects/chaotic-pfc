@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:50-0300\n"
+"POT-Creation-Date: 2026-12-14 01:09-0300\n"
 "PO-Revision-Date: 2026-10-14 12:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -138,8 +138,8 @@ msgid "Error metrics for the chaotic communication experiments."
 msgstr "Métricas de erro para os experimentos de comunicação caótica."
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.analysis.sweep <chaotic_pfc.analysis.sweep>`"
-msgstr ":py:obj:`chaotic_pfc.analysis.sweep <chaotic_pfc.analysis.sweep>`"
+msgid ":py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`"
+msgstr ":py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ""
@@ -150,48 +150,34 @@ msgstr ""
 "Hénon filtrado."
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.analysis.stats <chaotic_pfc.analysis.stats>`"
-msgstr ":py:obj:`chaotic_pfc.analysis.stats <chaotic_pfc.analysis.stats>`"
+msgid ":py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`"
+msgstr ":py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Statistical analysis of Lyapunov sweep results."
 msgstr "Análise estatística dos resultados da varredura de Lyapunov."
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-":py:obj:`chaotic_pfc.analysis.latex_export "
-"<chaotic_pfc.analysis.latex_export>`"
+msgid ":py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`"
 msgstr ""
-":py:obj:`chaotic_pfc.analysis.latex_export "
-"<chaotic_pfc.analysis.latex_export>`"
+":py:obj:`chaotic_pfc.stats.latex "
+"<chaotic_pfc.stats.latex>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "LaTeX table export for chaotic-PFC analysis results."
 msgstr "Exportação de tabelas LaTeX para resultados de análise do chaotic-PFC."
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-":py:obj:`chaotic_pfc.analysis.sweep_plotting "
-"<chaotic_pfc.analysis.sweep_plotting>`"
-msgstr ""
-":py:obj:`chaotic_pfc.analysis.sweep_plotting "
-"<chaotic_pfc.analysis.sweep_plotting>`"
+msgid ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
+msgstr ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Figures for the Lyapunov classification maps of "
-":mod:`chaotic_pfc.analysis.sweep`."
-msgstr ""
-"Figures for the Lyapunov classification maps of "
-":mod:`chaotic_pfc.analysis.sweep`."
+msgid "Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`."
+msgstr "Figuras para os mapas de classificação de Lyapunov de :mod:`chaotic_pfc.sweep`."
 
 #: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-":py:obj:`chaotic_pfc.analysis.sweep_plotting_3d "
-"<chaotic_pfc.analysis.sweep_plotting_3d>`"
-msgstr ""
-":py:obj:`chaotic_pfc.analysis.sweep_plotting_3d "
-"<chaotic_pfc.analysis.sweep_plotting_3d>`"
+msgid ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
+msgstr ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid "Plotly-based 3-D visualisation of a stack of Kaiser β-sweeps."
@@ -238,22 +224,25 @@ msgid ""
 "The stable public API is the top-level ``chaotic_pfc`` namespace (the "
 "names listed in ``__all__``).  Each symbol is documented once, in its "
 "defining submodule above; import it directly from the package root::"
-msgstr "A API pública estável é o namespace de nível superior ``chaotic_pfc`` (os nomes listados em ``__all__``). Cada símbolo é documentado uma vez, no subpacote que o define acima; importe-o diretamente da raiz do pacote::"
+msgstr ""
+"A API pública estável é o namespace de nível superior ``chaotic_pfc`` (os"
+" nomes listados em ``__all__``). Cada símbolo é documentado uma vez, no "
+"subpacote que o define acima; importe-o diretamente da raiz do pacote::"
 
 #: ../../api/index.rst:51
 msgid ""
 "Two modules are repository tooling rather than part of the library API: "
 "``chaotic_pfc.paper`` (manuscript numbers, source audit and figure "
-"generation) and ``chaotic_pfc.sweeps`` (versioned-checkpoint "
+"generation) and ``chaotic_pfc.checkpoints`` (versioned-checkpoint "
 "maintenance). Their stable interface is the command line: ``chaotic-pfc "
-"paper …`` and ``chaotic-pfc sweeps …``, and their Python functions may "
-"change between releases without notice."
+"paper …`` and ``chaotic-pfc checkpoints …``, and their Python functions "
+"may change between releases without notice."
 msgstr ""
 "Dois módulos são ferramentas do repositório, e não parte da API da "
 "biblioteca: ``chaotic_pfc.paper`` (números do manuscrito, auditoria das "
-"fontes e geração de figuras) e ``chaotic_pfc.sweeps`` (manutenção dos "
+"fontes e geração de figuras) e ``chaotic_pfc.checkpoints`` (manutenção dos "
 "checkpoints versionados). A interface estável deles é a linha de comando "
-"- ``chaotic-pfc paper …`` e ``chaotic-pfc sweeps …`` - e suas funções "
+"- ``chaotic-pfc paper …`` e ``chaotic-pfc checkpoints …`` - e suas funções "
 "Python podem mudar entre versões sem aviso."
 
 #: ../../api/index.rst:59
@@ -320,15 +309,17 @@ msgstr "``hamming`` → ``Hamming``, …"
 msgid "Their canonical values, kept in sync with the code:"
 msgstr "Seus valores canônicos, mantidos em sincronia com o código:"
 
-#: chaotic_pfc.analysis.sweep._types.WINDOWS:1 of
+#: chaotic_pfc.sweep._types.WINDOWS:1 of
 msgid "Supported FIR window keys (lower-case)."
 msgstr "Chaves de janela FIR suportadas (minúsculas)."
 
-#: chaotic_pfc.analysis.sweep._types.FILTER_TYPES:1 of
+#: chaotic_pfc.sweep._types.FILTER_TYPES:1 of
 msgid "Supported filter (pass-zero) configurations."
 msgstr "Configurações de filtro (passa-zero) suportadas."
 
-#: chaotic_pfc.analysis.sweep._types.WINDOW_DISPLAY_NAMES:1 of
+#: chaotic_pfc.sweep._types.WINDOW_DISPLAY_NAMES:1 of
 msgid "Human-readable display names for each :data:`WINDOWS` key."
 msgstr "Human-readable display names for each :data:`WINDOWS` key."
+
+
 

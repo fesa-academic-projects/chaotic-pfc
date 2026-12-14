@@ -49,7 +49,7 @@ v6: reescrita após a revisão do orientador.
 
 Os caminhos citados nas tabelas acima referem-se ao estado do repositório na
 época de cada rodada (por exemplo, `tools/report_sweep_stats.py` foi depois
-substituído por `chaotic-pfc sweeps stats`, e `src/chaotic_pfc/sweep_plotting.py`
+substituído por `chaotic-pfc checkpoints stats`, e `src/chaotic_pfc/sweep_plotting.py`
 por `src/chaotic_pfc/plotting/sweep/`); permanecem como registro
 histórico.
 

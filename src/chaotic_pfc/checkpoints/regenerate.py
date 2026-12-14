@@ -206,7 +206,7 @@ def regenerate(src: Path, dst: Path, args: Any = None) -> None:
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
-    """Register ``chaotic-pfc sweeps regenerate``."""
+    """Register ``chaotic-pfc checkpoints regenerate``."""
     parser = subparsers.add_parser(
         "regenerate",
         help="Recompute the versioned sweep checkpoints.",
@@ -237,7 +237,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    """Execute ``chaotic-pfc sweeps regenerate``."""
+    """Execute ``chaotic-pfc checkpoints regenerate``."""
     if args.dry_run:
         paths = sorted(args.src.rglob("variables_lyapunov.npz"))
         if not paths:

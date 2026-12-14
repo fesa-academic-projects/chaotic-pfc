@@ -59,7 +59,7 @@ Before tagging, confirm the manuscript and data checks are green with the CLI
 behind the unchanged `make` targets: `make check-paper` (runs
 `chaotic-pfc paper audit`), `make jcis-figures` (runs `chaotic-pfc paper
 figures`) leaving `git status` clean, and the sweep manifest with
-`chaotic-pfc sweeps regenerate --manifest-only` plus the test suite.
+`chaotic-pfc checkpoints regenerate --manifest-only` plus the test suite.
 
 ### 3. Tag the release
 

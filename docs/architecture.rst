@@ -279,13 +279,18 @@ Subpackages and their responsibilities
      - Chaotic modulation (transmitter), synchronised demodulation
         (receiver), channel models (ideal, FIR low-pass)
         with AWGN and multipath
-   * - ``analysis``
-     - Parameter sweep orchestration, Numba JIT kernels, statistical
-       post-processing (ranking, correlation, bootstrap CI),
-       2-D/3-D plotting
+   * - ``sweep``
+     - Parameter-sweep orchestration and Numba JIT kernels for the
+       filtered Hénon map
+   * - ``stats``
+     - Statistical post-processing (ranking, correlation, bootstrap CI)
+       and LaTeX table export
    * - ``plotting``
-     - Publication-quality SVG figures with STIX fonts: attractor
-       portraits, SDIC overlays, 4×2 communication grids
+     - Publication-quality SVG figures with STIX fonts, the 2-D
+       classification maps and the optional 3-D Plotly volume
+   * - ``checkpoints``
+     - Maintenance of the versioned ``.npz`` checkpoints: regenerate,
+       compare, per-IC regeneration and per-configuration statistics
    * - ``cli``
      - Unified argparse-based CLI with hierarchical subcommands,
        shared helpers (PSD computation, save/show logic)

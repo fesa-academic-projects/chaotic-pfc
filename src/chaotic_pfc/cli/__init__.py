@@ -30,6 +30,7 @@ from .._version import __version__
 from . import (
     analysis,
     attractors,
+    checkpoints,
     comm_fir,
     comm_ideal,
     comm_order_n,
@@ -39,7 +40,6 @@ from . import (
     run_all,
     sensitivity,
     sweep,
-    sweeps,
 )
 from ._common import guard
 
@@ -58,7 +58,7 @@ EXPERIMENTS = (
 )
 
 # Top-level groups rendered after ``run`` (e.g. ``chaotic-pfc paper …``).
-GROUPS = (paper, sweeps)
+GROUPS = (paper, checkpoints)
 
 
 def build_parser() -> argparse.ArgumentParser:

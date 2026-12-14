@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 22:42-0300\n"
+"POT-Creation-Date: 2026-12-14 01:09-0300\n"
 "PO-Revision-Date: 2026-10-14 12:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -48,7 +48,10 @@ msgid ""
 ":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, "
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, "
 "``_sweep_kernel``"
-msgstr ":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``"
+msgstr ""
+":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, "
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, "
+"``_sweep_kernel``"
 
 #: ../../symbols.rst:20
 msgid ":math:`\\beta`"
@@ -90,7 +93,9 @@ msgstr "Profundidade de modulação"
 msgid ""
 ":func:`~chaotic_pfc.comms.transmitter.transmit`, "
 ":func:`~chaotic_pfc.comms.receiver.receive`"
-msgstr ":func:`~chaotic_pfc.comms.transmitter.transmit`, :func:`~chaotic_pfc.comms.receiver.receive`"
+msgstr ""
+":func:`~chaotic_pfc.comms.transmitter.transmit`, "
+":func:`~chaotic_pfc.comms.receiver.receive`"
 
 #: ../../symbols.rst:39
 msgid ":math:`N_s`"
@@ -101,8 +106,8 @@ msgid "Number of FIR filter coefficients (taps)"
 msgstr "Número de coeficientes do filtro FIR"
 
 #: ../../symbols.rst:41 ../../symbols.rst:46
-msgid "``_sweep_kernel``, :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`"
-msgstr "``_sweep_kernel``, :func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`"
+msgid "``_sweep_kernel``, :func:`~chaotic_pfc.sweep.precompute_fir_bank`"
+msgstr "``_sweep_kernel``, :func:`~chaotic_pfc.sweep.precompute_fir_bank`"
 
 #: ../../symbols.rst:44
 msgid ":math:`N_z = N_s - 1`"
@@ -124,7 +129,9 @@ msgstr "Número de amostras em uma sequência transmitida"
 msgid ""
 ":func:`~chaotic_pfc.config.CommConfig`, "
 ":func:`~chaotic_pfc.comms.transmitter.transmit`"
-msgstr ":func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.comms.transmitter.transmit`"
+msgstr ""
+":func:`~chaotic_pfc.config.CommConfig`, "
+":func:`~chaotic_pfc.comms.transmitter.transmit`"
 
 #: ../../symbols.rst:54
 msgid ":math:`\\omega_c`, :math:`f_c`"
@@ -136,9 +143,11 @@ msgstr "Frequência de corte normalizada, :math:`\\omega_c / \\pi \\in (0, 1)`"
 
 #: ../../symbols.rst:56
 msgid ""
-":func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, "
+":func:`~chaotic_pfc.sweep.precompute_fir_bank`, "
 ":func:`~chaotic_pfc.config.InternalFIRConfig`"
-msgstr ":func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, :func:`~chaotic_pfc.config.InternalFIRConfig`"
+msgstr ""
+":func:`~chaotic_pfc.sweep.precompute_fir_bank`, "
+":func:`~chaotic_pfc.config.InternalFIRConfig`"
 
 #: ../../symbols.rst:59
 msgid ":math:`c_k`, :math:`b_k`"
@@ -185,7 +194,9 @@ msgstr "Variáveis de estado do mapa de Hénon"
 msgid ""
 ":func:`~chaotic_pfc.dynamics.maps.henon_standard`, "
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`"
-msgstr ":func:`~chaotic_pfc.dynamics.maps.henon_standard`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`"
+msgstr ""
+":func:`~chaotic_pfc.dynamics.maps.henon_standard`, "
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`"
 
 #: ../../symbols.rst:79
 #, python-brace-format
@@ -224,7 +235,9 @@ msgstr "Sinal recebido (após o canal)"
 msgid ""
 ":func:`~chaotic_pfc.comms.receiver.receive`, "
 ":func:`~chaotic_pfc.comms.channel.awgn`"
-msgstr ":func:`~chaotic_pfc.comms.receiver.receive`, :func:`~chaotic_pfc.comms.channel.awgn`"
+msgstr ""
+":func:`~chaotic_pfc.comms.receiver.receive`, "
+":func:`~chaotic_pfc.comms.channel.awgn`"
 
 #: ../../symbols.rst:93
 msgid ":math:`m[n]`"
@@ -260,10 +273,10 @@ msgid "Kaiser window shape parameter"
 msgstr "Parâmetro de forma da janela Kaiser"
 
 #: ../../symbols.rst:103
-msgid ""
-":func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, "
+msgid ":func:`~chaotic_pfc.sweep.precompute_fir_bank`, ``run_beta_sweep``"
+msgstr ""
+":func:`~chaotic_pfc.sweep.precompute_fir_bank`, "
 "``run_beta_sweep``"
-msgstr ":func:`~chaotic_pfc.analysis.sweep.precompute_fir_bank`, ``run_beta_sweep``"
 
 #: ../../symbols.rst:106
 msgid ":math:`N_{\\text{discard}}`"
@@ -277,7 +290,9 @@ msgstr "Iterações de descarte (transiente)"
 msgid ""
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, "
 ":func:`~chaotic_pfc.config.LyapunovConfig`"
-msgstr ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, :func:`~chaotic_pfc.config.LyapunovConfig`"
+msgstr ""
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, "
+":func:`~chaotic_pfc.config.LyapunovConfig`"
 
 #: ../../symbols.rst:111
 msgid ":math:`N_{\\text{IC}}`"
@@ -291,7 +306,9 @@ msgstr "Número de condições iniciais no ensemble"
 msgid ""
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d_ensemble`, "
 "``_sweep_kernel``"
-msgstr ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d_ensemble`, ``_sweep_kernel``"
+msgstr ""
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d_ensemble`, "
+"``_sweep_kernel``"
 
 #: ../../symbols.rst:116
 #, python-brace-format
@@ -328,7 +345,9 @@ msgid ""
 "The English documentation and the Brazilian-Portuguese translation use "
 "one canonical form per concept; the table gives both, with the forms to "
 "avoid."
-msgstr "A documentação em inglês e a tradução em português do Brasil usam uma forma canônica por conceito; a tabela dá as duas, com as formas a evitar."
+msgstr ""
+"A documentação em inglês e a tradução em português do Brasil usam uma "
+"forma canônica por conceito; a tabela dá as duas, com as formas a evitar."
 
 #: ../../symbols.rst:134
 msgid "Concept"
@@ -450,6 +469,16 @@ msgid ""
 "(its classification lists periodic orbits in blue, chaotic orbits in red "
 "and divergence to infinity in gray). The manuscript's figure captions "
 "describe the same class as *divergent*."
-msgstr "As figuras de classificação rotulam as três classes de órbita com **órbitas periódicas**, **órbitas caóticas** e **órbitas não-limitadas**. Isto segue a terminologia do artigo do orientador (referência [14] do manuscrito, ``BorgesCNSNS2024``): V. S. Borges, M. T. M. Silva, M. Eisencraft, \"Chaotic properties of an FIR filtered Hénon map\", *Communications in Nonlinear Science and Numerical Simulation*, vol. 131, p. 107845, 2024, que usa \"unbounded orbits\" para as órbitas que divergem para o infinito (a sua classificação lista órbitas periódicas em azul, órbitas caóticas em vermelho e divergência para o infinito em cinza). As legendas das figuras do manuscrito descrevem a mesma classe como *divergente*."
-
+msgstr ""
+"As figuras de classificação rotulam as três classes de órbita com "
+"**órbitas periódicas**, **órbitas caóticas** e **órbitas não-limitadas**."
+" Isto segue a terminologia do artigo do orientador (referência [14] do "
+"manuscrito, ``BorgesCNSNS2024``): V. S. Borges, M. T. M. Silva, M. "
+"Eisencraft, \"Chaotic properties of an FIR filtered Hénon map\", "
+"*Communications in Nonlinear Science and Numerical Simulation*, vol. 131,"
+" p. 107845, 2024, que usa \"unbounded orbits\" para as órbitas que "
+"divergem para o infinito (a sua classificação lista órbitas periódicas em"
+" azul, órbitas caóticas em vermelho e divergência para o infinito em "
+"cinza). As legendas das figuras do manuscrito descrevem a mesma classe "
+"como *divergente*."
 

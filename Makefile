@@ -133,8 +133,8 @@ check-paper-ftt: check-venv  ## Audit the FTT numbers against the paper labels (
 SWEEP_SCRATCH ?= /tmp/chaotic-pfc-sweeps
 regen-sweeps: check-venv  ## Recompute data/sweeps in a scratch tree and compare it
 	rm -rf $(SWEEP_SCRATCH)
-	$(PYTHON) -m chaotic_pfc sweeps regenerate --src data/sweeps --dst $(SWEEP_SCRATCH)
-	$(PYTHON) -m chaotic_pfc sweeps compare --old data/sweeps --new $(SWEEP_SCRATCH)
+	$(PYTHON) -m chaotic_pfc checkpoints regenerate --src data/sweeps --dst $(SWEEP_SCRATCH)
+	$(PYTHON) -m chaotic_pfc checkpoints compare --old data/sweeps --new $(SWEEP_SCRATCH)
 
 jcis-figures: check-venv  ## Regenerate the JCIS figures not produced by other commands
 	$(PYTHON) -m chaotic_pfc paper figures --out-dir $(PAPER_FIGURES_OUT)

@@ -172,7 +172,7 @@ DESCRIPTION = (
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
-    """Register ``chaotic-pfc sweeps per-ic``."""
+    """Register ``chaotic-pfc checkpoints per-ic``."""
     parser = subparsers.add_parser(
         "per-ic",
         help="Recompute the sweeps keeping every initial condition.",
@@ -203,7 +203,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    """Execute ``chaotic-pfc sweeps per-ic``."""
+    """Execute ``chaotic-pfc checkpoints per-ic``."""
     if args.dry_run:
         paths = sorted(args.src.rglob("variables_lyapunov.npz"))
         if not paths:

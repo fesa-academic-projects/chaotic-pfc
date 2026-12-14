@@ -17,7 +17,7 @@ window, is dropped and the cell value is the mean over the remaining finite ICs
 
 Usage::
 
-    chaotic-pfc sweeps stats --sweep-dir data/sweeps \
+    chaotic-pfc checkpoints stats --sweep-dir data/sweeps \
         --tex articles/jcis/article.tex --csv /tmp/sweep_stats.csv
 """
 
@@ -324,7 +324,7 @@ def cross_check(tex_path: Path, configs: list[dict[str, Any]]) -> dict[str, Any]
 
 
 def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
-    """Register ``chaotic-pfc sweeps stats``."""
+    """Register ``chaotic-pfc checkpoints stats``."""
     parser = subparsers.add_parser(
         "stats",
         help="Per-configuration statistics read from the .npz checkpoints.",
@@ -343,7 +343,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    """Execute ``chaotic-pfc sweeps stats``."""
+    """Execute ``chaotic-pfc checkpoints stats``."""
     configs = load_configs(Path(args.sweep_dir))
     configs.sort(key=_sort_key)
     print_table(configs)

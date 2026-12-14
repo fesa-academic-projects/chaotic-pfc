@@ -41,9 +41,9 @@ frequência de corte. Os checkpoints versionados são regenerados e comparados
 com:
 
 ```bash
-chaotic-pfc sweeps regenerate --src data/sweeps --dst /tmp/regen
-chaotic-pfc sweeps compare --old data/sweeps --new /tmp/regen
-chaotic-pfc sweeps stats
+chaotic-pfc checkpoints regenerate --src data/sweeps --dst /tmp/regen
+chaotic-pfc checkpoints compare --old data/sweeps --new /tmp/regen
+chaotic-pfc checkpoints stats
 make regen-sweeps
 ```
 Reproduzir os checkpoints byte a byte exige Numba (`pip install -e '.[fast]'`);
@@ -152,7 +152,7 @@ Módulos privados com prefixo underscore, como
 {auto,always,never}` (um valor explícito tem precedência; `auto` respeita
 `$NO_COLOR`) e `--no-progress`. Operações longas imprimem um contador
 `index/total` no stderr, apenas em terminal e nunca com `--quiet` ou
-`--no-progress`. `sweeps regenerate --dry-run` lista o que seria recalculado sem
+`--no-progress`. `checkpoints regenerate --dry-run` lista o que seria recalculado sem
 escrever nada.
 
 **Migrando de 0.8 para 0.9.** A API da 0.9 renomeia vários parâmetros (por

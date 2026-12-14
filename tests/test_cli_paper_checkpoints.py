@@ -1,4 +1,4 @@
-"""CLI tests for the ``chaotic-pfc paper`` and ``chaotic-pfc sweeps`` groups.
+"""CLI tests for the ``chaotic-pfc paper`` and ``chaotic-pfc checkpoints`` groups.
 
 Each action is exercised end to end through :func:`chaotic_pfc.cli.main`: the
 help screens, a success case (with reduced or example data in ``tmp_path``) and
@@ -42,9 +42,9 @@ HELP_COMMANDS = (
     ["paper", "numbers", "--help"],
     ["paper", "audit", "--help"],
     ["paper", "figures", "--help"],
-    ["sweeps", "regenerate", "--help"],
-    ["sweeps", "compare", "--help"],
-    ["sweeps", "stats", "--help"],
+    ["checkpoints", "regenerate", "--help"],
+    ["checkpoints", "compare", "--help"],
+    ["checkpoints", "stats", "--help"],
 )
 
 
@@ -145,13 +145,13 @@ def test_paper_figures_invalid_choice_fails() -> None:
     assert excinfo.value.code == 2
 
 
-# ── sweeps regenerate ───────────────────────────────────────────────────────
+# ── checkpoints regenerate ───────────────────────────────────────────────────────
 
 
 def test_sweeps_regenerate_manifest_success(tmp_path: Path) -> None:
     (tmp_path / "lowpass").mkdir()
     (tmp_path / "lowpass" / "variables_lyapunov.npz").write_bytes(b"checkpoint")
-    assert main(["sweeps", "regenerate", "--src", str(tmp_path), "--manifest-only"]) == 0
+    assert main(["checkpoints", "regenerate", "--src", str(tmp_path), "--manifest-only"]) == 0
     manifest = (tmp_path / "SHA256SUMS").read_text(encoding="utf-8")
     assert "lowpass/variables_lyapunov.npz" in manifest
 
@@ -159,14 +159,14 @@ def test_sweeps_regenerate_manifest_success(tmp_path: Path) -> None:
 def test_sweeps_regenerate_missing_src_fails(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    rc = main(["sweeps", "regenerate", "--src", str(tmp_path / "missing"), "--manifest-only"])
+    rc = main(["checkpoints", "regenerate", "--src", str(tmp_path / "missing"), "--manifest-only"])
     assert rc == 1
     err = capsys.readouterr().err
     assert err.startswith("error:")
     assert "missing" in err
 
 
-# ── sweeps compare ──────────────────────────────────────────────────────────
+# ── checkpoints compare ──────────────────────────────────────────────────────────
 
 
 def test_sweeps_compare_success(tmp_path: Path) -> None:
@@ -175,7 +175,7 @@ def test_sweeps_compare_success(tmp_path: Path) -> None:
     for root in (old, new):
         (root / "Hamming (lowpass)").mkdir(parents=True)
         shutil.copy(CHECKPOINT, root / "Hamming (lowpass)" / "variables_lyapunov.npz")
-    assert main(["sweeps", "compare", "--old", str(old), "--new", str(new)]) == 0
+    assert main(["checkpoints", "compare", "--old", str(old), "--new", str(new)]) == 0
 
 
 def test_sweeps_compare_bad_checkpoint_fails(
@@ -187,14 +187,14 @@ def test_sweeps_compare_bad_checkpoint_fails(
         (root / "Hamming (lowpass)").mkdir(parents=True)
     shutil.copy(CHECKPOINT, old / "Hamming (lowpass)" / "variables_lyapunov.npz")
     (new / "Hamming (lowpass)" / "variables_lyapunov.npz").write_bytes(b"not a checkpoint")
-    rc = main(["sweeps", "compare", "--old", str(old), "--new", str(new)])
+    rc = main(["checkpoints", "compare", "--old", str(old), "--new", str(new)])
     assert rc == 1
     err = capsys.readouterr().err
     assert err.startswith("error:")
     assert "variables_lyapunov.npz" in err
 
 
-# ── sweeps stats ────────────────────────────────────────────────────────────
+# ── checkpoints stats ────────────────────────────────────────────────────────────
 
 
 def test_sweeps_stats_success(tmp_path: Path) -> None:
@@ -202,7 +202,7 @@ def test_sweeps_stats_success(tmp_path: Path) -> None:
     tex = tmp_path / "empty.tex"
     tex.write_text("\\documentclass{article}\n\\begin{document}\n\\end{document}\n")
     argv = [
-        "sweeps",
+        "checkpoints",
         "stats",
         "--sweep-dir",
         str(REPO / "data" / "sweeps"),
@@ -218,7 +218,7 @@ def test_sweeps_stats_success(tmp_path: Path) -> None:
 def test_sweeps_stats_accepts_updated_article_tables(tmp_path: Path) -> None:
     """The versioned article tables now use the new threshold and grid."""
     argv = [
-        "sweeps",
+        "checkpoints",
         "stats",
         "--sweep-dir",
         str(REPO / "data" / "sweeps"),
@@ -234,7 +234,7 @@ def test_sweeps_stats_accepts_updated_article_tables(tmp_path: Path) -> None:
 def test_sweeps_stats_missing_tex_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     rc = main(
         [
-            "sweeps",
+            "checkpoints",
             "stats",
             "--sweep-dir",
             str(REPO / "data" / "sweeps"),

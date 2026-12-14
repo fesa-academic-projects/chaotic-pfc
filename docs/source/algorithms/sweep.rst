@@ -220,7 +220,7 @@ the Benettin-K estimator) and are canonical: the regression test
 ``tests/test_sweep_regressions.py::test_mode1_bitexact_baseline``
 reproduces them **bit for bit** with ``fallback_mode=1``.  A change that
 breaks this equality is a regression, and the checkpoints must then be
-regenerated deliberately with ``chaotic-pfc sweeps regenerate``.
+regenerated deliberately with ``chaotic-pfc checkpoints regenerate``.
 
 Checkpoint format
 ^^^^^^^^^^^^^^^^^
@@ -229,9 +229,10 @@ Each ``.npz`` stores ``h`` (the :math:`\lambda_{\max}` grid), ``h_desvio`` (its
 standard deviation), ``num_taps_grid`` and ``cutoff_grid`` (the swept axes),
 ``window``, ``filter_type``, ``metadata`` (including ``bandwidth`` for newly
 generated sweeps) and, for adaptive sweeps, ``n_iters_used``.
-:func:`~chaotic_pfc.sweep.load_sweep` also accepts the pre-0.9 key
-names ``coef`` and ``wcorte`` (still used by the frozen SIMAC state
-``f517e0a``), so those files keep loading.
+:func:`~chaotic_pfc.sweep.load_sweep` rejects the pre-0.9 key names
+``coef`` and ``wcorte`` and any pickled object array. Files written before 0.9
+must be opened with ``chaotic-pfc 0.8`` and saved again with
+:func:`~chaotic_pfc.sweep.save_sweep`.
 
 .. _backend-dependence:
 

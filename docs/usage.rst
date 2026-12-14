@@ -18,11 +18,11 @@ Every command accepts the same global flags:
   non-empty ``NO_COLOR``.
 * ``--no-progress``: disable the progress counter.
 
-Long operations (``sweeps regenerate``, ``run all``, ``run sweep compute``,
+Long operations (``checkpoints regenerate``, ``run all``, ``run sweep compute``,
 ``run sweep beta-sweep``, ``paper numbers``) print an ``index/total`` progress
 counter to **stderr**, only when stderr is a terminal and neither ``--quiet``
 nor ``--no-progress`` was passed; it never appears on stdout (so ``--json``
-output stays clean). ``chaotic-pfc sweeps regenerate --dry-run`` lists what would
+output stays clean). ``chaotic-pfc checkpoints regenerate --dry-run`` lists what would
 be recomputed without writing anything.
 
 Migrating from 0.8 to 0.9
@@ -356,10 +356,10 @@ the run to one generator:
 
    chaotic-pfc paper figures --out-dir articles/jcis/Figures
 
-Sweep maintenance
+Checkpoint maintenance
 ----------------------
 
-``chaotic-pfc sweeps`` groups the maintenance commands for the versioned
+``chaotic-pfc checkpoints`` groups the maintenance commands for the versioned
 checkpoints. ``regenerate`` recomputes them with the current kernel and
 rewrites the ``SHA256SUMS`` manifest (``--manifest-only`` refreshes just the
 manifest), ``compare`` diffs two sweep directories file by file, ``per-ic``
@@ -368,9 +368,9 @@ per-configuration table as CSV:
 
 .. code-block:: bash
 
-   chaotic-pfc sweeps regenerate --src data/sweeps --dst /tmp/regen
-   chaotic-pfc sweeps compare --old /tmp/regen --new data/sweeps
-   chaotic-pfc sweeps stats --sweep-dir data/sweeps --csv /tmp/stats.csv
+   chaotic-pfc checkpoints regenerate --src data/sweeps --dst /tmp/regen
+   chaotic-pfc checkpoints compare --old /tmp/regen --new data/sweeps
+   chaotic-pfc checkpoints stats --sweep-dir data/sweeps --csv /tmp/stats.csv
 
 .. note::
 

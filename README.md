@@ -39,9 +39,9 @@ the sweep is JIT-compiled with Numba and parallelised over the filter-order and
 cutoff grid. The versioned checkpoints are regenerated and compared with:
 
 ```bash
-chaotic-pfc sweeps regenerate --src data/sweeps --dst /tmp/regen
-chaotic-pfc sweeps compare --old data/sweeps --new /tmp/regen
-chaotic-pfc sweeps stats
+chaotic-pfc checkpoints regenerate --src data/sweeps --dst /tmp/regen
+chaotic-pfc checkpoints compare --old data/sweeps --new /tmp/regen
+chaotic-pfc checkpoints stats
 make regen-sweeps
 ```
 Reproducing the checkpoints byte for byte requires Numba
@@ -148,7 +148,7 @@ Private modules with an underscore prefix, such as
 {auto,always,never}` (an explicit value wins; `auto` honours `$NO_COLOR`) and
 `--no-progress`. Long operations print an `index/total` progress counter to
 stderr, only on a terminal and not with `--quiet` or `--no-progress`.
-`sweeps regenerate --dry-run` lists what would be recomputed without writing.
+`checkpoints regenerate --dry-run` lists what would be recomputed without writing.
 
 **Migrating from 0.8 to 0.9.** The 0.9 API renames several parameters (e.g.
 `a`/`b` → `alpha`/`beta` on the map and comms functions, `orders`/`cutoffs` →

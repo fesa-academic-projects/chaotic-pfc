@@ -202,6 +202,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Python code.
 
 ### Changed
+- The `chaotic-pfc sweeps` group is now `chaotic-pfc checkpoints`. The
+  subcommands (`regenerate`, `compare`, `per-ic`, `stats`) keep their names.
 - Chaos classification now uses the named boundary
   `LAMBDA_CHAOS_THRESHOLD = 5e-3` instead of zero. The hybrid full-spectrum
   fallback is centred on that boundary (`|lambda - theta| < _VONLY_MARGIN`),
