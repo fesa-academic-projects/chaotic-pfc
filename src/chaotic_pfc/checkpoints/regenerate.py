@@ -27,6 +27,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from chaotic_pfc._machine import cpu_model
 from chaotic_pfc._output import info, progress
 from chaotic_pfc._version import __version__
 from chaotic_pfc.sweep import load_sweep, run_sweep, save_sweep
@@ -36,18 +37,6 @@ _MANIFEST_NAME = "SHA256SUMS"
 _ENVIRONMENT_NAME = "ENVIRONMENT.json"
 _PACKAGE_NAMES = ("numpy", "scipy", "numba", "llvmlite", "matplotlib")
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-
-
-def _cpu_model() -> str:
-    """Return the CPU model string, with a portable fallback."""
-    try:
-        text = Path("/proc/cpuinfo").read_text(encoding="utf-8")
-    except OSError:
-        return platform.processor() or "unknown"
-    for line in text.splitlines():
-        if line.lower().startswith("model name"):
-            return line.split(":", 1)[1].strip()
-    return platform.processor() or "unknown"
 
 
 def _git_metadata() -> tuple[str | None, bool | None]:
@@ -144,7 +133,7 @@ def write_environment(
         "python": platform.python_version(),
         **_package_versions(),
         "platform": platform.platform(),
-        "cpu": _cpu_model(),
+        "cpu": cpu_model(),
         "cpu_count": os.cpu_count(),
         "threads": _numba_threads(),
         "package_version": __version__,

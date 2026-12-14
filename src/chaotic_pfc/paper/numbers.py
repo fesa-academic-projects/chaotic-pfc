@@ -31,6 +31,7 @@ from typing import Any
 
 import numpy as np
 
+from chaotic_pfc._machine import cpu_model
 from chaotic_pfc._output import progress
 from chaotic_pfc._rounding import pct as pct
 from chaotic_pfc._rounding import round_decimal, round_fraction
@@ -1313,19 +1314,6 @@ def pct_float(num: float, den: float, places: int) -> str:
     return round_decimal(Decimal(repr(100.0 * num)) / Decimal(repr(den)), places)
 
 
-def machine() -> str:
-    """Return the CPU model string."""
-    model = "unknown"
-    try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
-            if line.startswith("model name"):
-                model = line.split(":", 1)[1].strip()
-                break
-    except OSError:
-        pass
-    return f"{model}, {os.cpu_count()} logical CPUs"
-
-
 # ── driver ──────────────────────────────────────────────────────────────────
 
 
@@ -1499,7 +1487,7 @@ def compute(root: Path, extras: bool, args: Any = None) -> dict[str, Any]:
         out["VAL.ns1.full_vs_ref"] = pct_float(abs(full_mean - 0.41922), 0.41922, 2)
         out["VAL.ns1.single_vs_full"] = pct_float(abs(single_mean - full_mean), full_mean, 2)
         out["VAL.ns1.single_vs_ref"] = pct_float(abs(single_mean - 0.41922), 0.41922, 2)
-        out["COST.machine"] = machine()
+        out["COST.machine"] = f"{cpu_model()}, {os.cpu_count()} logical CPUs"
     wall = CACHE / "regen_seconds.txt"
     if wall.exists():
         out["COST.regen_wall_seconds"] = wall.read_text().strip()

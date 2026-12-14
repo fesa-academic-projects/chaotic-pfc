@@ -37,17 +37,6 @@ from pathlib import Path
 from typing import Any
 
 
-def _cpu_model() -> str:
-    try:
-        text = Path("/proc/cpuinfo").read_text(encoding="utf-8")
-    except OSError:
-        return platform.processor() or "unknown"
-    for line in text.splitlines():
-        if line.lower().startswith("model name"):
-            return line.split(":", 1)[1].strip()
-    return platform.processor() or "unknown"
-
-
 def _ram_gib() -> float | None:
     try:
         text = Path("/proc/meminfo").read_text(encoding="utf-8")
@@ -91,6 +80,7 @@ def _metadata() -> dict[str, Any]:
 
     import chaotic_pfc
     from chaotic_pfc._compat import HAS_NUMBA, get_num_threads
+    from chaotic_pfc._machine import cpu_model
 
     disable_jit = os.environ.get("NUMBA_DISABLE_JIT", "0")
     numba_threads = get_num_threads()
@@ -99,7 +89,7 @@ def _metadata() -> dict[str, Any]:
     return {
         "machine": {
             "platform": platform.platform(),
-            "cpu": _cpu_model(),
+            "cpu": cpu_model(),
             "cpu_count": os.cpu_count(),
             "ram_gib": _ram_gib(),
             "governor": _governor(),
