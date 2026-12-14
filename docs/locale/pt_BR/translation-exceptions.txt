@@ -5,7 +5,6 @@
 # table cells.  Everything else must be translated.
 
 # api/index.po
-This page documents every public module in the ``chaotic_pfc`` package. Each link below opens the module's reference, listing its functions, classes, and dataclasses with full signatures and NumPy-style docstrings extracted from the source.
 :py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`
 :py:obj:`chaotic_pfc.dynamics.signals <chaotic_pfc.dynamics.signals>`
 :py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`
@@ -95,11 +94,9 @@ Tutorial
 # internals.po
 ``_henon_n12_inplace(x, x_new, alpha, beta, c)``
 ``_henon_nN_inplace(x, x_new, alpha, beta, c)``
-``_mgs_accumulate(z, Ns, lyap_sum)`` performs the Modified Gram-Schmidt (MGS) re-orthonormalisation of the perturbation vectors at each iteration. Unlike classical Gram-Schmidt (CGS), MGS computes the projection coefficients sequentially *after each projection subtraction*, which significantly improves numerical stability for near-degenerate subspaces:
 \left| \lambda_{\text{current}} - \lambda_{\text{previous}} \right| < \text{tol}
 Compute the eigenvalues of :math:`\mathbf{J}` via
 :func:`numpy.linalg.eigvals`.
-This two-stage approach saves significant computation: points with stable fixed points can often be classified without running the full MGS estimator. However, points with unstable fixed points require the full estimator because the Lyapunov exponent can be negative (periodic orbit) or positive (chaotic) despite the instability.
 :func:`~chaotic_pfc.dynamics.signals.binary_message`
 :func:`~chaotic_pfc.dynamics.signals.sinusoidal_message`
 :func:`~chaotic_pfc.dynamics.signals.text_message`
@@ -140,7 +137,6 @@ Bartlett
 Kaiser
 ``kaiser``
 Adjustable via :math:`\beta`
-**Kaiser window** deserves special attention. The shape parameter :math:`\beta` controls the trade‑off between main‑lobe width and sidelobe level. The project includes a dedicated :math:`\beta`-sweep (``chaotic-pfc run sweep beta-sweep``) that evaluates Lyapunov exponents across :math:`\beta \in [2, 14]` in steps of :math:`0.5` for each filter type.
 p^{+} = \frac{2\alpha}{(1-\beta) + \sqrt{(1-\beta)^2 + 4\alpha G^2}},
 F. J. Harris, "On the use of windows for harmonic analysis with the discrete Fourier transform," *Proceedings of the IEEE*, vol. 66, no. 1, pp. 51-83, 1978.
 

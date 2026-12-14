@@ -75,8 +75,11 @@ def main() -> int:
         for msgid, msgstr in _entries(path):
             if not msgid:
                 continue
-            if msgstr == msgid and _norm(msgid) not in exceptions:
-                print(f"untranslated: {rel}: {_norm(msgid)[:80]}", file=sys.stderr)
+            normalised_id = _norm(msgid)
+            if _norm(msgstr) == normalised_id and normalised_id not in exceptions:
+                prose = len(normalised_id.split()) >= 8
+                label = "untranslated prose" if prose else "untranslated"
+                print(f"{label}: {rel}: {normalised_id[:80]}", file=sys.stderr)
                 failures += 1
             if rel not in FORBIDDEN_EXEMPT:
                 for pattern in FORBIDDEN:

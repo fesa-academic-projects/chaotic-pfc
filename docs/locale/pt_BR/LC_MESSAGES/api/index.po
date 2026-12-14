@@ -45,11 +45,7 @@ msgid ""
 "link below opens the module's reference, listing its functions, classes, and "
 "dataclasses with full signatures and NumPy-style docstrings extracted from "
 "the source."
-msgstr ""
-"This page documents every public module in the ``chaotic_pfc`` package. Each "
-"link below opens the module's reference, listing its functions, classes, and "
-"dataclasses with full signatures and NumPy-style docstrings extracted from "
-"the source."
+msgstr "Esta página documenta cada módulo público do pacote ``chaotic_pfc``. Cada link abaixo abre a referência do módulo, listando suas funções, classes e dataclasses com assinaturas completas e docstrings no estilo NumPy extraídas do código-fonte."
 
 #: ../../api/index.rst:41:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`"
