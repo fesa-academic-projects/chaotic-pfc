@@ -74,15 +74,6 @@ EXCLUDED: dict[str, str] = {
     "chaos_margin": "reads a sweep directory",
     "compare_filter_types": "reads a sweep directory",
     "correlation_matrix": "reads a sweep directory",
-    "export_consolidated_extended_table": "writes a .tex file",
-    "export_consolidated_full_ranking": "writes a .tex file",
-    "export_consolidated_top_k_table": "writes a .tex file",
-    "export_extended_top_k_table": "writes a .tex file",
-    "export_full_ranking_table": "writes a .tex file",
-    "export_kaiser_beta_optimal_table": "writes a .tex file",
-    "export_summary_json": "reads a sweep directory and writes JSON",
-    "export_sweet_spots_table": "writes a .tex file",
-    "export_top_k_table": "writes a .tex file",
     "load_all_sweeps": "reads a sweep directory",
     "load_sweep": "reads a .npz file (covered by test_sweep_io)",
     "lmax_distribution": "reads a sweep directory",
@@ -102,10 +93,10 @@ EXCLUDED: dict[str, str] = {
 
 _INT_PARAMS = frozenset(
     {
-        "N",
         "steps",
         "period",
         "bit_period",
+        "n_samples",
         "nfft",
         "window_length",
         "num_taps",

@@ -55,6 +55,10 @@ interface is the command line: ``chaotic-pfc paper …`` and
 ``chaotic-pfc checkpoints …``, and their Python functions may change between
 releases without notice.
 
+The manuscript table exporters stay in :mod:`chaotic_pfc.stats.latex`, and
+:func:`chaotic_pfc.stats.export_summary_json` stays in
+:mod:`chaotic_pfc.stats`; neither is re-exported from the top-level namespace.
+
 Sweep catalogue
 ---------------
 
