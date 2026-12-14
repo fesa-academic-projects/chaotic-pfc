@@ -86,7 +86,7 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         ),
     )
     p.add_argument(
-        "--data-dir",
+        "--sweep-dir",
         default="data/sweeps",
         help="Root directory for .npz output (default: data/sweeps)",
     )
@@ -134,7 +134,7 @@ def run_compute(args: argparse.Namespace) -> int:
         return 2
 
     combos = _build_combinations(args)
-    data_dir = Path(args.data_dir)
+    sweep_dir = Path(args.sweep_dir)
 
     params: QuickSweepConfig
     if args.quick:
@@ -193,7 +193,7 @@ def run_compute(args: argparse.Namespace) -> int:
                     f"max={int(ni.max())} (budget {result.metadata['n_map']})"
                 )
 
-        out_path = data_dir / result.display_name / "variables_lyapunov.npz"
+        out_path = sweep_dir / result.display_name / "variables_lyapunov.npz"
         save_sweep(result, out_path)
         print(f"     Saved -> {out_path}")
 

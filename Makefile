@@ -140,7 +140,7 @@ jcis-figures: check-venv  ## Regenerate the JCIS figures not produced by other c
 	$(PYTHON) -m chaotic_pfc paper figures --out-dir $(PAPER_FIGURES_OUT)
 
 ftt-figures: check-venv  ## Regenerate the FTT figures from the versioned sweeps
-	$(PYTHON) -m chaotic_pfc.paper.ftt_figures --data-dir data/sweeps --out-dir $(FTT_FIGURES_OUT)
+	$(PYTHON) -m chaotic_pfc.paper.ftt_figures --sweep-dir data/sweeps --out-dir $(FTT_FIGURES_OUT)
 
 # Canonical manuscript build: the PDF is compiled inside the pinned TeX Live
 # image, so the versioned artefact is reproducible and matches the CI job. Other

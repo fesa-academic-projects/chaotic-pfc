@@ -29,9 +29,9 @@ def _add_plot_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         dest="filter_type",
         help="Filter pass-zero configuration (default: lowpass)",
     )
-    p.add_argument("--all", action="store_true", help="Plot every .npz found under --data-dir")
+    p.add_argument("--all", action="store_true", help="Plot every .npz found under --sweep-dir")
     p.add_argument(
-        "--data-dir",
+        "--sweep-dir",
         default="data/sweeps",
         help="Root directory with .npz files (default: data/sweeps)",
     )
@@ -68,26 +68,26 @@ def _add_plot_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 # ════════════════════════════════════════════════════════════════════════════
 
 
-def _discover_sweeps(data_dir: Path) -> list[Path]:
-    """Find every ``variables_lyapunov.npz`` under ``data_dir``, sorted."""
-    return sorted(data_dir.rglob("variables_lyapunov.npz"))
+def _discover_sweeps(sweep_dir: Path) -> list[Path]:
+    """Find every ``variables_lyapunov.npz`` under ``sweep_dir``, sorted."""
+    return sorted(sweep_dir.rglob("variables_lyapunov.npz"))
 
 
-def _target_dir(figures_dir: Path, npz_path: Path, data_dir: Path) -> Path:
+def _target_dir(figures_dir: Path, npz_path: Path, sweep_dir: Path) -> Path:
     """Mirror the data-dir subpath into figures-dir.
 
     ``data/sweeps/Hamming (lowpass)/variables_lyapunov.npz`` →
     ``figures/sweeps/Hamming (lowpass)/``.
     """
     try:
-        rel = npz_path.parent.relative_to(data_dir)
+        rel = npz_path.parent.relative_to(sweep_dir)
     except ValueError:
         rel = Path(npz_path.parent.name)
     return figures_dir / rel
 
 
 def _render_one(
-    npz_path: Path, figures_dir: Path, data_dir: Path, fmt: str, lang: str
+    npz_path: Path, figures_dir: Path, sweep_dir: Path, fmt: str, lang: str
 ) -> dict[str, Any]:
     """Load a sweep ``.npz`` and render all figures for one format.
 
@@ -112,7 +112,7 @@ def _render_one(
     setup_rc()
 
     result = load_sweep(npz_path)
-    out_dir = _target_dir(figures_dir, npz_path, data_dir)
+    out_dir = _target_dir(figures_dir, npz_path, sweep_dir)
     paths = plot_all(result, out_dir, fmt=fmt, lang=lang)
     return {
         "name": result.display_name,
@@ -129,21 +129,21 @@ def run_plot(args: argparse.Namespace) -> int:
     from chaotic_pfc.plotting.sweep import plot_all
     from chaotic_pfc.sweep import WINDOW_DISPLAY_NAMES, load_sweep
 
-    data_dir = Path(args.data_dir)
+    sweep_dir = Path(args.sweep_dir)
     figures_dir = Path(args.figures_dir)
 
     if args.all:
-        npz_paths = _discover_sweeps(data_dir)
+        npz_paths = _discover_sweeps(sweep_dir)
         if not npz_paths:
             print(
-                f"[08] No .npz files found under {data_dir}/. "
+                f"[08] No .npz files found under {sweep_dir}/. "
                 "Run 'chaotic-pfc run sweep compute' first."
             )
             return 0
     else:
         pretty = WINDOW_DISPLAY_NAMES.get(args.window, args.window.capitalize())
         subdir = f"{pretty} ({args.filter_type})"
-        candidate = data_dir / subdir / "variables_lyapunov.npz"
+        candidate = sweep_dir / subdir / "variables_lyapunov.npz"
         if not candidate.exists():
             print(f"[08] Not found: {candidate}")
             print(
@@ -164,7 +164,7 @@ def run_plot(args: argparse.Namespace) -> int:
         from concurrent.futures import ProcessPoolExecutor, as_completed
 
         jobs = [
-            (npz, figures_dir, data_dir, fmt, args.lang) for npz in npz_paths for fmt in args.fmt
+            (npz, figures_dir, sweep_dir, fmt, args.lang) for npz in npz_paths for fmt in args.fmt
         ]
         with ProcessPoolExecutor() as pool:
             futures = [pool.submit(_render_one, *j) for j in jobs]
@@ -178,7 +178,7 @@ def run_plot(args: argparse.Namespace) -> int:
     else:
         for npz_path in npz_paths:
             result = load_sweep(npz_path)
-            out_dir = _target_dir(figures_dir, npz_path, data_dir)
+            out_dir = _target_dir(figures_dir, npz_path, sweep_dir)
             print(f"\n     {result.display_name}")
             print(f"     ← {npz_path}")
             print(f"     → {out_dir}")

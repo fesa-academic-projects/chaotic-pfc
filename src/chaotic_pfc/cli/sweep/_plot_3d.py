@@ -11,12 +11,12 @@ def _add_plot_3d_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "plot-3d",
         help="Render an interactive 3-D surface stack of Kaiser β-sweeps.",
         description=(
-            "Aggregate all per-β .npz files under --data-dir into a single "
+            "Aggregate all per-β .npz files under --sweep-dir into a single "
             "3-D volume λ_max(N_z, ω_c, β) and save an interactive HTML figure."
         ),
     )
     p.add_argument(
-        "--data-dir",
+        "--sweep-dir",
         default="data/sweeps/kaiser",
         help="Root directory with per-β .npz files (default: data/sweeps/kaiser)",
     )
@@ -29,12 +29,12 @@ def _add_plot_3d_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         "--filter-type",
         default="lowpass",
         dest="filter_type",
-        help="Filter type subdirectory under --data-dir (default: lowpass)",
+        help="Filter type subdirectory under --sweep-dir (default: lowpass)",
     )
     p.add_argument(
         "--all",
         action="store_true",
-        help="Generate 3-D plots for every filter type found under --data-dir",
+        help="Generate 3-D plots for every filter type found under --sweep-dir",
     )
     p.set_defaults(_run=run_plot_3d)
 
@@ -46,7 +46,7 @@ def run_plot_3d(args: argparse.Namespace) -> int:
         plot_3d_beta_volume,
     )
 
-    base_dir = Path(args.data_dir)
+    base_dir = Path(args.sweep_dir)
     figures_dir = Path(args.figures_dir)
     figures_dir.mkdir(parents=True, exist_ok=True)
 
@@ -59,14 +59,14 @@ def run_plot_3d(args: argparse.Namespace) -> int:
         filter_types = [args.filter_type]
 
     for ft in filter_types:
-        data_dir = base_dir / ft
-        if not data_dir.is_dir():
+        sweep_dir = base_dir / ft
+        if not sweep_dir.is_dir():
             print(f"[plot-3d] Skipping {ft}: directory not found")
             continue
 
         out_html = figures_dir / f"beta_sweep_3d_{ft}.html"
-        print(f"[plot-3d] Aggregating {ft} sweeps from {data_dir}")
-        lambda_volume, betas, num_taps_grid, cutoff_grid = aggregate_beta_sweeps(data_dir)
+        print(f"[plot-3d] Aggregating {ft} sweeps from {sweep_dir}")
+        lambda_volume, betas, num_taps_grid, cutoff_grid = aggregate_beta_sweeps(sweep_dir)
         print(f"[plot-3d] Loaded {len(betas)} β values: {betas[0]:.1f}..{betas[-1]:.1f}")
         print(f"[plot-3d] Volume shape: {lambda_volume.shape}")
 

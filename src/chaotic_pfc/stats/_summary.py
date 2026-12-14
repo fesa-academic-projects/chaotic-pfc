@@ -22,7 +22,7 @@ from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 
 
 def summary_table(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
 ) -> list[SummaryRow]:
     """Return one row per sweep with key statistics.
 
@@ -35,7 +35,7 @@ def summary_table(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
 
     Returns
@@ -44,7 +44,7 @@ def summary_table(
         One entry per sweep with the statistics listed above.
     """
     rows: list[dict[str, Any]] = []
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         h = result.lambda_max
         chaotic = np.sum((~np.isnan(h)) & (h > LAMBDA_CHAOS_THRESHOLD))
         periodic = np.sum((~np.isnan(h)) & (h <= LAMBDA_CHAOS_THRESHOLD))
@@ -255,7 +255,7 @@ _LOADED_SWEEPS_CACHE: dict[_CacheKey, dict[tuple[str, str], SweepResult]] = {}
 
 
 def load_all_sweeps(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
 ) -> dict[tuple[str, str], SweepResult]:
     """Load every ``variables_lyapunov.npz`` under *sweep_dir*.
 
@@ -300,14 +300,14 @@ def load_all_sweeps(
 
 
 def export_summary_json(
-    data_dir: str | Path = "data/sweeps",
-    output: str | Path = "data/analysis_summary.json",
+    sweep_dir: str | Path,
+    output: str | Path,
 ) -> Path:
     """Write the full summary table to a JSON file.
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     output
         Destination JSON path.
@@ -318,7 +318,7 @@ def export_summary_json(
         The path written.
     """
     output = Path(output)
-    rows = summary_table(data_dir)
+    rows = summary_table(sweep_dir)
     output.write_text(json.dumps(rows, indent=2, default=str))
     return output
 

@@ -142,10 +142,10 @@ class TestCommOrderNSmoke(_IsolatedCwdMixin, unittest.TestCase):
 
 
 class TestLyapunovSmoke(_IsolatedCwdMixin, unittest.TestCase):
-    """Lyapunov saves CSV under --data-dir; --no-display is a no-op here."""
+    """Lyapunov saves CSV under --sweep-dir; --no-display is a no-op here."""
 
     def test_save_csv_with_small_ensemble(self):
-        data_dir = self.workdir / "lyap_out"
+        sweep_dir = self.workdir / "lyap_out"
         code = main(
             [
                 "run",
@@ -158,13 +158,13 @@ class TestLyapunovSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "500",
                 "--n-discard",
                 "100",
-                "--data-dir",
-                str(data_dir),
+                "--output-dir",
+                str(sweep_dir),
             ]
         )
         self.assertEqual(code, 0)
-        csv_files = list(data_dir.rglob("*.csv"))
-        self.assertTrue(csv_files, f"no CSV produced under {data_dir}")
+        csv_files = list(sweep_dir.rglob("*.csv"))
+        self.assertTrue(csv_files, f"no CSV produced under {sweep_dir}")
 
 
 # ───────────────────────────────────────────────────────────────────────
@@ -209,7 +209,7 @@ class TestRunAllSmoke(_IsolatedCwdMixin, unittest.TestCase):
             "w0",
             "n_ci",
             "perturbation",
-            "data_dir",
+            "output_dir",
             "lang",
         ]
         missing = [f for f in required if not hasattr(ns, f)]
@@ -307,7 +307,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
             all=False,
             quick=True,  # cheapest path; explicit (num_taps_grid/cutoff_grid) used
             kaiser_beta=5.0,
-            data_dir=str(self.workdir / "data"),
+            sweep_dir=str(self.workdir / "data"),
             adaptive=False,
             n_map_min=500,
             tol=1e-3,
@@ -356,7 +356,7 @@ class TestSweepPlotSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "--filter",
                 "lowpass",
                 "--no-display",
-                "--data-dir",
+                "--sweep-dir",
                 str(proj_root / "data" / "sweeps"),
                 "--figures-dir",
                 str(self.workdir / "figures"),
@@ -373,7 +373,7 @@ class TestAnalysisSmoke(_IsolatedCwdMixin, unittest.TestCase):
             [
                 "run",
                 "analysis",
-                "--data-dir",
+                "--sweep-dir",
                 str(proj_root / "data" / "sweeps"),
                 "--json",
                 str(self.workdir / "summary.json"),
@@ -392,7 +392,7 @@ class TestPlot3DSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "run",
                 "sweep",
                 "plot-3d",
-                "--data-dir",
+                "--sweep-dir",
                 str(proj_root / "data" / "sweeps" / "kaiser"),
                 "--figures-dir",
                 str(self.workdir / "figures"),

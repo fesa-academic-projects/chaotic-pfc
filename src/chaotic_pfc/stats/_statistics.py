@@ -31,7 +31,7 @@ from chaotic_pfc.sweep import (
 
 
 def beta_summary(
-    data_dir: str | Path = "data/sweeps/kaiser",
+    sweep_dir: str | Path,
 ) -> dict[str, dict[float, BetaPoint]]:
     """Aggregate per-β statistics for each filter type.
 
@@ -39,7 +39,7 @@ def beta_summary(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory of the Kaiser sweep checkpoints.
 
     Returns
@@ -49,7 +49,7 @@ def beta_summary(
     """
     out: dict[str, dict[float, BetaPoint]] = {}
     for ft in FILTER_TYPES:
-        ft_dir = Path(data_dir) / ft
+        ft_dir = Path(sweep_dir) / ft
         if not ft_dir.is_dir():
             continue
         out[ft] = {}
@@ -71,7 +71,7 @@ def beta_summary(
 
 
 def beta_curve(
-    data_dir: str | Path = "data/sweeps/kaiser",
+    sweep_dir: str | Path,
     filter_type: str = "lowpass",
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Return (betas, pct_chaotic) arrays for a single filter type.
@@ -81,7 +81,7 @@ def beta_curve(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory of the Kaiser sweep checkpoints.
     filter_type
         Filter type to extract (default ``"lowpass"``).
@@ -100,7 +100,7 @@ def beta_curve(
         raise InvalidParameterError(
             f"filter_type must be one of {FILTER_TYPES}, got {filter_type!r}"
         )
-    summary = beta_summary(data_dir)
+    summary = beta_summary(sweep_dir)
     if filter_type not in summary:
         return np.array([]), np.array([])
     betas = np.array(sorted(summary[filter_type]))
@@ -112,14 +112,14 @@ def beta_curve(
 
 
 def lmax_distribution(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     bins: int = 50,
 ) -> dict[str, LmaxDistribution]:
     """Histogram of λ_max values per filter type.
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     bins
         Number of histogram bins (default 50).
@@ -139,7 +139,7 @@ def lmax_distribution(
 
     bins = require_positive_int("bins", bins, min_value=1)
     all_vals: dict[str, list[float]] = {ft: [] for ft in FILTER_TYPES}
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         vals = result.lambda_max.ravel()
         vals = vals[np.isfinite(vals)]
         all_vals[result.filter_type].extend(vals.tolist())
@@ -163,7 +163,7 @@ def lmax_distribution(
 
 
 def transition_boundary(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     window: str | None = None,
     filter_type: str = "lowpass",
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
@@ -174,7 +174,7 @@ def transition_boundary(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     window
         Restrict to one window key; ``None`` uses every window.
@@ -200,7 +200,7 @@ def transition_boundary(
             f"filter_type must be one of {FILTER_TYPES}, got {filter_type!r}"
         )
     best: dict[int, tuple[float, float]] = {}
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         if window is not None and result.window != window:
             continue
         if result.filter_type != filter_type:
@@ -226,7 +226,7 @@ def transition_boundary(
 
 
 def chaos_margin(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     window: str | None = None,
     filter_type: str = "lowpass",
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
@@ -234,7 +234,7 @@ def chaos_margin(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     window
         Restrict to one window key; ``None`` uses every window.
@@ -259,7 +259,7 @@ def chaos_margin(
             f"filter_type must be one of {FILTER_TYPES}, got {filter_type!r}"
         )
     accum: dict[int, list[float]] = {}
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         if window is not None and result.window != window:
             continue
         if result.filter_type != filter_type:
@@ -282,13 +282,13 @@ def chaos_margin(
 
 
 def correlation_matrix(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
 ) -> CorrelationMatrix:
     """Spearman correlation between (order, cutoff, λ_max) across all sweeps.
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
 
     Returns
@@ -302,7 +302,7 @@ def correlation_matrix(
     cutoffs_all: list[float] = []
     lmax_all: list[float] = []
 
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         h, num_taps_grid, cutoff_grid = result.lambda_max, result.num_taps_grid, result.cutoff_grid
         for i in range(len(num_taps_grid)):
             for j in range(len(cutoff_grid)):
@@ -326,7 +326,7 @@ def correlation_matrix(
 
 
 def bootstrap_confidence(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     n_bootstrap: int = 1000,
     seed: int = 42,
 ) -> dict[str, BootstrapConfidence]:
@@ -334,7 +334,7 @@ def bootstrap_confidence(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     n_bootstrap
         Number of bootstrap resamples (default 1000).
@@ -355,7 +355,7 @@ def bootstrap_confidence(
     seed_val = require_seed("seed", seed)
     rng = np.random.default_rng(seed_val)
     all_vals: dict[str, list[float]] = {ft: [] for ft in FILTER_TYPES}
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         vals = result.lambda_max.ravel()
         vals = vals[np.isfinite(vals)]
         all_vals[result.filter_type].extend(vals.tolist())

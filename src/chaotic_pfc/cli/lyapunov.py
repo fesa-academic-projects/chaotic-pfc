@@ -58,14 +58,14 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Half-width of sampling box around fixed point (default: 0.1 = +/-10%%)",
     )
     p.add_argument(
-        "--data-dir",
+        "--output-dir",
         default="data/lyapunov",
         help="Directory for CSV output (default: data/lyapunov)",
     )
     p.add_argument(
         "--save",
         action="store_true",
-        help="Write per-IC tables to CSV under --data-dir",
+        help="Write per-IC tables to CSV under --output-dir",
     )
     p.add_argument(
         "--no-display",
@@ -111,7 +111,7 @@ def run(args: argparse.Namespace) -> int:
     )
 
     alpha, beta = cfg.comm.henon.alpha, cfg.comm.henon.beta
-    data_dir = Path(args.data_dir)
+    output_dir = Path(args.output_dir)
 
     # ─── Part A: Pure 2-D Henon (single IC) ────────────────────────────────
     print(
@@ -190,7 +190,7 @@ def run(args: argparse.Namespace) -> int:
     _print_ensemble_summary(ens2d, dim=2)
 
     if args.save:
-        out = ens2d.to_csv(data_dir / "henon2d_ensemble.csv")
+        out = ens2d.to_csv(output_dir / "henon2d_ensemble.csv")
         print(f"     Per-IC table saved to: {out}")
 
     # ─── Part D: 4-D Pole-filtered ensemble ────────────────────────────────
@@ -221,6 +221,6 @@ def run(args: argparse.Namespace) -> int:
     print(f"     ln|beta| + 2*ln|r| expected: {expected_sum:+.6f}")
 
     if args.save:
-        out = ens4d.to_csv(data_dir / "henon4d_ensemble.csv")
+        out = ens4d.to_csv(output_dir / "henon4d_ensemble.csv")
         print(f"     Per-IC table saved to: {out}")
     return 0

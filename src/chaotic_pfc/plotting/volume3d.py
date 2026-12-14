@@ -34,13 +34,13 @@ def _get_go() -> Any:
 
 
 def aggregate_beta_sweeps(
-    data_dir: str | Path,
+    sweep_dir: str | Path,
 ) -> tuple[NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any]]:
-    """Load every per-β sweep under ``data_dir`` into a single volume.
+    """Load every per-β sweep under ``sweep_dir`` into a single volume.
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing one sub-directory per β, each with a
         ``variables_lyapunov.npz`` file (matches the layout produced by
         ``run sweep beta-sweep``).
@@ -62,10 +62,10 @@ def aggregate_beta_sweeps(
     """
     import warnings
 
-    data_dir = Path(data_dir)
-    npz_paths = sorted(data_dir.rglob("variables_lyapunov.npz"))
+    sweep_dir = Path(sweep_dir)
+    npz_paths = sorted(sweep_dir.rglob("variables_lyapunov.npz"))
     if not npz_paths:
-        raise FileNotFoundError(f"No variables_lyapunov.npz files under {data_dir}")
+        raise FileNotFoundError(f"No variables_lyapunov.npz files under {sweep_dir}")
 
     groups: dict[str, dict[float, NDArray[Any]]] = {}
     grid_meta: dict[str, tuple[NDArray[Any], NDArray[Any]]] = {}
@@ -85,7 +85,7 @@ def aggregate_beta_sweeps(
         groups[key][beta] = result.lambda_max
 
     if not groups:
-        raise ValueError(f"No Kaiser sweeps with kaiser_beta in metadata under {data_dir}")
+        raise ValueError(f"No Kaiser sweeps with kaiser_beta in metadata under {sweep_dir}")
 
     # Pick the largest group (most β values)
     best_key = max(groups, key=lambda k: len(groups[k]))

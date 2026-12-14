@@ -158,7 +158,7 @@ class LyapunovConfig:
         Normalised angular frequency of the pole pair (``× π``).
     n_ci
         Number of initial conditions for the ensemble protocol.
-    data_dir
+    output_dir
         Directory for ensemble CSV output.
     """
 
@@ -166,7 +166,7 @@ class LyapunovConfig:
     n_discard: int = 1000
     perturbation: float = 0.1
     n_ci: int = 20
-    data_dir: str = "data/lyapunov"
+    output_dir: str = "data/lyapunov"
     # Pole-filter params
     dc_gain: float = 1.0
     pole_radius: float = 0.975
@@ -208,7 +208,7 @@ class SweepConfig:
         ``n_z_max + 1``.
     n_cutoffs
         Number of cutoff frequencies sampled linearly in ``(0, 1)``.
-    data_dir, figures_dir
+    sweep_dir, figures_dir
         Output locations. The ``.npz`` checkpoints live under
         ``data/sweeps`` and are versioned; the figures under
         ``figures/sweeps`` are derived from those checkpoints.
@@ -224,8 +224,8 @@ class SweepConfig:
     n_z_max: int = 40
     n_cutoffs: int = 100
     bandwidth: float = 0.05  # bandpass/bandstop width (×π)
-    data_dir: str = "data/sweeps"
     figures_dir: str = "figures/sweeps"
+    sweep_dir: str = "data/sweeps"
 
 
 @dataclass
@@ -276,7 +276,7 @@ class ExperimentConfig:
             w0=self.lyapunov.w0,
             n_ci=self.lyapunov.n_ci,
             perturbation=self.lyapunov.perturbation,
-            data_dir=self.lyapunov.data_dir,
+            output_dir=self.lyapunov.output_dir,
             seed=self.seed,
             lang=self.lang,
         )

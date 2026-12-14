@@ -28,9 +28,9 @@ def round_half_up(val: float, places: int = 1) -> float:
     return float(round_decimal(repr(float(val)), places))
 
 
-def _discover_all(data_dir: str | Path = "data/sweeps") -> list[SweepResult]:
-    """Load every ``variables_lyapunov.npz`` under *data_dir*."""
-    return [load_sweep(path) for path in sorted(Path(data_dir).rglob("variables_lyapunov.npz"))]
+def _discover_all(sweep_dir: str | Path) -> list[SweepResult]:
+    """Load every ``variables_lyapunov.npz`` under *sweep_dir*."""
+    return [load_sweep(path) for path in sorted(Path(sweep_dir).rglob("variables_lyapunov.npz"))]
 
 
 def _safe_stats(lambda_max: NDArray[Any]) -> tuple[float, float]:

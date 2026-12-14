@@ -126,7 +126,7 @@ class TestSweepComputeSmokeTest(unittest.TestCase):
                     "sweep",
                     "compute",
                     "--quick",
-                    "--data-dir",
+                    "--sweep-dir",
                     tmp,
                 ]
             )

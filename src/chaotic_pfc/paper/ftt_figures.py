@@ -463,10 +463,10 @@ def run(root: Path, out_dir: Path) -> None:
 def main() -> int:
     """Parse the command line and generate the figures."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=Path("data/sweeps"))
+    parser.add_argument("--sweep-dir", type=Path, default=Path("data/sweeps"))
     parser.add_argument("--out-dir", type=Path, default=FTT_DIR)
     args = parser.parse_args()
-    run(args.data_dir, args.out_dir)
+    run(args.sweep_dir, args.out_dir)
     print(f"figures written to {args.out_dir}")
     return 0
 

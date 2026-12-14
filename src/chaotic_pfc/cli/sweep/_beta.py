@@ -59,7 +59,7 @@ def _add_beta_sweep_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Run tiny sweeps for smoke-testing (~seconds per β)",
     )
     p.add_argument(
-        "--data-dir",
+        "--sweep-dir",
         default="data/sweeps/kaiser",
         help="Root directory for .npz output (default: data/sweeps/kaiser)",
     )
@@ -93,7 +93,7 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
     )
 
     betas = beta_values(args.beta_min, args.beta_max, args.beta_step)
-    data_dir = Path(args.data_dir)
+    sweep_dir = Path(args.sweep_dir)
 
     if args.quick:
         num_taps_grid_lp, num_taps_grid_hp, cutoff_grid, params = quick_sweep_params()
@@ -134,7 +134,7 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
         print(f"     Valid points: {valid}/{total} ({100 * valid / total:.1f} %)")
 
         # One sub-directory per β so plotting / loading can iterate easily.
-        out_path = data_dir / args.filter_type / f"beta_{beta:.2f}" / "variables_lyapunov.npz"
+        out_path = sweep_dir / args.filter_type / f"beta_{beta:.2f}" / "variables_lyapunov.npz"
         save_sweep(result, out_path)
         print(f"     Saved -> {out_path}")
 

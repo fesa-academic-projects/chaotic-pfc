@@ -130,7 +130,7 @@ def test_run_paper_figures_cli(sweeps_tree: Path, tmp_path: Path) -> None:
         [
             "run",
             "paper-figures",
-            "--data-dir",
+            "--sweep-dir",
             str(sweeps_tree),
             "--output-dir",
             str(tmp_path),

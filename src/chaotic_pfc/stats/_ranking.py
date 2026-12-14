@@ -444,7 +444,7 @@ def sweet_spot_per_filter(
 
 
 def best_chaos_preserving(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     top_n: int = 5,
 ) -> list[SummaryRow]:
     """Rank sweeps by percentage of chaotic grid points (descending).
@@ -453,7 +453,7 @@ def best_chaos_preserving(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     top_n
         Number of top entries to return (default 5).
@@ -469,13 +469,13 @@ def best_chaos_preserving(
         If *top_n* is not a positive integer.
     """
     top_n = require_positive_int("top_n", top_n, min_value=1)
-    rows = summary_table(data_dir)
+    rows = summary_table(sweep_dir)
     rows.sort(key=lambda r: r["pct_chaotic"], reverse=True)
     return rows[:top_n]
 
 
 def compare_filter_types(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
 ) -> dict[str, FilterTypeAggregate]:
     """Aggregate statistics per filter type across all windows.
 
@@ -485,7 +485,7 @@ def compare_filter_types(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
 
     Returns
@@ -493,7 +493,7 @@ def compare_filter_types(
     dict[str, FilterTypeAggregate]
         Aggregated statistics keyed by filter type.
     """
-    rows = summary_table(data_dir)
+    rows = summary_table(sweep_dir)
     agg: dict[str, list[SummaryRow]] = {ft: [] for ft in FILTER_TYPES}
     for row in rows:
         agg[row["filter_type"]].append(row)
@@ -520,7 +520,7 @@ def compare_filter_types(
 
 
 def optimal_parameters(
-    data_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     window: str | None = None,
     filter_type: str | None = None,
     top_n: int = 3,
@@ -531,7 +531,7 @@ def optimal_parameters(
 
     Parameters
     ----------
-    data_dir
+    sweep_dir
         Root directory containing the sweep ``.npz`` checkpoints.
     window
         Restrict to one window key; ``None`` uses every window.
@@ -559,7 +559,7 @@ def optimal_parameters(
             f"filter_type must be one of {FILTER_TYPES}, got {filter_type!r}"
         )
     best: list[dict[str, Any]] = []
-    for result in _discover_all(data_dir):
+    for result in _discover_all(sweep_dir):
         if window is not None and result.window != window:
             continue
         if filter_type is not None and result.filter_type != filter_type:

@@ -336,7 +336,7 @@ def run(args: argparse.Namespace) -> int:
         argparse.Namespace(
             no_display=shared["no_display"],
             all=True,
-            data_dir="data/sweeps",
+            sweep_dir="data/sweeps",
             figures_dir="figures/sweeps",
             fmt=["svg"],
             lang=getattr(args, "lang", "pt"),
@@ -352,7 +352,7 @@ def run(args: argparse.Namespace) -> int:
         sweep_mod.run_plot_3d(
             argparse.Namespace(
                 all=True,
-                data_dir="data/sweeps/kaiser",
+                sweep_dir="data/sweeps/kaiser",
                 figures_dir="figures/sweeps",
             )
         )

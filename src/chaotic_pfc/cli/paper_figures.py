@@ -59,11 +59,11 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         help="Render camera-ready SIMAC and JCIS figures at final printed size.",
         description=(
             "Render the SIMAC and JCIS figures at their final printed size. "
-            "Requires the sweep checkpoints under --data-dir."
+            "Requires the sweep checkpoints under --sweep-dir."
         ),
     )
     p.add_argument(
-        "--data-dir",
+        "--sweep-dir",
         default="data/sweeps",
         help="Root sweep directory (default: data/sweeps)",
     )
@@ -100,12 +100,12 @@ def run(args: argparse.Namespace) -> int:
     from chaotic_pfc.stats import kaiser_beta_global, load_all_sweeps
     from chaotic_pfc.sweep import load_sweep
 
-    data_dir = Path(args.data_dir)
+    sweep_dir = Path(args.sweep_dir)
     out = Path(args.output_dir)
     formats = tuple(args.formats)
 
     def _sweep(name: str) -> Any:
-        path = data_dir / name / "variables_lyapunov.npz"
+        path = sweep_dir / name / "variables_lyapunov.npz"
         if not path.exists():
             raise FileNotFoundError(path)
         return load_sweep(path)
@@ -137,7 +137,7 @@ def run(args: argparse.Namespace) -> int:
 
     if args.only in ("all", "jcis"):
         out_dir = out / "jcis"
-        kaiser_beta = kaiser_beta_global(load_all_sweeps(data_dir))["beta"]
+        kaiser_beta = kaiser_beta_global(load_all_sweeps(sweep_dir))["beta"]
         for sweep_name, stem in jcis_figures(kaiser_beta):
             fig = plot_classification_interleaved(_sweep(sweep_name), **JCIS_FIG)
             _emit(fig, out_dir, stem)
@@ -146,7 +146,7 @@ def run(args: argparse.Namespace) -> int:
         # artwork: an embedded title duplicates the caption, sets it in
         # the wrong typeface, and cannot be edited without re-running Python.
         fig = plot_chaotic_density(
-            data_dir,
+            sweep_dir,
             lang="en",
             figsize=(JCIS_W, 2.30),
             label_fontsize=9.0,

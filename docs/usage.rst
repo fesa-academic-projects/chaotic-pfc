@@ -254,7 +254,7 @@ found under ``data/sweeps/``:
    chaotic-pfc run analysis --json data/analysis_summary.json
 
    # Analyse a specific sweep directory
-    chaotic-pfc run analysis --data-dir data/sweeps
+    chaotic-pfc run analysis --sweep-dir data/sweeps
 
 Chaotic-region maps
 ~~~~~~~~~~~~~~~~~~~
@@ -323,7 +323,7 @@ locations/formats with the flags:
 
    # Only the JCIS figures, SVG only, custom directories
    chaotic-pfc run paper-figures --only jcis --formats svg \
-       --data-dir data/sweeps --output-dir paper-figures
+       --sweep-dir data/sweeps --output-dir paper-figures
 
 Manuscript numbers and audit
 ----------------------------

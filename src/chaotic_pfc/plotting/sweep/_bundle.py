@@ -23,9 +23,9 @@ from chaotic_pfc.sweep import SweepResult
 
 
 def plot_chaotic_all(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     *,
-    out_dir: str | Path = "figures/sweeps",
+    out_dir: str | Path,
     close_figures: bool = True,
     lang: str = "pt",
     strict: bool = True,

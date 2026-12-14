@@ -31,7 +31,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
     # Default: run statistical analysis (backward compatible)
     p.add_argument(
-        "--data-dir", default="data/sweeps", help="Root sweep directory (default: data/sweeps)"
+        "--sweep-dir", default="data/sweeps", help="Root sweep directory (default: data/sweeps)"
     )
     p.add_argument(
         "--json",
@@ -271,14 +271,14 @@ def run(args: argparse.Namespace) -> int:
         transition_boundary,
     )
 
-    data_dir = Path(args.data_dir)
+    sweep_dir = Path(args.sweep_dir)
 
     print("=" * 68)
     print("  STATISTICAL ANALYSIS: Lyapunov Sweep (Henon FIR)")
     print("=" * 68)
 
     # ── 1. Summary table ───────────────────────────────────────────────
-    path = export_summary_json(data_dir, args.json)
+    path = export_summary_json(sweep_dir, args.json)
     print(f"  Full table  →  {path}")
 
     # ── 2. Filter type comparison ──────────────────────────────────────
@@ -290,7 +290,7 @@ def run(args: argparse.Namespace) -> int:
     from chaotic_pfc.stats import summary_table
 
     agg: dict[str, list[SummaryRow]] = {}
-    for row in summary_table(data_dir):
+    for row in summary_table(sweep_dir):
         agg.setdefault(row["filter_type"], []).append(row)
 
     for ft in FILTER_TYPES:
@@ -308,7 +308,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 3. Distribution ────────────────────────────────────────────────
     _hr("λ_max DISTRIBUTION BY FILTER")
-    dist = lmax_distribution(data_dir)
+    dist = lmax_distribution(sweep_dir)
     for ft in FILTER_TYPES:
         d = dist[ft]
         print(
@@ -321,7 +321,7 @@ def run(args: argparse.Namespace) -> int:
 
     _hr("TRANSITION BOUNDARY (1st chaotic cutoff per order)")
     for ft in FILTER_TYPES:
-        num_taps_grid, cutoff_grid = transition_boundary(data_dir, filter_type=ft)
+        num_taps_grid, cutoff_grid = transition_boundary(sweep_dir, filter_type=ft)
         if len(num_taps_grid) == 0:
             print(f"  {ft:<12}  no data")
             continue
@@ -336,7 +336,7 @@ def run(args: argparse.Namespace) -> int:
     # ── 5. Spectral robustness ─────────────────────────────────────────
     _hr("SPECTRAL ROBUSTNESS (chaotic region width)")
     for ft in FILTER_TYPES:
-        num_taps_grid, widths = chaos_margin(data_dir, filter_type=ft)
+        num_taps_grid, widths = chaos_margin(sweep_dir, filter_type=ft)
         if len(num_taps_grid) == 0:
             print(f"  {ft:<12}  no data")
             continue
@@ -349,14 +349,14 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 6. Correlation ─────────────────────────────────────────────────
     _hr("SPEARMAN CORRELATION")
-    corr = correlation_matrix(data_dir)
+    corr = correlation_matrix(sweep_dir)
     print(f"  n = {corr['n']:,} finite points")
     print(f"  ρ(order,  λ_max) = {corr['order_vs_lmax']:+.4f}")
     print(f"  ρ(cutoff, λ_max) = {corr['cutoff_vs_lmax']:+.4f}")
 
     # ── 7. Bootstrap CI ────────────────────────────────────────────────
     _hr("BOOTSTRAP 95% CI (λ_max mean)")
-    ci = bootstrap_confidence(data_dir)
+    ci = bootstrap_confidence(sweep_dir)
     print(f"  {'Filter':<12} {'Mean':>8} {'CI 2.5%':>9} {'CI 97.5%':>9} {'n':>7}")
     print("  " + "-" * 48)
     for ft in FILTER_TYPES:
@@ -369,19 +369,19 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 8. Best and optimal ────────────────────────────────────────────
     _hr("TOP 5: HIGHEST % CHAOTIC")
-    for rank, row in enumerate(best_chaos_preserving(data_dir, top_n=5), start=1):
+    for rank, row in enumerate(best_chaos_preserving(sweep_dir, top_n=5), start=1):
         print(
             f"  {rank}. {row['window']:<15} / {row['filter_type']:<10}  {row['pct_chaotic']:>5.1f}%  λ_mean={row['mean_lmax']:.4f}"
         )
 
     _hr("OPTIMAL PARAMETERS (highest finite λ_max)")
-    for rank, opt_row in enumerate(optimal_parameters(data_dir, top_n=5), start=1):
+    for rank, opt_row in enumerate(optimal_parameters(sweep_dir, top_n=5), start=1):
         print(
             f"  {rank}. {opt_row['window']:<15} / {opt_row['filter_type']:<10}  order={opt_row['order']:>3}  ωc={opt_row['cutoff']:.4f}  λ_max={opt_row['lmax']:.6f}"
         )
 
     # ── 9. Beta sweep ──────────────────────────────────────────────────
-    kaiser_dir = data_dir / "kaiser"
+    kaiser_dir = sweep_dir / "kaiser"
     if kaiser_dir.is_dir():
         _hr("KAISER β-SWEEP: evolution with β")
         from chaotic_pfc.stats import beta_summary
@@ -401,7 +401,7 @@ def run(args: argparse.Namespace) -> int:
 
     # ── 10. Interpretation ─────────────────────────────────────────────
     _hr("INTERPRETATION")
-    cmp = compare_filter_types(data_dir)
+    cmp = compare_filter_types(sweep_dir)
     best_ft = max((ft for ft in cmp if cmp[ft]), key=lambda ft: cmp[ft]["mean_pct_chaotic"])
     worst_ft = min((ft for ft in cmp if cmp[ft]), key=lambda ft: cmp[ft]["mean_pct_chaotic"])
 

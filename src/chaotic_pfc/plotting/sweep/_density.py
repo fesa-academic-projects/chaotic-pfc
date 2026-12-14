@@ -57,7 +57,7 @@ def _marker_of_max(
 
 
 def plot_chaotic_map(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     *,
     save_path: str | Path | None = None,
     color: str = COLOR_CHAOTIC,
@@ -151,7 +151,7 @@ def plot_chaotic_map(
 
 
 def plot_chaotic_density(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     *,
     save_path: str | Path | None = None,
     cmap: str = "viridis",
@@ -269,7 +269,7 @@ def plot_chaotic_density(
 
 
 def chaotic_density_norm_table(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     *,
     strict: bool = True,
     sweeps: Iterable[SweepResult] | None = None,
@@ -348,7 +348,7 @@ def chaotic_density_norm_table(
 
 
 def plot_chaotic_density_norm(
-    sweep_dir: str | Path = "data/sweeps",
+    sweep_dir: str | Path,
     *,
     cmap: str = "viridis",
     data_slots: int = 3,
