@@ -117,7 +117,7 @@ def run(out_dir: Path) -> None:
             kaiser_beta=float(sr.metadata.get("kaiser_beta", 5.0)),
             bandwidth=float(sr.metadata.get("bandwidth", 0.05)),
         )
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         perturbations = _precompute_perturbations(
             orders,
             len(cutoffs),
@@ -144,7 +144,7 @@ def run(out_dir: Path) -> None:
         rel, sr, bank, gains, perturbations, i, j = candidates[int(k)]
         reproduced = reproduce_cell(sr, bank, gains, perturbations, i, j)
         repro_diff, repro_nan = max_difference(
-            np.asarray([[sr.h[i, j]]]), np.asarray([[reproduced]])
+            np.asarray([[sr.lambda_max[i, j]]]), np.asarray([[reproduced]])
         )
         max_repro = max(max_repro, repro_diff)
         if repro_diff != 0.0 or repro_nan:
@@ -166,7 +166,7 @@ def run(out_dir: Path) -> None:
                 "Nz": int(sr.num_taps_grid[i]) - 1,
                 "omega_c_pi": float(sr.cutoff_grid[j]),
                 "gain": float(gains[i, j]),
-                "h_old": float(sr.h[i, j]),
+                "h_old": float(sr.lambda_max[i, j]),
                 "p": p,
                 "mean_new": mean,
                 "n_finite": n_finite,

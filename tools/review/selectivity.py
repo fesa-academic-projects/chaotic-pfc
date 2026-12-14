@@ -119,7 +119,7 @@ def run(out_dir: Path) -> None:
                 and abs(float(sr.metadata.get("kaiser_beta", 0.0)) - KAISER_BETA) < 1e-9
             )
         ):
-            h = np.asarray(sr.h, dtype=np.float64)
+            h = np.asarray(sr.lambda_max, dtype=np.float64)
             nc[sr.window] = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
     x_ratio = np.array([medians[w] for w in FIXED])
     x_sidelobe = np.array([WINDOW_SIDELOBE_DB[w] for w in FIXED])

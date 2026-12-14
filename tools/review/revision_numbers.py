@@ -25,13 +25,13 @@ def _records() -> list[Any]:
 
 
 def _counts(sr: Any) -> int:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     return int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
 
 
 def _nfallback(recs: list[Any]) -> dict[str, Any]:
     total = sum(int(r.metadata.get("n_fallback", 0)) for r in recs)
-    cells = sum(np.asarray(r.h).size for r in recs)
+    cells = sum(np.asarray(r.lambda_max).size for r in recs)
     return {"n_fallback": total, "cells": cells, "pct": 100.0 * total / cells}
 
 
@@ -40,7 +40,7 @@ def _horizons(recs: list[Any]) -> dict[str, Any]:
     floor = float("inf")
     at_cap = 0
     for r in recs:
-        h = np.asarray(r.h, dtype=np.float64)
+        h = np.asarray(r.lambda_max, dtype=np.float64)
         it = np.asarray(r.n_iters_used, dtype=np.float64)
         finite = np.isfinite(h)
         vals = it[finite]

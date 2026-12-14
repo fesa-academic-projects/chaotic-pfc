@@ -667,7 +667,7 @@ def _sweep_kernel(
 ) -> tuple[NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any]]:
     """Parallel inner sweep.
 
-    Returns ``(h, h_std, n_iters_mean, n_fallback, v_mean)``, all of shape
+    Returns ``(h, lambda_std, n_iters_mean, n_fallback, v_mean)``, all of shape
     ``(Ncoef, Ncut)``.
 
     ``fallback_mode`` selects the recomputation policy for marginal cells
@@ -689,7 +689,7 @@ def _sweep_kernel(
     Ntot = Ncoef * Ncut
 
     h = np.full((Ncoef, Ncut), np.nan)
-    h_std = np.full((Ncoef, Ncut), np.nan)
+    lambda_std = np.full((Ncoef, Ncut), np.nan)
     n_iters_mean = np.full((Ncoef, Ncut), np.nan)
     n_fallback = np.zeros((Ncoef, Ncut), dtype=np.int64)
     v_mean = np.full((Ncoef, Ncut), np.nan)
@@ -769,7 +769,7 @@ def _sweep_kernel(
             mean, std, iters_mean = _samples_summary(h_samples, iters_samples, n_initial)
             if not np.isnan(mean):
                 h[i, j] = mean
-                h_std[i, j] = std
+                lambda_std[i, j] = std
                 n_iters_mean[i, j] = iters_mean
                 v_mean[i, j] = mean
 
@@ -837,12 +837,12 @@ def _sweep_kernel(
                     mean_f, std_f, iters_f = _samples_summary(full_samples, full_iters, n_initial)
                     if not np.isnan(mean_f):
                         h[i, j] = mean_f
-                        h_std[i, j] = std_f
+                        lambda_std[i, j] = std_f
                         n_iters_mean[i, j] = iters_f
 
                     n_fallback[i, j] = 1
 
-    return h, h_std, n_iters_mean, n_fallback, v_mean
+    return h, lambda_std, n_iters_mean, n_fallback, v_mean
 
 
 @njit(cache=True, inline="always")
@@ -881,7 +881,7 @@ def _sweep_kernel_ic(
 ]:
     """Per-initial-condition sweep kernel.
 
-    Returns ``(h, h_std, n_iters_mean, ic_lambda, ic_class, ic_fallback)``.
+    Returns ``(h, lambda_std, n_iters_mean, ic_lambda, ic_class, ic_fallback)``.
     ``ic_lambda``, ``ic_class`` and ``ic_fallback`` have shape
     ``(Ncoef, Ncut, n_initial)``; the first three keep the shape and meaning of
     :func:`_sweep_kernel` (``h`` is the mean over the finite per-IC values).
@@ -906,7 +906,7 @@ def _sweep_kernel_ic(
     Ntot = Ncoef * Ncut
 
     h = np.full((Ncoef, Ncut), np.nan)
-    h_std = np.full((Ncoef, Ncut), np.nan)
+    lambda_std = np.full((Ncoef, Ncut), np.nan)
     n_iters_mean = np.full((Ncoef, Ncut), np.nan)
     ic_lambda = np.full((Ncoef, Ncut, n_initial), np.nan)
     ic_class = np.full((Ncoef, Ncut, n_initial), -1, dtype=np.int8)
@@ -1040,7 +1040,7 @@ def _sweep_kernel_ic(
         mean, std, iters_mean = _samples_summary(ic_lambda[i, j], ic_iters, n_initial)
         if not np.isnan(mean):
             h[i, j] = mean
-            h_std[i, j] = std
+            lambda_std[i, j] = std
             n_iters_mean[i, j] = iters_mean
 
-    return h, h_std, n_iters_mean, ic_lambda, ic_class, ic_fallback
+    return h, lambda_std, n_iters_mean, ic_lambda, ic_class, ic_fallback

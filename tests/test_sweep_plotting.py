@@ -58,8 +58,8 @@ def _dummy_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
     h[0, 0] = np.nan
     h[-1, -1] = np.nan
     return SweepResult(
-        h=h,
-        h_std=np.abs(h) * 0.1,
+        lambda_max=h,
+        lambda_std=np.abs(h) * 0.1,
         num_taps_grid=np.arange(2, 2 + ncoef),
         cutoff_grid=np.linspace(0.1, 0.9, ncut),
         window="hamming",
@@ -81,8 +81,8 @@ def _adaptive_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
     n_iters = rng.uniform(700, 3000, size=(ncoef, ncut))
     n_iters[0, 0] = np.nan  # NaN in the same cell as h
     return SweepResult(
-        h=h,
-        h_std=np.abs(h) * 0.1,
+        lambda_max=h,
+        lambda_std=np.abs(h) * 0.1,
         num_taps_grid=np.arange(2, 2 + ncoef),
         cutoff_grid=np.linspace(0.1, 0.9, ncut),
         window="hamming",
@@ -251,8 +251,8 @@ class TestDifficultyMap(unittest.TestCase):
         the in-kernel non-adaptive path) must still be rejected."""
         rng = np.random.default_rng(0)
         result = SweepResult(
-            h=rng.uniform(-0.3, 0.3, size=(3, 4)),
-            h_std=np.zeros((3, 4)),
+            lambda_max=rng.uniform(-0.3, 0.3, size=(3, 4)),
+            lambda_std=np.zeros((3, 4)),
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.1, 0.9, 4),
             window="hamming",
@@ -293,8 +293,8 @@ class TestDifficultyMap(unittest.TestCase):
         to data range so it still produces a readable colour scale."""
         rng = np.random.default_rng(0)
         result = SweepResult(
-            h=rng.uniform(-0.3, 0.3, size=(3, 4)),
-            h_std=np.zeros((3, 4)),
+            lambda_max=rng.uniform(-0.3, 0.3, size=(3, 4)),
+            lambda_std=np.zeros((3, 4)),
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.1, 0.9, 4),
             window="hamming",
@@ -319,8 +319,8 @@ class TestUnpack(unittest.TestCase):
     def test_result_takes_priority(self):
         h_in = np.array([[0.1, 0.2], [0.3, 0.4]])
         r = SweepResult(
-            h=h_in,
-            h_std=np.zeros((2, 2)),
+            lambda_max=h_in,
+            lambda_std=np.zeros((2, 2)),
             num_taps_grid=np.array([2, 3]),
             cutoff_grid=np.array([0.1, 0.9]),
             window="hamming",
@@ -350,8 +350,8 @@ class TestChaoticRegions(unittest.TestCase):
                 h = rng.uniform(-0.5, 0.5, size=(4, 6))
                 h[0, 0] = np.nan  # one divergent
                 sr = SweepResult(
-                    h=h,
-                    h_std=np.abs(h) * 0.1,
+                    lambda_max=h,
+                    lambda_std=np.abs(h) * 0.1,
                     num_taps_grid=np.arange(2, 6, dtype=np.float64),
                     cutoff_grid=np.linspace(0.1, 0.9, 6, dtype=np.float64),
                     window=w_key,
@@ -458,8 +458,8 @@ class TestFig2PolyCollection(unittest.TestCase):
         h[0, 0] = np.nan
         h[-1, -1] = np.nan
         return SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 2 + ncoef),
             cutoff_grid=np.linspace(0.1, 0.9, ncut),
             window="hamming",
@@ -493,8 +493,8 @@ class TestFig2PolyCollection(unittest.TestCase):
             ]
         )
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",
@@ -529,8 +529,8 @@ class TestFig2PolyCollection(unittest.TestCase):
             ]
         )
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",
@@ -611,8 +611,8 @@ class TestFig2PolyCollection(unittest.TestCase):
                 )
 
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",
@@ -647,8 +647,8 @@ class TestFig2PolyCollection(unittest.TestCase):
             ]
         )
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",
@@ -690,8 +690,8 @@ class TestFig2PolyCollection(unittest.TestCase):
             ]
         )
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",

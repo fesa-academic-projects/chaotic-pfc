@@ -24,7 +24,7 @@ per filter type:
 
 fallback cells (any condition): 41128
 fallback cells with h changed versus versioned: 4735
-top configs by changed h:
+top configs by changed lambda_max:
      89  kaiser/lowpass/beta_10.50/variables_lyapunov.npz
      83  kaiser/lowpass/beta_11.00/variables_lyapunov.npz
      81  kaiser/lowpass/beta_11.50/variables_lyapunov.npz

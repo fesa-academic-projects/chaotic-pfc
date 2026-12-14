@@ -53,7 +53,7 @@ def _make_result(
         np.nan,
         np.where(draw < 0.85, -0.02 + 0.01 * rng.random(shape), 0.01 + 0.08 * rng.random(shape)),
     )
-    h_std = np.where(np.isnan(h), np.nan, 0.005 + 0.005 * rng.random(shape))
+    lambda_std = np.where(np.isnan(h), np.nan, 0.005 + 0.005 * rng.random(shape))
     n_iters_used = np.where(np.isnan(h), np.nan, 700.0 + 25.0 * rng.random(shape))
     metadata: dict = {
         "n_fallback": int(rng.integers(0, 20)),
@@ -64,8 +64,8 @@ def _make_result(
     if kaiser_beta is not None:
         metadata["kaiser_beta"] = kaiser_beta
     return SweepResult(
-        h=h,
-        h_std=h_std,
+        lambda_max=h,
+        lambda_std=lambda_std,
         num_taps_grid=np.asarray(taps, dtype=np.int64),
         cutoff_grid=CUTOFFS.copy(),
         window=window,

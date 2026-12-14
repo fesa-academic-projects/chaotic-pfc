@@ -39,8 +39,8 @@ def test_classify_uses_the_threshold_not_zero() -> None:
 def test_area_summary_uses_the_threshold() -> None:
     h = np.array([[0.004, 0.006], [np.nan, 0.005]])
     result = SweepResult(
-        h=h,
-        h_std=np.full_like(h, np.nan),
+        lambda_max=h,
+        lambda_std=np.full_like(h, np.nan),
         num_taps_grid=np.array([2, 3], dtype=np.int64),
         cutoff_grid=np.array([0.25, 0.5]),
         window="hamming",
@@ -66,7 +66,7 @@ def test_run_sweep_records_threshold_and_single_vector_mean(tmp_path: Path) -> N
     assert result.metadata["chaos_threshold"] == LAMBDA_CHAOS_THRESHOLD
     assert result.metadata["vonly_margin"] == 5e-3
     assert result.v_mean is not None
-    np.testing.assert_array_equal(result.v_mean, result.h)
+    np.testing.assert_array_equal(result.v_mean, result.lambda_max)
 
     path = save_sweep(result, tmp_path / "threshold.npz")
     loaded = load_sweep(path)

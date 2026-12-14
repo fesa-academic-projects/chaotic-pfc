@@ -96,7 +96,7 @@ def _build(sr: Any) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.
 
 def _scan_cells(sr: Any, data: tuple[Any, ...]) -> list[dict[str, Any]]:
     orders, cutoffs, bank, gains, perturbations = data
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     nitera = int(sr.metadata["n_iter"])
     nmap = int(sr.metadata["n_map"])
     rows: list[dict[str, Any]] = []
@@ -133,7 +133,7 @@ def _scan_cells(sr: Any, data: tuple[Any, ...]) -> list[dict[str, Any]]:
                     "Nz": Ns - 1,
                     "omega_c_pi": float(cutoffs[j]),
                     "gain": gain,
-                    "h": float(h[i, j]),
+                    "lambda_max": float(h[i, j]),
                     "distance": float(dist),
                     "converged": bool(np.isfinite(dist) and dist < 1e-8),
                 }
@@ -227,7 +227,7 @@ def run(out_dir: Path) -> None:
         rel = path.relative_to(root).as_posix()
         data = _build(sr)
         reproduced = reproduce_grid(sr, data[2], data[3], data[4])
-        diff, nan_mismatch = max_difference(np.asarray(sr.h), reproduced)
+        diff, nan_mismatch = max_difference(np.asarray(sr.lambda_max), reproduced)
         max_repro = max(max_repro, diff)
         if diff != 0.0 or nan_mismatch:
             raise SystemExit(

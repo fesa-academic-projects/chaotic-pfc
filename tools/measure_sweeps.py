@@ -174,8 +174,8 @@ def _run(args: argparse.Namespace) -> int:
             tol=1e-3,
         )
         elapsed = time.perf_counter() - started
-        valid = int((~np.isnan(result.h)).sum())
-        total = int(result.h.size)
+        valid = int((~np.isnan(result.lambda_max)).sum())
+        total = int(result.lambda_max.size)
         rows.append(
             {
                 "index": index,

@@ -251,8 +251,8 @@ def _run_all_sweeps(
         else:
             out_path = Path("data/sweeps") / result.display_name / "variables_lyapunov.npz"
 
-        valid = int(np.count_nonzero(~np.isnan(result.h)))
-        n_total = result.h.size
+        valid = int(np.count_nonzero(~np.isnan(result.lambda_max)))
+        n_total = result.lambda_max.size
         print(f"     Elapsed: {elapsed:6.1f} s ({elapsed / 60:.1f} min)")
         print(f"     Valid points: {valid}/{n_total} ({100 * valid / n_total:.1f} %)")
         print(f"     Throughput:   {n_total / elapsed:.1f} pts/s")

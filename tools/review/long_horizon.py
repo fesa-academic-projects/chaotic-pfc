@@ -117,7 +117,7 @@ def _points() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         )
         lowpass_configs.add((sr_candidate.window, candidate_beta))
     for rel, sr in new.items():
-        h_old = np.asarray(old[rel].h, dtype=np.float64)
+        h_old = np.asarray(old[rel].lambda_max, dtype=np.float64)
         nz = np.asarray(sr.num_taps_grid, dtype=np.int64) - 1
         mask = (h_old > 0.0) & (h_old <= 5e-3)
         for i, j in np.argwhere(mask):
@@ -146,7 +146,7 @@ def _points() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
 
     controls: list[tuple[str, int, int, str]] = []
     for rel, sr in new.items():
-        h_new = np.asarray(sr.h, dtype=np.float64)
+        h_new = np.asarray(sr.lambda_max, dtype=np.float64)
         for i, j in np.argwhere((~np.isnan(h_new)) & (h_new > 2e-2)):
             controls.append((rel, int(i), int(j), "control"))
     idx = rng.choice(len(controls), size=N_CONTROL, replace=False)
@@ -179,7 +179,7 @@ def run(out_dir: Path) -> None:
             orders, cutoffs, bank, gains, perturbations = _build(new)
             reproduced = reproduce_cell(new, bank, gains, perturbations, i, j)
             repro_diff, repro_nan = max_difference(
-                np.asarray([[new.h[i, j]]]), np.asarray([[reproduced]])
+                np.asarray([[new.lambda_max[i, j]]]), np.asarray([[reproduced]])
             )
             max_repro = max(max_repro, repro_diff)
             if repro_diff != 0.0 or repro_nan:
@@ -199,8 +199,8 @@ def run(out_dir: Path) -> None:
                     "j": j,
                     "Nz": int(orders[i]) - 1,
                     "omega_c_pi": float(cutoffs[j]),
-                    "old_h": float(old.h[i, j]),
-                    "new_h": float(new.h[i, j]),
+                    "old_h": float(old.lambda_max[i, j]),
+                    "new_h": float(new.lambda_max[i, j]),
                     "v_mean": float(new.v_mean[i, j]),
                     "lambda_3e3": lams[0],
                     "lambda_3e4": lams[1],

@@ -61,7 +61,7 @@ def _best_per_type() -> dict[str, tuple[Any, str]]:
     best: dict[str, tuple[float, int, float, Any, str]] = {}
     for path in sorted(root.rglob("variables_lyapunov.npz")):
         sr = load_sweep(path)
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
         rho = nc / h.size
         beta = -float(sr.metadata.get("kaiser_beta", 5.0))
@@ -176,7 +176,7 @@ def run(out_dir: Path, edge_margin: float = 0.0, prefix: str = "") -> None:
     for ax, filter_type in zip(axes.ravel(), order, strict=True):
         sr, rel = best[filter_type]
         orders, cutoffs, bank, gains, perturbations = _build(sr)
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         mask = (~np.isnan(h)) & (h > LAMBDA_CHAOS_THRESHOLD)
         if edge_margin > 0.0 and filter_type in ("bandpass", "bandstop"):
             mask &= (cutoffs[None, :] >= edge_margin) & (cutoffs[None, :] <= 1.0 - edge_margin)

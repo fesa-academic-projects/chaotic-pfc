@@ -58,7 +58,7 @@ def beta_summary(
             beta = float(result.metadata.get("kaiser_beta", float("nan")))
             if np.isnan(beta):
                 continue
-            h = result.h
+            h = result.lambda_max
             chaotic = np.sum((~np.isnan(h)) & (h > LAMBDA_CHAOS_THRESHOLD))
             total = h.size
             mn, mx = _safe_stats(h)
@@ -140,7 +140,7 @@ def lmax_distribution(
     bins = require_positive_int("bins", bins, min_value=1)
     all_vals: dict[str, list[float]] = {ft: [] for ft in FILTER_TYPES}
     for result in _discover_all(data_dir):
-        vals = result.h.ravel()
+        vals = result.lambda_max.ravel()
         vals = vals[np.isfinite(vals)]
         all_vals[result.filter_type].extend(vals.tolist())
 
@@ -206,7 +206,7 @@ def transition_boundary(
         if result.filter_type != filter_type:
             continue
 
-        h, num_taps_grid, cutoff_grid = result.h, result.num_taps_grid, result.cutoff_grid
+        h, num_taps_grid, cutoff_grid = result.lambda_max, result.num_taps_grid, result.cutoff_grid
         for i in range(len(num_taps_grid)):
             for j in range(len(cutoff_grid)):
                 val = h[i, j]
@@ -265,7 +265,7 @@ def chaos_margin(
         if result.filter_type != filter_type:
             continue
 
-        h, num_taps_grid = result.h, result.num_taps_grid
+        h, num_taps_grid = result.lambda_max, result.num_taps_grid
         for i in range(len(num_taps_grid)):
             order = int(num_taps_grid[i])
             row = h[i, :]
@@ -303,7 +303,7 @@ def correlation_matrix(
     lmax_all: list[float] = []
 
     for result in _discover_all(data_dir):
-        h, num_taps_grid, cutoff_grid = result.h, result.num_taps_grid, result.cutoff_grid
+        h, num_taps_grid, cutoff_grid = result.lambda_max, result.num_taps_grid, result.cutoff_grid
         for i in range(len(num_taps_grid)):
             for j in range(len(cutoff_grid)):
                 val = h[i, j]
@@ -356,7 +356,7 @@ def bootstrap_confidence(
     rng = np.random.default_rng(seed_val)
     all_vals: dict[str, list[float]] = {ft: [] for ft in FILTER_TYPES}
     for result in _discover_all(data_dir):
-        vals = result.h.ravel()
+        vals = result.lambda_max.ravel()
         vals = vals[np.isfinite(vals)]
         all_vals[result.filter_type].extend(vals.tolist())
 

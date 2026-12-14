@@ -47,8 +47,8 @@ class TestIO(unittest.TestCase):
             self.assertEqual(loaded.display_name, "Hann (highpass)")
 
             # NaN-aware array equality
-            both_nan = np.isnan(loaded.h) & np.isnan(result.h)
-            equal = both_nan | (loaded.h == result.h)
+            both_nan = np.isnan(loaded.lambda_max) & np.isnan(result.lambda_max)
+            equal = both_nan | (loaded.lambda_max == result.lambda_max)
             self.assertTrue(np.all(equal))
 
     def test_n_iters_used_round_trip(self):
@@ -111,8 +111,8 @@ class TestHelpers(unittest.TestCase):
     def test_display_name_all_filter_types(self):
         for ft in FILTER_TYPES:
             result = SweepResult(
-                h=np.zeros((2, 2)),
-                h_std=np.zeros((2, 2)),
+                lambda_max=np.zeros((2, 2)),
+                lambda_std=np.zeros((2, 2)),
                 num_taps_grid=np.array([3, 4]),
                 cutoff_grid=np.array([0.2, 0.8]),
                 window="hamming",
@@ -125,8 +125,8 @@ class TestHelpers(unittest.TestCase):
     def test_load_sweep_no_niters(self):
         rng = np.random.default_rng(0)
         result = SweepResult(
-            h=rng.uniform(-0.5, 0.5, size=(2, 2)),
-            h_std=np.zeros((2, 2)),
+            lambda_max=rng.uniform(-0.5, 0.5, size=(2, 2)),
+            lambda_std=np.zeros((2, 2)),
             num_taps_grid=np.array([3, 4]),
             cutoff_grid=np.array([0.2, 0.8]),
             window="hamming",
@@ -136,7 +136,7 @@ class TestHelpers(unittest.TestCase):
             path = Path(td) / "variables_lyapunov.npz"
             save_sweep(result, path)
             loaded = load_sweep(path)
-            np.testing.assert_array_equal(loaded.h, result.h)
+            np.testing.assert_array_equal(loaded.lambda_max, result.lambda_max)
 
     def test_bandstop_odd_filter_raises(self):
         with self.assertRaises(ValueError):
@@ -149,8 +149,8 @@ class TestHelpers(unittest.TestCase):
 
     def test_new_save_uses_json_string_without_pickle(self):
         result = SweepResult(
-            h=np.array([[0.1, -0.2]]),
-            h_std=np.array([[0.01, 0.02]]),
+            lambda_max=np.array([[0.1, -0.2]]),
+            lambda_std=np.array([[0.01, 0.02]]),
             num_taps_grid=np.array([3]),
             cutoff_grid=np.array([0.2, 0.8]),
             window="hamming",

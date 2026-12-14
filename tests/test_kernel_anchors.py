@@ -42,7 +42,7 @@ def _single_tap_sweep(alpha: float, beta: float) -> float:
         alpha=alpha,
         beta=beta,
     )
-    return float(result.h[0, 0])
+    return float(result.lambda_max[0, 0])
 
 
 def test_single_tap_is_the_unfiltered_map() -> None:
@@ -82,7 +82,7 @@ def test_production_path_adaptive_single_vector() -> None:
         tol=1e-3,
         seed=42,
     )
-    mean = float(result.h[0, 0])
+    mean = float(result.lambda_max[0, 0])
     assert abs(mean - 0.4185) / 0.4185 < 0.01, f"mean = {mean:.12f}"
     assert abs(mean - 0.42) / 0.42 < 0.01, f"mean = {mean:.12f}"
     assert result.metadata["n_fallback"] == 0

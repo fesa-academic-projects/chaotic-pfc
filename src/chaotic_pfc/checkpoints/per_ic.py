@@ -40,10 +40,14 @@ from .regenerate import PAPER_BANDWIDTH, write_environment, write_manifest
 _SUMMARY_NAME = "SUMMARY.json"
 
 
-def _mean_class(h: np.ndarray) -> np.ndarray:
+def _mean_class(lambda_max: np.ndarray) -> np.ndarray:
     """Default classification from the mean exponent: 0, 1 or 2."""
-    h = np.asarray(h, dtype=np.float64)
-    return np.where(np.isnan(h), 2, np.where(h > LAMBDA_CHAOS_THRESHOLD, 1, 0)).astype(np.int8)
+    lambda_max = np.asarray(lambda_max, dtype=np.float64)
+    return np.where(
+        np.isnan(lambda_max),
+        2,
+        np.where(lambda_max > LAMBDA_CHAOS_THRESHOLD, 1, 0),
+    ).astype(np.int8)
 
 
 def _compare(old: Any, result: Any) -> dict[str, Any]:
@@ -54,12 +58,12 @@ def _compare(old: Any, result: Any) -> dict[str, Any]:
             np.abs(old.v_mean - LAMBDA_CHAOS_THRESHOLD) < _VONLY_MARGIN
         )
     else:
-        old_fallback = np.zeros_like(old.h, dtype=bool)
-    comparable = np.isfinite(old.h) & ~fallback_cells & ~old_fallback
-    same = np.isclose(result.h, old.h, rtol=0.0, atol=0.0, equal_nan=True)
+        old_fallback = np.zeros_like(old.lambda_max, dtype=bool)
+    comparable = np.isfinite(old.lambda_max) & ~fallback_cells & ~old_fallback
+    same = np.isclose(result.lambda_max, old.lambda_max, rtol=0.0, atol=0.0, equal_nan=True)
     mismatched = comparable & ~same
 
-    old_class = _mean_class(old.h)
+    old_class = _mean_class(old.lambda_max)
     new_class, counts = aggregate_ic_classes(result.ic_class)
     changed = old_class != new_class
     indeterminate = int(np.count_nonzero(new_class == 3))
@@ -70,8 +74,8 @@ def _compare(old: Any, result: Any) -> dict[str, Any]:
         transitions[key] = transitions.get(key, 0) + 1
 
     return {
-        "N_grid": int(old.h.size),
-        "N_finite_h": int(np.count_nonzero(np.isfinite(old.h))),
+        "N_grid": int(old.lambda_max.size),
+        "N_finite_h": int(np.count_nonzero(np.isfinite(old.lambda_max))),
         "N_fallback_cells": int(np.count_nonzero(fallback_cells)),
         "N_fallback_conditions": int(np.sum(result.ic_fallback)),
         "N_comparable": int(np.count_nonzero(comparable)),

@@ -109,8 +109,8 @@ def test_partial_divergence_averages_survivors():
         warmup=False,
         fallback_mode=1,
     )
-    assert np.isfinite(res.h[0, 0]), "the cell must stay finite when some ICs survive"
-    np.testing.assert_allclose(res.h[0, 0], expected, rtol=1e-12, atol=1e-15)
+    assert np.isfinite(res.lambda_max[0, 0]), "the cell must stay finite when some ICs survive"
+    np.testing.assert_allclose(res.lambda_max[0, 0], expected, rtol=1e-12, atol=1e-15)
 
 
 @pytest.mark.parametrize("window", ["hann", "bartlett"])
@@ -133,7 +133,7 @@ def test_short_symmetric_window_is_divergent(window, filter_type):
         warmup=False,
         fallback_mode=1,
     )
-    assert np.isnan(res.h[0, 0])
+    assert np.isnan(res.lambda_max[0, 0])
 
 
 def test_adaptive_checkpoint_needs_two_checks_and_waits_for_500():

@@ -28,17 +28,21 @@ from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 
 def _binary_union(loaded: Any) -> NDArray[Any]:
     """Binary union over sweeps: 1 where any sweep is chaotic, NaN elsewhere."""
-    binary = np.zeros_like(loaded[0].h, dtype=np.float64)
+    binary = np.zeros_like(loaded[0].lambda_max, dtype=np.float64)
     for sr in loaded:
-        binary = np.where(np.asarray(sr.h, dtype=np.float64) > LAMBDA_CHAOS_THRESHOLD, 1.0, binary)
+        binary = np.where(
+            np.asarray(sr.lambda_max, dtype=np.float64) > LAMBDA_CHAOS_THRESHOLD, 1.0, binary
+        )
     return np.where(binary > 0.0, binary, np.nan)
 
 
 def _chaotic_count(loaded: Any) -> NDArray[Any]:
     """Count the sweeps that are chaotic at each grid point."""
-    count = np.zeros_like(loaded[0].h, dtype=np.float64)
+    count = np.zeros_like(loaded[0].lambda_max, dtype=np.float64)
     for sr in loaded:
-        count += (np.asarray(sr.h, dtype=np.float64) > LAMBDA_CHAOS_THRESHOLD).astype(np.float64)
+        count += (np.asarray(sr.lambda_max, dtype=np.float64) > LAMBDA_CHAOS_THRESHOLD).astype(
+            np.float64
+        )
     return count
 
 
@@ -331,7 +335,7 @@ def chaotic_density_norm_table(
     n_chaotic = np.zeros((len(Nz), len(cutoff_grid)))
     n_containing = np.zeros(len(Nz))
     for sr in raw:
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         for i, order in enumerate(np.asarray(sr.num_taps_grid)):
             k = index[int(order) - 1]
             n_containing[k] += 1.0

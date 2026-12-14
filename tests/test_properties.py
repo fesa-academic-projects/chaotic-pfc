@@ -197,8 +197,8 @@ class TestAreaSummaryInvariants(unittest.TestCase):
         num_taps_grid = np.arange(2, 2 + h.shape[0])
         cutoff_grid = np.linspace(0.1, 0.9, h.shape[1])
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",
@@ -214,8 +214,8 @@ class TestAreaSummaryInvariants(unittest.TestCase):
         num_taps_grid = np.arange(2, 2 + h.shape[0])
         cutoff_grid = np.linspace(0.1, 0.9, h.shape[1])
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=num_taps_grid,
             cutoff_grid=cutoff_grid,
             window="hamming",

@@ -174,8 +174,8 @@ def test_seed_cache_key_invalidates_when_npz_changes(
     for ft in paper_numbers.TYPES:
         for window, name, _ in paper_numbers.FIXED:
             result = SweepResult(
-                h=np.array([[0.01, 0.02]]),
-                h_std=np.zeros((1, 2)),
+                lambda_max=np.array([[0.01, 0.02]]),
+                lambda_std=np.zeros((1, 2)),
                 num_taps_grid=np.array([3]),
                 cutoff_grid=np.array([0.25, 0.5]),
                 window=window,
@@ -188,8 +188,8 @@ def test_seed_cache_key_invalidates_when_npz_changes(
             save_sweep(result, path)
             recs.append(load_sweep(path))
         result = SweepResult(
-            h=np.array([[0.01, 0.02]]),
-            h_std=np.zeros((1, 2)),
+            lambda_max=np.array([[0.01, 0.02]]),
+            lambda_std=np.zeros((1, 2)),
             num_taps_grid=np.array([3]),
             cutoff_grid=np.array([0.25, 0.5]),
             window="kaiser",
@@ -207,8 +207,8 @@ def test_seed_cache_key_invalidates_when_npz_changes(
     def fake_run_sweep(**kwargs: object) -> SweepResult:
         calls.append(int(kwargs["seed"]))
         return SweepResult(
-            h=np.array([[0.01]]),
-            h_std=np.zeros((1, 1)),
+            lambda_max=np.array([[0.01]]),
+            lambda_std=np.zeros((1, 1)),
             num_taps_grid=np.array([3]),
             cutoff_grid=np.array([0.25]),
             window=str(kwargs["window"]),
@@ -228,7 +228,7 @@ def test_seed_cache_key_invalidates_when_npz_changes(
 
     changed = tree / "Rectangular (lowpass)" / "variables_lyapunov.npz"
     result = load_sweep(changed)
-    result.h[0, 0] = 0.02
+    result.lambda_max[0, 0] = 0.02
     save_sweep(result, changed)
 
     calls.clear()
@@ -257,7 +257,7 @@ def test_concordance_excludes_non_finite_filter_coefficients(sweeps_tree: Path) 
         fx = fixed_of(recs, ft)
         orders = np.asarray(fx["boxcar"].num_taps_grid, dtype=np.int64)
         cutoffs = np.asarray(fx["boxcar"].cutoff_grid, dtype=np.float64)
-        arrays = [np.asarray(fx[w].h, dtype=np.float64) for w, _, _ in FIXED]
+        arrays = [np.asarray(fx[w].lambda_max, dtype=np.float64) for w, _, _ in FIXED]
         classes = np.stack([np.where(np.isnan(a), -1, np.where(a > 5e-3, 1, 0)) for a in arrays])
         agree = np.all(classes == classes[0], axis=0)
         valid = np.ones_like(agree, dtype=bool)

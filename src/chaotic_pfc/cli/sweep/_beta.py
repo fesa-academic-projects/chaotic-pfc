@@ -128,8 +128,8 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
         elapsed = time.perf_counter() - t0
         warmup_needed = False
 
-        valid = int(np.count_nonzero(~np.isnan(result.h)))
-        total = result.h.size
+        valid = int(np.count_nonzero(~np.isnan(result.lambda_max)))
+        total = result.lambda_max.size
         print(f"     Elapsed: {elapsed:6.1f} s")
         print(f"     Valid points: {valid}/{total} ({100 * valid / total:.1f} %)")
 

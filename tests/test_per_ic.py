@@ -48,10 +48,10 @@ def test_per_ic_keeps_the_default_mean_outside_the_fallback() -> None:
     per_ic = run_sweep(**SMALL, per_ic=True)
 
     fallback_cells = np.any(per_ic.ic_fallback, axis=2)
-    comparable = np.isfinite(default.h) & ~fallback_cells
+    comparable = np.isfinite(default.lambda_max) & ~fallback_cells
     assert comparable.any(), "the fixture must have cells without the fallback"
-    assert _same(default.h[comparable], per_ic.h[comparable])
-    assert _same(default.h_std[comparable], per_ic.h_std[comparable])
+    assert _same(default.lambda_max[comparable], per_ic.lambda_max[comparable])
+    assert _same(default.lambda_std[comparable], per_ic.lambda_std[comparable])
     assert _same(default.n_iters_used[comparable], per_ic.n_iters_used[comparable])
 
 
@@ -102,5 +102,5 @@ def test_per_ic_round_trip_without_exponents(tmp_path) -> None:
     assert loaded.ic_lambda is None
     assert loaded.ic_class is not None
     assert loaded.ic_fallback is not None
-    assert _same(loaded.h, result.h)
+    assert _same(loaded.lambda_max, result.lambda_max)
     assert np.array_equal(loaded.ic_class, result.ic_class)

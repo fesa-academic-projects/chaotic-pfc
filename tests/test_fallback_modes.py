@@ -279,7 +279,7 @@ def _small_sweep(**kwargs):
 def test_run_sweep_default_equals_explicit_mode_one():
     default = _small_sweep()
     explicit = _small_sweep(fallback_mode=1)
-    np.testing.assert_array_equal(default.h, explicit.h)
+    np.testing.assert_array_equal(default.lambda_max, explicit.lambda_max)
     assert default.metadata["fallback_mode"] == 1
     assert explicit.metadata["fallback_mode"] == 1
 

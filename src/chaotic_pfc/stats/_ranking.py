@@ -310,7 +310,7 @@ def kaiser_beta_global(
         if result.window != "kaiser":
             continue
         beta = round(float(result.metadata.get("kaiser_beta", 0.0)), 2)
-        h = np.asarray(result.h, dtype=np.float64)
+        h = np.asarray(result.lambda_max, dtype=np.float64)
         finite = np.isfinite(h)
         per_beta.setdefault(beta, {})[ft] = (
             int(np.count_nonzero(finite & (h > threshold))),
@@ -376,8 +376,8 @@ def sweet_spot_per_filter(
     globally maximal.
 
     The 95% confidence interval is computed from the per-point standard
-    deviation ``h_std`` and ``n_initial`` metadata via the
-    t-distribution. If ``h_std`` is NaN or ``n_initial`` is unavailable,
+    deviation ``lambda_std`` and ``n_initial`` metadata via the
+    t-distribution. If ``lambda_std`` is NaN or ``n_initial`` is unavailable,
     the CI fields are ``None``.
 
     Parameters
@@ -404,9 +404,9 @@ def sweet_spot_per_filter(
     best: dict[str, SweetSpot] = {}
 
     for (ft, win), result in sweep_results.items():
-        h, h_std, num_taps_grid, cutoff_grid = (
-            result.h,
-            result.h_std,
+        h, lambda_std, num_taps_grid, cutoff_grid = (
+            result.lambda_max,
+            result.lambda_std,
             result.num_taps_grid,
             result.cutoff_grid,
         )
@@ -417,7 +417,7 @@ def sweet_spot_per_filter(
                 if not np.isfinite(val):
                     continue
                 if ft not in best or val > best[ft]["lmax"]:
-                    std_val = h_std[i, j]
+                    std_val = lambda_std[i, j]
                     if (
                         n_initial is not None
                         and n_initial > 1
@@ -565,7 +565,7 @@ def optimal_parameters(
         if filter_type is not None and result.filter_type != filter_type:
             continue
 
-        h, num_taps_grid, cutoff_grid = result.h, result.num_taps_grid, result.cutoff_grid
+        h, num_taps_grid, cutoff_grid = result.lambda_max, result.num_taps_grid, result.cutoff_grid
         for i in range(len(num_taps_grid)):
             for j in range(len(cutoff_grid)):
                 val = h[i, j]

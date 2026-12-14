@@ -299,7 +299,7 @@ def kaiser(st: Style) -> None:
         for path in sorted((SWEEPS / "kaiser" / ft).glob("beta_*/variables_lyapunov.npz")):
             sweep = load_sweep(path)
             beta = float(sweep.metadata["kaiser_beta"])
-            h = np.asarray(sweep.h, dtype=np.float64)
+            h = np.asarray(sweep.lambda_max, dtype=np.float64)
             chaotic = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
             rows.append((beta, 100.0 * chaotic / h.size))
         rows.sort()
@@ -374,7 +374,7 @@ def hamming(st: Style) -> None:
     nearest = int(np.argmin(np.abs(np.asarray(sweep.cutoff_grid) - FILTER_CUTOFF)))
     print(
         f"[hamming] Nz={target} cutoff={round_decimal(float(sweep.cutoff_grid[nearest]), 10)} "
-        f"lambda1={round_decimal(float(sweep.h[row, nearest]), 10)}"
+        f"lambda1={round_decimal(float(sweep.lambda_max[row, nearest]), 10)}"
     )
 
 

@@ -22,4 +22,4 @@ def test_mini_sweep_30_points(benchmark):
         n_initial=3,
         seed=42,
     )
-    assert result.h.shape == (len(orders), len(cutoffs))
+    assert result.lambda_max.shape == (len(orders), len(cutoffs))

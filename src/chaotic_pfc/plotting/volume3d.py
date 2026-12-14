@@ -47,7 +47,7 @@ def aggregate_beta_sweeps(
 
     Returns
     -------
-    h_volume : ndarray, shape (Nbeta, Ncoef, Ncut)
+    lambda_volume : ndarray, shape (Nbeta, Ncoef, Ncut)
         λ_max indexed by (β, order, cutoff).
     betas : ndarray, shape (Nbeta,)
         β values, sorted ascending.
@@ -82,7 +82,7 @@ def aggregate_beta_sweeps(
             groups[key] = {}
             grid_meta[key] = (result.num_taps_grid, result.cutoff_grid)
             ft_labels[key] = result.filter_type
-        groups[key][beta] = result.h
+        groups[key][beta] = result.lambda_max
 
     if not groups:
         raise ValueError(f"No Kaiser sweeps with kaiser_beta in metadata under {data_dir}")
@@ -104,12 +104,12 @@ def aggregate_beta_sweeps(
         )
 
     betas = np.array(sorted(by_beta), dtype=np.float64)
-    h_volume = np.stack([by_beta[b] for b in betas], axis=0)
-    return h_volume, betas, orders_ref, cutoffs_ref
+    lambda_volume = np.stack([by_beta[b] for b in betas], axis=0)
+    return lambda_volume, betas, orders_ref, cutoffs_ref
 
 
 def plot_3d_beta_volume(
-    h_volume: NDArray[Any],
+    lambda_volume: NDArray[Any],
     betas: NDArray[Any],
     num_taps_grid: NDArray[Any],
     cutoff_grid: NDArray[Any],
@@ -123,7 +123,7 @@ def plot_3d_beta_volume(
 
     Parameters
     ----------
-    h_volume
+    lambda_volume
         Output of :func:`aggregate_beta_sweeps`, shape ``(Nbeta, Ncoef, Ncut)``.
     betas, num_taps_grid, cutoff_grid
         Coordinate arrays.
@@ -140,14 +140,14 @@ def plot_3d_beta_volume(
     fig = go.Figure()
 
     # Use the same λ scale across all surfaces so colours are comparable.
-    finite = h_volume[np.isfinite(h_volume)]
+    finite = lambda_volume[np.isfinite(lambda_volume)]
     cmin = float(finite.min()) if finite.size else -1.0
     cmax = float(finite.max()) if finite.size else 1.0
 
     for k, beta in enumerate(betas):
         # surface needs Z(y, x); we orient so x = N_z, y = ω_c.
         z_plane = np.full((len(cutoff_grid), len(Nz)), float(beta))
-        surfacecolor = h_volume[k].T  # shape (Ncut, Ncoef)
+        surfacecolor = lambda_volume[k].T  # shape (Ncut, Ncoef)
         fig.add_trace(
             go.Surface(
                 x=Nz,

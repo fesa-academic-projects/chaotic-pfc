@@ -19,12 +19,12 @@ import numpy as np
 from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, load_sweep
 
 
-def classes(h: np.ndarray) -> np.ndarray:
+def classes(lambda_max: np.ndarray) -> np.ndarray:
     """Return the discrete class label for each cell."""
-    out = np.empty(h.shape, dtype="<U12")
-    out[np.isnan(h)] = "divergent"
-    out[~np.isnan(h) & (h > LAMBDA_CHAOS_THRESHOLD)] = "chaotic"
-    out[~np.isnan(h) & (h <= LAMBDA_CHAOS_THRESHOLD)] = "non-chaotic"
+    out = np.empty(lambda_max.shape, dtype="<U12")
+    out[np.isnan(lambda_max)] = "divergent"
+    out[~np.isnan(lambda_max) & (lambda_max > LAMBDA_CHAOS_THRESHOLD)] = "chaotic"
+    out[~np.isnan(lambda_max) & (lambda_max <= LAMBDA_CHAOS_THRESHOLD)] = "non-chaotic"
     return out
 
 
@@ -45,7 +45,7 @@ def compare(old_dir: Path, new_dir: Path) -> None:
             continue
         old = load_sweep(old_dir / rel)
         new = load_sweep(new_path)
-        co, cn = classes(np.asarray(old.h)), classes(np.asarray(new.h))
+        co, cn = classes(np.asarray(old.lambda_max)), classes(np.asarray(new.lambda_max))
         n = co.size
         nc_o, nc_n = int((co == "chaotic").sum()), int((cn == "chaotic").sum())
         np_o, np_n = int((co == "non-chaotic").sum()), int((cn == "non-chaotic").sum())
@@ -54,7 +54,7 @@ def compare(old_dir: Path, new_dir: Path) -> None:
         for a, b in zip(co[changed], cn[changed], strict=True):
             directions[f"{a}->{b}"] += 1
         both = (co == "chaotic") & (cn == "chaotic")
-        dl = np.abs(np.asarray(new.h)[both] - np.asarray(old.h)[both])
+        dl = np.abs(np.asarray(new.lambda_max)[both] - np.asarray(old.lambda_max)[both])
         mean_dl = float(dl.mean()) if dl.size else float("nan")
         max_dl = float(dl.max()) if dl.size else float("nan")
         if dl.size:

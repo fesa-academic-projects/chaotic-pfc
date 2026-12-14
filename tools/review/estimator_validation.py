@@ -31,7 +31,7 @@ def run(out_dir: Path) -> dict[str, float | int]:
         seed=42,
     )
     payload: dict[str, float | int] = {
-        "lambda1": float(result.h[0, 0]),
+        "lambda1": float(result.lambda_max[0, 0]),
         "n_fallback": int(result.metadata.get("n_fallback", -1)),
     }
     out_dir.mkdir(parents=True, exist_ok=True)

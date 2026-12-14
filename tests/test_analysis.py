@@ -40,8 +40,8 @@ class TestAnalysis(unittest.TestCase):
             h = rng.uniform(-0.5, 0.5, size=(3, 4))
             h[0, 0] = np.nan
             result = SweepResult(
-                h=h,
-                h_std=np.abs(h) * 0.1,
+                lambda_max=h,
+                lambda_std=np.abs(h) * 0.1,
                 num_taps_grid=np.arange(2, 5),
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window=w,
@@ -59,8 +59,8 @@ class TestAnalysis(unittest.TestCase):
         """Validate every field of AreaSummary with known data."""
         h = np.array([[0.1, -0.2, np.nan], [np.nan, 0.0, 0.5]], dtype=float)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.1, 0.9, 3),
             window="hamming",
@@ -77,8 +77,8 @@ class TestAnalysis(unittest.TestCase):
     def test_area_summary_all_divergent(self):
         h = np.full((2, 3), np.nan)
         result = SweepResult(
-            h=h,
-            h_std=np.zeros_like(h),
+            lambda_max=h,
+            lambda_std=np.zeros_like(h),
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.1, 0.9, 3),
             window="hamming",
@@ -102,8 +102,8 @@ class TestAnalysis(unittest.TestCase):
         h = h.reshape(10, 10)
 
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 12),
             cutoff_grid=np.linspace(0.1, 0.9, 10),
             window="hamming",
@@ -122,8 +122,8 @@ class TestAnalysis(unittest.TestCase):
     def test_lmax_statistics_all_finite(self):
         h = np.array([[0.1, -0.2], [np.nan, 0.5]], dtype=float)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.1, 0.9, 2),
             window="hamming",
@@ -135,8 +135,8 @@ class TestAnalysis(unittest.TestCase):
     def test_lmax_statistics_periodic(self):
         h = np.array([[0.1, -0.2, -0.3], [np.nan, -0.5, -0.1]], dtype=float)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.1, 0.9, 3),
             window="hamming",
@@ -151,8 +151,8 @@ class TestAnalysis(unittest.TestCase):
         """When fewer than 3 points, CI returns NaN."""
         h = np.array([[0.1, np.nan], [np.nan, np.nan]], dtype=float)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.1, 0.9, 2),
             window="hamming",
@@ -165,8 +165,8 @@ class TestAnalysis(unittest.TestCase):
     def test_lmax_statistics_invalid_region(self):
         h = np.array([[0.1]], dtype=float)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.array([2]),
             cutoff_grid=np.array([0.5]),
             window="hamming",
@@ -267,8 +267,8 @@ class TestAnalysis(unittest.TestCase):
         with TemporaryDirectory() as td:
             root = Path(td)
             sr1 = SweepResult(
-                h=np.array([[0.1]]),
-                h_std=np.array([[0.01]]),
+                lambda_max=np.array([[0.1]]),
+                lambda_std=np.array([[0.01]]),
                 num_taps_grid=np.array([2]),
                 cutoff_grid=np.array([0.5]),
                 window="hamming",
@@ -283,8 +283,8 @@ class TestAnalysis(unittest.TestCase):
 
             # Adding a new .npz invalidates the cache key
             sr2 = SweepResult(
-                h=np.array([[0.2]]),
-                h_std=np.array([[0.02]]),
+                lambda_max=np.array([[0.2]]),
+                lambda_std=np.array([[0.02]]),
                 num_taps_grid=np.array([3]),
                 cutoff_grid=np.array([0.5]),
                 window="hann",
@@ -310,8 +310,8 @@ class TestAnalysis(unittest.TestCase):
             rng.shuffle(h_vals)
             h = h_vals.reshape(3, 4)
             results[(ft, w)] = SweepResult(
-                h=h,
-                h_std=np.abs(h) * 0.1,
+                lambda_max=h,
+                lambda_std=np.abs(h) * 0.1,
                 num_taps_grid=np.arange(2, 5),
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window=w,
@@ -333,8 +333,8 @@ class TestAnalysis(unittest.TestCase):
         rng.shuffle(h_vals)
         h = h_vals.reshape(3, 4)
         result = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.1, 0.9, 4),
             window="kaiser",
@@ -366,8 +366,8 @@ class TestAnalysis(unittest.TestCase):
             rng.shuffle(h_vals)
             h = h_vals.reshape(3, 4)
             results[(ft, w)] = SweepResult(
-                h=h,
-                h_std=np.abs(h) * 0.1,
+                lambda_max=h,
+                lambda_std=np.abs(h) * 0.1,
                 num_taps_grid=np.arange(2, 5),
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window=w,
@@ -390,8 +390,8 @@ class TestAnalysis(unittest.TestCase):
         rng.shuffle(h_vals)
         h = h_vals.reshape(3, 4)
         results[("bandpass", "hamming")] = SweepResult(
-            h=h,
-            h_std=np.abs(h) * 0.1,
+            lambda_max=h,
+            lambda_std=np.abs(h) * 0.1,
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.1, 0.9, 4),
             window="hamming",
@@ -403,10 +403,10 @@ class TestAnalysis(unittest.TestCase):
     def test_sweet_spot_per_filter(self):
         """Sweet spot finds the grid point with highest lambda_max."""
         h = np.array([[0.1, 0.9, np.nan], [0.3, 0.2, 0.8]], dtype=float)
-        h_std = np.full_like(h, 0.05)
+        lambda_std = np.full_like(h, 0.05)
         result = SweepResult(
-            h=h,
-            h_std=h_std,
+            lambda_max=h,
+            lambda_std=lambda_std,
             num_taps_grid=np.arange(3, 5),
             cutoff_grid=np.array([0.1, 0.3, 0.5]),
             window="hamming",
@@ -429,8 +429,8 @@ class TestAnalysis(unittest.TestCase):
             h = np.array([[0.1, 0.8], [0.4, 0.9]], dtype=float)
             for ft in ("highpass", "bandstop"):
                 sr = SweepResult(
-                    h=h,
-                    h_std=np.full_like(h, 0.01),
+                    lambda_max=h,
+                    lambda_std=np.full_like(h, 0.01),
                     num_taps_grid=np.array([3, 7]),
                     cutoff_grid=np.array([0.2, 0.6]),
                     window="hamming",
@@ -450,10 +450,10 @@ class TestAnalysis(unittest.TestCase):
     def test_sweet_spot_ci_none_when_no_metadata(self):
         """CI is None when n_initial is missing."""
         h = np.array([[0.5]], dtype=float)
-        h_std = np.array([[0.1]])
+        lambda_std = np.array([[0.1]])
         result = SweepResult(
-            h=h,
-            h_std=h_std,
+            lambda_max=h,
+            lambda_std=lambda_std,
             num_taps_grid=np.array([5]),
             cutoff_grid=np.array([0.3]),
             window="hann",
@@ -487,8 +487,8 @@ class TestAnalysis(unittest.TestCase):
         h_bp = np.full((40, 100), -0.1)
         h_bp.ravel()[:434] = 0.2
         sr_bp = SweepResult(
-            h=h_bp,
-            h_std=np.zeros_like(h_bp),
+            lambda_max=h_bp,
+            lambda_std=np.zeros_like(h_bp),
             num_taps_grid=np.arange(2, 42),
             cutoff_grid=np.linspace(0.01, 0.99, 100),
             window="kaiser",
@@ -500,8 +500,8 @@ class TestAnalysis(unittest.TestCase):
         h_hp = np.full((20, 100), -0.1)
         h_hp.ravel()[:149] = 0.2
         sr_hp = SweepResult(
-            h=h_hp,
-            h_std=np.zeros_like(h_hp),
+            lambda_max=h_hp,
+            lambda_std=np.zeros_like(h_hp),
             num_taps_grid=np.arange(3, 43, 2),
             cutoff_grid=np.linspace(0.01, 0.99, 100),
             window="kaiser",

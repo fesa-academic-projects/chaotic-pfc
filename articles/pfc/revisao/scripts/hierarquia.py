@@ -70,9 +70,9 @@ def configs() -> dict[tuple[str, str, float | None], tuple[np.ndarray, np.ndarra
     return out
 
 
-def rho(h: np.ndarray, even_only: bool, taps: np.ndarray) -> float:
+def rho(lambda_max: np.ndarray, even_only: bool, taps: np.ndarray) -> float:
     """Fraction of chaotic cells, optionally restricted to odd numbers of taps."""
-    cells = h[taps % 2 == 1] if even_only else h
+    cells = lambda_max[taps % 2 == 1] if even_only else lambda_max
     return float(np.mean(np.isfinite(cells) & (cells > THETA)))
 
 

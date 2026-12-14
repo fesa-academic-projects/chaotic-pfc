@@ -185,7 +185,7 @@ def _bench_mini_sweep() -> int:
         seed=42,
         warmup=False,
     )
-    return int(result.h.size)
+    return int(result.lambda_max.size)
 
 
 def _bench_sweep_lowpass_hamming_4000() -> dict[str, Any]:
@@ -211,7 +211,7 @@ def _bench_sweep_lowpass_hamming_4000() -> dict[str, Any]:
         n_map_min=500,
         tol=1e-3,
     )
-    classes = classify(np.asarray(result.h))
+    classes = classify(np.asarray(result.lambda_max))
     counts = {
         "periodic": int(np.count_nonzero(classes == -1)),
         "chaotic": int(np.count_nonzero(classes == 0)),

@@ -73,7 +73,7 @@ def timed(threads: int, adaptive: bool, repeats: int = REPEATS) -> dict[str, obj
         t0 = time.perf_counter()
         result = sweep(adaptive=adaptive)
         times.append(time.perf_counter() - t0)
-        h = np.asarray(result.h, dtype=np.float64)
+        h = np.asarray(result.lambda_max, dtype=np.float64)
         c = (h > LAMBDA_CHAOS_THRESHOLD) & np.isfinite(h)
         if classes is None:
             classes = c

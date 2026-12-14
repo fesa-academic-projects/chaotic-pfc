@@ -66,7 +66,7 @@ def load_configs(sweep_dir: Path) -> list[dict[str, Any]]:
     for path in sorted(sweep_dir.rglob("variables_lyapunov.npz")):
         sr = load_sweep(path)
         md = sr.metadata
-        h = np.asarray(sr.h, dtype=float)
+        h = np.asarray(sr.lambda_max, dtype=float)
         finite = np.isfinite(h)
         chaotic = finite & (h > LAMBDA_CHAOS_THRESHOLD)
         non_chaotic = finite & (h <= LAMBDA_CHAOS_THRESHOLD)

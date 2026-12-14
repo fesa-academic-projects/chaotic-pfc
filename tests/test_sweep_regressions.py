@@ -72,7 +72,9 @@ def test_mode1_bitexact_baseline(window, filter_type, kaiser_beta):
         warmup=True,
     )
 
-    assert _nan_equal(result.h, old.h), f"h differs for {window}/{filter_type}/{kaiser_beta}"
-    assert _nan_equal(result.h_std, old.h_std)
+    assert _nan_equal(result.lambda_max, old.lambda_max), (
+        f"h differs for {window}/{filter_type}/{kaiser_beta}"
+    )
+    assert _nan_equal(result.lambda_std, old.lambda_std)
     assert _nan_equal(result.n_iters_used, old.n_iters_used)
     assert result.metadata["n_fallback"] == meta["n_fallback"]

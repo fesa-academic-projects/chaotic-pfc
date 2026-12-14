@@ -55,8 +55,8 @@ def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool =
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "h": result.h,
-        "h_desvio": result.h_std,
+        "h": result.lambda_max,
+        "h_desvio": result.lambda_std,
         "cutoff_grid": result.cutoff_grid,
         "num_taps_grid": result.num_taps_grid,
         "window": result.window,
@@ -118,7 +118,7 @@ def load_sweep(path: str | Path) -> SweepResult:
     ... )
     >>> with tempfile.TemporaryDirectory() as d:
     ...     again = load_sweep(save_sweep(res, os.path.join(d, "demo.npz")))
-    ...     np.array_equal(again.h, res.h)
+    ...     np.array_equal(again.lambda_max, res.lambda_max)
     True
     """
     if not isinstance(path, (str, Path)) or not str(path).strip():
@@ -144,8 +144,8 @@ def load_sweep(path: str | Path) -> SweepResult:
             ic_fallback = data["ic_fallback"] if "ic_fallback" in files else None
             num_taps_grid = data["num_taps_grid"]
             cutoff_grid = data["cutoff_grid"]
-            h = data["h"]
-            h_std = data["h_desvio"]
+            lambda_max = data["h"]
+            lambda_std = data["h_desvio"]
             raw_meta = data["metadata"] if "metadata" in files else None
         except KeyError as exc:
             raise ValueError(
@@ -183,8 +183,8 @@ def load_sweep(path: str | Path) -> SweepResult:
     metadata = {_METADATA_MEMORY.get(key, key): value for key, value in metadata.items()}
 
     return SweepResult(
-        h=h,
-        h_std=h_std,
+        lambda_max=lambda_max,
+        lambda_std=lambda_std,
         num_taps_grid=num_taps_grid,
         cutoff_grid=cutoff_grid,
         window=window,

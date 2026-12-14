@@ -201,7 +201,7 @@ def fig_kaiser_beta(out_dir: Path) -> None:
         for path in sorted((DATA_DIR / "kaiser" / ft).glob("beta_*/variables_lyapunov.npz")):
             sr = load_sweep(path)
             beta = float(sr.metadata["kaiser_beta"])
-            h = np.asarray(sr.h)
+            h = np.asarray(sr.lambda_max)
             nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
             rows.append((beta, 100.0 * nc / h.size, pct(nc, h.size, 1)))
         rows.sort()
@@ -210,7 +210,7 @@ def fig_kaiser_beta(out_dir: Path) -> None:
         (line,) = ax.plot(betas, rho, marker=markers[ft], ms=2.0, lw=0.8, label=ft)
         rect_path = DATA_DIR / f"Rectangular ({ft})" / "variables_lyapunov.npz"
         rect = load_sweep(rect_path)
-        h_rect = np.asarray(rect.h)
+        h_rect = np.asarray(rect.lambda_max)
         nc_rect = int(np.count_nonzero(h_rect > LAMBDA_CHAOS_THRESHOLD))
         rho_rect = 100.0 * nc_rect / h_rect.size
         ax.plot(

@@ -61,7 +61,7 @@ def _has_finite_signal(
 
 
 def _point(sr: Any, edge_margin: float | None) -> tuple[int, int]:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     orders = np.asarray(sr.num_taps_grid, dtype=np.int64)
     cutoff = np.asarray(sr.cutoff_grid, dtype=np.float64)
     chaotic = np.isfinite(h) & (h > LAMBDA_CHAOS_THRESHOLD)
@@ -101,7 +101,7 @@ def _ensemble(sr: Any, i: int, j: int, horizon: int) -> dict[str, Any]:
     return {
         "Nz": int(orders[i]) - 1,
         "omega_c_pi": float(np.asarray(sr.cutoff_grid)[j]),
-        "lambda1_canonical": float(np.asarray(sr.h)[i, j]),
+        "lambda1_canonical": float(np.asarray(sr.lambda_max)[i, j]),
         "n_ics": n_initial,
         "n_burnout": burned_out,
         "n_finite": int(finite.size),
@@ -192,7 +192,7 @@ def run(out_dir: Path, horizon: int, edge_margin: float) -> None:
 
     lowpass = best["lowpass"]
     orders = np.asarray(lowpass.num_taps_grid, dtype=np.int64) - 1
-    h = np.asarray(lowpass.h, dtype=np.float64)
+    h = np.asarray(lowpass.lambda_max, dtype=np.float64)
     lowpass_rows = []
     for nz in (1, 2, 3, 5):
         mask = orders == nz

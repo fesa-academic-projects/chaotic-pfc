@@ -459,7 +459,7 @@ def run_sweep(
         When ``True``, keep the exponent and the class of every initial
         condition.  The hybrid fallback is then applied to each condition
         individually instead of to the cell mean, and a divergent condition
-        no longer aborts the remaining conditions.  ``SweepResult.h`` remains
+        no longer aborts the remaining conditions.  ``SweepResult.lambda_max`` remains
         the mean over the finite conditions, so the default mode is unchanged.
         The per-condition arrays are ``ic_lambda``, ``ic_class`` and
         ``ic_fallback``; :func:`aggregate_ic_classes` turns them into the
@@ -505,7 +505,7 @@ def run_sweep(
     ...     cutoff_grid=np.array([0.25, 0.5]),
     ...     n_map=300, n_initial=3, warmup=False,
     ... )
-    >>> res.h.shape
+    >>> res.lambda_max.shape
     (2, 2)
     >>> res.num_taps_grid.tolist()
     [3, 5]
@@ -573,7 +573,7 @@ def run_sweep(
     ic_class = None
     ic_fallback = None
     if per_ic:
-        h, h_std, n_iters_used, ic_lambda, ic_class, ic_fallback = _sweep_kernel_ic(
+        h, lambda_std, n_iters_used, ic_lambda, ic_class, ic_fallback = _sweep_kernel_ic(
             orders_arr,
             cutoffs_arr,
             fir_bank,
@@ -592,7 +592,7 @@ def run_sweep(
         v_mean = None
         n_fallback = ic_fallback
     else:
-        h, h_std, n_iters_used, n_fallback, v_mean = _sweep_kernel(
+        h, lambda_std, n_iters_used, n_fallback, v_mean = _sweep_kernel(
             orders_arr,
             cutoffs_arr,
             fir_bank,
@@ -637,8 +637,8 @@ def run_sweep(
         metadata["n_fallback_cells"] = int(np.count_nonzero(np.any(ic_fallback, axis=2)))
 
     return SweepResult(
-        h=h,
-        h_std=h_std,
+        lambda_max=h,
+        lambda_std=lambda_std,
         num_taps_grid=orders_arr,
         cutoff_grid=cutoffs_arr,
         window=window,

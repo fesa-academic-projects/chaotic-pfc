@@ -45,7 +45,7 @@ def summary_table(
     """
     rows: list[dict[str, Any]] = []
     for result in _discover_all(data_dir):
-        h = result.h
+        h = result.lambda_max
         chaotic = np.sum((~np.isnan(h)) & (h > LAMBDA_CHAOS_THRESHOLD))
         periodic = np.sum((~np.isnan(h)) & (h <= LAMBDA_CHAOS_THRESHOLD))
         divergent = np.sum(np.isnan(h))
@@ -101,9 +101,9 @@ def area_summary(sweep_result: SweepResult) -> AreaSummary:
         raise InvalidParameterError(
             f"sweep_result must be a SweepResult, got {type(sweep_result).__name__}"
         )
-    h = np.asarray(sweep_result.h, dtype=np.float64)
+    h = np.asarray(sweep_result.lambda_max, dtype=np.float64)
     if h.ndim != 2:
-        raise InvalidParameterError(f"sweep_result.h must be 2-D, got shape {h.shape}")
+        raise InvalidParameterError(f"sweep_result.lambda_max must be 2-D, got shape {h.shape}")
     finite = np.isfinite(h)
     chaotic = np.sum(finite & (h > LAMBDA_CHAOS_THRESHOLD))
     periodic = np.sum(finite & (h <= LAMBDA_CHAOS_THRESHOLD))
@@ -177,7 +177,7 @@ def lmax_statistics(
     n_bootstrap = require_positive_int("n_bootstrap", n_bootstrap, min_value=1)
     seed_val = require_seed("seed", seed)
 
-    h = np.asarray(sweep_result.h, dtype=np.float64).ravel()
+    h = np.asarray(sweep_result.lambda_max, dtype=np.float64).ravel()
     finite = np.isfinite(h)
 
     if region == "chaotic":

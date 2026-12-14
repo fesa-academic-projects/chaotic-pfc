@@ -36,8 +36,8 @@ def test_custom_fir_bank_reproduces_the_catalogue() -> None:
         fir_bank=_catalogue(),
         **KERNEL,
     )
-    assert np.array_equal(reference.h, custom.h, equal_nan=True)
-    assert np.array_equal(reference.h_std, custom.h_std, equal_nan=True)
+    assert np.array_equal(reference.lambda_max, custom.lambda_max, equal_nan=True)
+    assert np.array_equal(reference.lambda_std, custom.lambda_std, equal_nan=True)
 
 
 def test_custom_fir_design_matches_the_bank() -> None:
@@ -60,7 +60,7 @@ def test_custom_fir_design_matches_the_bank() -> None:
         fir_bank=_catalogue(),
         **KERNEL,
     )
-    assert np.array_equal(by_design.h, by_bank.h, equal_nan=True)
+    assert np.array_equal(by_design.lambda_max, by_bank.lambda_max, equal_nan=True)
 
 
 def test_bad_fir_bank_shape_is_rejected() -> None:

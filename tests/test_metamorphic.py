@@ -139,7 +139,7 @@ def test_cutoff_grid_permutation_permutes_kernel_columns() -> None:
     task_order = _build_task_order(orders, len(cutoffs))
     args = (20, 100, 100, 0.0, 2, 1.4, 0.3, 1)
 
-    h, h_std, n_iters, _, _ = _sweep_kernel(
+    h, lambda_std, n_iters, _, _ = _sweep_kernel(
         orders, cutoffs, bank, gains, perturbations, task_order, *args
     )
     h_p, h_std_p, n_iters_p, _, _ = _sweep_kernel(
@@ -153,8 +153,8 @@ def test_cutoff_grid_permutation_permutes_kernel_columns() -> None:
     )
     both_nan = np.isnan(h[:, perm]) & np.isnan(h_p)
     assert np.all(both_nan | (h[:, perm] == h_p))
-    both_nan_std = np.isnan(h_std[:, perm]) & np.isnan(h_std_p)
-    assert np.all(both_nan_std | (h_std[:, perm] == h_std_p))
+    both_nan_std = np.isnan(lambda_std[:, perm]) & np.isnan(h_std_p)
+    assert np.all(both_nan_std | (lambda_std[:, perm] == h_std_p))
     both_nan_it = np.isnan(n_iters[:, perm]) & np.isnan(n_iters_p)
     assert np.all(both_nan_it | (n_iters[:, perm] == n_iters_p))
 
@@ -174,6 +174,6 @@ def test_run_sweep_is_deterministic_per_cutoff_position() -> None:
     )
     first = run_sweep(**common)
     second = run_sweep(**common)
-    np.testing.assert_array_equal(np.isnan(first.h), np.isnan(second.h))
-    finite = ~np.isnan(first.h)
-    np.testing.assert_array_equal(first.h[finite], second.h[finite])
+    np.testing.assert_array_equal(np.isnan(first.lambda_max), np.isnan(second.lambda_max))
+    finite = ~np.isnan(first.lambda_max)
+    np.testing.assert_array_equal(first.lambda_max[finite], second.lambda_max[finite])

@@ -101,7 +101,7 @@ class SweepResult:
     h : ndarray, shape (Ncoef, Ncut)
         Mean of lambda_max across ``n_initial`` random ICs, per grid point.
         NaN where the trajectory diverged for all ICs.
-    h_std : ndarray, shape (Ncoef, Ncut)
+    lambda_std : ndarray, shape (Ncoef, Ncut)
         Standard deviation of lambda_max samples at each grid point.
     num_taps_grid : ndarray, shape (Ncoef,)
         Number of FIR coefficients (taps) N_s actually swept.
@@ -136,8 +136,8 @@ class SweepResult:
         Free-form metadata (simulation parameters, timing, etc.).
     """
 
-    h: NDArray[np.float64]
-    h_std: NDArray[np.float64]
+    lambda_max: NDArray[np.float64]
+    lambda_std: NDArray[np.float64]
     num_taps_grid: NDArray[np.int64]
     cutoff_grid: NDArray[np.float64]
     window: str

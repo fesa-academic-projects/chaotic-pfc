@@ -291,8 +291,8 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
             m = len(cutoff_grid)
             h = np.full((n, m), 0.1)
             return sweep_mod.SweepResult(
-                h=h,
-                h_std=np.zeros_like(h),
+                lambda_max=h,
+                lambda_std=np.zeros_like(h),
                 num_taps_grid=np.asarray(num_taps_grid),
                 cutoff_grid=np.asarray(cutoff_grid),
                 window=kwargs.get("window", "hamming"),

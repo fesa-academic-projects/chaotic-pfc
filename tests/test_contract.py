@@ -145,7 +145,17 @@ _FLOAT_PARAMS = frozenset(
 _STR_PARAMS = frozenset({"window", "filter_type", "text", "region", "on_divergence", "lang"})
 _BOOL_PARAMS = frozenset({"adaptive", "warmup", "remove_dc"})
 _ARRAY_PARAMS = frozenset(
-    {"message", "sig", "s", "r", "h", "fir_coeffs", "num_taps_grid", "cutoff_grid", "driving"}
+    {
+        "message",
+        "sig",
+        "s",
+        "r",
+        "lambda_max",
+        "fir_coeffs",
+        "num_taps_grid",
+        "cutoff_grid",
+        "driving",
+    }
 )
 
 _INT_MUTANTS: list[Any] = [0, -1, 3.5, True, "3", float("nan")]
@@ -164,8 +174,8 @@ _ON_DIVERGENCE_MUTANTS: list[Any] = ["invalid", 1, None]
 
 def _sweep() -> SweepResult:
     return SweepResult(
-        h=np.array([[0.1, -0.2], [0.3, np.nan]]),
-        h_std=np.array([[0.01, 0.02], [0.03, 0.04]]),
+        lambda_max=np.array([[0.1, -0.2], [0.3, np.nan]]),
+        lambda_std=np.array([[0.01, 0.02], [0.03, 0.04]]),
         num_taps_grid=np.array([3, 5]),
         cutoff_grid=np.array([0.2, 0.8]),
         window="hamming",
@@ -190,8 +200,8 @@ def _baselines() -> dict[str, dict[str, Any]]:
     sweep = _sweep()
     results = {("lowpass", "hamming"): sweep}
     kaiser = SweepResult(
-        h=np.array([[0.1, -0.2], [0.3, np.nan]]),
-        h_std=np.array([[0.01, 0.02], [0.03, 0.04]]),
+        lambda_max=np.array([[0.1, -0.2], [0.3, np.nan]]),
+        lambda_std=np.array([[0.01, 0.02], [0.03, 0.04]]),
         num_taps_grid=np.array([3, 5]),
         cutoff_grid=np.array([0.2, 0.8]),
         window="kaiser",
@@ -203,10 +213,10 @@ def _baselines() -> dict[str, dict[str, Any]]:
     return {
         "area_summary": {"sweep_result": sweep},
         "awgn": {"sig": sig, "snr_db": 10.0},
-        "binary_message": {"N": 16, "period": 4},
+        "binary_message": {"n_samples": 16, "period": 4},
         "channel_impulsive": {"sig": sig, "snr_db": 10.0},
         "channel_multipath": {"sig": sig, "snr_db": 10.0},
-        "classify": {"h": np.array([[0.1, -0.2], [np.nan, 0.3]])},
+        "classify": {"lambda_max": np.array([[0.1, -0.2], [np.nan, 0.3]])},
         "consolidate_kaiser": {"sweep_results": results},
         "fir_channel": {"s": sig, "num_taps": 5, "cutoff": 0.5},
         "fixed_point_stability": {"alpha": 1.4, "beta": 0.3},
@@ -247,9 +257,9 @@ def _baselines() -> dict[str, dict[str, Any]]:
             "n_initial": 1,
             "warmup": False,
         },
-        "sinusoidal_message": {"N": 16},
+        "sinusoidal_message": {"n_samples": 16},
         "sweet_spot_per_filter": {"sweep_results": results},
-        "text_message": {"text": "hi", "N": 16, "bit_period": 2},
+        "text_message": {"text": "hi", "n_samples": 16, "bit_period": 2},
         "top_k_per_filter": {"sweep_results": results, "k": 1, "bootstrap_seed": 42},
         "transmit": {"message": message, "mu": 0.01},
         "transmit_order_n": {"message": message, "fir_coeffs": coeffs},
@@ -329,7 +339,7 @@ def _assert_contract(name: str, result: Any, baseline: Any) -> None:
         return
     if isinstance(result, dict):
         return
-    if hasattr(result, "h"):  # SweepResult and friends
+    if hasattr(result, "lambda_max"):  # SweepResult and friends
         return
 
 

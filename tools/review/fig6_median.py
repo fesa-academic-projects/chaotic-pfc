@@ -89,7 +89,7 @@ def _top_line_fraction(signal: np.ndarray) -> tuple[float, list[float], list[flo
 
 
 def _select_point(sr: Any, horizon: int) -> dict[str, Any]:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     orders = np.asarray(sr.num_taps_grid, dtype=np.int64)
     cutoffs = np.asarray(sr.cutoff_grid, dtype=np.float64)
     chaotic = np.isfinite(h) & (h > LAMBDA_CHAOS_THRESHOLD)
@@ -122,7 +122,7 @@ def _random_line_fractions(
     count: int = RANDOM_POINTS,
     seed: int = RANDOM_SEED,
 ) -> tuple[list[float], int]:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     chaotic = np.argwhere(np.isfinite(h) & (h > LAMBDA_CHAOS_THRESHOLD))
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(chaotic))

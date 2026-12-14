@@ -19,17 +19,17 @@ FILTERS = ("lowpass", "highpass", "bandpass", "bandstop")
 def _sweep(
     filter_type: str,
     beta: float,
-    h: np.ndarray,
+    lambda_max: np.ndarray,
     *,
     window: str = "kaiser",
 ) -> SweepResult:
-    h = np.asarray(h, dtype=np.float64)
+    lambda_max = np.asarray(lambda_max, dtype=np.float64)
     metadata = {"kaiser_beta": beta} if window == "kaiser" else {}
     return SweepResult(
-        h=h,
-        h_std=np.zeros_like(h),
-        num_taps_grid=np.arange(2, 2 + h.shape[0], dtype=np.int64),
-        cutoff_grid=np.linspace(0.1, 0.9, h.shape[1]),
+        lambda_max=lambda_max,
+        lambda_std=np.zeros_like(lambda_max),
+        num_taps_grid=np.arange(2, 2 + lambda_max.shape[0], dtype=np.int64),
+        cutoff_grid=np.linspace(0.1, 0.9, lambda_max.shape[1]),
         window=window,
         filter_type=filter_type,
         metadata=metadata,
@@ -122,7 +122,9 @@ def test_consolidate_kaiser_default_matches_the_previous_best_per_filter() -> No
     for (ft, window), result in sweeps.items():
         if result.window == "kaiser":
             n_chaotic = int(
-                np.count_nonzero(np.isfinite(result.h) & (result.h > LAMBDA_CHAOS_THRESHOLD))
+                np.count_nonzero(
+                    np.isfinite(result.lambda_max) & (result.lambda_max > LAMBDA_CHAOS_THRESHOLD)
+                )
             )
             if ft not in best or n_chaotic > best[ft][1]:
                 best[ft] = (window, n_chaotic)

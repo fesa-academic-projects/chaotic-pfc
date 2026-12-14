@@ -35,7 +35,7 @@ def _records() -> list[Any]:
 
 
 def _counts(sr: Any) -> tuple[int, int, int]:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
     nnc = int(np.count_nonzero(np.isfinite(h) & (h <= LAMBDA_CHAOS_THRESHOLD)))
     ndiv = int(np.count_nonzero(np.isnan(h)))
@@ -53,7 +53,7 @@ def _best_kaiser(recs: list[Any], ft: str) -> Any:
 
 
 def _mean_std(sr: Any) -> tuple[float, float]:
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     vals = h[h > LAMBDA_CHAOS_THRESHOLD]
     if vals.size == 0:
         return float("nan"), float("nan")
@@ -71,7 +71,7 @@ def _table28(recs: list[Any]) -> list[dict[str, Any]]:
         for sr, name in picks:
             nc, nnc, _ = _counts(sr)
             mean, std = _mean_std(sr)
-            n_total = int(np.asarray(sr.h).size)
+            n_total = int(np.asarray(sr.lambda_max).size)
             n_bounded = nc + nnc
             rows.append(
                 {
@@ -158,7 +158,7 @@ def _fig8(recs: list[Any]) -> list[dict[str, Any]]:
                     "filter": DISPLAY[ft],
                     "kaiser_beta": float(sr.metadata["kaiser_beta"]),
                     "Nc": nc,
-                    "rho_abs": 100.0 * nc / np.asarray(sr.h).size,
+                    "rho_abs": 100.0 * nc / np.asarray(sr.lambda_max).size,
                 }
             )
     return out
@@ -182,7 +182,7 @@ def _dc_gain(recs: list[Any]) -> list[dict[str, Any]]:
                 kaiser_beta=float(sr.metadata.get("kaiser_beta", 5.0)),
                 bandwidth=float(sr.metadata.get("bandwidth", 0.05)),
             )
-            h = np.asarray(sr.h, dtype=np.float64)
+            h = np.asarray(sr.lambda_max, dtype=np.float64)
             low = np.abs(gains) < 0.1
             low_total += int(low.sum())
             low_chaotic += int(np.count_nonzero(low & (h > LAMBDA_CHAOS_THRESHOLD)))
@@ -212,7 +212,7 @@ def _boundaries(recs: list[Any]) -> list[dict[str, Any]]:
     rows = []
     best_lp = _best(recs, "lowpass")
     for nz_target in (3, 4, 5, 6, 7, 10, 20, 40):
-        h = np.asarray(best_lp.h, dtype=np.float64)
+        h = np.asarray(best_lp.lambda_max, dtype=np.float64)
         nz = np.asarray(best_lp.num_taps_grid, dtype=np.int64) - 1
         mask = nz == nz_target
         if not mask.any():
@@ -229,7 +229,7 @@ def _boundaries(recs: list[Any]) -> list[dict[str, Any]]:
             }
         )
     best_hp = _best(recs, "highpass")
-    h = np.asarray(best_hp.h, dtype=np.float64)
+    h = np.asarray(best_hp.lambda_max, dtype=np.float64)
     nz = np.asarray(best_hp.num_taps_grid, dtype=np.int64) - 1
     cutoff = np.asarray(best_hp.cutoff_grid)
     for label, mask in (("Nz_ge_6", nz >= 6), ("Nz_eq_4", nz == 4)):
@@ -253,7 +253,7 @@ def _boundaries(recs: list[Any]) -> list[dict[str, Any]]:
         }
     )
     best_bp = _best(recs, "bandpass")
-    hbp = np.asarray(best_bp.h, dtype=np.float64)
+    hbp = np.asarray(best_bp.lambda_max, dtype=np.float64)
     i, j = np.unravel_index(np.nanargmax(hbp), hbp.shape)
     rows.append(
         {
@@ -270,7 +270,7 @@ def _thresholds(recs: list[Any]) -> list[dict[str, Any]]:
     rows = []
     for ft in TYPES:
         sr = _best(recs, ft)
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         rows.extend(
             {
                 "filter": DISPLAY[ft],
@@ -337,7 +337,7 @@ def run(out_dir: Path) -> None:
     conc = []
     for ft in TYPES:
         fx = fixed_of(recs, ft)
-        arrs = [np.asarray(fx[w].h, dtype=np.float64) for w, _, _ in FIXED]
+        arrs = [np.asarray(fx[w].lambda_max, dtype=np.float64) for w, _, _ in FIXED]
         cls = np.stack(
             [np.where(np.isnan(a), -1, np.where(a > LAMBDA_CHAOS_THRESHOLD, 1, 0)) for a in arrs]
         )
@@ -407,7 +407,7 @@ def run(out_dir: Path) -> None:
 
     summary = {
         "configurations": len(recs),
-        "cells": int(sum(np.asarray(r.h).size for r in recs)),
+        "cells": int(sum(np.asarray(r.lambda_max).size for r in recs)),
         "best_table_rows": table,
         "fig7_maxima": maxima,
         "fig7_bands": bands,

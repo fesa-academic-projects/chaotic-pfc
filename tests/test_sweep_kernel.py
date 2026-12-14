@@ -81,7 +81,7 @@ class TestKernelFunctions(unittest.TestCase):
             n_initial=2,
             seed=42,
         )
-        self.assertTrue(np.all(np.isfinite(result.h)), "Ns=1 produced NaN/Inf Lyapunov")
+        self.assertTrue(np.all(np.isfinite(result.lambda_max)), "Ns=1 produced NaN/Inf Lyapunov")
         self.assertTrue(np.all(np.isfinite(result.n_iters_used)))
 
     def test_divergent_orbit_produces_nan_not_sentinel(self):
@@ -101,7 +101,7 @@ class TestKernelFunctions(unittest.TestCase):
             n_initial=25,
             seed=42,
         )
-        val = float(result.h[0, 0])
+        val = float(result.lambda_max[0, 0])
         self.assertTrue(
             np.isnan(val),
             f"Expected NaN for divergent orbit, got {val:.6e}. "
@@ -121,7 +121,7 @@ class TestKernelFunctions(unittest.TestCase):
             n_initial=25,
             seed=42,
         )
-        val = float(result.h[0, 0])
+        val = float(result.lambda_max[0, 0])
         self.assertTrue(
             np.isfinite(val),
             f"Expected finite Lyapunov for healthy orbit, got {val:.6e}",
@@ -145,7 +145,7 @@ class TestKernelFunctions(unittest.TestCase):
             n_initial=25,
             seed=42,
         )
-        val = float(result.h[0, 0])
+        val = float(result.lambda_max[0, 0])
         self.assertTrue(
             np.isfinite(val),
             f"Expected finite Lyapunov for borderline orbit, got {val:.6e}",

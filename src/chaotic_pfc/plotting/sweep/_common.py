@@ -84,25 +84,25 @@ class OrbitClass(IntEnum):
     DIVERGENT = 2
 
 
-def classify(h: NDArray[np.float64]) -> NDArray[np.int64]:
+def classify(lambda_max: NDArray[np.float64]) -> NDArray[np.int64]:
     r"""Map raw λ_max values to discrete classes.
 
     Parameters
     ----------
-    h
+    lambda_max
         Raw λ_max array (NaN where the orbit diverged).
 
     Returns
     -------
     NDArray[Any]
-        Array of the same shape as ``h`` where each entry is an
+        Array of the same shape as ``lambda_max`` where each entry is an
         :class:`OrbitClass` value:
 
         * :attr:`OrbitClass.PERIODIC`: non-chaotic orbit
           (:math:`\lambda_{max} \le` ``LAMBDA_CHAOS_THRESHOLD``)
         * :attr:`OrbitClass.CHAOTIC`: chaotic orbit
           (:math:`\lambda_{max} >` ``LAMBDA_CHAOS_THRESHOLD``)
-        * :attr:`OrbitClass.DIVERGENT`: unbounded / divergent (NaN in ``h``)
+        * :attr:`OrbitClass.DIVERGENT`: unbounded / divergent (NaN in ``lambda_max``)
 
     The integer values match the :class:`matplotlib.colors.BoundaryNorm` bins
     used below.
@@ -115,24 +115,34 @@ def classify(h: NDArray[np.float64]) -> NDArray[np.int64]:
     Raises
     ------
     InvalidParameterError
-        If ``h`` is not a non-empty real numeric array or contains ``+/-inf``.
+        If ``lambda_max`` is not a non-empty real numeric array or contains ``+/-inf``.
     """
-    if isinstance(h, (str, bytes, dict, set)):
-        raise InvalidParameterError(f"h must be a numeric array, got {type(h).__name__}")
+    if isinstance(lambda_max, (str, bytes, dict, set)):
+        raise InvalidParameterError(
+            f"lambda_max must be a numeric array, got {type(lambda_max).__name__}"
+        )
     try:
-        raw = np.asarray(h)
+        raw = np.asarray(lambda_max)
     except Exception as exc:
-        raise InvalidParameterError(f"h could not be converted to an array: {exc}") from exc
+        raise InvalidParameterError(
+            f"lambda_max could not be converted to an array: {exc}"
+        ) from exc
     if raw.dtype == bool or np.issubdtype(raw.dtype, np.complexfloating) or raw.dtype == object:
-        raise InvalidParameterError(f"h must be a real numeric array, got dtype {raw.dtype}")
+        raise InvalidParameterError(
+            f"lambda_max must be a real numeric array, got dtype {raw.dtype}"
+        )
     try:
         h_arr = raw.astype(np.float64, copy=False)
     except (TypeError, ValueError) as exc:
-        raise InvalidParameterError(f"h must contain real numbers: {exc}") from exc
+        raise InvalidParameterError(f"lambda_max must contain real numbers: {exc}") from exc
     if h_arr.ndim == 0 or h_arr.size == 0:
-        raise InvalidParameterError(f"h must be a non-empty array, got shape {h_arr.shape}")
+        raise InvalidParameterError(
+            f"lambda_max must be a non-empty array, got shape {h_arr.shape}"
+        )
     if np.any(np.isinf(h_arr)):
-        raise InvalidParameterError("h must not contain +/-inf (use NaN for divergent cells)")
+        raise InvalidParameterError(
+            "lambda_max must not contain +/-inf (use NaN for divergent cells)"
+        )
     out = np.empty_like(h_arr, dtype=np.int64)
     mask_diverged = np.isnan(h_arr)
     mask_periodic = (~mask_diverged) & (h_arr <= LAMBDA_CHAOS_THRESHOLD)
@@ -326,15 +336,15 @@ def _discover_sweeps(
         else:
             # Resample to fine grid via nearest-neighbour in order space
             Nz_coarse = np.asarray(sr.num_taps_grid) - 1
-            h_coarse = np.asarray(sr.h, dtype=np.float64)
+            h_coarse = np.asarray(sr.lambda_max, dtype=np.float64)
             h_fine = np.full((len(Nz_fine), len(cutoff_grid)), np.nan, dtype=np.float64)
             for j, nz in enumerate(Nz_fine):
                 idx = np.argmin(np.abs(Nz_coarse - nz))
                 h_fine[j, :] = h_coarse[idx, :]
             unified.append(
                 SweepResult(
-                    h=h_fine,
-                    h_std=np.full_like(h_fine, np.nan),
+                    lambda_max=h_fine,
+                    lambda_std=np.full_like(h_fine, np.nan),
                     num_taps_grid=ref.num_taps_grid.copy(),
                     cutoff_grid=cutoff_grid.copy(),
                     window=sr.window,
@@ -411,22 +421,22 @@ def _save_svg(fig: Figure, stem: Path) -> None:
 
 def _unpack(
     result: SweepResult | None,
-    h: NDArray[Any] | None,
+    lambda_max: NDArray[Any] | None,
     num_taps_grid: NDArray[Any] | None,
     cutoff_grid: NDArray[Any] | None,
 ) -> tuple[NDArray[Any], NDArray[Any], NDArray[Any]]:
-    """Resolve the two accepted calling conventions into (h, Nz, cutoff_grid)."""
+    """Resolve the two accepted calling conventions into (lambda_max, Nz, cutoff_grid)."""
     if result is not None:
         if not isinstance(result, SweepResult):
             raise InvalidParameterError(
                 f"result must be a SweepResult, got {type(result).__name__}"
             )
-        h = result.h
+        lambda_max = result.lambda_max
         num_taps_grid = result.num_taps_grid
         cutoff_grid = result.cutoff_grid
-    if h is None or num_taps_grid is None or cutoff_grid is None:
+    if lambda_max is None or num_taps_grid is None or cutoff_grid is None:
         raise InvalidParameterError(
-            "Provide either a SweepResult or the (h, num_taps_grid, cutoff_grid) triple."
+            "Provide either a SweepResult or the (lambda_max, num_taps_grid, cutoff_grid) triple."
         )
     Nz = np.asarray(num_taps_grid) - 1
-    return np.asarray(h), Nz, np.asarray(cutoff_grid)
+    return np.asarray(lambda_max), Nz, np.asarray(cutoff_grid)

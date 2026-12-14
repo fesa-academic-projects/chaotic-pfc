@@ -420,7 +420,7 @@
       ]
     },
     "margem_nz8": {
-      "source": "data/sweeps/Hamming (lowpass)/variables_lyapunov.npz, linha Nz=8 (Ns=9): cutoff_grid 0,4949495960 (h=0,001328, não caótico), 0,5050504040 (h=0,068476, caótico), 0,5858568687 (h=0,083299, caótico) e 0,5959576768 (h=NaN, divergente). O corte 0,52 fica a 0,015 a 0,025 da borda inferior e a 0,066 a 0,076 da superior.",
+      "source": "data/sweeps/Hamming (lowpass)/variables_lyapunov.npz, linha Nz=8 (Ns=9): cutoff_grid 0,4949495960 (lambda_max=0,001328, não caótico), 0,5050504040 (lambda_max=0,068476, caótico), 0,5858568687 (lambda_max=0,083299, caótico) e 0,5959576768 (lambda_max=NaN, divergente). O corte 0,52 fica a 0,015 a 0,025 da borda inferior e a 0,066 a 0,076 da superior.",
       "values": [
         0.5859,
         0.5959,

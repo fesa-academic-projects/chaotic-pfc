@@ -127,7 +127,7 @@ def load_all(root: Path, args: Any = None) -> list[Any]:
 
 def counts(sr: Any) -> dict[str, Any]:
     """Return the chaotic/non-chaotic/divergent counts of a sweep."""
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
     nper = int(np.count_nonzero((h <= LAMBDA_CHAOS_THRESHOLD) & ~np.isnan(h)))
     ndiv = int(np.count_nonzero(np.isnan(h)))
@@ -136,7 +136,7 @@ def counts(sr: Any) -> dict[str, Any]:
 
 def chaotic_values(sr: Any) -> np.ndarray:
     """Return the λ_max values of the chaotic grid points."""
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     return h[h > LAMBDA_CHAOS_THRESHOLD]
 
 
@@ -256,7 +256,7 @@ def section_recalc(recs: Any, out: dict[str, Any]) -> None:
     medians, cap_points, cap_cfgs = [], 0, 0
     for r in recs:
         it = np.asarray(r.n_iters_used, dtype=np.float64)
-        fin = it[~np.isnan(np.asarray(r.h, dtype=np.float64))]
+        fin = it[~np.isnan(np.asarray(r.lambda_max, dtype=np.float64))]
         if fin.size:
             medians.append(float(np.median(fin)))
         hit = int(np.count_nonzero(fin >= NMAP))
@@ -414,7 +414,7 @@ def section_representatives(root: Path, out: dict[str, Any]) -> None:
     n_low = n_cha_low = hp_cha_total = 0
     for r in representatives:
         gain = _abs_gain(r)
-        h = np.asarray(r.h, dtype=np.float64)
+        h = np.asarray(r.lambda_max, dtype=np.float64)
         low = gain < LOW_GAIN
         chaotic = h > LAMBDA_CHAOS_THRESHOLD
         n_low += int(low.sum())
@@ -425,7 +425,9 @@ def section_representatives(root: Path, out: dict[str, Any]) -> None:
     out["GAIN28.chaotic_count_absG_lt_0.1"] = str(n_cha_low)
     out["GAIN28.highpass.chaotic_total"] = str(hp_cha_total)
 
-    all_h = np.concatenate([np.asarray(r.h, dtype=np.float64).ravel() for r in representatives])
+    all_h = np.concatenate(
+        [np.asarray(r.lambda_max, dtype=np.float64).ravel() for r in representatives]
+    )
     positive = np.isfinite(all_h) & (all_h > 0.0)
     for lo, hi, label in (
         (1e-3, 2e-3, "POS28.bin_1_2"),
@@ -450,7 +452,7 @@ def section_maps(best: dict[str, Any], out: dict[str, Any], *, prefix: str = "MA
     """Fill one set of map labels with the given best rows."""
     out[f"{prefix}sqrt_beta"] = fmt(math.sqrt(DEFAULT_CONFIG.comm.henon.beta), 3)
     lp = best["lowpass"][0]["sr"]
-    h = np.asarray(lp.h, dtype=np.float64)
+    h = np.asarray(lp.lambda_max, dtype=np.float64)
     wc = np.asarray(lp.cutoff_grid, dtype=np.float64)  # already omega_c / pi
     nz = np.asarray(lp.num_taps_grid, dtype=np.int64) - 1
     entries, none = [], []
@@ -464,7 +466,7 @@ def section_maps(best: dict[str, Any], out: dict[str, Any], *, prefix: str = "MA
     out[f"{prefix}lowpass.Nz_without_chaos"] = ", ".join(none) if none else "none"
 
     hp = best["highpass"][0]["sr"]
-    h = np.asarray(hp.h, dtype=np.float64)
+    h = np.asarray(hp.lambda_max, dtype=np.float64)
     wc = np.asarray(hp.cutoff_grid, dtype=np.float64)
     nz = np.asarray(hp.num_taps_grid, dtype=np.int64) - 1
     ge6 = []
@@ -485,10 +487,12 @@ def section_maps(best: dict[str, Any], out: dict[str, Any], *, prefix: str = "MA
     out[f"{prefix}highpass.lambda_max"] = f"{fmt(hm, 4)} at Nz={nz[ii]}, wc/pi={fmt(wc[jj], 5)}"
 
     bp = best["bandpass"][0]["sr"]
-    out[f"{prefix}bandpass.lambda_max"] = fmt(np.nanmax(np.asarray(bp.h, dtype=np.float64)), 4)
+    out[f"{prefix}bandpass.lambda_max"] = fmt(
+        np.nanmax(np.asarray(bp.lambda_max, dtype=np.float64)), 4
+    )
 
     bs = best["bandstop"][0]["sr"]
-    h = np.asarray(bs.h, dtype=np.float64)
+    h = np.asarray(bs.lambda_max, dtype=np.float64)
     nz = np.asarray(bs.num_taps_grid, dtype=np.int64) - 1
     no_div = [str(z) for i, z in enumerate(nz) if not np.isnan(h[i]).any()]
     all_div = [str(z) for i, z in enumerate(nz) if np.isnan(h[i]).all()]
@@ -568,7 +572,7 @@ def section_concordance(recs: Any, out: dict[str, Any]) -> None:
     """Fill the ``CONCORDANCE.*`` labels."""
     for ft in TYPES:
         fx = fixed_of(recs, ft)
-        arrs = [np.asarray(fx[w].h, dtype=np.float64) for w, _, _ in FIXED]
+        arrs = [np.asarray(fx[w].lambda_max, dtype=np.float64) for w, _, _ in FIXED]
         cls = np.stack(
             [
                 np.where(
@@ -765,8 +769,8 @@ def section_robustness(recs: Any, best: dict[str, Any], out: dict[str, Any]) -> 
     """Fill the ``ROBUST.*`` labels."""
 
     def frac(sr: Any, fn: Any) -> tuple[int, int]:
-        h = np.asarray(sr.h, dtype=np.float64)
-        s = np.asarray(sr.h_std, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
+        s = np.asarray(sr.lambda_std, dtype=np.float64)
         ch = h > LAMBDA_CHAOS_THRESHOLD
         if not ch.any():
             return 0, 0
@@ -808,11 +812,11 @@ def section_robustness(recs: Any, best: dict[str, Any], out: dict[str, Any]) -> 
 def section_threshold_sensitivity(best: dict[str, Any], out: dict[str, Any]) -> None:
     """Reduction/increase of N_c when theta moves away from 5e-3."""
     for ft in TYPES:
-        h = np.asarray(best[ft][0]["sr"].h, dtype=np.float64)
+        h = np.asarray(best[ft][0]["sr"].lambda_max, dtype=np.float64)
         n5 = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
         n2 = int(np.count_nonzero(h > 1e-2))
         out[f"ROB.threshold_1e-2.{ft}_drop_pct"] = pct(n5 - n2, n5, 1)
-    h = np.asarray(best["lowpass"][0]["sr"].h, dtype=np.float64)
+    h = np.asarray(best["lowpass"][0]["sr"].lambda_max, dtype=np.float64)
     n5 = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
     n1 = int(np.count_nonzero(h > 1e-3))
     out["ROB.threshold_1e-3.lowpass_gain_pct"] = pct(n1 - n5, n5, 0)
@@ -975,7 +979,7 @@ def section_gain(recs: Any, out: dict[str, Any]) -> None:
     lp_fin_chaotic = lp_fin_periodic = lp_fin_divergent = 0
     for r in recs:
         gain = _abs_gain(r)
-        h = np.asarray(r.h, dtype=np.float64)
+        h = np.asarray(r.lambda_max, dtype=np.float64)
         low = gain < LOW_GAIN
         nan = np.isnan(h)
         chaotic = h > LAMBDA_CHAOS_THRESHOLD
@@ -1038,8 +1042,8 @@ def _sweep_content_sha256(sr: Any) -> str:
         digest.update(str(value).encode("utf-8"))
         digest.update(b"\0")
     for label, value in (
-        ("h", sr.h),
-        ("h_std", sr.h_std),
+        ("lambda_max", sr.lambda_max),
+        ("lambda_std", sr.lambda_std),
         ("num_taps_grid", sr.num_taps_grid),
         ("cutoff_grid", sr.cutoff_grid),
         ("n_iters_used", sr.n_iters_used),
@@ -1176,7 +1180,7 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
                     fallback_mode=1,
                     warmup=True,
                 )
-                nc = int(np.count_nonzero(np.asarray(res.h) > LAMBDA_CHAOS_THRESHOLD))
+                nc = int(np.count_nonzero(np.asarray(res.lambda_max) > LAMBDA_CHAOS_THRESHOLD))
                 ncs[seed] = nc
                 payload: dict[str, Any] = {"nc": nc, "seed": seed, "sha256": digest}
                 if source is not None:
@@ -1299,7 +1303,7 @@ def validation_single_vector() -> float:
         tol=1e-3,
         seed=42,
     )
-    return float(result.h[0, 0])
+    return float(result.lambda_max[0, 0])
 
 
 def pct_float(num: float, den: float, places: int) -> str:
@@ -1328,7 +1332,7 @@ def machine() -> str:
 def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
     """Labels for the numerical statements added in the final revision."""
     kaiser_beta = kaiser_beta_global(kaiser_map(recs))["beta"]
-    all_h = np.concatenate([np.asarray(r.h, dtype=np.float64).ravel() for r in recs])
+    all_h = np.concatenate([np.asarray(r.lambda_max, dtype=np.float64).ravel() for r in recs])
     positive = np.isfinite(all_h) & (all_h > 0.0)
     bins = (
         (1e-3, 2e-3, "POS.bin_1_2"),
@@ -1351,8 +1355,8 @@ def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
 
     lowpass = next(r for r in recs if r.filter_type == "lowpass" and r.window == "boxcar")
     highpass = next(r for r in recs if r.filter_type == "highpass" and r.window == "boxcar")
-    out["GRID.lowpass_bandpass"] = str(np.asarray(lowpass.h).size)
-    out["GRID.highpass_bandstop"] = str(np.asarray(highpass.h).size)
+    out["GRID.lowpass_bandpass"] = str(np.asarray(lowpass.lambda_max).size)
+    out["GRID.highpass_bandstop"] = str(np.asarray(highpass.lambda_max).size)
     out["KAI.max_taps"] = str(max(int(np.max(r.num_taps_grid)) for r in recs))
 
     band = next(
@@ -1366,7 +1370,7 @@ def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
         None,
     )
     if band is not None:
-        hb = np.asarray(band.h, dtype=np.float64)
+        hb = np.asarray(band.lambda_max, dtype=np.float64)
         nz = np.asarray(band.num_taps_grid, dtype=np.int64) - 1
         wc = np.asarray(band.cutoff_grid, dtype=np.float64)
         runs_by_nz: dict[int, list[tuple[int, int]]] = {}
@@ -1406,7 +1410,7 @@ def section_phase_b_numbers(recs: Any, out: dict[str, Any]) -> None:
         None,
     )
     if hamming is not None:
-        hh = np.asarray(hamming.h, dtype=np.float64)
+        hh = np.asarray(hamming.lambda_max, dtype=np.float64)
         hnz = np.asarray(hamming.num_taps_grid, dtype=np.int64) - 1
         n_chaotic = np.array(
             [
@@ -1524,7 +1528,7 @@ SENS_THRESHOLDS = (0.0, 1e-3, 5e-3)
 
 def counts_at(sr: Any, thr: float) -> int:
     """Return the number of points above ``thr``."""
-    h = np.asarray(sr.h, dtype=np.float64)
+    h = np.asarray(sr.lambda_max, dtype=np.float64)
     return int(np.count_nonzero(h > thr))
 
 

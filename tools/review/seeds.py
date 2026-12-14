@@ -32,7 +32,7 @@ def _records() -> list[tuple[float, int, str, Any]]:
     out = []
     for path in sorted(root.rglob("variables_lyapunov.npz")):
         sr = load_sweep(path)
-        h = np.asarray(sr.h, dtype=np.float64)
+        h = np.asarray(sr.lambda_max, dtype=np.float64)
         nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
         out.append(
             (
@@ -164,7 +164,7 @@ def run(out_dir: Path) -> None:
             if cache_file.exists():
                 payload = json.loads(cache_file.read_text())
                 nc = int(payload["nc"])
-                n_grid = int(np.asarray(sr.h).size)
+                n_grid = int(np.asarray(sr.lambda_max).size)
             else:
                 result = run_sweep(
                     window=sr.window,
@@ -186,7 +186,7 @@ def run(out_dir: Path) -> None:
                     fallback_mode=1,
                 )
                 first = False
-                h = np.asarray(result.h, dtype=np.float64)
+                h = np.asarray(result.lambda_max, dtype=np.float64)
                 nc = int(np.count_nonzero(h > LAMBDA_CHAOS_THRESHOLD))
                 n_grid = int(h.size)
                 payload = {"nc": nc, "seed": seed, "sha256": digest}

@@ -32,9 +32,9 @@ ORDERS_BAND = np.array([3, 5, 9, 11])  # odd taps required by highpass/bandstop
 ORDERS_PLAIN = np.array([2, 5, 8, 11])
 
 
-def _classes(h: np.ndarray) -> np.ndarray:
-    h = np.asarray(h, dtype=np.float64)
-    return np.where(np.isnan(h), -1, np.where(h > LAMBDA_CHAOS_THRESHOLD, 1, 0))
+def _classes(lambda_max: np.ndarray) -> np.ndarray:
+    lambda_max = np.asarray(lambda_max, dtype=np.float64)
+    return np.where(np.isnan(lambda_max), -1, np.where(lambda_max > LAMBDA_CHAOS_THRESHOLD, 1, 0))
 
 
 def _sweep(filter_type: str, kaiser_beta: float, fallback_mode: int):
@@ -57,10 +57,10 @@ def _sweep(filter_type: str, kaiser_beta: float, fallback_mode: int):
 @pytest.mark.parametrize(("filter_type", "kaiser_beta"), BASELINE_CONFIGS)
 def test_fallback_mode_preserves_the_classification(filter_type: str, kaiser_beta: float) -> None:
     reference = _sweep(filter_type, kaiser_beta, fallback_mode=1)
-    ref_classes = _classes(reference.h)
+    ref_classes = _classes(reference.lambda_max)
     for mode in (0, 2):
         other = _sweep(filter_type, kaiser_beta, fallback_mode=mode)
-        changes = int(np.count_nonzero(_classes(other.h) != ref_classes))
+        changes = int(np.count_nonzero(_classes(other.lambda_max) != ref_classes))
         assert changes == 0, (
             f"{filter_type}/kaiser(beta={kaiser_beta}): fallback_mode={mode} changed the "
             f"class of {changes} grid cells relative to mode 1"

@@ -84,7 +84,7 @@ def make_classification_legend(
 def plot_heatmap_continuous(
     result: SweepResult | None = None,
     *,
-    h: NDArray[np.float64] | None = None,
+    lambda_max: NDArray[np.float64] | None = None,
     num_taps_grid: NDArray[np.int64] | None = None,
     cutoff_grid: NDArray[np.float64] | None = None,
     save_path: str | Path | None = None,
@@ -101,8 +101,8 @@ def plot_heatmap_continuous(
     ----------
     result
         :class:`~chaotic_pfc.sweep.SweepResult` to plot.  Mutually exclusive with the
-        ``(h, num_taps_grid, cutoff_grid)`` triple.
-    h
+        ``(lambda_max, num_taps_grid, cutoff_grid)`` triple.
+    lambda_max
         Lyapunov grid, shape ``(len(num_taps_grid), len(cutoff_grid))``.
     num_taps_grid
         Filter num_taps_grid (x-axis), shape ``(len(num_taps_grid),)``.
@@ -117,10 +117,10 @@ def plot_heatmap_continuous(
     -------
     matplotlib.figure.Figure
     """
-    h, Nz, cutoff_grid = _unpack(result, h, num_taps_grid, cutoff_grid)
+    lambda_max, Nz, cutoff_grid = _unpack(result, lambda_max, num_taps_grid, cutoff_grid)
 
-    h_expanded = _interleaved_expand(h, data_slots, gap_slots)
-    x_exp = np.arange(h_expanded.shape[0])
+    lambda_max_expanded = _interleaved_expand(lambda_max, data_slots, gap_slots)
+    x_exp = np.arange(lambda_max_expanded.shape[0])
 
     fig, ax = plt.subplots(figsize=(12, 5))
     fig.patch.set_facecolor("white")
@@ -132,7 +132,12 @@ def plot_heatmap_continuous(
     # resolution far exceeds the data grid, so there is zero information loss.
     # antialiased=False prevents faint half-pixel lines between adjacent quads.
     pcm = ax.pcolormesh(
-        x_exp, cutoff_grid, h_expanded.T, shading="nearest", rasterized=True, antialiased=False
+        x_exp,
+        cutoff_grid,
+        lambda_max_expanded.T,
+        shading="nearest",
+        rasterized=True,
+        antialiased=False,
     )
     fig.colorbar(pcm, ax=ax, label=r"$\lambda_{\max}$")
     _setup_interleaved_axes(ax, Nz, cutoff_grid, data_slots, gap_slots)
@@ -162,7 +167,7 @@ _CLASS_COLORS: dict[float, str] = {
 
 
 def _run_length_polygons(
-    h_color: NDArray[np.int64],
+    lambda_max_color: NDArray[np.int64],
     *,
     n_coef: int,
     n_cut: int,
@@ -176,7 +181,7 @@ def _run_length_polygons(
     for i in range(n_coef):
         x0 = i * slot_total - 0.5
         x1 = x0 + data_slots
-        col = h_color[i, :]
+        col = lambda_max_color[i, :]
         change_idx = np.flatnonzero(np.diff(col) != 0)
         starts = np.concatenate([[0], change_idx + 1])
         ends = np.concatenate([change_idx, [n_cut - 1]])
@@ -229,7 +234,7 @@ def _configure_interleaved_axes(
 def plot_classification_interleaved(
     result: SweepResult | None = None,
     *,
-    h: NDArray[np.float64] | None = None,
+    lambda_max: NDArray[np.float64] | None = None,
     num_taps_grid: NDArray[np.int64] | None = None,
     cutoff_grid: NDArray[np.float64] | None = None,
     save_path: str | Path | None = None,
@@ -257,8 +262,8 @@ def plot_classification_interleaved(
     ----------
     result
         :class:`~chaotic_pfc.sweep.SweepResult` to plot.  Mutually exclusive with the
-        ``(h, num_taps_grid, cutoff_grid)`` triple.
-    h
+        ``(lambda_max, num_taps_grid, cutoff_grid)`` triple.
+    lambda_max
         Lyapunov grid, shape ``(len(num_taps_grid), len(cutoff_grid))``.
     num_taps_grid
         Filter num_taps_grid (x-axis), shape ``(len(num_taps_grid),)``.
@@ -310,8 +315,8 @@ def plot_classification_interleaved(
     -------
     matplotlib.figure.Figure
     """
-    h, Nz, cutoff_grid = _unpack(result, h, num_taps_grid, cutoff_grid)
-    h_color = classify(h)
+    lambda_max, Nz, cutoff_grid = _unpack(result, lambda_max, num_taps_grid, cutoff_grid)
+    lambda_max_color = classify(lambda_max)
 
     slot_total = data_slots + gap_slots
     Ncoef = len(Nz)
@@ -323,7 +328,7 @@ def plot_classification_interleaved(
     y_edges = _cutoff_edges(cut)
 
     verts, colors = _run_length_polygons(
-        h_color,
+        lambda_max_color,
         n_coef=Ncoef,
         n_cut=Ncut,
         slot_total=slot_total,

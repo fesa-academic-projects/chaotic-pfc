@@ -155,8 +155,8 @@ class TestExportTablesSmokeTest(unittest.TestCase):
             h = rng.uniform(-0.5, 0.5, size=(3, 4))
             h[0, 0] = np.nan
             result = SweepResult(
-                h=h,
-                h_std=np.abs(h) * 0.1,
+                lambda_max=h,
+                lambda_std=np.abs(h) * 0.1,
                 num_taps_grid=np.arange(2, 5),
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window="hamming",
@@ -200,8 +200,8 @@ class TestExportTablesSmokeTest(unittest.TestCase):
             rng = np.random.default_rng(0)
             h = rng.uniform(-0.5, 0.5, size=(3, 4))
             result = SweepResult(
-                h=h,
-                h_std=np.abs(h) * 0.1,
+                lambda_max=h,
+                lambda_std=np.abs(h) * 0.1,
                 num_taps_grid=np.arange(2, 5),
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window="hamming",
@@ -256,8 +256,8 @@ class TestExportTablesSmokeTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as sweep_tmp, tempfile.TemporaryDirectory() as out_tmp:
             result = SweepResult(
-                h=np.array([[0.1, -0.2], [0.3, 0.4]]),
-                h_std=np.zeros((2, 2)),
+                lambda_max=np.array([[0.1, -0.2], [0.3, 0.4]]),
+                lambda_std=np.zeros((2, 2)),
                 num_taps_grid=np.array([2, 3]),
                 cutoff_grid=np.array([0.2, 0.8]),
                 window="hamming",

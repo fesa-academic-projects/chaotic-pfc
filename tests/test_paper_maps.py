@@ -14,9 +14,9 @@ import numpy as np
 from chaotic_pfc.paper.numbers import section_maps
 
 
-def _sweep(h: list[list[float]], taps: list[int], cutoffs: list[float]) -> SimpleNamespace:
+def _sweep(lambda_max: list[list[float]], taps: list[int], cutoffs: list[float]) -> SimpleNamespace:
     return SimpleNamespace(
-        h=np.asarray(h, dtype=np.float64),
+        lambda_max=np.asarray(lambda_max, dtype=np.float64),
         num_taps_grid=np.asarray(taps, dtype=np.int64),
         cutoff_grid=np.asarray(cutoffs, dtype=np.float64),
     )

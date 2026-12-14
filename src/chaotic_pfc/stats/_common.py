@@ -33,14 +33,14 @@ def _discover_all(data_dir: str | Path = "data/sweeps") -> list[SweepResult]:
     return [load_sweep(path) for path in sorted(Path(data_dir).rglob("variables_lyapunov.npz"))]
 
 
-def _safe_stats(h: NDArray[Any]) -> tuple[float, float]:
-    """Mean and max of *h* ignoring NaN and Inf.
+def _safe_stats(lambda_max: NDArray[Any]) -> tuple[float, float]:
+    """Mean and max of *lambda_max* ignoring NaN and Inf.
 
-    Returns ``(NaN, NaN)`` when all entries of *h* are non-finite
+    Returns ``(NaN, NaN)`` when all entries are non-finite
     (e.g. a fully-divergent sweep).  Callers are expected to handle
     this gracefully when formatting output.
     """
-    finite = h[np.isfinite(h)]
+    finite = lambda_max[np.isfinite(lambda_max)]
     if finite.size == 0:
         return float("nan"), float("nan")
     return float(np.mean(finite)), float(np.max(finite))

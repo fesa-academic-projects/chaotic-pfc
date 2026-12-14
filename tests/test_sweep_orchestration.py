@@ -44,8 +44,8 @@ class TestRunSweep(unittest.TestCase):
     def test_result_type_and_shape(self):
         r = self.result
         self.assertIsInstance(r, SweepResult)
-        self.assertEqual(r.h.shape, (3, 4))
-        self.assertEqual(r.h_std.shape, (3, 4))
+        self.assertEqual(r.lambda_max.shape, (3, 4))
+        self.assertEqual(r.lambda_std.shape, (3, 4))
         self.assertEqual(r.num_taps_grid.shape, (3,))
         self.assertEqual(r.cutoff_grid.shape, (4,))
 
@@ -62,7 +62,7 @@ class TestRunSweep(unittest.TestCase):
 
     def test_some_points_finite(self):
         """At least some grid points should yield a finite λ_max."""
-        self.assertTrue(np.any(np.isfinite(self.result.h)))
+        self.assertTrue(np.any(np.isfinite(self.result.lambda_max)))
 
     def test_determinism_with_seed(self):
         """Two runs with the same seed produce byte-identical arrays.
@@ -85,21 +85,21 @@ class TestRunSweep(unittest.TestCase):
         )
         # NaN-aware exact equality: identical NaN mask AND identical
         # values on every finite cell.
-        nan_mask_1 = np.isnan(self.result.h)
-        nan_mask_2 = np.isnan(r2.h)
+        nan_mask_1 = np.isnan(self.result.lambda_max)
+        nan_mask_2 = np.isnan(r2.lambda_max)
         np.testing.assert_array_equal(nan_mask_1, nan_mask_2)
         np.testing.assert_array_equal(
-            self.result.h[~nan_mask_1],
-            r2.h[~nan_mask_2],
+            self.result.lambda_max[~nan_mask_1],
+            r2.lambda_max[~nan_mask_2],
         )
         # Same thing for the standard deviation array.
         np.testing.assert_array_equal(
-            np.isnan(self.result.h_std),
-            np.isnan(r2.h_std),
+            np.isnan(self.result.lambda_std),
+            np.isnan(r2.lambda_std),
         )
         np.testing.assert_array_equal(
-            self.result.h_std[~np.isnan(self.result.h_std)],
-            r2.h_std[~np.isnan(r2.h_std)],
+            self.result.lambda_std[~np.isnan(self.result.lambda_std)],
+            r2.lambda_std[~np.isnan(r2.lambda_std)],
         )
 
     def test_different_seeds_produce_different_results(self):
@@ -117,13 +117,13 @@ class TestRunSweep(unittest.TestCase):
             seed=99,  # different from self.result's seed=42
             warmup=False,
         )
-        finite_both = np.isfinite(self.result.h) & np.isfinite(r_other.h)
+        finite_both = np.isfinite(self.result.lambda_max) & np.isfinite(r_other.lambda_max)
         self.assertTrue(
             np.any(finite_both),
             "at least one grid point should be finite in both runs",
         )
         self.assertFalse(
-            np.array_equal(self.result.h[finite_both], r_other.h[finite_both]),
+            np.array_equal(self.result.lambda_max[finite_both], r_other.lambda_max[finite_both]),
             "different seeds should produce different λ_max values",
         )
 
@@ -179,8 +179,8 @@ class TestAdaptive(unittest.TestCase):
         """In non-adaptive mode every finite cell uses exactly n_map iters."""
         ni = self.ref.n_iters_used
         self.assertIsNotNone(ni)
-        self.assertEqual(ni.shape, self.ref.h.shape)
-        finite = np.isfinite(self.ref.h)
+        self.assertEqual(ni.shape, self.ref.lambda_max.shape)
+        finite = np.isfinite(self.ref.lambda_max)
         np.testing.assert_array_equal(ni[finite], 500.0)
 
     def test_adaptive_uses_fewer_iters(self):
@@ -204,9 +204,9 @@ class TestAdaptive(unittest.TestCase):
         noisy. Production sweeps with n_map=3000, n_initial=25 see
         |Δλ| < 0.01 in the worst case.
         """
-        both = np.isfinite(self.ref.h) & np.isfinite(self.ada.h)
+        both = np.isfinite(self.ref.lambda_max) & np.isfinite(self.ada.lambda_max)
         self.assertTrue(np.any(both))
-        diff = np.abs(self.ref.h - self.ada.h)[both]
+        diff = np.abs(self.ref.lambda_max - self.ada.lambda_max)[both]
         self.assertLess(
             diff.max(),
             0.05,
@@ -238,9 +238,9 @@ class TestAdaptive(unittest.TestCase):
             n_map_min=100,
             tol=1e-2,
         )
-        np.testing.assert_array_equal(np.isnan(self.ada.h), np.isnan(ada2.h))
-        finite = ~np.isnan(self.ada.h)
-        np.testing.assert_array_equal(self.ada.h[finite], ada2.h[finite])
+        np.testing.assert_array_equal(np.isnan(self.ada.lambda_max), np.isnan(ada2.lambda_max))
+        finite = ~np.isnan(self.ada.lambda_max)
+        np.testing.assert_array_equal(self.ada.lambda_max[finite], ada2.lambda_max[finite])
         np.testing.assert_array_equal(self.ada.n_iters_used[finite], ada2.n_iters_used[finite])
 
     def test_invalid_n_map_min(self):
@@ -292,8 +292,8 @@ class TestWarmupKernel(unittest.TestCase):
                 seed=42,
                 warmup=False,
             )
-            self.assertEqual(res_warm.h.shape, (2, ncut))
-            np.testing.assert_array_equal(res_warm.h, res_no_warm.h)
+            self.assertEqual(res_warm.lambda_max.shape, (2, ncut))
+            np.testing.assert_array_equal(res_warm.lambda_max, res_no_warm.lambda_max)
 
     def test_warmup_passes_int64_and_inbounds_task_order(self):
         from unittest.mock import patch
@@ -361,7 +361,7 @@ class TestThreadDeterminism(unittest.TestCase):
             parallel = run_sweep(**kwargs)
         finally:
             numba.set_num_threads(original)
-        for name in ("h", "h_std", "n_iters_used"):
+        for name in ("lambda_max", "lambda_std", "n_iters_used"):
             one = getattr(single, name)
             many = getattr(parallel, name)
             self.assertIsNotNone(one)
