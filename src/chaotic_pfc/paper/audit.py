@@ -407,11 +407,8 @@ def check_dois(bib_text: str, whitelist: frozenset[str]) -> CheckResult:
     return CheckResult(findings, coverage)
 
 
-def check_structure(tex_text: str, tex_dir: Path) -> CheckResult:
-    """C3: title count, undefined references, unused labels, resolvable paths."""
-    findings: list[Finding] = []
-    clean = _strip_comments(tex_text)
-
+def _check_one_title(clean: str, findings: list[Finding]) -> int:
+    """Check that the manuscript has exactly one non-empty title."""
     maketitle = clean.find("\\maketitle")
     title_region = clean[:maketitle] if maketitle != -1 else clean
     titles = [
@@ -421,22 +418,28 @@ def check_structure(tex_text: str, tex_dir: Path) -> CheckResult:
         findings.append(
             Finding("ERROR", "C3", f"expected exactly one non-empty \\title, found {len(titles)}")
         )
+    return len(titles)
 
+
+def _check_labels_and_refs(clean: str, findings: list[Finding]) -> tuple[int, int]:
+    """Check undefined references and unreferenced labels."""
     labels = {m.group(1).strip() for m in _LABEL_RE.finditer(clean) if m.group(1).strip()}
     refs: dict[str, int] = {}
     for match in _REF_RE.finditer(clean):
         key = match.group(1).strip()
         if key:
             refs.setdefault(key, _line_of(clean, match.start()))
-
     for key, line in refs.items():
         if key not in labels:
             findings.append(Finding("ERROR", "C3", f"\\ref to undefined label '{key}'", line))
     for label in sorted(labels):
         if label not in refs:
             findings.append(Finding("WARN", "C3", f"label '{label}' is never referenced"))
+    return len(labels), len(refs)
 
-    # Path commands must resolve relative to the .tex directory.
+
+def _collect_path_targets(tex_text: str) -> list[tuple[str, str, int]]:
+    """Expand path commands into ``(kind, name, line)`` targets."""
     targets: list[tuple[str, str, int]] = []
     for kind, raw, line in _extract_path_commands(tex_text):
         if kind == "bibliography":
@@ -445,26 +448,43 @@ def check_structure(tex_text: str, tex_dir: Path) -> CheckResult:
             names = [raw] if raw else []
         for name in names:
             targets.append((kind, name, line))
+    return targets
 
+
+def _path_suffixes(kind: str) -> tuple[str, ...]:
+    """Return the accepted file suffixes for a path command kind."""
+    if kind in ("includegraphics", "includesvg"):
+        return _GRAPHICS_SUFFIXES
+    if kind == "bibliography":
+        return (".bib",)
+    return (".tex",)
+
+
+def _check_paths(
+    tex_dir: Path, targets: list[tuple[str, str, int]], findings: list[Finding]
+) -> int:
+    """Resolve every path target and report the ones that do not resolve."""
     resolved = 0
     for kind, name, line in targets:
-        suffixes: tuple[str, ...]
-        if kind in ("includegraphics", "includesvg"):
-            suffixes = _GRAPHICS_SUFFIXES
-        elif kind == "bibliography":
-            suffixes = (".bib",)
-        else:
-            suffixes = (".tex",)
-        if _resolve_path(tex_dir, name, suffixes) is not None:
+        if _resolve_path(tex_dir, name, _path_suffixes(kind)) is not None:
             resolved += 1
         else:
             findings.append(
                 Finding("ERROR", "C3", f"\\{kind} path '{name}' does not resolve", line)
             )
+    return resolved
 
+
+def check_structure(tex_text: str, tex_dir: Path) -> CheckResult:
+    """C3: title count, undefined references, unused labels, resolvable paths."""
+    findings: list[Finding] = []
+    clean = _strip_comments(tex_text)
+    titles = _check_one_title(clean, findings)
+    labels, refs = _check_labels_and_refs(clean, findings)
+    targets = _collect_path_targets(tex_text)
+    resolved = _check_paths(tex_dir, targets, findings)
     coverage = (
-        f"{len(titles)} titles, {len(labels)} labels, {len(refs)} refs, "
-        f"{resolved}/{len(targets)} paths resolved"
+        f"{titles} titles, {labels} labels, {refs} refs, {resolved}/{len(targets)} paths resolved"
     )
     return CheckResult(findings, coverage)
 
