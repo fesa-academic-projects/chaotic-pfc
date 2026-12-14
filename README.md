@@ -143,7 +143,7 @@ from chaotic_pfc.plotting.volume3d import plot_3d_beta_volume  # [viz3d]
 Private modules with an underscore prefix, such as
 `chaotic_pfc.sweep._kernel`, may change without notice.
 
-**CLI conventions.** Every command accepts `--quiet`/`-q`, `--verbose`/`-v`,
+**CLI conventions.** Every command accepts `--quiet`/`-q`,
 `--debug` (or `$CHAOTIC_PFC_DEBUG=1`, which shows the full traceback), `--color
 {auto,always,never}` (an explicit value wins; `auto` honours `$NO_COLOR`) and
 `--no-progress`. Long operations print an `index/total` progress counter to

@@ -343,6 +343,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   alter the file.
 
 ### Removed
+- The `--verbose`/`-v` flag, which was parsed but never read.
 - The manuscript table exporters (`export_*_table`,
   `export_consolidated_*`) and `export_summary_json` from the top-level
   namespace. They remain in `chaotic_pfc.stats.latex` and

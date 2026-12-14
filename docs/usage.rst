@@ -12,7 +12,6 @@ Command-line conventions
 Every command accepts the same global flags:
 
 * ``--quiet`` / ``-q``: suppress informational output (errors still print).
-* ``--verbose`` / ``-v``: print extra progress information.
 * ``--debug`` (or ``CHAOTIC_PFC_DEBUG=1``): show the full traceback on error.
 * ``--color {auto,always,never}``: an explicit value wins; ``auto`` honours a
   non-empty ``NO_COLOR``.

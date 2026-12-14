@@ -91,12 +91,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Suppress informational output (errors are still printed).",
     )
     parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Print extra progress information.",
-    )
-    parser.add_argument(
         "--color",
         choices=["auto", "always", "never"],
         default="auto",

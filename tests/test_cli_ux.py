@@ -1,6 +1,6 @@
 """CLI-experience tests.
 
-Cover the clig.dev additions: ``--quiet``, ``--verbose``, ``--debug`` /
+Cover the clig.dev additions: ``--quiet``, ``--debug`` /
 ``CHAOTIC_PFC_DEBUG``, ``--dry-run``, ``--color`` / ``NO_COLOR``, the corrupted
 checkpoint message, and the rule that the progress counter goes to stderr only
 (never stdout, and never when stderr is not a terminal -- in particular with

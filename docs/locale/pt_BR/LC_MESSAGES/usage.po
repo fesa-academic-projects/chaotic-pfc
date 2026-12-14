@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chaotic-pfc 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 01:09-0300\n"
+"POT-Creation-Date: 2026-12-14 03:26-0300\n"
 "PO-Revision-Date: 2026-05-07 18:00-0300\n"
 "Last-Translator: Roger Freitas Pereira <roger_freitas@live.com>\n"
 "Language: pt_BR\n"
@@ -44,27 +44,23 @@ msgid "``--quiet`` / ``-q``: suppress informational output (errors still print).
 msgstr "suprime a saída informativa (erros continuam sendo impressos)."
 
 #: ../../usage.rst:15
-msgid "``--verbose`` / ``-v``: print extra progress information."
-msgstr "imprime informação de progresso extra."
-
-#: ../../usage.rst:16
 msgid ""
 "``--debug`` (or ``CHAOTIC_PFC_DEBUG=1``): show the full traceback on "
 "error."
 msgstr "mostra o traceback completo em caso de erro."
 
-#: ../../usage.rst:17
+#: ../../usage.rst:16
 #, python-brace-format
 msgid ""
 "``--color {auto,always,never}``: an explicit value wins; ``auto`` honours"
 " a non-empty ``NO_COLOR``."
 msgstr "um valor explícito tem precedência; auto respeita NO_COLOR não vazio."
 
-#: ../../usage.rst:19
+#: ../../usage.rst:18
 msgid "``--no-progress``: disable the progress counter."
 msgstr "desativa o contador de progresso."
 
-#: ../../usage.rst:21
+#: ../../usage.rst:20
 msgid ""
 "Long operations (``checkpoints regenerate``, ``run all``, ``run sweep "
 "compute``, ``run sweep beta-sweep``, ``paper numbers``) print an "
@@ -73,13 +69,20 @@ msgid ""
 "never appears on stdout (so ``--json`` output stays clean). ``chaotic-pfc"
 " checkpoints regenerate --dry-run`` lists what would be recomputed "
 "without writing anything."
-msgstr "Operações longas (``checkpoints regenerate``, ``run all``, ``run sweep compute``, ``run sweep beta-sweep``, ``paper numbers``) imprimem um contador ``index/total`` no **stderr**, apenas quando o stderr é um terminal e nem ``--quiet`` nem ``--no-progress`` foi passado; ele nunca aparece no stdout (assim a saída de ``--json`` fica limpa). ``chaotic-pfc checkpoints regenerate --dry-run`` lista o que seria recomputado sem escrever nada."
+msgstr ""
+"Operações longas (``checkpoints regenerate``, ``run all``, ``run sweep "
+"compute``, ``run sweep beta-sweep``, ``paper numbers``) imprimem um "
+"contador ``index/total`` no **stderr**, apenas quando o stderr é um "
+"terminal e nem ``--quiet`` nem ``--no-progress`` foi passado; ele nunca "
+"aparece no stdout (assim a saída de ``--json`` fica limpa). ``chaotic-pfc"
+" checkpoints regenerate --dry-run`` lista o que seria recomputado sem "
+"escrever nada."
 
-#: ../../usage.rst:29
+#: ../../usage.rst:28
 msgid "Migrating from 0.8 to 0.9"
 msgstr "Migrando de 0.8 para 0.9"
 
-#: ../../usage.rst:31
+#: ../../usage.rst:30
 msgid ""
 "The 0.9 public API renames several parameters and one function (see the "
 ":doc:`/changelog` for the full old→new table):"
@@ -87,7 +90,7 @@ msgstr ""
 "A API pública da 0.9 renomeia vários parâmetros e uma função (veja "
 ":doc:`/changelog` para a tabela completa antigo→novo):"
 
-#: ../../usage.rst:34
+#: ../../usage.rst:33
 msgid ""
 "``alpha``/``beta`` everywhere (``HenonConfig``, the maps and the comms "
 "functions);"
@@ -95,7 +98,7 @@ msgstr ""
 "alpha/beta em todo lugar (HenonConfig, os mapas e as funções de "
 "comunicação);"
 
-#: ../../usage.rst:36
+#: ../../usage.rst:35
 msgid ""
 "``num_taps``/``cutoff`` for a single filter and ``num_taps_grid``/ "
 "``cutoff_grid`` for the sweep and plotting functions;"
@@ -103,7 +106,7 @@ msgstr ""
 "num_taps/cutoff para um único filtro e num_taps_grid/cutoff_grid para a "
 "varredura e as funções de plotagem;"
 
-#: ../../usage.rst:38
+#: ../../usage.rst:37
 msgid ""
 "the 4-D ``lyapunov_max`` is now ``lyapunov_max_pole_filtered`` and "
 "``lyapunov_max``/``lyapunov_spectrum`` are the generic estimators;"
@@ -111,15 +114,15 @@ msgstr ""
 "o lyapunov_max 4-D agora é lyapunov_max_pole_filtered e "
 "lyapunov_max/lyapunov_spectrum são os estimadores genéricos;"
 
-#: ../../usage.rst:40
+#: ../../usage.rst:39
 msgid "``classify`` returns ``int64`` codes (``OrbitClass``)."
 msgstr "classify devolve códigos int64 (OrbitClass)."
 
-#: ../../usage.rst:43
+#: ../../usage.rst:42
 msgid "Full pipeline (quick mode)"
 msgstr "Pipeline Completo (modo rápido)"
 
-#: ../../usage.rst:49
+#: ../../usage.rst:48
 msgid ""
 "Runs every experiment in sequence using a reduced Lyapunov grid (seconds "
 "of compute time rather than hours). Produces attractor portraits, SDIC "
@@ -132,7 +135,7 @@ msgstr ""
 " CSV de Lyapunov, checkpoints ``.npz`` de varredura e mapas de "
 "classificação."
 
-#: ../../usage.rst:56
+#: ../../usage.rst:55
 msgid ""
 "Use ``--quick-sweep`` for smoke testing. Remove it to execute the full-"
 "resolution sweep (~40 orders × 100 cutoffs × 25 ICs × 3000 iterations "
@@ -142,15 +145,15 @@ msgstr ""
 "varredura em resolução completa (~40 ordens × 100 cortes × 25 CIs × 3000 "
 "iterações cada)."
 
-#: ../../usage.rst:61
+#: ../../usage.rst:60
 msgid "Single experiments"
 msgstr "Experimentos Individuais"
 
-#: ../../usage.rst:64
+#: ../../usage.rst:63
 msgid "Attractors"
 msgstr "Atratores"
 
-#: ../../usage.rst:70
+#: ../../usage.rst:69
 msgid ""
 "Generates three phase-space portraits (standard, generalised, and "
 "filtered Hénon maps). The :math:`x`-axis shows the first state variable; "
@@ -160,15 +163,15 @@ msgstr ""
 " e filtrado). O eixo :math:`x` mostra a primeira variável de estado; o "
 "eixo :math:`y` mostra a segunda."
 
-#: ../../usage.rst:78
+#: ../../usage.rst:77
 msgid "Saves SVG figures with English titles to the ``figures/`` directory."
 msgstr "Salva figuras SVG com títulos em inglês no diretório ``figures/``."
 
-#: ../../usage.rst:81
+#: ../../usage.rst:80
 msgid "Sensitivity (SDIC)"
 msgstr "Sensibilidade (SDIC)"
 
-#: ../../usage.rst:87
+#: ../../usage.rst:86
 #, python-brace-format
 msgid ""
 "Overlays two Hénon trajectories with initial conditions separated by "
@@ -179,11 +182,11 @@ msgstr ""
 ":math:`10^{-4}` para visualizar a divergência exponencial: a marca "
 "registrada da dinâmica caótica."
 
-#: ../../usage.rst:92
+#: ../../usage.rst:91
 msgid "Communication pipeline"
 msgstr "Pipeline de Comunicação"
 
-#: ../../usage.rst:94
+#: ../../usage.rst:93
 msgid ""
 "Three channel types are available for the full transmit-channel-receive "
 "chain:"
@@ -191,7 +194,7 @@ msgstr ""
 "Três tipos de canal estão disponíveis para a cadeia completa transmissão-"
 "canal-recepção:"
 
-#: ../../usage.rst:103
+#: ../../usage.rst:102
 msgid ""
 "Each produces a :math:`4 \\times 2` grid of time-domain and PSD plots for"
 " the message, carrier, received signal, and recovered message. The "
@@ -208,7 +211,7 @@ msgstr ""
 "e não com uma onda quadrada periódica. Substitua-o com ``--text`` e "
 "defina o tempo de retenção por bit com ``--period``:"
 
-#: ../../usage.rst:114
+#: ../../usage.rst:113
 msgid ""
 "Add ``--save`` to write figures to ``figures/``. Use ``--lang pt`` for "
 "Portuguese figure labels."
@@ -216,27 +219,27 @@ msgstr ""
 "Adicione ``--save`` para salvar as figuras em ``figures/``. Use ``--lang "
 "pt`` para rótulos de figuras em português."
 
-#: ../../usage.rst:118
+#: ../../usage.rst:117
 msgid "Lyapunov spectra"
 msgstr "Espectros de Lyapunov"
 
-#: ../../usage.rst:124
+#: ../../usage.rst:123
 msgid "Computes Lyapunov exponents for 2-D and 4-D systems in four parts:"
 msgstr "Calcula expoentes de Lyapunov para sistemas 2-D e 4-D em quatro partes:"
 
-#: ../../usage.rst:126
+#: ../../usage.rst:125
 msgid "**(A)** 2-D Hénon: single initial condition."
 msgstr "**(A)** Hénon 2-D - condição inicial única."
 
-#: ../../usage.rst:127
+#: ../../usage.rst:126
 msgid "**(B)** 4-D pole-filtered Hénon: single IC."
 msgstr "**(B)** Hénon 4-D com filtro de polos - CI única."
 
-#: ../../usage.rst:128
+#: ../../usage.rst:127
 msgid "**(C)** 2-D Hénon: ensemble protocol with :math:`N_{\\text{CI}}` ICs."
 msgstr "**(C)** Hénon 2-D - protocolo de ensemble com :math:`N_{\\text{CI}}` CIs."
 
-#: ../../usage.rst:129
+#: ../../usage.rst:128
 msgid ""
 "**(D)** 4-D pole-filtered Hénon: ensemble protocol with "
 ":math:`N_{\\text{CI}}` ICs."
@@ -244,21 +247,21 @@ msgstr ""
 "**(D)** Hénon 4-D com filtro de polos - protocolo de ensemble com "
 ":math:`N_{\\text{CI}}` CIs."
 
-#: ../../usage.rst:135
+#: ../../usage.rst:134
 msgid "Saves per-IC CSV tables with 50 initial conditions to ``data/lyapunov/``."
 msgstr "Salva tabelas CSV por CI com 50 condições iniciais em ``data/lyapunov/``."
 
-#: ../../usage.rst:139
+#: ../../usage.rst:138
 msgid "Sweep compute"
 msgstr "Varredura - Computação"
 
-#: ../../usage.rst:141
+#: ../../usage.rst:140
 msgid "Runs the 2-D (filter order, cutoff frequency) Lyapunov sweep:"
 msgstr ""
 "Executa a varredura de Lyapunov 2-D (ordem do filtro, frequência de "
 "corte):"
 
-#: ../../usage.rst:147
+#: ../../usage.rst:146
 msgid ""
 "Results are saved as ``data/sweeps/<display-"
 "name>/variables_lyapunov.npz``."
@@ -266,19 +269,19 @@ msgstr ""
 "Os resultados são salvos como ``data/sweeps/<nome-de-"
 "exibição>/variables_lyapunov.npz``."
 
-#: ../../usage.rst:168
+#: ../../usage.rst:167
 msgid "Sweep plot"
 msgstr "Varredura - Gráficos"
 
-#: ../../usage.rst:170
+#: ../../usage.rst:169
 msgid "Generates classification figures from saved ``.npz`` checkpoints:"
 msgstr "Gera figuras de classificação a partir de checkpoints ``.npz`` salvos:"
 
-#: ../../usage.rst:188
+#: ../../usage.rst:187
 msgid "Produces (per combination):"
 msgstr "Produz (por combinação):"
 
-#: ../../usage.rst:190
+#: ../../usage.rst:189
 #, python-brace-format
 msgid ""
 "**Heatmap**: continuous :math:`\\lambda_{\\max}` over :math:`(N_z, "
@@ -287,7 +290,7 @@ msgstr ""
 "**Mapa de calor** - :math:`\\lambda_{\\max}` contínuo sobre :math:`(N_z, "
 "\\omega_c / \\pi)`."
 
-#: ../../usage.rst:192
+#: ../../usage.rst:191
 msgid ""
 "**Classification interleaved**: discrete map: periodic (blue), chaotic "
 "(red), unbounded (grey)."
@@ -295,7 +298,7 @@ msgstr ""
 "**Classificação intercalada** - mapa discreto: periódico (azul), caótico "
 "(vermelho), ilimitado (cinza)."
 
-#: ../../usage.rst:194
+#: ../../usage.rst:193
 msgid ""
 "**Difficulty map**: adaptive iteration count per grid point (only for "
 "adaptive sweeps)."
@@ -303,7 +306,7 @@ msgstr ""
 "**Mapa de dificuldade** - contagem adaptativa de iterações por ponto da "
 "grade (apenas para varreduras adaptativas)."
 
-#: ../../usage.rst:196
+#: ../../usage.rst:195
 #, python-brace-format
 msgid ""
 "**Beta curves**: :math:`\\lambda_{\\max}` evolution across Kaiser "
@@ -312,17 +315,17 @@ msgstr ""
 "**Curvas beta** - evolução de :math:`\\lambda_{\\max}` ao longo dos "
 "valores de :math:`\\beta` de Kaiser (apenas para varreduras Kaiser)."
 
-#: ../../usage.rst:200
+#: ../../usage.rst:199
 msgid "Beta sweep"
 msgstr "Varredura - Beta"
 
-#: ../../usage.rst:202
+#: ../../usage.rst:201
 msgid "Runs the Lyapunov sweep for a range of Kaiser :math:`\\beta` values:"
 msgstr ""
 "Executa a varredura de Lyapunov para uma faixa de valores de "
 ":math:`\\beta` de Kaiser:"
 
-#: ../../usage.rst:208
+#: ../../usage.rst:207
 msgid ""
 "Runs sweeps for every :math:`\\beta` in the interval for each filter type"
 " under the Kaiser window. Results go to "
@@ -334,11 +337,11 @@ msgstr ""
 "``data/sweeps/kaiser/<filter>/beta_<value>/``, o mesmo layout que o "
 "pipeline ``run all`` e as ferramentas de análise leem."
 
-#: ../../usage.rst:220
+#: ../../usage.rst:219
 msgid "3-D visualisation (requires plotly)"
 msgstr "Visualização 3-D (requer plotly)"
 
-#: ../../usage.rst:227
+#: ../../usage.rst:226
 msgid ""
 "Opens an interactive 3-D Plotly volume stacking all :math:`\\beta` "
 "surfaces, with configurable camera angle and colour scale."
@@ -346,11 +349,11 @@ msgstr ""
 "Abre um volume 3-D interativo no Plotly empilhando todas as superfícies "
 ":math:`\\beta`, com ângulo de câmera e escala de cores configuráveis."
 
-#: ../../usage.rst:231
+#: ../../usage.rst:230
 msgid "Statistical analysis"
 msgstr "Análise Estatística"
 
-#: ../../usage.rst:237
+#: ../../usage.rst:236
 msgid ""
 "Prints a comprehensive 10-section report summarising all sweep results "
 "found under ``data/sweeps/``:"
@@ -358,7 +361,7 @@ msgstr ""
 "Exibe um relatório abrangente de 10 seções resumindo todos os resultados "
 "de varredura encontrados em ``data/sweeps/``:"
 
-#: ../../usage.rst:240
+#: ../../usage.rst:239
 msgid ""
 "**Summary table**: one row per sweep with chaotic/periodic/divergent "
 "percentages."
@@ -366,7 +369,7 @@ msgstr ""
 "**Tabela de resumo** - uma linha por varredura com percentuais "
 "caótico/periódico/divergente."
 
-#: ../../usage.rst:241
+#: ../../usage.rst:240
 msgid ""
 "**Filter-type comparison**: aggregates per filter type (lowpass, "
 "highpass, bandpass, bandstop)."
@@ -374,24 +377,24 @@ msgstr ""
 "**Comparação por tipo de filtro** - agrega por tipo de filtro (passa-"
 "baixas, passa-altas, passa-faixa, rejeita-faixa)."
 
-#: ../../usage.rst:242
+#: ../../usage.rst:241
 msgid "**Lambda-max distribution**: histogram with skewness statistics."
 msgstr "**Distribuição de lambda-max**: histograma com estatísticas de assimetria."
 
-#: ../../usage.rst:243
+#: ../../usage.rst:242
 msgid "**Transition boundaries**: first chaotic cutoff per filter order."
 msgstr "**Fronteiras de transição** - primeiro corte caótico por ordem de filtro."
 
-#: ../../usage.rst:244
+#: ../../usage.rst:243
 msgid "**Spectral robustness (chaos margin)**: width of the chaotic region."
 msgstr "**Robustez espectral (margem de caos)** - largura da região caótica."
 
-#: ../../usage.rst:245
+#: ../../usage.rst:244
 #, python-brace-format
 msgid "**Spearman correlation**: (order, cutoff) vs. :math:`\\lambda_{\\max}`."
 msgstr "**Correlação de Spearman** - (ordem, corte) vs. :math:`\\lambda_{\\max}`."
 
-#: ../../usage.rst:246
+#: ../../usage.rst:245
 #, python-brace-format
 msgid ""
 "**Bootstrap 95% CI**: confidence interval for the mean "
@@ -400,7 +403,7 @@ msgstr ""
 "**IC bootstrap 95%**: intervalo de confiança para a média "
 ":math:`\\lambda_{\\max}`."
 
-#: ../../usage.rst:247
+#: ../../usage.rst:246
 #, python-brace-format
 msgid ""
 "**Best and optimal parameters**: top-5 chaotic coverage and highest "
@@ -409,7 +412,7 @@ msgstr ""
 "**Melhores e parâmetros ótimos**: top-5 de cobertura caótica e pontos de "
 "maior :math:`\\lambda_{\\max}`."
 
-#: ../../usage.rst:248
+#: ../../usage.rst:247
 #, python-brace-format
 msgid ""
 "**Kaiser beta evolution**: :math:`\\lambda_{\\max}` as function of "
@@ -418,27 +421,27 @@ msgstr ""
 "**Evolução do beta de Kaiser** - :math:`\\lambda_{\\max}` em função de "
 ":math:`\\beta`."
 
-#: ../../usage.rst:249
+#: ../../usage.rst:248
 msgid "**Interpretation**: summary takeaways."
 msgstr "**Interpretação**: conclusões resumidas."
 
-#: ../../usage.rst:260
+#: ../../usage.rst:259
 msgid "Chaotic-region maps"
 msgstr "Mapas de regiões caóticas"
 
-#: ../../usage.rst:262
+#: ../../usage.rst:261
 msgid "Renders cross-sweep figures from the same checkpoints:"
 msgstr "Gera figuras entre varreduras a partir dos mesmos checkpoints:"
 
-#: ../../usage.rst:273
+#: ../../usage.rst:272
 msgid "Export tables for PFC/article"
 msgstr "Exportar tabelas para PFC/artigo"
 
-#: ../../usage.rst:275
+#: ../../usage.rst:274
 msgid "Generate publication-ready LaTeX tables with bilingual support:"
 msgstr "Gera tabelas LaTeX prontas para publicação com suporte bilíngue:"
 
-#: ../../usage.rst:281
+#: ../../usage.rst:280
 #, python-brace-format
 msgid ""
 "Produces 8 ``.tex`` files per language under "
@@ -447,11 +450,11 @@ msgstr ""
 "Produz 8 arquivos ``.tex`` por idioma em "
 "``data/analysis_output/tables/{pt,en}/``:"
 
-#: ../../usage.rst:283
+#: ../../usage.rst:282
 msgid "**tab_top_k.tex**: Top-3 windows per filter type (chaotic area)."
 msgstr "**tab_top_k.tex** - Top-3 janelas por tipo de filtro (área caótica)."
 
-#: ../../usage.rst:284
+#: ../../usage.rst:283
 #, python-brace-format
 msgid ""
 "**tab_top_k_extended.tex**: Top-3 with :math:`\\lambda_{\\max}` "
@@ -460,11 +463,11 @@ msgstr ""
 "**tab_top_k_extended.tex** - Top-3 com estatísticas de "
 ":math:`\\lambda_{\\max}` e IC de 95%."
 
-#: ../../usage.rst:285
+#: ../../usage.rst:284
 msgid "**tab_full_ranking.tex**: Full 184-entry ranking (longtable)."
 msgstr "**tab_full_ranking.tex** - Ranking completo com 184 entradas (longtable)."
 
-#: ../../usage.rst:286
+#: ../../usage.rst:285
 #, python-brace-format
 msgid ""
 "**tab_sweet_spots.tex**: Grid point with highest :math:`\\lambda_{\\max}`"
@@ -473,7 +476,7 @@ msgstr ""
 "**tab_sweet_spots.tex** - Ponto da grade com o maior "
 ":math:`\\lambda_{\\max}` por filtro."
 
-#: ../../usage.rst:287
+#: ../../usage.rst:286
 msgid ""
 "**tab_consolidated_top_k.tex**: Top-3 with Kaiser collapsed to best "
 ":math:`\\beta`."
@@ -481,13 +484,13 @@ msgstr ""
 "**tab_consolidated_top_k.tex** - Top-3 com o Kaiser colapsado ao melhor "
 ":math:`\\beta`."
 
-#: ../../usage.rst:288
+#: ../../usage.rst:287
 msgid "**tab_consolidated_extended.tex**: Extended stats, Kaiser consolidated."
 msgstr ""
 "**tab_consolidated_extended.tex** - Estatísticas estendidas, Kaiser "
 "consolidado."
 
-#: ../../usage.rst:289
+#: ../../usage.rst:288
 msgid ""
 "**tab_consolidated_full_ranking.tex**: Full ranking (28 entries), "
 "balanced."
@@ -495,11 +498,11 @@ msgstr ""
 "**tab_consolidated_full_ranking.tex** - Classificação completa (28 "
 "entradas), balanceada."
 
-#: ../../usage.rst:290
+#: ../../usage.rst:289
 msgid "**tab_kaiser_beta_optimal.tex**: Optimal :math:`\\beta` per filter type."
 msgstr "**tab_kaiser_beta_optimal.tex** - :math:`\\beta` ótimo por tipo de filtro."
 
-#: ../../usage.rst:305
+#: ../../usage.rst:304
 msgid ""
 "All tables use ``booktabs`` rules and inline LaTeX math. Captions, column"
 " headers, and filter names are resolved via the i18n system."
@@ -508,11 +511,11 @@ msgstr ""
 "Legendas, cabeçalhos de coluna e nomes de filtros são resolvidos via o "
 "sistema de i18n."
 
-#: ../../usage.rst:309
+#: ../../usage.rst:308
 msgid "Paper figures"
 msgstr "Figuras do artigo"
 
-#: ../../usage.rst:311
+#: ../../usage.rst:310
 msgid ""
 "Renders the SIMAC and JCIS figures at their final printed size (so the "
 "requested point sizes are the point sizes on the page):"
@@ -520,7 +523,7 @@ msgstr ""
 "Gera as figuras do SIMAC e do JCIS no tamanho final de impressão (de modo"
 " que os tamanhos de ponto solicitados sejam os tamanhos na página):"
 
-#: ../../usage.rst:318
+#: ../../usage.rst:317
 msgid ""
 "Emits PDF and SVG under ``paper-figures/simac/`` and ``paper-"
 "figures/jcis/``. Restrict to one manuscript or customise the "
@@ -529,11 +532,11 @@ msgstr ""
 "Emite PDF e SVG em ``paper-figures/simac/`` e ``paper-figures/jcis/``. "
 "Restrinja a um manuscrito ou personalize locais/formatos com as flags:"
 
-#: ../../usage.rst:329
+#: ../../usage.rst:328
 msgid "Manuscript numbers and audit"
 msgstr "Números e auditoria do manuscrito"
 
-#: ../../usage.rst:331
+#: ../../usage.rst:330
 msgid ""
 "``chaotic-pfc paper numbers`` recomputes every number of the journal "
 "article from ``data/sweeps/`` and writes them to JSON; ``--compare OLD "
@@ -545,7 +548,7 @@ msgstr ""
 "compara dois arquivos JSON e ``--sensitivity`` imprime o relatório de "
 "sensibilidade ao limiar:"
 
-#: ../../usage.rst:339
+#: ../../usage.rst:338
 msgid ""
 "``chaotic-pfc paper audit`` is the deterministic consistency check behind"
 " ``make check-paper``: it cross-checks the manuscript against the "
@@ -558,7 +561,7 @@ msgstr ""
 "uma linha ``Summary: N ERROR, M WARN`` e termina com código diferente de "
 "zero em qualquer ERROR:"
 
-#: ../../usage.rst:349
+#: ../../usage.rst:348
 msgid ""
 "``chaotic-pfc paper figures`` regenerates the JCIS figures that the other"
 " commands do not produce (the signals, communication and Kaiser-β panels,"
@@ -572,11 +575,11 @@ msgstr ""
 " determinísticos em ``--out-dir`` (padrão ``articles/jcis/Figures``); "
 "``--only`` restringe a execução a um gerador:"
 
-#: ../../usage.rst:360
+#: ../../usage.rst:359
 msgid "Checkpoint maintenance"
 msgstr "Manutenção de checkpoints"
 
-#: ../../usage.rst:362
+#: ../../usage.rst:361
 msgid ""
 "``chaotic-pfc checkpoints`` groups the maintenance commands for the "
 "versioned checkpoints. ``regenerate`` recomputes them with the current "
@@ -584,21 +587,31 @@ msgid ""
 "refreshes just the manifest), ``compare`` diffs two sweep directories "
 "file by file, ``per-ic`` recomputes them keeping every initial condition,"
 " and ``stats`` dumps the per-configuration table as CSV:"
-msgstr "``chaotic-pfc checkpoints`` agrupa os comandos de manutenção dos checkpoints versionados. ``regenerate`` os recalcula com o kernel atual e regrava o manifesto ``SHA256SUMS`` (``--manifest-only`` atualiza só o manifesto), ``compare`` compara dois diretórios de varredura arquivo a arquivo, ``per-ic`` os recalcula mantendo cada condição inicial, e ``stats`` despeja a tabela por configuração em CSV:"
+msgstr ""
+"``chaotic-pfc checkpoints`` agrupa os comandos de manutenção dos "
+"checkpoints versionados. ``regenerate`` os recalcula com o kernel atual e"
+" regrava o manifesto ``SHA256SUMS`` (``--manifest-only`` atualiza só o "
+"manifesto), ``compare`` compara dois diretórios de varredura arquivo a "
+"arquivo, ``per-ic`` os recalcula mantendo cada condição inicial, e "
+"``stats`` despeja a tabela por configuração em CSV:"
 
-#: ../../usage.rst:377
+#: ../../usage.rst:376
 msgid ""
 "The commands that read sweep checkpoints open every ``.npz`` archive with"
 " ``allow_pickle=False``; a pickled object array is rejected. Files "
 "written before 0.9 must be opened with ``chaotic-pfc 0.8`` and saved "
 "again."
-msgstr "Os comandos que leem checkpoints abrem todo arquivo ``.npz`` com ``allow_pickle=False``; um array de objeto pickled é recusado. Arquivos gravados antes da 0.9 precisam ser abertos com ``chaotic-pfc 0.8`` e salvos de novo."
+msgstr ""
+"Os comandos que leem checkpoints abrem todo arquivo ``.npz`` com "
+"``allow_pickle=False``; um array de objeto pickled é recusado. Arquivos "
+"gravados antes da 0.9 precisam ser abertos com ``chaotic-pfc 0.8`` e "
+"salvos de novo."
 
-#: ../../usage.rst:382
+#: ../../usage.rst:381
 msgid "Language support"
 msgstr "Suporte a idiomas"
 
-#: ../../usage.rst:384
+#: ../../usage.rst:383
 msgid ""
 "The CLI supports bilingual figure labels via the ``--lang`` flag or the "
 "``CHAOTIC_PFC_LANG`` environment variable (which sets the default):"
@@ -607,7 +620,7 @@ msgstr ""
 "``--lang`` ou a variável de ambiente ``CHAOTIC_PFC_LANG`` (que define o "
 "padrão):"
 
-#: ../../usage.rst:399
+#: ../../usage.rst:398
 msgid ""
 "The flag is supported by ``attractors``, ``sensitivity``, ``comm-ideal``,"
 " ``comm-fir``, ``comm-order-n``, ``sweep plot``, ``analysis plot-chaotic-"
@@ -619,39 +632,43 @@ msgstr ""
 "map``, ``analysis plot-chaotic-density``, ``analysis export-tables`` e "
 "``run all``."
 
-#: ../../usage.rst:405
+#: ../../usage.rst:404
 msgid "Further reading"
 msgstr "Leitura adicional"
 
-#: ../../usage.rst:407
+#: ../../usage.rst:406
 msgid ":doc:`architecture`: how the modules fit together."
 msgstr ":doc:`architecture` - como os módulos se integram."
 
-#: ../../usage.rst:408
+#: ../../usage.rst:407
 msgid ":doc:`internals`: Numba kernels, MGS, adaptive early-stop."
 msgstr ":doc:`internals` - kernels Numba, MGS, parada antecipada adaptativa."
 
-#: ../../usage.rst:409
+#: ../../usage.rst:408
 msgid ":doc:`background`: complete theoretical foundations."
 msgstr ":doc:`background` - fundamentos teóricos completos."
 
-#: ../../usage.rst:410
+#: ../../usage.rst:409
 msgid ":doc:`development`: development environment and tooling."
 msgstr ":doc:`development` - ambiente de desenvolvimento e ferramentas."
 
 #~ msgid ""
 #~ "The commands that read sweep checkpoints"
-#~ " (``checkpoints regenerate|compare|stats`` and ``paper"
-#~ " numbers``) load the ``.npz`` files "
-#~ "with ``pickle``. Run them only on "
-#~ "files you trust, never on checkpoints"
-#~ " obtained from an untrusted source."
+#~ " (``checkpoints regenerate|compare|stats`` and "
+#~ "``paper numbers``) load the ``.npz`` "
+#~ "files with ``pickle``. Run them only "
+#~ "on files you trust, never on "
+#~ "checkpoints obtained from an untrusted "
+#~ "source."
 #~ msgstr ""
 #~ "Os comandos que leem checkpoints de "
-#~ "varredura (``checkpoints regenerate|compare|stats`` e "
-#~ "``paper numbers``) carregam os arquivos "
-#~ "``.npz`` com ``pickle``. Execute-os "
-#~ "apenas sobre arquivos confiáveis, nunca "
-#~ "sobre checkpoints obtidos de uma fonte"
-#~ " não confiável."
+#~ "varredura (``checkpoints regenerate|compare|stats`` "
+#~ "e ``paper numbers``) carregam os "
+#~ "arquivos ``.npz`` com ``pickle``. Execute-"
+#~ "os apenas sobre arquivos confiáveis, "
+#~ "nunca sobre checkpoints obtidos de uma"
+#~ " fonte não confiável."
+
+#~ msgid "``--verbose`` / ``-v``: print extra progress information."
+#~ msgstr "imprime informação de progresso extra."
 
