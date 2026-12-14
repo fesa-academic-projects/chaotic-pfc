@@ -648,6 +648,90 @@ def _samples_summary(samples: Any, iters_samples: Any, n_initial: Any) -> tuple[
     return mean, (var / count) ** 0.5, iters_total / count
 
 
+@njit(cache=True, inline="always")
+def _state_dim(Ns: Any) -> int:
+    """State dimension used by the filtered map for *Ns* taps."""
+    if Ns <= 2:
+        return 2
+    if Ns == 3:
+        return 4
+    return int(Ns)
+
+
+@njit(cache=True, inline="always")
+def _fixed_triplet(gain: Any, alpha: Any, beta: Any) -> tuple[Any, Any, Any]:
+    """Positive fixed point and its two filtered coordinates."""
+    p1 = _fixed_point_positive(gain, alpha, beta)
+    return p1, p1, gain * p1
+
+
+@njit(cache=True, inline="always")
+def _initial_state(xx: Any, noise: Any, Ns: Any, p1: Any, p2: Any, p3: Any) -> None:
+    """Write row 0 of *xx* from the perturbation *noise*."""
+    if Ns <= 2:
+        if Ns == 1:
+            xx[0, 0] = 0.1 * noise[0] + p1
+            xx[0, 1] = 0.0
+        else:
+            xx[0, 0] = 0.1 * noise[0] + p1
+            xx[0, 1] = 0.1 * noise[1] + p2
+    else:
+        xx[0, 0] = 0.1 * noise[0] + p1
+        xx[0, 1] = 0.1 * noise[1] + p2
+        xx[0, 2] = 0.1 * noise[2] + p3
+        for k in range(3, Ns):
+            xx[0, k] = 0.1 * noise[k] + p1
+
+
+@njit(cache=True, inline="always")
+def _burn_in_ok(xx: Any, Ns: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> bool:
+    """Burn in the state and return whether row 0 stayed finite."""
+    if Ns <= 2:
+        _burn_in_n12(xx, n_iter, alpha, beta, c)
+    else:
+        _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
+    return not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]))
+
+
+@njit(cache=True, inline="always")
+def _single_vector(
+    xx: Any,
+    vv: Any,
+    lyap_sum: Any,
+    n_map: Any,
+    n_map_min: Any,
+    tol: Any,
+    Ns: Any,
+    c: Any,
+    alpha: Any,
+    beta: Any,
+) -> tuple[Any, Any]:
+    """Single-vector estimator for the 2-tap or the N-tap state."""
+    if Ns <= 2:
+        return _lyap_online_core_v(xx, vv, lyap_sum, n_map, n_map_min, tol, 2, 0, c, alpha, beta)
+    return _lyap_online_core_v(xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, 1, c, alpha, beta)
+
+
+@njit(cache=True, inline="always")
+def _full_spectrum(
+    xx: Any,
+    ww: Any,
+    lyap_sum: Any,
+    n_map: Any,
+    n_map_min: Any,
+    tol: Any,
+    Ns: Any,
+    c: Any,
+    alpha: Any,
+    beta: Any,
+    n_use: Any,
+) -> tuple[Any, Any]:
+    """Full-spectrum estimator for the 2-tap or the N-tap state."""
+    if Ns <= 2:
+        return _lyap_online_n12(xx, ww, lyap_sum, n_map, n_map_min, tol, 2, c, alpha, beta, n_use)
+    return _lyap_online_nN(xx, ww, lyap_sum, n_map, n_map_min, tol, Ns, c, alpha, beta, n_use)
+
+
 @njit(parallel=True, cache=True)
 def _sweep_kernel(
     num_taps_grid: NDArray[Any],
@@ -712,20 +796,13 @@ def _sweep_kernel(
         # It is evaluated in a cancellation-free rationalised form so it
         # stays accurate as G -> 0, with limiting value alpha / (1 - beta)
         # at G = 0.  This form is exact for every G.
-        p1 = _fixed_point_positive(gain, alpha, beta)
-        p2 = p1
-        p3 = gain * p1
+        p1, p2, p3 = _fixed_triplet(gain, alpha, beta)
 
         h_samples = np.full(n_initial, np.nan)
         iters_samples = np.zeros(n_initial, dtype=np.int64)
         diverged = False
 
-        if Ns <= 2:
-            dim = 2
-        elif Ns == 3:
-            dim = 4
-        else:
-            dim = Ns
+        dim = _state_dim(Ns)
         xx = np.empty((2, dim))
         vv = np.empty((2, dim))
         lyap_sum = np.empty(1)
@@ -733,37 +810,15 @@ def _sweep_kernel(
         for ci in range(n_initial):
             noise = perturbations[i, j, ci, :Ns]
 
-            if Ns <= 2:
-                if Ns == 1:
-                    xx[0, 0] = 0.1 * noise[0] + p1
-                    xx[0, 1] = 0.0
-                else:
-                    xx[0, 0] = 0.1 * noise[0] + p1
-                    xx[0, 1] = 0.1 * noise[1] + p2
-                _burn_in_n12(xx, n_iter, alpha, beta, c)
-                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                    diverged = True
-                    break
-                lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, n_map, n_map_min, tol, 2, 0, c, alpha, beta
-                )
-                h_samples[ci] = lam
-                iters_samples[ci] = n_used
-            else:
-                xx[0, 0] = 0.1 * noise[0] + p1
-                xx[0, 1] = 0.1 * noise[1] + p2
-                xx[0, 2] = 0.1 * noise[2] + p3
-                for k in range(3, Ns):
-                    xx[0, k] = 0.1 * noise[k] + p1
-                _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
-                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                    diverged = True
-                    break
-                lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, 1, c, alpha, beta
-                )
-                h_samples[ci] = lam
-                iters_samples[ci] = n_used
+            _initial_state(xx, noise, Ns, p1, p2, p3)
+            if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                diverged = True
+                break
+            lam, n_used = _single_vector(
+                xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, c, alpha, beta
+            )
+            h_samples[ci] = lam
+            iters_samples[ci] = n_used
 
         if not diverged:
             mean, std, iters_mean = _samples_summary(h_samples, iters_samples, n_initial)
@@ -784,55 +839,24 @@ def _sweep_kernel(
                     for ci in range(n_initial):
                         noise = perturbations[i, j, ci, :Ns]
 
-                        if Ns <= 2:
-                            if Ns == 1:
-                                xx[0, 0] = 0.1 * noise[0] + p1
-                                xx[0, 1] = 0.0
-                            else:
-                                xx[0, 0] = 0.1 * noise[0] + p1
-                                xx[0, 1] = 0.1 * noise[1] + p2
-                            _burn_in_n12(xx, n_iter, alpha, beta, c)
-                            if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                                continue
-                            lam, n_used = _lyap_online_n12(
-                                xx,
-                                ww,
-                                lyap_sum_full,
-                                n_map,
-                                n_map_min,
-                                tol,
-                                2,
-                                c,
-                                alpha,
-                                beta,
-                                n_use_full,
-                            )
-                            full_samples[ci] = lam
-                            full_iters[ci] = n_used
-                        else:
-                            xx[0, 0] = 0.1 * noise[0] + p1
-                            xx[0, 1] = 0.1 * noise[1] + p2
-                            xx[0, 2] = 0.1 * noise[2] + p3
-                            for k in range(3, Ns):
-                                xx[0, k] = 0.1 * noise[k] + p1
-                            _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
-                            if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                                continue
-                            lam, n_used = _lyap_online_nN(
-                                xx,
-                                ww,
-                                lyap_sum_full,
-                                n_map,
-                                n_map_min,
-                                tol,
-                                Ns,
-                                c,
-                                alpha,
-                                beta,
-                                n_use_full,
-                            )
-                            full_samples[ci] = lam
-                            full_iters[ci] = n_used
+                        _initial_state(xx, noise, Ns, p1, p2, p3)
+                        if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                            continue
+                        lam, n_used = _full_spectrum(
+                            xx,
+                            ww,
+                            lyap_sum_full,
+                            n_map,
+                            n_map_min,
+                            tol,
+                            Ns,
+                            c,
+                            alpha,
+                            beta,
+                            n_use_full,
+                        )
+                        full_samples[ci] = lam
+                        full_iters[ci] = n_used
 
                     mean_f, std_f, iters_f = _samples_summary(full_samples, full_iters, n_initial)
                     if not np.isnan(mean_f):
@@ -921,16 +945,8 @@ def _sweep_kernel_ic(
         c = fir_bank[i, j, :Ns]
         gain = gains[i, j]
 
-        p1 = _fixed_point_positive(gain, alpha, beta)
-        p2 = p1
-        p3 = gain * p1
-
-        if Ns <= 2:
-            dim = 2
-        elif Ns == 3:
-            dim = 4
-        else:
-            dim = Ns
+        p1, p2, p3 = _fixed_triplet(gain, alpha, beta)
+        dim = _state_dim(Ns)
 
         xx = np.empty((2, dim))
         vv = np.empty((2, dim))
@@ -944,35 +960,14 @@ def _sweep_kernel_ic(
         for ci in range(n_initial):
             noise = perturbations[i, j, ci, :Ns]
 
-            if Ns <= 2:
-                if Ns == 1:
-                    xx[0, 0] = 0.1 * noise[0] + p1
-                    xx[0, 1] = 0.0
-                else:
-                    xx[0, 0] = 0.1 * noise[0] + p1
-                    xx[0, 1] = 0.1 * noise[1] + p2
-                _burn_in_n12(xx, n_iter, alpha, beta, c)
-                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                    ic_class[i, j, ci] = 2
-                    ic_iters[ci] = 0
-                    continue
-                lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, n_map, n_map_min, tol, 2, 0, c, alpha, beta
-                )
-            else:
-                xx[0, 0] = 0.1 * noise[0] + p1
-                xx[0, 1] = 0.1 * noise[1] + p2
-                xx[0, 2] = 0.1 * noise[2] + p3
-                for k in range(3, Ns):
-                    xx[0, k] = 0.1 * noise[k] + p1
-                _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
-                if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
-                    ic_class[i, j, ci] = 2
-                    ic_iters[ci] = 0
-                    continue
-                lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, 1, c, alpha, beta
-                )
+            _initial_state(xx, noise, Ns, p1, p2, p3)
+            if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                ic_class[i, j, ci] = 2
+                ic_iters[ci] = 0
+                continue
+            lam, n_used = _single_vector(
+                xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, c, alpha, beta
+            )
             ic_iters[ci] = n_used
 
             if (
@@ -980,59 +975,26 @@ def _sweep_kernel_ic(
                 and np.isfinite(lam)
                 and abs(lam - LAMBDA_CHAOS_THRESHOLD) < _VONLY_MARGIN
             ):
-                if Ns <= 2:
-                    if Ns == 1:
-                        xx[0, 0] = 0.1 * noise[0] + p1
-                        xx[0, 1] = 0.0
-                    else:
-                        xx[0, 0] = 0.1 * noise[0] + p1
-                        xx[0, 1] = 0.1 * noise[1] + p2
-                    _burn_in_n12(xx, n_iter, alpha, beta, c)
-                    if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
-                        lam, n_used = _lyap_online_n12(
-                            xx,
-                            ww,
-                            lyap_sum_full,
-                            n_map,
-                            n_map_min,
-                            tol,
-                            2,
-                            c,
-                            alpha,
-                            beta,
-                            n_use_full,
-                        )
-                        ic_iters[ci] = n_used
-                        ic_fallback[i, j, ci] = 1
-                    else:
-                        lam = np.nan
-                        ic_fallback[i, j, ci] = 1
+                _initial_state(xx, noise, Ns, p1, p2, p3)
+                if _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                    lam, n_used = _full_spectrum(
+                        xx,
+                        ww,
+                        lyap_sum_full,
+                        n_map,
+                        n_map_min,
+                        tol,
+                        Ns,
+                        c,
+                        alpha,
+                        beta,
+                        n_use_full,
+                    )
+                    ic_iters[ci] = n_used
+                    ic_fallback[i, j, ci] = 1
                 else:
-                    xx[0, 0] = 0.1 * noise[0] + p1
-                    xx[0, 1] = 0.1 * noise[1] + p2
-                    xx[0, 2] = 0.1 * noise[2] + p3
-                    for k in range(3, Ns):
-                        xx[0, k] = 0.1 * noise[k] + p1
-                    _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
-                    if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
-                        lam, n_used = _lyap_online_nN(
-                            xx,
-                            ww,
-                            lyap_sum_full,
-                            n_map,
-                            n_map_min,
-                            tol,
-                            Ns,
-                            c,
-                            alpha,
-                            beta,
-                            n_use_full,
-                        )
-                        ic_iters[ci] = n_used
-                        ic_fallback[i, j, ci] = 1
-                    else:
-                        lam = np.nan
-                        ic_fallback[i, j, ci] = 1
+                    lam = np.nan
+                    ic_fallback[i, j, ci] = 1
 
             ic_lambda[i, j, ci] = lam
             ic_class[i, j, ci] = _ic_class(lam)
