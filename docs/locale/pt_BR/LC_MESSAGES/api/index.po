@@ -47,169 +47,67 @@ msgid ""
 "the source."
 msgstr "Esta página documenta cada módulo público do pacote ``chaotic_pfc``. Cada link abaixo abre a referência do módulo, listando suas funções, classes e dataclasses com assinaturas completas e docstrings no estilo NumPy extraídas do código-fonte."
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`"
-msgstr ":py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`"
+#: ../../api/index.rst:31:<autosummary>:1
+msgid ":py:obj:`chaotic_pfc.dynamics <chaotic_pfc.dynamics>`"
+msgstr ":py:obj:`chaotic_pfc.dynamics <chaotic_pfc.dynamics>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Hénon map variants used as chaotic oscillators in the communication system."
-msgstr ""
-"Variantes do mapa de Hénon usadas como osciladores caóticos no sistema de "
-"comunicação."
+#: ../../api/index.rst:31:<autosummary>:1
+msgid "Chaotic dynamics: maps, Lyapunov exponents, signals, and spectral analysis."
+msgstr "Dinâmica caótica: mapas, expoentes de Lyapunov, sinais e análise espectral."
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.dynamics.signals <chaotic_pfc.dynamics.signals>`"
-msgstr ":py:obj:`chaotic_pfc.dynamics.signals <chaotic_pfc.dynamics.signals>`"
+#: ../../api/index.rst:31:<autosummary>:1
+msgid ":py:obj:`chaotic_pfc.comms <chaotic_pfc.comms>`"
+msgstr ":py:obj:`chaotic_pfc.comms <chaotic_pfc.comms>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Generators for the information-bearing messages of the communication "
-"pipeline."
-msgstr ""
-"Geradores das mensagens portadoras de informação do pipeline de comunicação."
+#: ../../api/index.rst:31:<autosummary>:1
+msgid "Chaotic communication: transmitter, channel, and receiver."
+msgstr "Comunicação caótica: transmissor, canal e receptor."
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`"
-msgstr ""
-":py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Lyapunov exponent computation for the Hénon and pole-filtered maps."
-msgstr ""
-"Cálculo de expoentes de Lyapunov para os mapas de Hénon e filtrados por polo."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`"
-msgstr ""
-":py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Power-spectral-density estimation utilities used by the plotting layer."
-msgstr ""
-"Utilitários de estimação da densidade espectral de potência usados pela "
-"camada de plotagem."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`"
-msgstr ""
-":py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Chaos-based modulator implementing the transmitter protocol."
-msgstr "Modulador baseado em caos que implementa o protocolo do transmissor."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.comms.channel <chaotic_pfc.comms.channel>`"
-msgstr ":py:obj:`chaotic_pfc.comms.channel <chaotic_pfc.comms.channel>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Transmission-channel models between the chaotic transmitter and receiver."
-msgstr ""
-"Modelos de canal de transmissão entre o transmissor caótico e o receptor."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`"
-msgstr ":py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Chaos-synchronisation demodulator implementing the receiver protocol."
-msgstr ""
-"Demodulador por sincronização de caos que implementa o protocolo do receptor."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.comms.protocols <chaotic_pfc.comms.protocols>`"
-msgstr ":py:obj:`chaotic_pfc.comms.protocols <chaotic_pfc.comms.protocols>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Structural contracts for the communication pipeline."
-msgstr "Contratos estruturais para o pipeline de comunicação."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.comms.metrics <chaotic_pfc.comms.metrics>`"
-msgstr ":py:obj:`chaotic_pfc.comms.metrics <chaotic_pfc.comms.metrics>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Error metrics for the chaotic communication experiments."
-msgstr "Métricas de erro para os experimentos de comunicação caótica."
-
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`"
 msgstr ":py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Parameter-sweep computation of Lyapunov exponents for the filtered Henon map."
-msgstr ""
-"Cálculo por varredura de parâmetros dos expoentes de Lyapunov do mapa de "
-"Hénon filtrado."
+#: ../../api/index.rst:31:<autosummary>:1
+msgid "Parameter-sweep computation of Lyapunov exponents for the filtered Henon map."
+msgstr "Cálculo por varredura de parâmetros dos expoentes de Lyapunov do mapa de Hénon filtrado."
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`"
 msgstr ":py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid "Statistical analysis of Lyapunov sweep results."
 msgstr "Análise estatística dos resultados da varredura de Lyapunov."
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`"
-msgstr ":py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`"
+#: ../../api/index.rst:31:<autosummary>:1
+msgid ":py:obj:`chaotic_pfc.plotting <chaotic_pfc.plotting>`"
+msgstr ":py:obj:`chaotic_pfc.plotting <chaotic_pfc.plotting>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "LaTeX table export for chaotic-PFC analysis results."
-msgstr "Exportação de tabelas LaTeX para resultados de análise do chaotic-PFC."
+#: ../../api/index.rst:31:<autosummary>:1
+msgid "Publication-quality figures: attractors, sensitivity, and communication grids."
+msgstr "Figuras com qualidade de publicação: atratores, sensibilidade e grades de comunicação."
 
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
-msgstr ":py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ""
-"Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`."
-msgstr ""
-"Figuras para os mapas de classificação de Lyapunov de :mod:`chaotic_pfc."
-"sweep`."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
-msgstr ""
-":py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Plotly-based 3-D visualisation of a stack of Kaiser β-sweeps."
-msgstr "Visualização 3-D com Plotly de uma pilha de varreduras de β de Kaiser."
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid ":py:obj:`chaotic_pfc.plotting.figures <chaotic_pfc.plotting.figures>`"
-msgstr ":py:obj:`chaotic_pfc.plotting.figures <chaotic_pfc.plotting.figures>`"
-
-#: ../../api/index.rst:41:<autosummary>:1
-msgid "Publication-quality SVG figures with LaTeX-style labels."
-msgstr "Figuras SVG com qualidade de publicação e rótulos em estilo LaTeX."
-
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.config <chaotic_pfc.config>`"
 msgstr ":py:obj:`chaotic_pfc.config <chaotic_pfc.config>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid "Centralised configuration for all experiments."
 msgstr "Configuração centralizada para todos os experimentos."
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.errors <chaotic_pfc.errors>`"
 msgstr ":py:obj:`chaotic_pfc.errors <chaotic_pfc.errors>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid "Exception and warning hierarchy for chaotic-pfc."
 msgstr "Hierarquia de exceções e avisos do chaotic-pfc."
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid ":py:obj:`chaotic_pfc.cli <chaotic_pfc.cli>`"
 msgstr ":py:obj:`chaotic_pfc.cli <chaotic_pfc.cli>`"
 
-#: ../../api/index.rst:41:<autosummary>:1
+#: ../../api/index.rst:31:<autosummary>:1
 msgid "Unified command-line interface for the chaotic_pfc package."
 msgstr "Interface de linha de comando unificada para o pacote chaotic_pfc."
 

@@ -20,21 +20,11 @@ NumPy-style docstrings extracted from the source.
    :toctree: generated
    :recursive:
 
-   chaotic_pfc.dynamics.maps
-   chaotic_pfc.dynamics.signals
-   chaotic_pfc.dynamics.lyapunov
-   chaotic_pfc.dynamics.spectral
-   chaotic_pfc.comms.transmitter
-   chaotic_pfc.comms.channel
-   chaotic_pfc.comms.receiver
-   chaotic_pfc.comms.protocols
-   chaotic_pfc.comms.metrics
+   chaotic_pfc.dynamics
+   chaotic_pfc.comms
    chaotic_pfc.sweep
    chaotic_pfc.stats
-   chaotic_pfc.stats.latex
-   chaotic_pfc.plotting.sweep
-   chaotic_pfc.plotting.volume3d
-   chaotic_pfc.plotting.figures
+   chaotic_pfc.plotting
    chaotic_pfc.config
    chaotic_pfc.errors
    chaotic_pfc.cli

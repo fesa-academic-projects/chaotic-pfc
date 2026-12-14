@@ -5,22 +5,11 @@
 # table cells.  Everything else must be translated.
 
 # api/index.po
-:py:obj:`chaotic_pfc.dynamics.maps <chaotic_pfc.dynamics.maps>`
-:py:obj:`chaotic_pfc.dynamics.signals <chaotic_pfc.dynamics.signals>`
-:py:obj:`chaotic_pfc.dynamics.lyapunov <chaotic_pfc.dynamics.lyapunov>`
-:py:obj:`chaotic_pfc.dynamics.spectral <chaotic_pfc.dynamics.spectral>`
-:py:obj:`chaotic_pfc.comms.transmitter <chaotic_pfc.comms.transmitter>`
-:py:obj:`chaotic_pfc.comms.channel <chaotic_pfc.comms.channel>`
-:py:obj:`chaotic_pfc.comms.receiver <chaotic_pfc.comms.receiver>`
-:py:obj:`chaotic_pfc.comms.protocols <chaotic_pfc.comms.protocols>`
-:py:obj:`chaotic_pfc.comms.metrics <chaotic_pfc.comms.metrics>`
+:py:obj:`chaotic_pfc.dynamics <chaotic_pfc.dynamics>`
+:py:obj:`chaotic_pfc.comms <chaotic_pfc.comms>`
 :py:obj:`chaotic_pfc.sweep <chaotic_pfc.sweep>`
 :py:obj:`chaotic_pfc.stats <chaotic_pfc.stats>`
-:py:obj:`chaotic_pfc.stats.latex <chaotic_pfc.stats.latex>`
-:py:obj:`chaotic_pfc.plotting.sweep <chaotic_pfc.plotting.sweep>`
-Figures for the Lyapunov classification maps of :mod:`chaotic_pfc.sweep`.
-:py:obj:`chaotic_pfc.plotting.volume3d <chaotic_pfc.plotting.volume3d>`
-:py:obj:`chaotic_pfc.plotting.figures <chaotic_pfc.plotting.figures>`
+:py:obj:`chaotic_pfc.plotting <chaotic_pfc.plotting>`
 :py:obj:`chaotic_pfc.config <chaotic_pfc.config>`
 :py:obj:`chaotic_pfc.errors <chaotic_pfc.errors>`
 :py:obj:`chaotic_pfc.cli <chaotic_pfc.cli>`
