@@ -149,3 +149,16 @@ build/review/
 
 # Intermediate outputs of the paper tooling
 .cache/
+
+# LaTeX auxiliary files of the articles (pfc, ftt, jcis). The PDFs and the
+# delivered DOCX stay tracked.
+articles/*/*.aux
+articles/*/*.bbl
+articles/*/*.bcf
+articles/*/*.blg
+articles/*/*.fdb_latexmk
+articles/*/*.fls
+articles/*/*.out
+articles/*/*.run.xml
+articles/*/*.xdv
+articles/*/*-SAVE-ERROR
