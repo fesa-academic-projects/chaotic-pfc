@@ -8,36 +8,15 @@ page outlines the contribution workflow and project conventions.
 
 For environment setup and tooling details, see :doc:`development`.
 
-Philosophy
-----------
+Development workflow
+--------------------
 
-**Think before coding.** Before implementing, state your assumptions,
-surface multiple interpretations of the task, and clarify any ambiguity.
-If a simpler alternative exists, mention it before reaching for
-complexity.
-
-**Simplicity first.** Write the minimum code necessary:
-
-* No features that weren't requested.
-* No single-use abstractions ("in case we need it later").
-* No spurious configurability for hypothetical scenarios.
-* No error handling for states proven impossible by the call chain.
-
-If a 200-line implementation can become 50 lines with the same
-correctness, rewrite it. The test: would a senior engineer call the
-result overcomplicated?
-
-**Surgical changes.** Touch only what the task requires:
-
-* Do not improve adjacent code you were not asked to change.
-* Do not refactor unbroken code.
-* Match the existing style even if you would write it differently.
-* Dead code unrelated to the task: mention it, do not delete it.
-* Clean up only orphans your own changes created.
-
-**Goal-driven execution.** Transform tasks into verifiable goals. For
-multi-step tasks, write a plan with explicit verification checks
-before writing code.
+- Open an issue before a large change.
+- Keep one subject per commit.
+- Start a bug fix with a test that reproduces the bug.
+- Refactoring must not change behaviour, and the tests must pass before and after.
+- Do not reformat code that the change does not touch.
+- Run ``make check-all`` before opening a pull request.
 
 Workflow
 --------
@@ -179,8 +158,8 @@ Guiding principles:
 Public API
 ----------
 
-The canonic public API is defined in
-``chaotic_pfc.__init__`` via the ``__all__`` list (75 symbols).
+The canonical public API is defined in
+``chaotic_pfc.__init__`` via the ``__all__`` list.
 All names in ``__all__`` are re-exported at the top level:
 
 .. code-block:: python
@@ -199,11 +178,12 @@ notice. To add a new public function:
 Optional dependencies
 ---------------------
 
-The project has four optional extras:
+The project has these optional extras:
 
 * ``[fast]``: **numba** for JIT acceleration.
-* ``[dev]``: **pytest**, **ruff**, **mypy**, **pre-commit**.
-* ``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**.
+* ``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**.
+* ``[test]``: **mpmath**, **sympy**.
+* ``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, **jupyter**.
 * ``[viz3d]``: **plotly** for 3-D visualisation.
 
 Optional modules must be importable without their extras. Use lazy
@@ -229,11 +209,16 @@ This project follows **Semantic Versioning** (SemVer):
 * **MINOR**: backwards-compatible new functionality.
 * **PATCH**: backwards-compatible bug fixes.
 
-The version is stored in two places in code (plus ``CITATION.cff``), which must stay in sync:
+The version is stored in the following files, which must stay in sync:
 
 * ``pyproject.toml``: ``project.version`` field.
 * ``src/chaotic_pfc/_version.py``: ``__version__`` string.
-* ``docs/conf.py`` reads ``_pkg_version`` from the package automatically and must not be edited by hand.
+* ``CITATION.cff``: ``version`` and the ``DOI of version X`` description.
+* ``codemeta.json``: ``version`` field.
+* ``.zenodo.json``: ``version`` field.
+* ``README.md``, ``README_pt-BR.md`` and ``docs/citing.rst``: ``version = {X}`` in the BibTeX entry.
+
+``docs/conf.py`` reads ``_pkg_version`` from the package automatically and must not be edited by hand.
 
 The ``[Unreleased]`` section of ``CHANGELOG.md`` is renamed to the
 version number and date on release. See ``RELEASING.md`` in the

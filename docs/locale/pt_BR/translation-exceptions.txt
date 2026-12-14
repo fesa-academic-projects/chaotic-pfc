@@ -69,6 +69,9 @@ L. M. Pecora, T. L. Carroll. "Synchronization in chaotic systems." Physical Revi
 Software
 
 # contributing.po
+``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**.
+``[test]``: **mpmath**, **sympy**.
+``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, **jupyter**.
 Docstrings
 
 # development.po
