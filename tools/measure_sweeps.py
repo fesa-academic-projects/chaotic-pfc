@@ -7,7 +7,10 @@ Numba kernels, then times the 184 sweeps with the production settings.
 
 Usage::
 
-    python tools/measure_sweeps.py --out benchmarks/baseline/sweeps_184.json
+    python tools/measure_sweeps.py --out benchmarks/baseline/sweeps_184_<cpu>.json
+
+The versioned baseline names the CPU, e.g. ``sweeps_184_i7_8550u.json``;
+the default derives that suffix from the current CPU model.
 
 The JSON records the machine, package versions, thread count, warm-up time,
 per-sweep timings and the total time.
@@ -219,10 +222,12 @@ def _run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from chaotic_pfc._machine import cpu_slug
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--out",
-        default="benchmarks/baseline/sweeps_184.json",
+        default=f"benchmarks/baseline/sweeps_184_{cpu_slug()}.json",
         help="Output JSON path.",
     )
     return _run(parser.parse_args(argv))

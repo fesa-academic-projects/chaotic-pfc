@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import platform
+import re
 from pathlib import Path
 
 
@@ -18,4 +19,13 @@ def cpu_model() -> str:
     return platform.processor() or "unknown"
 
 
-__all__ = ["cpu_model"]
+def cpu_slug() -> str:
+    """Return a short filesystem-safe slug of the CPU model."""
+    model = cpu_model()
+    if "Core(TM) " in model:
+        model = model.split("Core(TM) ", 1)[1]
+    model = model.split(" CPU", 1)[0].split("@", 1)[0].strip()
+    return re.sub(r"[^a-z0-9]+", "_", model.lower()).strip("_")
+
+
+__all__ = ["cpu_model", "cpu_slug"]

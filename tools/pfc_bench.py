@@ -14,7 +14,10 @@ factor and the parallel factor.
 
 Usage::
 
-    python tools/pfc_bench.py --out benchmarks/baseline/pfc_bench.json
+    python tools/pfc_bench.py --out benchmarks/baseline/pfc_bench_<cpu>.json
+
+The versioned baseline names the CPU, e.g. ``pfc_bench_i7_8550u.json``;
+the default derives that suffix from the current CPU model.
 
 No checkpoint or figure is written.
 """
@@ -473,6 +476,8 @@ def _both(repeat: int, parallel_repeat: int, out: Path) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from chaotic_pfc._machine import cpu_slug
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--mode",
@@ -495,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("benchmarks/baseline/pfc_bench.json"),
+        default=Path("benchmarks/baseline") / f"pfc_bench_{cpu_slug()}.json",
         help="Output JSON path.",
     )
     args = parser.parse_args(argv)
