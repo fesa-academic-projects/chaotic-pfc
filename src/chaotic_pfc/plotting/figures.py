@@ -330,6 +330,104 @@ class PlotGridOptions:
 _UNSET = object()
 
 
+def _resolve_comm_grid_options(
+    opts: PlotGridOptions | None,
+    time_window: slice,
+    suptitle: str,
+    y_lim_msg: Any,
+    y_lim_sig: Any,
+    y_lim_mhat: Any,
+    h_channel: NDArray[np.float64] | None,
+    save_path: str | None,
+) -> tuple[
+    slice,
+    str,
+    tuple[float, float],
+    tuple[float, float],
+    tuple[float, float],
+    NDArray[np.float64] | None,
+    str | None,
+]:
+    """Resolve the ``PlotGridOptions`` overrides and default axis limits."""
+    if opts is not None:
+        if time_window is None or time_window == slice(0, 300):
+            time_window = opts.time_window
+        if not suptitle:
+            suptitle = opts.suptitle
+        if y_lim_msg is _UNSET:
+            y_lim_msg = opts.y_lim_msg
+        if y_lim_sig is _UNSET:
+            y_lim_sig = opts.y_lim_sig
+        if y_lim_mhat is _UNSET:
+            y_lim_mhat = opts.y_lim_mhat
+        if h_channel is None:
+            h_channel = opts.h_channel
+        if save_path is None:
+            save_path = opts.save_path
+    if y_lim_msg is _UNSET:
+        y_lim_msg = (-1.5, 1.5)
+    if y_lim_sig is _UNSET:
+        y_lim_sig = (-2.5, 2.5)
+    if y_lim_mhat is _UNSET or y_lim_mhat is None:
+        y_lim_mhat = y_lim_msg
+    return time_window, suptitle, y_lim_msg, y_lim_sig, y_lim_mhat, h_channel, save_path
+
+
+def _draw_comm_row(
+    axes: Any,
+    i: int,
+    sig: NDArray[np.float64],
+    psd: NDArray[np.float64],
+    nn: NDArray[np.int64],
+    omega: NDArray[np.float64],
+    time_window: slice,
+    lbl_t: str,
+    lbl_f: str,
+    ct: str,
+    cf: str,
+    dots: bool,
+    ylim: tuple[float, float],
+    h_channel: NDArray[np.float64] | None,
+) -> None:
+    """Draw one row of the communication grid (time domain and PSD)."""
+    ax_t = axes[i, 0]
+    if dots:
+        ax_t.plot(nn, sig[time_window], ".", markersize=5, color=ct)
+    else:
+        ax_t.plot(nn, sig[time_window], color=ct, linewidth=1.2)
+    ax_t.set_ylabel(lbl_t, fontsize=12)
+    ax_t.set_xlim([nn[0], nn[-1]])
+    ax_t.set_ylim(ylim)
+    if i < 3:
+        ax_t.set_xticklabels([])
+    else:
+        ax_t.set_xlabel(r"$n$", fontsize=12)
+    _style(ax_t)
+
+    ax_f = axes[i, 1]
+    ax_f.plot(omega, psd, color=cf, linewidth=1.2)
+    ax_f.set_ylabel(lbl_f, fontsize=12)
+    ax_f.set_ylim([-0.05, 1.08])
+    ax_f.set_xlim([0, 1.0])
+    if i < 3:
+        ax_f.set_xticklabels([])
+    else:
+        ax_f.set_xlabel(r"$\omega / \pi$", fontsize=12)
+    _style(ax_f)
+
+    if i == 1 and h_channel is not None:
+        w_h, H = freqz(h_channel, worN=1024, whole=False)
+        ax_f.plot(
+            w_h / np.pi,
+            np.abs(H),
+            "k--",
+            linewidth=1.5,
+            label=r"$|H_{ch}(e^{j\omega})|$",
+            alpha=0.7,
+        )
+        ax_f.legend(fontsize=9, loc="upper right")
+
+
 def plot_comm_grid(
     n: NDArray[np.int64],
     m: NDArray[np.float64],
@@ -400,27 +498,24 @@ def plot_comm_grid(
     -------
     matplotlib.figure.Figure
     """
-    if opts is not None:
-        if time_window is None or time_window == slice(0, 300):
-            time_window = opts.time_window
-        if not suptitle:
-            suptitle = opts.suptitle
-        if y_lim_msg is _UNSET:
-            y_lim_msg = opts.y_lim_msg
-        if y_lim_sig is _UNSET:
-            y_lim_sig = opts.y_lim_sig
-        if y_lim_mhat is _UNSET:
-            y_lim_mhat = opts.y_lim_mhat
-        if h_channel is None:
-            h_channel = opts.h_channel
-        if save_path is None:
-            save_path = opts.save_path
-    if y_lim_msg is _UNSET:
-        y_lim_msg = (-1.5, 1.5)
-    if y_lim_sig is _UNSET:
-        y_lim_sig = (-2.5, 2.5)
-    if y_lim_mhat is _UNSET or y_lim_mhat is None:
-        y_lim_mhat = y_lim_msg
+    (
+        time_window,
+        suptitle,
+        y_lim_msg,
+        y_lim_sig,
+        y_lim_mhat,
+        h_channel,
+        save_path,
+    ) = _resolve_comm_grid_options(
+        opts,
+        time_window,
+        suptitle,
+        y_lim_msg,
+        y_lim_sig,
+        y_lim_mhat,
+        h_channel,
+        save_path,
+    )
 
     fig, axes = plt.subplots(4, 2, figsize=(14, 12))
     if suptitle:
@@ -472,45 +567,22 @@ def plot_comm_grid(
     for i, ((sig, lbl_t, lbl_f, ct, cf, dots, ylim), psd) in enumerate(
         zip(rows, psds, strict=False)
     ):
-        # ---- Time domain (left column) ----
-        ax_t = axes[i, 0]
-        if dots:
-            ax_t.plot(nn, sig[time_window], ".", markersize=5, color=ct)
-        else:
-            ax_t.plot(nn, sig[time_window], color=ct, linewidth=1.2)
-        ax_t.set_ylabel(lbl_t, fontsize=12)
-        ax_t.set_xlim([nn[0], nn[-1]])
-        ax_t.set_ylim(ylim)
-        if i < 3:
-            ax_t.set_xticklabels([])
-        else:
-            ax_t.set_xlabel(r"$n$", fontsize=12)
-        _style(ax_t)
-
-        # ---- PSD (right column) ----
-        ax_f = axes[i, 1]
-        ax_f.plot(omega, psd, color=cf, linewidth=1.2)
-        ax_f.set_ylabel(lbl_f, fontsize=12)
-        ax_f.set_ylim([-0.05, 1.08])
-        ax_f.set_xlim([0, 1.0])
-        if i < 3:
-            ax_f.set_xticklabels([])
-        else:
-            ax_f.set_xlabel(r"$\omega / \pi$", fontsize=12)
-        _style(ax_f)
-
-        # Overlay channel response on PSD_s panel
-        if i == 1 and h_channel is not None:
-            w_h, H = freqz(h_channel, worN=1024, whole=False)
-            ax_f.plot(
-                w_h / np.pi,
-                np.abs(H),
-                "k--",
-                linewidth=1.5,
-                label=r"$|H_{ch}(e^{j\omega})|$",
-                alpha=0.7,
-            )
-            ax_f.legend(fontsize=9, loc="upper right")
+        _draw_comm_row(
+            axes,
+            i,
+            sig,
+            psd,
+            nn,
+            omega,
+            time_window,
+            lbl_t,
+            lbl_f,
+            ct,
+            cf,
+            dots,
+            ylim,
+            h_channel,
+        )
 
     # Column titles
     axes[0, 0].set_title(t("comm.time_domain", lang=lang), fontsize=12)
