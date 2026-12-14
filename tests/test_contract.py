@@ -110,11 +110,11 @@ _INT_PARAMS = frozenset(
         "window_length",
         "num_taps",
         "bins",
-        "Nitera",
-        "Ndiscard",
+        "n_iter",
+        "n_discard",
         "n_initial",
-        "Nmap",
-        "Nmap_min",
+        "n_map",
+        "n_map_min",
         "top_n",
         "k",
     }
@@ -137,7 +137,7 @@ _FLOAT_PARAMS = frozenset(
         "perturbation",
         "pole_radius",
         "w0",
-        "Gz",
+        "dc_gain",
         "fs",
         "cutoff",
     }
@@ -171,7 +171,7 @@ def _sweep() -> SweepResult:
         window="hamming",
         filter_type="lowpass",
         n_iters_used=np.array([[100.0, 100.0], [100.0, np.nan]]),
-        metadata={"Nitera": 10, "Nmap": 100, "n_initial": 5, "kaiser_beta": 5.0},
+        metadata={"n_iter": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
     )
 
 
@@ -197,7 +197,7 @@ def _baselines() -> dict[str, dict[str, Any]]:
         window="kaiser",
         filter_type="lowpass",
         n_iters_used=np.array([[100.0, 100.0], [100.0, np.nan]]),
-        metadata={"Nitera": 10, "Nmap": 100, "n_initial": 5, "kaiser_beta": 5.0},
+        metadata={"n_iter": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
     )
     kaiser_results = {("lowpass", "kaiser_5.00"): kaiser}
     return {
@@ -218,11 +218,11 @@ def _baselines() -> dict[str, dict[str, Any]]:
         "kaiser_beta_global": {"sweep_results": kaiser_results},
         "kaiser_beta_optimal": {"sweep_results": results},
         "lmax_statistics": {"sweep_result": sweep, "n_bootstrap": 20},
-        "lyapunov_henon2d": {"Nitera": 20, "Ndiscard": 10},
-        "lyapunov_henon2d_ensemble": {"Nitera": 20, "Ndiscard": 10, "n_initial": 2},
+        "lyapunov_henon2d": {"n_iter": 20, "n_discard": 10},
+        "lyapunov_henon2d_ensemble": {"n_iter": 20, "n_discard": 10, "n_initial": 2},
         "lyapunov_max": {"iterate": _iterate, "jacobian": _jacobian, "x0": np.array([0.1, 0.1])},
-        "lyapunov_max_ensemble": {"Nitera": 20, "Ndiscard": 10, "n_initial": 2},
-        "lyapunov_max_pole_filtered": {"Nitera": 20, "Ndiscard": 10},
+        "lyapunov_max_ensemble": {"n_iter": 20, "n_discard": 10, "n_initial": 2},
+        "lyapunov_max_pole_filtered": {"n_iter": 20, "n_discard": 10},
         "lyapunov_spectrum": {
             "iterate": _iterate,
             "jacobian": _jacobian,
@@ -242,8 +242,8 @@ def _baselines() -> dict[str, dict[str, Any]]:
         "run_sweep": {
             "num_taps_grid": [2, 3],
             "cutoff_grid": np.array([0.2, 0.5]),
-            "Nitera": 5,
-            "Nmap": 20,
+            "n_iter": 5,
+            "n_map": 20,
             "n_initial": 1,
             "warmup": False,
         },

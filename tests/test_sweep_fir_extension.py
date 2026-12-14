@@ -16,7 +16,7 @@ from chaotic_pfc.sweep import precompute_fir_bank, run_sweep
 
 ORDERS = np.array([3, 5])
 CUTOFFS = np.array([0.2, 0.4])
-KERNEL = dict(Nitera=50, Nmap=200, n_initial=3, seed=1, adaptive=False, warmup=False)
+KERNEL = dict(n_iter=50, n_map=200, n_initial=3, seed=1, adaptive=False, warmup=False)
 
 
 def _catalogue() -> np.ndarray:

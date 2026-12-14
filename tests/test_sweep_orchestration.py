@@ -34,8 +34,8 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            Nitera=30,
-            Nmap=150,
+            n_iter=30,
+            n_map=150,
             n_initial=3,
             seed=42,
             warmup=True,
@@ -51,8 +51,8 @@ class TestRunSweep(unittest.TestCase):
 
     def test_metadata_populated(self):
         meta = self.result.metadata
-        self.assertEqual(meta["Nitera"], 30)
-        self.assertEqual(meta["Nmap"], 150)
+        self.assertEqual(meta["n_iter"], 30)
+        self.assertEqual(meta["n_map"], 150)
         self.assertEqual(meta["n_initial"], 3)
         self.assertEqual(meta["seed"], 42)
         self.assertEqual(meta["bandwidth"], 0.05)
@@ -77,8 +77,8 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            Nitera=30,
-            Nmap=150,
+            n_iter=30,
+            n_map=150,
             n_initial=3,
             seed=42,
             warmup=False,
@@ -111,8 +111,8 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            Nitera=30,
-            Nmap=150,
+            n_iter=30,
+            n_map=150,
             n_initial=3,
             seed=99,  # different from self.result's seed=42
             warmup=False,
@@ -151,8 +151,8 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            Nitera=100,
-            Nmap=500,
+            n_iter=100,
+            n_map=500,
             n_initial=4,
             seed=42,
             warmup=True,
@@ -165,18 +165,18 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            Nitera=100,
-            Nmap=500,
+            n_iter=100,
+            n_map=500,
             n_initial=4,
             seed=42,
             warmup=False,
             adaptive=True,
-            Nmap_min=100,
+            n_map_min=100,
             tol=1e-2,
         )
 
     def test_n_iters_used_filled(self):
-        """In non-adaptive mode every finite cell uses exactly Nmap iters."""
+        """In non-adaptive mode every finite cell uses exactly n_map iters."""
         ni = self.ref.n_iters_used
         self.assertIsNotNone(ni)
         self.assertEqual(ni.shape, self.ref.h.shape)
@@ -184,15 +184,15 @@ class TestAdaptive(unittest.TestCase):
         np.testing.assert_array_equal(ni[finite], 500.0)
 
     def test_adaptive_uses_fewer_iters(self):
-        """Adaptive mode should average fewer than Nmap iterations."""
+        """Adaptive mode should average fewer than n_map iterations."""
         ni = self.ada.n_iters_used
         self.assertIsNotNone(ni)
         finite = np.isfinite(ni)
         self.assertTrue(np.any(finite), "expected at least one finite point")
-        # All used counts must lie in [Nmap_min, Nmap]
+        # All used counts must lie in [n_map_min, n_map]
         self.assertTrue(np.all(ni[finite] >= 100))
         self.assertTrue(np.all(ni[finite] <= 500))
-        # And the mean should be strictly less than Nmap (otherwise
+        # And the mean should be strictly less than n_map (otherwise
         # adaptive is pointless)
         self.assertLess(ni[finite].mean(), 500.0)
 
@@ -200,8 +200,8 @@ class TestAdaptive(unittest.TestCase):
         """Adaptive λ_max must be close to the non-adaptive estimate.
 
         The threshold (0.05) is loose because with these tiny test
-        parameters (Nmap=500, n_initial=4) the reference itself is
-        noisy. Production sweeps with Nmap=3000, n_initial=25 see
+        parameters (n_map=500, n_initial=4) the reference itself is
+        noisy. Production sweeps with n_map=3000, n_initial=25 see
         |Δλ| < 0.01 in the worst case.
         """
         both = np.isfinite(self.ref.h) & np.isfinite(self.ada.h)
@@ -214,13 +214,13 @@ class TestAdaptive(unittest.TestCase):
         )
 
     def test_adaptive_metadata(self):
-        """Adaptive metadata must record Nmap_min and tol."""
+        """Adaptive metadata must record n_map_min and tol."""
         self.assertTrue(self.ada.metadata["adaptive"])
-        self.assertEqual(self.ada.metadata["Nmap_min"], 100)
+        self.assertEqual(self.ada.metadata["n_map_min"], 100)
         self.assertEqual(self.ada.metadata["tol"], 1e-2)
         # Non-adaptive must record None for adaptive-only fields
         self.assertFalse(self.ref.metadata["adaptive"])
-        self.assertIsNone(self.ref.metadata["Nmap_min"])
+        self.assertIsNone(self.ref.metadata["n_map_min"])
 
     def test_adaptive_determinism(self):
         """Same seed must give identical results in adaptive mode too."""
@@ -229,13 +229,13 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            Nitera=100,
-            Nmap=500,
+            n_iter=100,
+            n_map=500,
             n_initial=4,
             seed=42,
             warmup=False,
             adaptive=True,
-            Nmap_min=100,
+            n_map_min=100,
             tol=1e-2,
         )
         np.testing.assert_array_equal(np.isnan(self.ada.h), np.isnan(ada2.h))
@@ -243,27 +243,27 @@ class TestAdaptive(unittest.TestCase):
         np.testing.assert_array_equal(self.ada.h[finite], ada2.h[finite])
         np.testing.assert_array_equal(self.ada.n_iters_used[finite], ada2.n_iters_used[finite])
 
-    def test_invalid_Nmap_min(self):
+    def test_invalid_n_map_min(self):
         kw = dict(
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.2, 0.8, 3),
-            Nitera=20,
-            Nmap=200,
+            n_iter=20,
+            n_map=200,
             n_initial=2,
             warmup=False,
         )
-        # Nmap_min > Nmap is invalid
+        # n_map_min > n_map is invalid
         with self.assertRaises(ValueError):
-            run_sweep(adaptive=True, Nmap_min=300, tol=1e-2, **kw)
-        # Nmap_min == Nmap is a no-op; raise rather than silently disable
+            run_sweep(adaptive=True, n_map_min=300, tol=1e-2, **kw)
+        # n_map_min == n_map is a no-op; raise rather than silently disable
         with self.assertRaises(ValueError):
-            run_sweep(adaptive=True, Nmap_min=200, tol=1e-2, **kw)
-        # Nmap_min < 1 is invalid
+            run_sweep(adaptive=True, n_map_min=200, tol=1e-2, **kw)
+        # n_map_min < 1 is invalid
         with self.assertRaises(ValueError):
-            run_sweep(adaptive=True, Nmap_min=0, tol=1e-2, **kw)
+            run_sweep(adaptive=True, n_map_min=0, tol=1e-2, **kw)
         # tol <= 0 is invalid
         with self.assertRaises(ValueError):
-            run_sweep(adaptive=True, Nmap_min=50, tol=0.0, **kw)
+            run_sweep(adaptive=True, n_map_min=50, tol=0.0, **kw)
 
 
 class TestWarmupKernel(unittest.TestCase):
@@ -275,8 +275,8 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3]),
                 cutoff_grid=cutoffs,
-                Nitera=20,
-                Nmap=50,
+                n_iter=20,
+                n_map=50,
                 n_initial=2,
                 seed=42,
                 warmup=True,
@@ -286,8 +286,8 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3]),
                 cutoff_grid=cutoffs,
-                Nitera=20,
-                Nmap=50,
+                n_iter=20,
+                n_map=50,
                 n_initial=2,
                 seed=42,
                 warmup=False,
@@ -314,8 +314,8 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3, 4]),
                 cutoff_grid=np.array([0.25, 0.5]),
-                Nitera=10,
-                Nmap=50,
+                n_iter=10,
+                n_map=50,
                 n_initial=2,
                 seed=42,
                 warmup=True,
@@ -347,8 +347,8 @@ class TestThreadDeterminism(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.array([2, 3, 4, 5]),
             cutoff_grid=np.linspace(0.2, 0.8, 5),
-            Nitera=30,
-            Nmap=150,
+            n_iter=30,
+            n_map=150,
             n_initial=2,
             seed=42,
             warmup=False,

@@ -97,8 +97,8 @@ def _build(sr: Any) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.
 def _scan_cells(sr: Any, data: tuple[Any, ...]) -> list[dict[str, Any]]:
     orders, cutoffs, bank, gains, perturbations = data
     h = np.asarray(sr.h, dtype=np.float64)
-    nitera = int(sr.metadata["Nitera"])
-    nmap = int(sr.metadata["Nmap"])
+    nitera = int(sr.metadata["n_iter"])
+    nmap = int(sr.metadata["n_map"])
     rows: list[dict[str, Any]] = []
     beta_label = "" if sr.window != "kaiser" else f"{float(sr.metadata['kaiser_beta']):g}"
     for i, Ns_raw in enumerate(orders):

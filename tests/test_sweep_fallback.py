@@ -59,7 +59,7 @@ class TestHybridFallback(unittest.TestCase):
             self._marginal_cell_setup()
         )
         p2 = p1
-        Nmap, Nitera = 3000, 500
+        n_map, n_iter = 3000, 500
         dim = Ns
 
         # Direct full-spectrum: average over 25 ICs
@@ -73,7 +73,7 @@ class TestHybridFallback(unittest.TestCase):
             for k in range(3, Ns):
                 xx[0, k] = 0.1 * noise[k] + p1
             tick = 0
-            for it_t in range(Nitera):
+            for it_t in range(n_iter):
                 _henon_nN_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
                 tick = 1 - tick
                 if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -86,7 +86,7 @@ class TestHybridFallback(unittest.TestCase):
             ww = np.empty((2, dim, dim))
             lf = np.empty(dim)
             lam_f, _ = _lyap_online_nN(
-                xx.copy(), ww, lf, Nmap, Nmap, 0.0, Ns, c.copy(), alpha, beta
+                xx.copy(), ww, lf, n_map, n_map, 0.0, Ns, c.copy(), alpha, beta
             )
             lam_f_samples[ci] = lam_f
         total_f = 0.0
@@ -106,9 +106,9 @@ class TestHybridFallback(unittest.TestCase):
             gains,
             pert,
             task,
-            Nitera,
-            Nmap,
-            Nmap,
+            n_iter,
+            n_map,
+            n_map,
             0.0,
             25,
             alpha,

@@ -193,7 +193,7 @@
       ]
     },
     "estimador_parametros": {
-      "source": "JCIS, subseção do estimador: 25 condições iniciais em hipercubo de lado 0,1, 500 iterações de transitório, EST.Nmap (3.000) de acúmulo, renormalização a cada 10, checagem a cada 100, tolerância 10^-3 e semente 42",
+      "source": "JCIS, subseção do estimador: 25 condições iniciais em hipercubo de lado 0,1, 500 iterações de transitório, EST.n_map (3.000) de acúmulo, renormalização a cada 10, checagem a cada 100, tolerância 10^-3 e semente 42",
       "values": [
         25,
         0.1,
@@ -404,7 +404,7 @@
       ]
     },
     "enlace_quantizado": {
-      "source": "artigo PFC, Seção 5.5: filtro do enlace (Nz=8, Hamming, 0,52pi) quantizado em 16, 12 e 8 bits; maior expoente de Lyapunov calculado por run_sweep com o mesmo protocolo da varredura (Nitera=500, Nmap=3000, 25 condições iniciais, semente 42, parada adaptativa); G é a soma dos coeficientes quantizados. Valores: 16 bits lambda=0,076873 G=1,00000267; 12 bits lambda=0,078259 G=1,00009789; 8 bits lambda=0,078097 G=0,99654897.",
+      "source": "artigo PFC, Seção 5.5: filtro do enlace (Nz=8, Hamming, 0,52pi) quantizado em 16, 12 e 8 bits; maior expoente de Lyapunov calculado por run_sweep com o mesmo protocolo da varredura (n_iter=500, n_map=3000, 25 condições iniciais, semente 42, parada adaptativa); G é a soma dos coeficientes quantizados. Valores: 16 bits lambda=0,076873 G=1,00000267; 12 bits lambda=0,078259 G=1,00009789; 8 bits lambda=0,078097 G=0,99654897.",
       "values": [
         0.0769,
         0.0783,

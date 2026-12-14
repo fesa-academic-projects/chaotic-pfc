@@ -837,7 +837,7 @@ def _wilson_interval(count: int, total: int) -> tuple[float, float]:
 def section_review_metrics(out: dict[str, Any]) -> None:
     """Labels from the long-horizon and spectrum review summaries."""
     out["STAT.bonferroni_alpha"] = round_fraction(Fraction(5, 400), 4)
-    out["EST.Nmap"] = str(DEFAULT_CONFIG.sweep.Nmap)
+    out["EST.n_map"] = str(DEFAULT_CONFIG.sweep.n_map)
     long_horizon = Path("data/analysis_output/review/long_horizon_summary.json")
     if long_horizon.is_file():
         data = json.loads(long_horizon.read_text())
@@ -1164,14 +1164,14 @@ def seed_runs(root: Path, recs: Any) -> dict[str, Any]:
                     num_taps_grid=sr.num_taps_grid,
                     cutoff_grid=sr.cutoff_grid,
                     bandwidth=float(m.get("bandwidth", BANDWIDTH)),
-                    Nitera=int(m["Nitera"]),
-                    Nmap=int(m["Nmap"]),
+                    n_iter=int(m["n_iter"]),
+                    n_map=int(m["n_map"]),
                     n_initial=int(m["n_initial"]),
                     alpha=float(m["alpha"]),
                     beta=float(m["beta"]),
                     seed=seed,
                     adaptive=bool(m["adaptive"]),
-                    Nmap_min=int(m["Nmap_min"]),
+                    n_map_min=int(m["n_map_min"]),
                     tol=float(m["tol"]),
                     fallback_mode=1,
                     warmup=True,
@@ -1291,11 +1291,11 @@ def validation_single_vector() -> float:
         filter_type="lowpass",
         num_taps_grid=np.array([1], dtype=np.int64),
         cutoff_grid=np.array([0.5], dtype=np.float64),
-        Nitera=500,
-        Nmap=3000,
+        n_iter=500,
+        n_map=3000,
         n_initial=25,
         adaptive=True,
-        Nmap_min=500,
+        n_map_min=500,
         tol=1e-3,
         seed=42,
     )

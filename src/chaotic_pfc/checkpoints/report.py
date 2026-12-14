@@ -9,9 +9,9 @@ a caveat, not a measurement, and the ``NaN`` count per configuration is
 printed so the assumption is visible.
 
 Divergence rule, read from the kernel (``_kernel.py``): a cell becomes ``NaN``
-when at least one of the 25 initial conditions diverges during the ``Nitera``
+when at least one of the 25 initial conditions diverges during the ``n_iter``
 burn-in (an OR over the ensemble in ``_burn_in_n12`` and ``_burn_in_nN`` inside
-``_sweep_kernel``). An IC that diverges later, inside the ``Nmap`` Lyapunov
+``_sweep_kernel``). An IC that diverges later, inside the ``n_map`` Lyapunov
 window, is dropped and the cell value is the mean over the remaining finite ICs
 (``_lyap_online_core``, ``_lyap_online_core_v`` and ``_samples_summary``).
 
@@ -82,7 +82,7 @@ def load_configs(sweep_dir: Path) -> list[dict[str, Any]]:
             if sr.n_iters_used is not None
             else np.array([], dtype=float)
         )
-        cap = float(md.get("Nmap", 0) or 0)
+        cap = float(md.get("n_map", 0) or 0)
         at_cap = (
             float(np.count_nonzero(niters >= cap) / niters.size) if niters.size and cap else 0.0
         )
@@ -210,7 +210,7 @@ def print_by_filter(configs: list[dict[str, Any]]) -> None:
 
 def print_iters_distribution(configs: list[dict[str, Any]]) -> None:
     """Print the distribution of iterations used."""
-    print("\nn_iters_used distribution per configuration (sorted by fraction at the Nmap cap):")
+    print("\nn_iters_used distribution per configuration (sorted by fraction at the n_map cap):")
     header = (
         f"{'filter':<9} {'window':<15} {'beta':>5} {'min':>6} {'q1':>6} {'med':>6} "
         f"{'q3':>6} {'max':>6} {'at_cap%':>8}"

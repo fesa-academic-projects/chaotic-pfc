@@ -67,10 +67,10 @@ class FixedPointInfo(TypedDict):
 
 
 def _pole_filter_coeffs(
-    Gz: float, pole_radius: float, w0: float
+    dc_gain: float, pole_radius: float, w0: float
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Build the (b, a) vectors for the 4-D pole-filtered Hénon map."""
-    b = Gz * np.array([1.0, 0.0, 0.0])
+    b = dc_gain * np.array([1.0, 0.0, 0.0])
     a = -np.array([1.0, -2.0 * pole_radius * np.cos(w0), pole_radius**2])
     return b, a
 
@@ -115,7 +115,7 @@ def _fixed_point(
     vf = G * xf / (1.0 - H)
     if not (np.isfinite(xf) and np.isfinite(vf)):
         raise InvalidParameterError(
-            f"non-finite fixed point for alpha={alpha}, beta={beta}, Gz={G}"
+            f"non-finite fixed point for alpha={alpha}, beta={beta}, dc_gain={G}"
         )
     return np.array([xf, xf, vf, vf])
 
@@ -227,8 +227,8 @@ def _lyapunov_spectrum(
     x: NDArray[np.float64],
     iterate: Callable[[NDArray[np.float64]], NDArray[np.float64]],
     jacobian: Callable[[NDArray[np.float64]], NDArray[np.float64]],
-    Nitera: int,
-    Ndiscard: int,
+    n_iter: int,
+    n_discard: int,
 ) -> NDArray[np.float64]:
     """Run the QR/Gram-Schmidt Lyapunov estimator from a single IC.
 
@@ -240,7 +240,7 @@ def _lyapunov_spectrum(
         ``x_next = iterate(x)``.
     jacobian
         ``J = jacobian(x)`` of shape ``(dim, dim)``.
-    Nitera, Ndiscard
+    n_iter, n_discard
         Number of QR iterations (post-transient) and burn-in steps.
 
     Returns
@@ -255,15 +255,15 @@ def _lyapunov_spectrum(
         if not _all_finite(x):
             return np.full(dim, np.nan)
 
-        for _ in range(Ndiscard):
+        for _ in range(n_discard):
             x = iterate(x)
             if not _all_finite(x):
                 return np.full(dim, np.nan)
 
         W = np.eye(dim)
-        log_r = np.zeros((dim, Nitera))
+        log_r = np.zeros((dim, n_iter))
 
-        for i in range(Nitera):
+        for i in range(n_iter):
             Z = jacobian(x) @ W
             if not _all_finite(Z):
                 return np.full(dim, np.nan)
@@ -282,8 +282,8 @@ def lyapunov_spectrum(
     jacobian: Callable[[NDArray[np.float64]], NDArray[np.float64]],
     x0: NDArray[np.float64],
     *,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     on_divergence: DivergencePolicy = "nan",
 ) -> NDArray[np.float64]:
     """Estimate the full Lyapunov spectrum of an arbitrary discrete-time map.
@@ -300,9 +300,9 @@ def lyapunov_spectrum(
         ``J = jacobian(x)`` of shape ``(dim, dim)``.
     x0
         Initial condition, shape ``(dim,)``.
-    Nitera
+    n_iter
         Number of QR iterations used to accumulate the log-norms.
-    Ndiscard
+    n_discard
         Number of burn-in iterations discarded before the QR loop.
 
     Returns
@@ -338,7 +338,7 @@ def lyapunov_spectrum(
     InvalidParameterError
         If ``iterate``/``jacobian`` is not callable, ``x0`` is not a
         non-empty finite 1-D array, ``jacobian(x0)`` does not have shape
-        ``(dim, dim)``, or ``Nitera``/``Ndiscard`` is out of range.
+        ``(dim, dim)``, or ``n_iter``/``n_discard`` is out of range.
     DivergenceError
         If the trajectory diverges and ``on_divergence='raise'``.
     """
@@ -347,8 +347,8 @@ def lyapunov_spectrum(
     if not callable(jacobian):
         raise InvalidParameterError(f"jacobian must be callable, got {jacobian!r}")
     x0_arr = require_1d_nonempty("x0", x0)
-    Nitera = require_positive_int("Nitera", Nitera, min_value=1)
-    Ndiscard = require_positive_int("Ndiscard", Ndiscard, min_value=0)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=1)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     policy = require_divergence_policy(on_divergence)
     dim = x0_arr.size
     try:
@@ -357,11 +357,11 @@ def lyapunov_spectrum(
         raise InvalidParameterError(f"jacobian(x0) evaluation failed: {exc}") from exc
     if j0.shape != (dim, dim):
         raise InvalidParameterError(f"jacobian(x0) must have shape ({dim}, {dim}), got {j0.shape}")
-    exps = _lyapunov_spectrum(x0_arr, iterate, jacobian, Nitera=Nitera, Ndiscard=Ndiscard)
+    exps = _lyapunov_spectrum(x0_arr, iterate, jacobian, n_iter=n_iter, n_discard=n_discard)
     if policy != "nan" and not np.all(np.isfinite(exps)):
         handle_divergence(
             policy,
-            f"lyapunov_spectrum(dim={dim}, Nitera={Nitera}, Ndiscard={Ndiscard}) diverged",
+            f"lyapunov_spectrum(dim={dim}, n_iter={n_iter}, n_discard={n_discard}) diverged",
         )
     return exps
 
@@ -371,8 +371,8 @@ def lyapunov_max(
     jacobian: Callable[[NDArray[np.float64]], NDArray[np.float64]],
     x0: NDArray[np.float64],
     *,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     on_divergence: DivergencePolicy = "nan",
 ) -> float:
     """Largest Lyapunov exponent of an arbitrary map (see :func:`lyapunov_spectrum`).
@@ -402,8 +402,8 @@ def lyapunov_max(
         iterate,
         jacobian,
         x0,
-        Nitera=Nitera,
-        Ndiscard=Ndiscard,
+        n_iter=n_iter,
+        n_discard=n_discard,
         on_divergence=on_divergence,
     )
     return float(np.max(exponents))
@@ -412,11 +412,11 @@ def lyapunov_max(
 def lyapunov_max_pole_filtered(
     alpha: float = 1.4,
     beta: float = 0.3,
-    Gz: float = 1.0,
+    dc_gain: float = 1.0,
     pole_radius: float = 0.975,
     w0: float = 0.0,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     perturbation: float = 0.1,
     seed: int = 42,
     *,
@@ -431,7 +431,7 @@ def lyapunov_max_pole_filtered(
         Hénon :math:`\\alpha` parameter.
     beta
         Hénon :math:`\\beta` parameter.
-    Gz
+    dc_gain
         Pole-filter input gain. Governs the filter's DC gain and the
         fixed-point location.
     pole_radius
@@ -440,10 +440,10 @@ def lyapunov_max_pole_filtered(
     w0
         Angular frequency ``ω₀`` of the pole in radians/sample.
         ``w0 = 0`` places both poles on the real axis.
-    Nitera
+    n_iter
         Number of QR iterations (post-transient) over which the log-norm
         is accumulated.
-    Ndiscard
+    n_discard
         Number of burn-in iterations discarded before the QR loop starts.
     perturbation
         Half-width of the uniform sampling box around the fixed point,
@@ -470,18 +470,18 @@ def lyapunov_max_pole_filtered(
     dim = 4
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
-    Gz = require_finite("Gz", Gz)
+    dc_gain = require_finite("dc_gain", dc_gain)
     pole_radius = require_in_range("pole_radius", pole_radius, 0.0, 1.0, closed="left")
     w0 = require_finite("w0", w0)
-    Nitera = require_positive_int("Nitera", Nitera, min_value=1)
-    Ndiscard = require_positive_int("Ndiscard", Ndiscard, min_value=0)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=1)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     perturbation = require_finite("perturbation", perturbation)
     if perturbation <= 0:
         raise InvalidParameterError(f"perturbation must be > 0, got {perturbation}")
     seed_val = require_seed("seed", seed)
     policy = require_divergence_policy(on_divergence)
 
-    b, a = _pole_filter_coeffs(Gz, pole_radius, w0)
+    b, a = _pole_filter_coeffs(dc_gain, pole_radius, w0)
 
     xf = _fixed_point(alpha, beta, b, a)
     J_fp = _jacobian(beta, b, a, xf)
@@ -496,8 +496,8 @@ def lyapunov_max_pole_filtered(
         x,
         iterate=lambda y: _iterate(alpha, beta, b, a, y),
         jacobian=lambda y: _jacobian(beta, b, a, y),
-        Nitera=Nitera,
-        Ndiscard=Ndiscard,
+        n_iter=n_iter,
+        n_discard=n_discard,
     )
     if policy != "nan" and not np.all(np.isfinite(exponents)):
         handle_divergence(
@@ -517,7 +517,7 @@ def lyapunov_max_pole_filtered(
 def fixed_point_stability(
     alpha: float = 1.4,
     beta: float = 0.3,
-    Gz: float = 1.0,
+    dc_gain: float = 1.0,
     pole_radius: float = 0.975,
     w0: float = 0.0,
 ) -> FixedPointInfo:
@@ -529,7 +529,7 @@ def fixed_point_stability(
         Hénon :math:`\\alpha` parameter.
     beta
         Hénon :math:`\\beta` parameter.
-    Gz
+    dc_gain
         Pole-filter input gain.
     pole_radius
         Pole radius ``r``.  Must satisfy ``0 ≤ r < 1``.
@@ -549,10 +549,10 @@ def fixed_point_stability(
     """
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
-    Gz = require_finite("Gz", Gz)
+    dc_gain = require_finite("dc_gain", dc_gain)
     pole_radius = require_in_range("pole_radius", pole_radius, 0.0, 1.0, closed="left")
     w0 = require_finite("w0", w0)
-    b, a = _pole_filter_coeffs(Gz, pole_radius, w0)
+    b, a = _pole_filter_coeffs(dc_gain, pole_radius, w0)
     xf = _fixed_point(alpha, beta, b, a)
     J_fp = _jacobian(beta, b, a, xf)
     eigs = np.linalg.eigvals(J_fp)
@@ -628,8 +628,8 @@ def _henon2d_iterate(alpha: float, beta: float, x: NDArray[np.float64]) -> NDArr
 def lyapunov_henon2d(
     alpha: float = 1.4,
     beta: float = 0.3,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     perturbation: float = 0.1,
     seed: int = 42,
     *,
@@ -643,9 +643,9 @@ def lyapunov_henon2d(
         Hénon :math:`\\alpha` parameter.
     beta
         Hénon :math:`\\beta` parameter.
-    Nitera
+    n_iter
         Number of QR iterations (post-transient).
-    Ndiscard
+    n_discard
         Number of burn-in iterations discarded before the QR loop.
     perturbation
         Half-width of the uniform box around the positive fixed point
@@ -684,8 +684,8 @@ def lyapunov_henon2d(
     dim = 2
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
-    Nitera = require_positive_int("Nitera", Nitera, min_value=1)
-    Ndiscard = require_positive_int("Ndiscard", Ndiscard, min_value=0)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=1)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     perturbation = require_finite("perturbation", perturbation)
     if perturbation <= 0:
         raise InvalidParameterError(f"perturbation must be > 0, got {perturbation}")
@@ -710,8 +710,8 @@ def lyapunov_henon2d(
         x,
         iterate=lambda y: _henon2d_iterate(alpha, beta, y),
         jacobian=lambda y: _henon2d_jacobian(beta, y),
-        Nitera=Nitera,
-        Ndiscard=Ndiscard,
+        n_iter=n_iter,
+        n_discard=n_discard,
     )
     if policy != "nan" and not np.all(np.isfinite(exponents)):
         handle_divergence(
@@ -739,8 +739,8 @@ def lyapunov_henon2d(
 #   1. Compute the analytic fixed point x_f.
 #   2. Draw N_ci initial conditions uniformly in [x_f·(1−p), x_f·(1+p)],
 #      independently per component.
-#   3. For each IC, discard a transient of length Ndiscard and then run
-#      the Lyapunov estimator over Nitera iterations.
+#   3. For each IC, discard a transient of length n_discard and then run
+#      the Lyapunov estimator over n_iter iterations.
 #   4. Report per-IC exponents + λ_max, plus aggregated statistics.
 #
 # The 2-D variant uses the positive fixed point x_f^+ as the centre of
@@ -862,8 +862,8 @@ def _run_ensemble(
     stable: bool,
     iterate: Callable[[NDArray[np.float64]], NDArray[np.float64]],
     jacobian: Callable[[NDArray[np.float64]], NDArray[np.float64]],
-    Nitera: int,
-    Ndiscard: int,
+    n_iter: int,
+    n_discard: int,
     perturbation: float,
     n_initial: int,
     seed: int | None,
@@ -883,7 +883,7 @@ def _run_ensemble(
     lmax_per_ci = np.empty(n_initial)
 
     for i in range(n_initial):
-        exps = _lyapunov_spectrum(ics[i], iterate, jacobian, Nitera=Nitera, Ndiscard=Ndiscard)
+        exps = _lyapunov_spectrum(ics[i], iterate, jacobian, n_iter=n_iter, n_discard=n_discard)
         exponents_per_ci[i] = exps
         lmax_per_ci[i] = float(np.max(exps))
 
@@ -909,11 +909,11 @@ def _run_ensemble(
 def lyapunov_max_ensemble(
     alpha: float = 1.4,
     beta: float = 0.3,
-    Gz: float = 1.0,
+    dc_gain: float = 1.0,
     pole_radius: float = 0.975,
     w0: float = 0.0,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     perturbation: float = 0.1,
     n_initial: int = 20,
     seed: int | None = 42,
@@ -928,15 +928,15 @@ def lyapunov_max_ensemble(
         Hénon :math:`\\alpha` parameter.
     beta
         Hénon :math:`\\beta` parameter.
-    Gz
+    dc_gain
         Pole-filter input gain.
     pole_radius
         Pole radius ``r``.  Must satisfy ``0 ≤ r < 1``.
     w0
         Pole angular frequency ``ω₀`` in radians/sample.
-    Nitera
+    n_iter
         Number of QR iterations per initial condition.
-    Ndiscard
+    n_discard
         Number of burn-in iterations discarded per IC.
     perturbation
         Half-width of the uniform box around the fixed point from which
@@ -957,11 +957,11 @@ def lyapunov_max_ensemble(
     """
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
-    Gz = require_finite("Gz", Gz)
+    dc_gain = require_finite("dc_gain", dc_gain)
     pole_radius = require_in_range("pole_radius", pole_radius, 0.0, 1.0, closed="left")
     w0 = require_finite("w0", w0)
-    Nitera = require_positive_int("Nitera", Nitera, min_value=1)
-    Ndiscard = require_positive_int("Ndiscard", Ndiscard, min_value=0)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=1)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     perturbation = require_finite("perturbation", perturbation)
     if perturbation <= 0:
         raise InvalidParameterError(f"perturbation must be > 0, got {perturbation}")
@@ -969,7 +969,7 @@ def lyapunov_max_ensemble(
     seed_val = require_seed("seed", seed)
     policy = require_divergence_policy(on_divergence)
 
-    b, a = _pole_filter_coeffs(Gz, pole_radius, w0)
+    b, a = _pole_filter_coeffs(dc_gain, pole_radius, w0)
 
     xf = _fixed_point(alpha, beta, b, a)
     J_fp = _jacobian(beta, b, a, xf)
@@ -982,8 +982,8 @@ def lyapunov_max_ensemble(
         stable=stable,
         iterate=lambda y: _iterate(alpha, beta, b, a, y),
         jacobian=lambda y: _jacobian(beta, b, a, y),
-        Nitera=Nitera,
-        Ndiscard=Ndiscard,
+        n_iter=n_iter,
+        n_discard=n_discard,
         perturbation=perturbation,
         n_initial=n_initial,
         seed=seed_val,
@@ -991,11 +991,11 @@ def lyapunov_max_ensemble(
             "system": "henon4d_pole_filtered",
             "alpha": alpha,
             "beta": beta,
-            "Gz": Gz,
+            "dc_gain": dc_gain,
             "pole_radius": pole_radius,
             "w0": w0,
-            "Nitera": Nitera,
-            "Ndiscard": Ndiscard,
+            "n_iter": n_iter,
+            "n_discard": n_discard,
             "perturbation": perturbation,
             "n_initial": n_initial,
             "seed": seed_val,
@@ -1017,8 +1017,8 @@ def lyapunov_max_ensemble(
 def lyapunov_henon2d_ensemble(
     alpha: float = 1.4,
     beta: float = 0.3,
-    Nitera: int = 2000,
-    Ndiscard: int = 1000,
+    n_iter: int = 2000,
+    n_discard: int = 1000,
     perturbation: float = 0.1,
     n_initial: int = 20,
     seed: int | None = 42,
@@ -1033,9 +1033,9 @@ def lyapunov_henon2d_ensemble(
         Hénon :math:`\\alpha` parameter.
     beta
         Hénon :math:`\\beta` parameter.
-    Nitera
+    n_iter
         Number of QR iterations per initial condition.
-    Ndiscard
+    n_discard
         Number of burn-in iterations discarded per IC.
     perturbation
         Half-width of the uniform box around the positive fixed point
@@ -1061,8 +1061,8 @@ def lyapunov_henon2d_ensemble(
     """
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
-    Nitera = require_positive_int("Nitera", Nitera, min_value=1)
-    Ndiscard = require_positive_int("Ndiscard", Ndiscard, min_value=0)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=1)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     perturbation = require_finite("perturbation", perturbation)
     if perturbation <= 0:
         raise InvalidParameterError(f"perturbation must be > 0, got {perturbation}")
@@ -1082,8 +1082,8 @@ def lyapunov_henon2d_ensemble(
         stable=stable_p,
         iterate=lambda y: _henon2d_iterate(alpha, beta, y),
         jacobian=lambda y: _henon2d_jacobian(beta, y),
-        Nitera=Nitera,
-        Ndiscard=Ndiscard,
+        n_iter=n_iter,
+        n_discard=n_discard,
         perturbation=perturbation,
         n_initial=n_initial,
         seed=seed_val,
@@ -1091,8 +1091,8 @@ def lyapunov_henon2d_ensemble(
             "system": "henon2d_standard",
             "alpha": alpha,
             "beta": beta,
-            "Nitera": Nitera,
-            "Ndiscard": Ndiscard,
+            "n_iter": n_iter,
+            "n_discard": n_discard,
             "perturbation": perturbation,
             "n_initial": n_initial,
             "seed": seed_val,

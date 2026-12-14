@@ -30,12 +30,14 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         ),
     )
     p.add_argument(
-        "--Nitera",
+        "--n-iter",
         type=int,
         default=2000,
         help="QR iterations after the transient (default: 2000).",
     )
-    p.add_argument("--Ndiscard", type=int, default=1000, help="Burn-in iterations (default: 1000).")
+    p.add_argument(
+        "--n-discard", type=int, default=1000, help="Burn-in iterations (default: 1000)."
+    )
     p.add_argument(
         "--pole-radius",
         type=float,
@@ -114,14 +116,14 @@ def run(args: argparse.Namespace) -> int:
     # ─── Part A: Pure 2-D Henon (single IC) ────────────────────────────────
     print(
         f"\n[06a] Lyapunov: pure Henon 2-D (1 perturbed IC)  |  "
-        f"Nitera={args.Nitera}  Ndiscard={args.Ndiscard}"
+        f"n_iter={args.n_iter}  n_discard={args.n_discard}"
     )
 
     res2d = lyapunov_henon2d(
         alpha=alpha,
         beta=beta,
-        Nitera=args.Nitera,
-        Ndiscard=args.Ndiscard,
+        n_iter=args.n_iter,
+        n_discard=args.n_discard,
         perturbation=cfg.lyapunov.perturbation,
         seed=cfg.seed,
     )
@@ -149,11 +151,11 @@ def run(args: argparse.Namespace) -> int:
     res4d = lyapunov_max_pole_filtered(
         alpha=alpha,
         beta=beta,
-        Gz=cfg.lyapunov.Gz,
+        dc_gain=cfg.lyapunov.dc_gain,
         pole_radius=args.pole_radius,
         w0=args.w0,
-        Nitera=args.Nitera,
-        Ndiscard=args.Ndiscard,
+        n_iter=args.n_iter,
+        n_discard=args.n_discard,
         perturbation=cfg.lyapunov.perturbation,
         seed=cfg.seed,
     )
@@ -179,8 +181,8 @@ def run(args: argparse.Namespace) -> int:
     ens2d = lyapunov_henon2d_ensemble(
         alpha=alpha,
         beta=beta,
-        Nitera=args.Nitera,
-        Ndiscard=args.Ndiscard,
+        n_iter=args.n_iter,
+        n_discard=args.n_discard,
         perturbation=args.perturbation,
         n_initial=args.n_ci,
         seed=cfg.seed,
@@ -201,11 +203,11 @@ def run(args: argparse.Namespace) -> int:
     ens4d = lyapunov_max_ensemble(
         alpha=alpha,
         beta=beta,
-        Gz=cfg.lyapunov.Gz,
+        dc_gain=cfg.lyapunov.dc_gain,
         pole_radius=args.pole_radius,
         w0=args.w0,
-        Nitera=args.Nitera,
-        Ndiscard=args.Ndiscard,
+        n_iter=args.n_iter,
+        n_discard=args.n_discard,
         perturbation=args.perturbation,
         n_initial=args.n_ci,
         seed=cfg.seed,

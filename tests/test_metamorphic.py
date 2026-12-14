@@ -80,7 +80,7 @@ def _mean_log_abs_det(iterate, jacobian, x0, n: int = 2000, discard: int = 500) 
 def test_spectrum_sum_equals_mean_log_det_henon2d() -> None:
     iterate, jacobian = _henon2d()
     x0 = np.array([0.1, 0.1])
-    spectrum = lyapunov_spectrum(iterate, jacobian, x0, Nitera=5000, Ndiscard=1000)
+    spectrum = lyapunov_spectrum(iterate, jacobian, x0, n_iter=5000, n_discard=1000)
     assert np.all(np.isfinite(spectrum))
     np.testing.assert_allclose(spectrum.sum(), np.log(0.3), atol=1e-6)
     mean_det = _mean_log_abs_det(iterate, jacobian, x0)
@@ -95,7 +95,7 @@ def test_spectrum_sum_equals_mean_log_det_filtered(num_taps: int) -> None:
     coeffs /= coeffs.sum()
     iterate, jacobian = _henon_n(coeffs)
     x0 = np.concatenate([rng.uniform(0.05, 0.4, size=num_taps)])
-    spectrum = lyapunov_spectrum(iterate, jacobian, x0, Nitera=3000, Ndiscard=1000)
+    spectrum = lyapunov_spectrum(iterate, jacobian, x0, n_iter=3000, n_discard=1000)
     assert np.all(np.isfinite(spectrum)), "orbit diverged for the test coefficients"
     mean_det = _mean_log_abs_det(iterate, jacobian, x0)
     np.testing.assert_allclose(
@@ -166,8 +166,8 @@ def test_run_sweep_is_deterministic_per_cutoff_position() -> None:
         filter_type="lowpass",
         num_taps_grid=[2, 3],
         cutoff_grid=np.array([0.15, 0.35, 0.55]),
-        Nitera=20,
-        Nmap=100,
+        n_iter=20,
+        n_map=100,
         n_initial=2,
         seed=42,
         warmup=False,

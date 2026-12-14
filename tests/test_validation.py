@@ -190,7 +190,7 @@ class TestBoundaryValidation(unittest.TestCase):
         with self.assertRaises(InvalidParameterError):
             run_sweep(num_taps_grid=[3.7], cutoff_grid=np.array([0.3]), warmup=False)
         with self.assertRaises(InvalidParameterError):
-            run_sweep(num_taps_grid=[3], cutoff_grid=np.array([0.3]), Nitera=-1, warmup=False)
+            run_sweep(num_taps_grid=[3], cutoff_grid=np.array([0.3]), n_iter=-1, warmup=False)
 
     def test_maps_and_comms_reject_invalid_inputs(self):
         for map_fn in (henon_standard, henon_generalised, henon_filtered):
@@ -241,30 +241,30 @@ class TestOnDivergencePolicy(unittest.TestCase):
             henon_order_n(50, fir_coeffs=c, alpha=10.0, seed=0, on_divergence="raise")
 
     def test_lyapunov_on_divergence(self):
-        res = lyapunov_henon2d(alpha=10.0, Nitera=50, Ndiscard=20, on_divergence="nan")
+        res = lyapunov_henon2d(alpha=10.0, n_iter=50, n_discard=20, on_divergence="nan")
         self.assertTrue(np.isnan(res.lyapunov_max))
         with self.assertWarns(DivergenceWarning):
-            lyapunov_henon2d(alpha=10.0, Nitera=50, Ndiscard=20, on_divergence="warn")
+            lyapunov_henon2d(alpha=10.0, n_iter=50, n_discard=20, on_divergence="warn")
         with self.assertRaises(DivergenceError):
-            lyapunov_henon2d(alpha=10.0, Nitera=50, Ndiscard=20, on_divergence="raise")
+            lyapunov_henon2d(alpha=10.0, n_iter=50, n_discard=20, on_divergence="raise")
 
         with self.assertRaises(DivergenceError):
-            lyapunov_max_pole_filtered(alpha=10.0, Nitera=50, Ndiscard=20, on_divergence="raise")
+            lyapunov_max_pole_filtered(alpha=10.0, n_iter=50, n_discard=20, on_divergence="raise")
         with self.assertRaises(DivergenceError):
             lyapunov_henon2d_ensemble(
-                alpha=10.0, Nitera=50, Ndiscard=20, n_initial=2, on_divergence="raise"
+                alpha=10.0, n_iter=50, n_discard=20, n_initial=2, on_divergence="raise"
             )
         with self.assertRaises(DivergenceError):
             lyapunov_max_ensemble(
-                alpha=10.0, Nitera=50, Ndiscard=20, n_initial=2, on_divergence="raise"
+                alpha=10.0, n_iter=50, n_discard=20, n_initial=2, on_divergence="raise"
             )
         with self.assertRaises(DivergenceError):
             lyapunov_max(
                 iterate=lambda x: np.array([10.0 - x[0] ** 2, x[0]]),
                 jacobian=lambda x: np.array([[-2.0 * x[0], 0.0], [1.0, 0.0]]),
                 x0=np.array([10.0, 10.0]),
-                Nitera=20,
-                Ndiscard=10,
+                n_iter=20,
+                n_discard=10,
                 on_divergence="raise",
             )
 
@@ -289,8 +289,8 @@ class TestOnDivergencePolicy(unittest.TestCase):
                 num_taps_grid=[3],
                 cutoff_grid=np.array([0.5]),
                 alpha=10.0,
-                Nitera=20,
-                Nmap=50,
+                n_iter=20,
+                n_map=50,
                 n_initial=2,
                 warmup=False,
                 on_divergence="warn",
@@ -300,8 +300,8 @@ class TestOnDivergencePolicy(unittest.TestCase):
                 num_taps_grid=[3],
                 cutoff_grid=np.array([0.5]),
                 alpha=10.0,
-                Nitera=20,
-                Nmap=50,
+                n_iter=20,
+                n_map=50,
                 n_initial=2,
                 warmup=False,
                 on_divergence="raise",

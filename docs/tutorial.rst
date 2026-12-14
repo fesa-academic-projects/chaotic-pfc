@@ -25,7 +25,7 @@ uses the 0.9 API (see :doc:`/usage` for the rename table).
    from chaotic_pfc import henon_standard, lyapunov_henon2d
 
    X, Y = henon_standard(200, x0=0.1, y0=0.1)          # alpha=1.4, beta=0.3 by default
-   result = lyapunov_henon2d(Nitera=2000, Ndiscard=1000)
+   result = lyapunov_henon2d(n_iter=2000, n_discard=1000)
    print(result.lyapunov_max)                          # ~0.419
 
 The generic estimator takes any map and its Jacobian:

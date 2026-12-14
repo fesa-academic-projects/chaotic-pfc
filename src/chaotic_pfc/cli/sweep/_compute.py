@@ -52,8 +52,8 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     )
     # Adaptive Lyapunov early-stop. See chaotic_pfc.sweep.run_sweep for the
     # full criterion. Defaults match the calibrated values documented in
-    # docs/internals.rst: Nmap_min=500, tol=1e-3 give a ~3.6× speedup
-    # with mean |Δλ| < 0.001 vs. the fixed-Nmap reference.
+    # docs/internals.rst: n_map_min=500, tol=1e-3 give a ~3.6× speedup
+    # with mean |Δλ| < 0.001 vs. the fixed-n_map reference.
     p.add_argument(
         "--adaptive",
         action="store_true",
@@ -65,10 +65,10 @@ def _add_compute_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
         ),
     )
     p.add_argument(
-        "--Nmap-min",
+        "--n-map-min",
         type=int,
         default=500,
-        dest="Nmap_min",
+        dest="n_map_min",
         help=(
             "Minimum Lyapunov iterations before --adaptive may fire "
             "(default: 500). Smaller values give larger speedups but "
@@ -120,14 +120,14 @@ def run_compute(args: argparse.Namespace) -> int:
 
     # ── Argument validation ──────────────────────────────────────────────
     # --adaptive applies inside the Lyapunov loop. --quick already runs a
-    # tiny sweep (Nmap=200) where the early-stop has nothing to gain, and
+    # tiny sweep (n_map=200) where the early-stop has nothing to gain, and
     # combining the two would be confusing about which limit took effect.
     # Reject explicitly rather than silently ignore one of them.
     adaptive = bool(getattr(args, "adaptive", False))
     if adaptive and args.quick:
         print(
             "run sweep compute: --adaptive and --quick are redundant "
-            "(quick mode already uses Nmap=200; adaptive early-stop has "
+            "(quick mode already uses n_map=200; adaptive early-stop has "
             "no meaningful budget left to save). Pass at most one.",
             file=sys.stderr,
         )
@@ -144,17 +144,17 @@ def run_compute(args: argparse.Namespace) -> int:
         num_taps_grid_hp = None  # → run_sweep default: np.arange(3, 43, 2)
         cutoff_grid = None  # → module default: 100 points
         params = QuickSweepConfig(
-            Nitera=500, Nmap=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
+            n_iter=500, n_map=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
         )
 
     # Adaptive parameters propagated only when the user opted in. Passing
-    # adaptive=False here makes Nmap_min/tol irrelevant in run_sweep
-    # (it normalises kernel_Nmap_min == Nmap internally).
+    # adaptive=False here makes n_map_min/tol irrelevant in run_sweep
+    # (it normalises kernel_n_map_min == n_map internally).
     adaptive_kwargs: dict[str, Any] = {"adaptive": adaptive}
     if adaptive:
-        adaptive_kwargs["Nmap_min"] = args.Nmap_min
+        adaptive_kwargs["n_map_min"] = args.n_map_min
         adaptive_kwargs["tol"] = args.tol
-        print(f"     adaptive: Nmap_min={args.Nmap_min}, tol={args.tol}")
+        print(f"     adaptive: n_map_min={args.n_map_min}, tol={args.tol}")
 
     total_start = time.perf_counter()
     warmup_needed = True
@@ -184,13 +184,13 @@ def run_compute(args: argparse.Namespace) -> int:
         print(f"     Throughput:   {total / elapsed:.1f} pts/s")
         # In adaptive mode, report how much of the iteration budget the
         # early-stop saved on average; a useful sanity check that the
-        # tolerance is not too tight (mean ~ Nmap means no real speedup).
+        # tolerance is not too tight (mean ~ n_map means no real speedup).
         if adaptive and result.n_iters_used is not None:
             ni = result.n_iters_used[~np.isnan(result.n_iters_used)]
             if ni.size:
                 print(
                     f"     Iters used:   mean={ni.mean():.0f} / "
-                    f"max={int(ni.max())} (budget {result.metadata['Nmap']})"
+                    f"max={int(ni.max())} (budget {result.metadata['n_map']})"
                 )
 
         out_path = data_dir / result.display_name / "variables_lyapunov.npz"

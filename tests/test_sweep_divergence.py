@@ -50,7 +50,7 @@ class TestSingleVectorExact(unittest.TestCase):
         cls._full_n12 = staticmethod(_lyap_online_n12)
         cls._full_nN = staticmethod(_lyap_online_nN)
 
-    def _run_exact_comparison(self, Ns, dim, c, alpha, beta, Nitera, Nmap_min):
+    def _run_exact_comparison(self, Ns, dim, c, alpha, beta, n_iter, n_map_min):
         """Run both kernels on identical ICs; return (lam_v, lam_full)."""
         xx_v = np.empty((2, dim))
         xx_full = np.empty((2, dim))
@@ -77,8 +77,8 @@ class TestSingleVectorExact(unittest.TestCase):
                 xx_full,
                 ww,
                 lyap_sum_full,
-                Nitera,
-                Nmap_min,
+                n_iter,
+                n_map_min,
                 0.0,
                 Ns,
                 c.copy(),
@@ -90,8 +90,8 @@ class TestSingleVectorExact(unittest.TestCase):
                 xx_full,
                 ww,
                 lyap_sum_full,
-                Nitera,
-                Nmap_min,
+                n_iter,
+                n_map_min,
                 0.0,
                 Ns,
                 c.copy(),
@@ -105,8 +105,8 @@ class TestSingleVectorExact(unittest.TestCase):
             xx_v,
             vv,
             lyap_sum_v,
-            Nitera,
-            Nmap_min,
+            n_iter,
+            n_map_min,
             0.0,
             Ns,
             step_id,
@@ -132,7 +132,7 @@ class TestSingleVectorExact(unittest.TestCase):
         )
 
     def test_ns3_exact(self):
-        """Ns=3 (dim=4), Nitera=4995, exercises partial-block path."""
+        """Ns=3 (dim=4), n_iter=4995, exercises partial-block path."""
         Ns = 3
         dim = 4
         c = np.array([0.5, 0.3, 0.1])
@@ -198,7 +198,7 @@ class TestSingleVectorExact(unittest.TestCase):
         c = bank[0, 0, :Ns]
         gain = gains[0, 0]
         alpha, beta = 1.4, 0.3
-        Nitera, Nmap = 500, 3000
+        n_iter, n_map = 500, 3000
 
         disc = (1.0 - beta) ** 2 + 4.0 * alpha * (gain**2)
         p1 = 2.0 * alpha / ((1.0 - beta) + disc**0.5)
@@ -218,7 +218,7 @@ class TestSingleVectorExact(unittest.TestCase):
             for k in range(3, Ns):
                 xx[0, k] = 0.1 * noise[k] + p1
             tick = 0
-            for it_t in range(Nitera):
+            for it_t in range(n_iter):
                 _henon_nN_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
                 tick = 1 - tick
                 if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -236,14 +236,14 @@ class TestSingleVectorExact(unittest.TestCase):
             ww = np.empty((2, dim, dim))
             lf = np.empty(dim)
             lam_f, _ = _lyap_online_nN(
-                xx.copy(), ww, lf, Nmap, Nmap, 0.0, Ns, c.copy(), alpha, beta
+                xx.copy(), ww, lf, n_map, n_map, 0.0, Ns, c.copy(), alpha, beta
             )
 
             # Single vector
             vv = np.empty((2, dim))
             lv = np.empty(1)
             lam_v, _ = _lyap_online_core_v(
-                xx.copy(), vv, lv, Nmap, Nmap, 0.0, Ns, 1, c.copy(), alpha, beta
+                xx.copy(), vv, lv, n_map, n_map, 0.0, Ns, 1, c.copy(), alpha, beta
             )
 
             lam_v_all[ci] = lam_v

@@ -102,7 +102,7 @@ def _has_difficulty_data(result: SweepResult) -> bool:
 
     A difficulty map is informative only when the sweep was run with
     ``adaptive=True``. Otherwise every finite cell trivially equals
-    ``Nmap`` and the figure would carry no information.
+    ``n_map`` and the figure would carry no information.
     """
     if result.n_iters_used is None:
         return False

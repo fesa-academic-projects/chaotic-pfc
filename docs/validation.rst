@@ -38,7 +38,7 @@ independent sources, alongside the value computed by
      - n/a
      - n/a
      - :math:`-1.203\,973`
-   * - **This work** (Nitera = 20 000)
+   * - **This work** (n_iter = 20 000)
      - :math:`+0.417\,567`
      - :math:`-1.621\,539`
      - :math:`-1.203\,973`

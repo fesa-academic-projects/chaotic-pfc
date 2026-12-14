@@ -73,18 +73,18 @@ def main() -> None:
 
     # ── Lyapunov ─────────────────────────────────────────────────────────
     print("\nLyapunov exponents:")
-    _timeit("lyapunov_henon2d (Nitera=2000)", lyapunov_henon2d, Nitera=2000, Ndiscard=500)
+    _timeit("lyapunov_henon2d (n_iter=2000)", lyapunov_henon2d, n_iter=2000, n_discard=500)
     _timeit(
-        "lyapunov_max 4-D (Nitera=2000)",
+        "lyapunov_max 4-D (n_iter=2000)",
         lyapunov_max_pole_filtered,
-        Nitera=2000,
-        Ndiscard=500,
+        n_iter=2000,
+        n_discard=500,
     )
     _timeit(
-        "lyapunov_max 4-D (Nitera=10000)",
+        "lyapunov_max 4-D (n_iter=10000)",
         lyapunov_max_pole_filtered,
-        Nitera=10000,
-        Ndiscard=1000,
+        n_iter=10000,
+        n_discard=1000,
     )
 
     print()

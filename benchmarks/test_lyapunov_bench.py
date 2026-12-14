@@ -17,8 +17,8 @@ def test_lyapunov_henon2d_2000_iters(benchmark):
         lyapunov_henon2d,
         alpha=1.4,
         beta=0.3,
-        Nitera=2000,
-        Ndiscard=1000,
+        n_iter=2000,
+        n_discard=1000,
         seed=42,
     )
     assert result.lyapunov_max > 0
@@ -30,8 +30,8 @@ def test_lyapunov_ensemble_25_ics(benchmark):
         lyapunov_henon2d_ensemble,
         alpha=1.4,
         beta=0.3,
-        Nitera=500,
-        Ndiscard=200,
+        n_iter=500,
+        n_discard=200,
         n_initial=25,
         seed=42,
         perturbation=0.1,
@@ -45,8 +45,8 @@ def test_lyapunov_max_4d_2000_iters(benchmark):
         lyapunov_max_pole_filtered,
         alpha=1.4,
         beta=0.3,
-        Nitera=2000,
-        Ndiscard=500,
+        n_iter=2000,
+        n_discard=500,
         seed=42,
     )
     assert np.isfinite(result.lyapunov_max)

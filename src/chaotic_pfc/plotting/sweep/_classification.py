@@ -385,7 +385,7 @@ def plot_classification_interleaved(
 # ═══════════════════════════════════════════════════════════════════════════
 #
 # This figure only carries information for sweeps run with adaptive=True.
-# When adaptive=False every finite cell equals Nmap, so the heatmap would
+# When adaptive=False every finite cell equals n_map, so the heatmap would
 # be a single colour and we'd be misleading the reader. We require
 # ``n_iters_used`` to be present and to actually vary across cells; the
 # helper raises if the input is non-adaptive.
@@ -418,8 +418,8 @@ def plot_difficulty_map(
     result
         A :class:`~chaotic_pfc.sweep.SweepResult` produced with
         ``adaptive=True``. The function relies on
-        ``result.n_iters_used`` and on ``result.metadata['Nmap_min']``
-        / ``result.metadata['Nmap']`` for the colour-bar limits.
+        ``result.n_iters_used`` and on ``result.metadata['n_map_min']``
+        / ``result.metadata['n_map']`` for the colour-bar limits.
     save_path
         Optional path to write the figure to.
     cmap
@@ -451,7 +451,7 @@ def plot_difficulty_map(
             "Difficulty map is only meaningful for sweeps with "
             "adaptive=True. The provided SweepResult was run with "
             "adaptive=False, so every finite cell trivially equals "
-            "Nmap and the figure would carry no information. "
+            "n_map and the figure would carry no information. "
             "Pass adaptive=True to run_sweep() to enable early-stop "
             "and produce a non-trivial iteration map."
         )
@@ -460,19 +460,19 @@ def plot_difficulty_map(
     cutoff_grid = np.asarray(result.cutoff_grid)
     n_iters = np.asarray(result.n_iters_used, dtype=np.float64)
 
-    # Colour-bar bounds: anchor to the (Nmap_min, Nmap) range used at
+    # Colour-bar bounds: anchor to the (n_map_min, n_map) range used at
     # sweep time so different sweeps with the same parameters share a
     # comparable scale. Fall back to the data range if the metadata
     # is incomplete (e.g. legacy result).
-    Nmap_min = result.metadata.get("Nmap_min")
-    Nmap = result.metadata.get("Nmap")
-    if Nmap_min is None or Nmap is None:
+    n_map_min = result.metadata.get("n_map_min")
+    n_map = result.metadata.get("n_map")
+    if n_map_min is None or n_map is None:
         finite = n_iters[np.isfinite(n_iters)]
         vmin = float(finite.min()) if finite.size else 0.0
         vmax = float(finite.max()) if finite.size else 1.0
     else:
-        vmin = float(Nmap_min)
-        vmax = float(Nmap)
+        vmin = float(n_map_min)
+        vmax = float(n_map)
 
     # Render diverged cells (NaN) in grey; gap columns get a sentinel
     # below *vmin* so they render in white via ``with_extremes``.

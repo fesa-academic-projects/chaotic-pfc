@@ -53,7 +53,7 @@ loop.
 Adaptive early-stop mechanism
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``_adaptive_checkpoint(lyap_sum, Ns, n_use, n_done, Nitera_min, tol,
+``_adaptive_checkpoint(lyap_sum, Ns, n_use, n_done, n_iter_min, tol,
 prev_est, streak, n_used)`` is called every
 ``_ADAPTIVE_CHECKPOINT_EVERY = 100``
 iterations. It computes the current :math:`\lambda_{\max}` estimate and
@@ -64,7 +64,7 @@ checks whether it has stabilised:
     \left| \lambda_{\text{current}} - \lambda_{\text{previous}} \right| < \text{tol}
 
 If this condition holds for ``_ADAPTIVE_STREAK = 2`` consecutive
-checkpoints *and* ``Nitera_min`` iterations have elapsed, the kernel
+checkpoints *and* ``n_iter_min`` iterations have elapsed, the kernel
 signals early termination and returns ``(cur, streak, n_done, True)``.
 Otherwise it returns ``(cur, streak, n_used, False)``. The actual number
 of iterations used is recorded in the ``SweepResult`` attribute
@@ -78,12 +78,12 @@ estimator kernels. They:
 
 1. Evolve the perturbation vectors through the Jacobian (tangent map)
    and re-orthonormalise them (MGS) every ``_BENETTIN_K`` iterations.
-2. Run ``Nmap`` estimation iterations (or fewer, if adaptive
+2. Run ``n_map`` estimation iterations (or fewer, if adaptive
    early-stop triggers).
 3. Return ``(best, n_used)``: the :math:`\lambda_{\max}` estimate for
    a single initial condition and the number of iterations used.
 
-The ``Nitera`` burn-in is applied by ``_sweep_kernel`` *before* these
+The ``n_iter`` burn-in is applied by ``_sweep_kernel`` *before* these
 kernels are called, and the aggregation across ``n_initial`` independent
 ICs is also performed by ``_sweep_kernel``.
 
@@ -236,9 +236,9 @@ dataclasses:
     ├── channel: ChannelConfig          # cutoff, num_taps
     ├── internal_fir: InternalFIRConfig # cutoff, num_taps, fir_coeffs()
     ├── spectral: SpectralConfig        # nfft, window_length, window, ...
-    ├── lyapunov: LyapunovConfig        # Nitera, Ndiscard, perturbation, ...
+    ├── lyapunov: LyapunovConfig        # n_iter, n_discard, perturbation, ...
     ├── plot: PlotConfig                # time_window, dpi, figures_dir, fmt
-    ├── sweep: SweepConfig              # Nmap, n_initial, order range, ...
+    ├── sweep: SweepConfig              # n_map, n_initial, order range, ...
     ├── seed: int = 42
     └── lang: str = "pt"
 

@@ -32,7 +32,7 @@ def _henon_jacobian(x: np.ndarray) -> np.ndarray:
 
 def test_lyapunov_henon2d_seed42_is_pinned() -> None:
     """The single-seed estimator reproduces the published validation value."""
-    result = lyapunov_henon2d(alpha=1.4, beta=0.3, Nitera=20000, Ndiscard=1000, seed=42)
+    result = lyapunov_henon2d(alpha=1.4, beta=0.3, n_iter=20000, n_discard=1000, seed=42)
     np.testing.assert_allclose(result.all_exponents, _HENON2D_SEED42, rtol=1e-12, atol=1e-12)
     np.testing.assert_allclose(
         float(result.lyapunov_max), _HENON2D_SEED42[0], rtol=1e-12, atol=1e-12
@@ -42,7 +42,7 @@ def test_lyapunov_henon2d_seed42_is_pinned() -> None:
 def test_lyapunov_spectrum_henon_is_pinned() -> None:
     """The generic full-spectrum estimator on the standard Hénon map."""
     spectrum = lyapunov_spectrum(
-        _henon_iterate, _henon_jacobian, np.array([0.1, 0.1]), Nitera=20000, Ndiscard=1000
+        _henon_iterate, _henon_jacobian, np.array([0.1, 0.1]), n_iter=20000, n_discard=1000
     )
     np.testing.assert_allclose(spectrum, _GENERIC_SPECTRUM, rtol=1e-12, atol=1e-12)
 
@@ -50,6 +50,6 @@ def test_lyapunov_spectrum_henon_is_pinned() -> None:
 def test_lyapunov_max_henon_is_pinned() -> None:
     """The generic largest-exponent estimator on the standard Hénon map."""
     value = lyapunov_max(
-        _henon_iterate, _henon_jacobian, np.array([0.1, 0.1]), Nitera=20000, Ndiscard=1000
+        _henon_iterate, _henon_jacobian, np.array([0.1, 0.1]), n_iter=20000, n_discard=1000
     )
     assert value == pytest.approx(_LAMBDA1, rel=1e-12, abs=1e-12)

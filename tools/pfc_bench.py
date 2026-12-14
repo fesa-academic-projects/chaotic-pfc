@@ -136,7 +136,7 @@ def _bench_henon_standard() -> int:
 def _bench_lyapunov_single() -> float:
     from chaotic_pfc.dynamics.lyapunov import lyapunov_henon2d
 
-    result = lyapunov_henon2d(alpha=1.4, beta=0.3, Nitera=2000, Ndiscard=500, seed=42)
+    result = lyapunov_henon2d(alpha=1.4, beta=0.3, n_iter=2000, n_discard=500, seed=42)
     return float(result.lyapunov_max)
 
 
@@ -146,8 +146,8 @@ def _bench_lyapunov_ensemble() -> int:
     result = lyapunov_henon2d_ensemble(
         alpha=1.4,
         beta=0.3,
-        Nitera=500,
-        Ndiscard=200,
+        n_iter=500,
+        n_discard=200,
         n_initial=25,
         seed=42,
         perturbation=0.1,
@@ -179,8 +179,8 @@ def _bench_mini_sweep() -> int:
         filter_type="lowpass",
         num_taps_grid=np.arange(2, 8),
         cutoff_grid=np.linspace(0.1, 0.9, 5),
-        Nitera=50,
-        Nmap=200,
+        n_iter=50,
+        n_map=200,
         n_initial=3,
         seed=42,
         warmup=False,
@@ -200,15 +200,15 @@ def _bench_sweep_lowpass_hamming_4000() -> dict[str, Any]:
         filter_type="lowpass",
         num_taps_grid=None,
         cutoff_grid=None,
-        Nitera=500,
-        Nmap=3000,
+        n_iter=500,
+        n_map=3000,
         n_initial=25,
         seed=42,
         warmup=False,
         kaiser_beta=5.0,
         bandwidth=0.05,
         adaptive=True,
-        Nmap_min=500,
+        n_map_min=500,
         tol=1e-3,
     )
     classes = classify(np.asarray(result.h))

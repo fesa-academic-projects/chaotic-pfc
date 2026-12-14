@@ -104,13 +104,13 @@ class TestLyapunovInvariants(unittest.TestCase):
 
         Deterministic check with fixed seeds: every seed gives λ_max > 0 and
         their mean is within 0.01 of the literature value 0.41922. The
-        single-seed finite-time estimator (``Nitera=5000``, ``Ndiscard=2000``)
+        single-seed finite-time estimator (``n_iter=5000``, ``n_discard=2000``)
         has a spread of ~±0.01 around the asymptotic value, so the tolerance is
         applied to the mean.
         """
         values = [
             lyapunov_henon2d(
-                alpha=1.4, beta=0.3, Nitera=5000, Ndiscard=2000, seed=seed
+                alpha=1.4, beta=0.3, n_iter=5000, n_discard=2000, seed=seed
             ).lyapunov_max
             for seed in (0, 1, 2, 3, 4)
         ]
@@ -139,7 +139,7 @@ class TestLyapunovInvariants(unittest.TestCase):
         checked deterministically at the canonical chaotic point in
         :meth:`test_canonical_henon_point_is_chaotic`.
         """
-        result = lyapunov_henon2d(alpha=a, beta=b, Nitera=500, Ndiscard=200, seed=seed)
+        result = lyapunov_henon2d(alpha=a, beta=b, n_iter=500, n_discard=200, seed=seed)
         exps = np.asarray(result.all_exponents)
         # Non-bounded (diverging) orbits are out of scope for the invariant.
         assume(np.all(np.isfinite(exps)))
@@ -156,7 +156,7 @@ class TestLyapunovInvariants(unittest.TestCase):
     @settings(max_examples=20, deadline=10000, database=None)
     def test_lyapunov_sum_equals_log_b(self, a, b, seed):
         """λ₁ + λ₂ = ln(b) holds for any (a,b) where orbit stays bounded."""
-        result = lyapunov_henon2d(alpha=a, beta=b, Nitera=500, Ndiscard=200, seed=seed)
+        result = lyapunov_henon2d(alpha=a, beta=b, n_iter=500, n_discard=200, seed=seed)
         # Only assert for bounded orbits (both exponents finite); a diverging
         # orbit is rejected rather than silently skipped.
         assume(np.all(np.isfinite(result.all_exponents)))

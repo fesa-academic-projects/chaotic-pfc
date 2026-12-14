@@ -154,9 +154,9 @@ class TestLyapunovSmoke(_IsolatedCwdMixin, unittest.TestCase):
                 "--no-display",
                 "--n-ci",
                 "3",
-                "--Nitera",
+                "--n-iter",
                 "500",
-                "--Ndiscard",
+                "--n-discard",
                 "100",
                 "--data-dir",
                 str(data_dir),
@@ -203,8 +203,8 @@ class TestRunAllSmoke(_IsolatedCwdMixin, unittest.TestCase):
             "internal_cutoff",
             "steps",
             "epsilon",
-            "Nitera",
-            "Ndiscard",
+            "n_iter",
+            "n_discard",
             "pole_radius",
             "w0",
             "n_ci",
@@ -230,7 +230,7 @@ class TestAdaptiveCliRejection(_IsolatedCwdMixin, unittest.TestCase):
     """Verify that incompatible flag combinations are rejected with exit 2."""
 
     def test_run_sweep_compute_quick_with_adaptive_rejected(self):
-        """--quick already shrinks Nmap; --adaptive on top is redundant."""
+        """--quick already shrinks n_map; --adaptive on top is redundant."""
         code = main(["run", "sweep", "compute", "--quick", "--adaptive"])
         self.assertEqual(code, 2)
 
@@ -261,7 +261,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
     """
 
     def test_adaptive_args_forwarded_to_run_sweep(self):
-        """``run_compute`` must forward ``adaptive``/``Nmap_min``/``tol``
+        """``run_compute`` must forward ``adaptive``/``n_map_min``/``tol``
         to :func:`chaotic_pfc.sweep.run_sweep`. We monkey-patch the
         symbol on the source module (``chaotic_pfc.sweep``); the CLI
         does ``from chaotic_pfc.sweep import run_sweep`` *inside*
@@ -298,7 +298,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
                 window=kwargs.get("window", "hamming"),
                 filter_type=kwargs.get("filter_type", "lowpass"),
                 n_iters_used=np.full((n, m), 700.0),
-                metadata={"Nmap": kwargs.get("Nmap", 3000)},
+                metadata={"n_map": kwargs.get("n_map", 3000)},
             )
 
         ns = argparse.Namespace(
@@ -309,7 +309,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
             kaiser_beta=5.0,
             data_dir=str(self.workdir / "data"),
             adaptive=False,
-            Nmap_min=500,
+            n_map_min=500,
             tol=1e-3,
             no_display=True,
             save=False,
@@ -321,13 +321,13 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
             code = cli_sweep.run_compute(ns)
         self.assertEqual(code, 0)
         self.assertFalse(captured["adaptive"])
-        self.assertNotIn("Nmap_min", captured)  # not forwarded when adaptive=False
+        self.assertNotIn("n_map_min", captured)  # not forwarded when adaptive=False
 
         # Now exercise the adaptive=True path with a non-quick grid.
         captured.clear()
         ns.quick = False
         ns.adaptive = True
-        ns.Nmap_min = 300
+        ns.n_map_min = 300
         ns.tol = 5e-4
         with (
             patch.object(sweep_mod, "run_sweep", fake_run_sweep),
@@ -336,7 +336,7 @@ class TestSweepComputeAdaptiveWiring(_IsolatedCwdMixin, unittest.TestCase):
             code = cli_sweep.run_compute(ns)
         self.assertEqual(code, 0)
         self.assertTrue(captured["adaptive"])
-        self.assertEqual(captured["Nmap_min"], 300)
+        self.assertEqual(captured["n_map_min"], 300)
         self.assertEqual(captured["tol"], 5e-4)
 
 

@@ -64,7 +64,7 @@ def _dummy_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
         cutoff_grid=np.linspace(0.1, 0.9, ncut),
         window="hamming",
         filter_type="lowpass",
-        metadata={"Nitera": 10, "Nmap": 50, "n_initial": 2},
+        metadata={"n_iter": 10, "n_map": 50, "n_initial": 2},
     )
 
 
@@ -89,11 +89,11 @@ def _adaptive_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
         filter_type="lowpass",
         n_iters_used=n_iters,
         metadata={
-            "Nitera": 500,
-            "Nmap": 3000,
+            "n_iter": 500,
+            "n_map": 3000,
             "n_initial": 25,
             "adaptive": True,
-            "Nmap_min": 700,
+            "n_map_min": 700,
             "tol": 1e-3,
         },
     )
@@ -288,8 +288,8 @@ class TestDifficultyMap(unittest.TestCase):
         np.testing.assert_allclose(cmap.get_under(), mcolors.to_rgba("white"))
         fig.clear()
 
-    def test_legacy_metadata_no_Nmap_bounds(self):
-        """Difficulty map with legacy result missing Nmap_min/Nmap falls back
+    def test_legacy_metadata_no_n_map_bounds(self):
+        """Difficulty map with legacy result missing n_map_min/n_map falls back
         to data range so it still produces a readable colour scale."""
         rng = np.random.default_rng(0)
         result = SweepResult(
@@ -356,7 +356,7 @@ class TestChaoticRegions(unittest.TestCase):
                     cutoff_grid=np.linspace(0.1, 0.9, 6, dtype=np.float64),
                     window=w_key,
                     filter_type=ft,
-                    metadata={"Nitera": 10, "Nmap": 50},
+                    metadata={"n_iter": 10, "n_map": 50},
                 )
                 out_dir = base / f"{w_display} ({ft})"
                 out_dir.mkdir(parents=True)

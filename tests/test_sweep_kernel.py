@@ -76,8 +76,8 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=[1],
             cutoff_grid=np.linspace(0.1, 0.9, 3),
-            Nitera=50,
-            Nmap=100,
+            n_iter=50,
+            n_map=100,
             n_initial=2,
             seed=42,
         )
@@ -96,8 +96,8 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.2828326263]),
-            Nitera=500,
-            Nmap=3000,
+            n_iter=500,
+            n_map=3000,
             n_initial=25,
             seed=42,
         )
@@ -116,8 +116,8 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.5]),
-            Nitera=500,
-            Nmap=3000,
+            n_iter=500,
+            n_map=3000,
             n_initial=25,
             seed=42,
         )
@@ -140,8 +140,8 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.35]),
-            Nitera=500,
-            Nmap=3000,
+            n_iter=500,
+            n_map=3000,
             n_initial=25,
             seed=42,
         )
@@ -179,14 +179,14 @@ class TestBenettinBlock(unittest.TestCase):
         cls._ref_nN = staticmethod(_step_nN_ref)
         cls._mgs = staticmethod(_mgs_accumulate)
 
-    def _ref_online_core(self, xx, ww, lyap_sum, Nitera, Ns, c, alpha, beta):
+    def _ref_online_core(self, xx, ww, lyap_sum, n_iter, Ns, c, alpha, beta):
         """Per-iteration reference (no block, no adaptive)."""
         for i in range(Ns):
             for j in range(Ns):
                 ww[0, i, j] = 1.0 if i == j else 0.0
             lyap_sum[i] = 0.0
         tick = 0
-        for _ in range(Nitera):
+        for _ in range(n_iter):
             if Ns <= 2:
                 tick = self._ref_n12(tick, xx, ww, lyap_sum, Ns, c, alpha, beta)
             else:
@@ -202,12 +202,12 @@ class TestBenettinBlock(unittest.TestCase):
         else:
             best = -1e30
             for k in range(Ns):
-                val = lyap_sum[k] / Nitera
+                val = lyap_sum[k] / n_iter
                 if val > best:
                     best = val
             if not np.isfinite(best):
                 best = np.nan
-        return best, Nitera
+        return best, n_iter
 
     def _assert_close(self, lam_new, lam_ref, atol, label):
         if np.isnan(lam_ref) and np.isnan(lam_new):
@@ -226,7 +226,7 @@ class TestBenettinBlock(unittest.TestCase):
             f"{label}: |Δλ| = {abs(lam_new - lam_ref):.6e} > {atol}",
         )
 
-    def _run_oracle(self, Ns, dim, c, alpha, beta, Nitera, Nmap_min):
+    def _run_oracle(self, Ns, dim, c, alpha, beta, n_iter, n_map_min):
         """Run one IC through both new (block) and old (per-iteration) kernels."""
         xx = np.empty((2, dim))
         ww = np.empty((2, dim, dim))
@@ -240,7 +240,7 @@ class TestBenettinBlock(unittest.TestCase):
 
         # Reference: per-iteration MGS
         lam_ref, _ = self._ref_online_core(
-            xx.copy(), ww.copy(), lyap_sum.copy(), Nitera, Ns, c.copy(), alpha, beta
+            xx.copy(), ww.copy(), lyap_sum.copy(), n_iter, Ns, c.copy(), alpha, beta
         )
 
         # New: block Benettin
@@ -249,8 +249,8 @@ class TestBenettinBlock(unittest.TestCase):
                 xx.copy(),
                 ww.copy(),
                 lyap_sum.copy(),
-                Nitera,
-                Nmap_min,
+                n_iter,
+                n_map_min,
                 0.0,
                 Ns,
                 c.copy(),
@@ -262,8 +262,8 @@ class TestBenettinBlock(unittest.TestCase):
                 xx.copy(),
                 ww.copy(),
                 lyap_sum.copy(),
-                Nitera,
-                Nmap_min,
+                n_iter,
+                n_map_min,
                 0.0,
                 Ns,
                 c.copy(),
@@ -283,7 +283,7 @@ class TestBenettinBlock(unittest.TestCase):
         self._assert_close(lam_new, lam_ref, 1e-3, "Ns=2")
 
     def test_ns3_non_multiple_block_vs_reference(self):
-        """Ns=3 (dim=4), Nitera=4995 not multiple of K: partial-block path."""
+        """Ns=3 (dim=4), n_iter=4995 not multiple of K: partial-block path."""
         Ns = 3
         dim = 4
         c = np.array([0.5, 0.3, 0.1])

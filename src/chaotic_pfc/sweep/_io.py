@@ -21,6 +21,15 @@ from chaotic_pfc.errors import InvalidParameterError
 from ._per_ic import aggregate_ic_classes
 from ._types import SweepResult
 
+# On-disk metadata keeps the 0.8 names used by the 368 versioned checkpoints.
+_METADATA_PERSISTED = {
+    "n_iter": "Nitera",
+    "n_map": "Nmap",
+    "n_discard": "Ndiscard",
+    "n_map_min": "Nmap_min",
+}
+_METADATA_MEMORY = {stored: memory for memory, stored in _METADATA_PERSISTED.items()}
+
 
 def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool = True) -> Path:
     """Save a :class:`~chaotic_pfc.sweep.SweepResult` to a compressed ``.npz``.
@@ -52,7 +61,12 @@ def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool =
         "num_taps_grid": result.num_taps_grid,
         "window": result.window,
         "filter_type": result.filter_type,
-        "metadata": np.array(json.dumps(result.metadata), dtype=str),
+        "metadata": np.array(
+            json.dumps(
+                {_METADATA_PERSISTED.get(key, key): value for key, value in result.metadata.items()}
+            ),
+            dtype=str,
+        ),
     }
     if result.n_iters_used is not None:
         payload["n_iters_used"] = result.n_iters_used
@@ -100,7 +114,7 @@ def load_sweep(path: str | Path) -> SweepResult:
     ...     "hamming", "lowpass",
     ...     num_taps_grid=np.array([3]),
     ...     cutoff_grid=np.array([0.25]),
-    ...     Nmap=300, n_initial=2, warmup=False,
+    ...     n_map=300, n_initial=2, warmup=False,
     ... )
     >>> with tempfile.TemporaryDirectory() as d:
     ...     again = load_sweep(save_sweep(res, os.path.join(d, "demo.npz")))
@@ -165,6 +179,8 @@ def load_sweep(path: str | Path) -> SweepResult:
                 RuntimeWarning,
                 stacklevel=2,
             )
+
+    metadata = {_METADATA_MEMORY.get(key, key): value for key, value in metadata.items()}
 
     return SweepResult(
         h=h,

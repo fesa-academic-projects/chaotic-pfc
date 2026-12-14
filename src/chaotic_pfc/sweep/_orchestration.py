@@ -162,8 +162,8 @@ def precompute_fir_bank(
 class QuickSweepConfig(TypedDict):
     """Parameters passed to :func:`run_sweep` in quick mode."""
 
-    Nitera: int
-    Nmap: int
+    n_iter: int
+    n_map: int
     n_initial: int
     bandwidth: float
 
@@ -192,7 +192,7 @@ def quick_sweep_params() -> QuickSweepParams:
         np.arange(2, 8),
         np.arange(3, 9, 2),
         np.linspace(0.1, 0.9, 10),
-        QuickSweepConfig(Nitera=50, Nmap=200, n_initial=3, bandwidth=0.0375),
+        QuickSweepConfig(n_iter=50, n_map=200, n_initial=3, bandwidth=0.0375),
     )
 
 
@@ -271,23 +271,23 @@ def _resolve_fir_bank(
 
 
 def _resolve_adaptive_params(
-    adaptive: bool, Nmap_min: int, Nmap: int, tol: float
+    adaptive: bool, n_map_min: int, n_map: int, tol: float
 ) -> tuple[int, float]:
-    """Validate the adaptive options and return ``(kernel_Nmap_min, kernel_tol)``."""
+    """Validate the adaptive options and return ``(kernel_n_map_min, kernel_tol)``."""
     if not isinstance(adaptive, bool):
         raise InvalidParameterError(f"adaptive must be a bool, got {adaptive!r}")
     if not adaptive:
-        return Nmap, 0.0
-    Nmap_min = require_positive_int("Nmap_min", Nmap_min, min_value=1)
-    if Nmap_min > Nmap:
-        raise InvalidParameterError(f"Nmap_min ({Nmap_min}) must be <= Nmap ({Nmap})")
+        return n_map, 0.0
+    n_map_min = require_positive_int("n_map_min", n_map_min, min_value=1)
+    if n_map_min > n_map:
+        raise InvalidParameterError(f"n_map_min ({n_map_min}) must be <= n_map ({n_map})")
     tol = require_in_range("tol", tol, 0.0, 1e150, closed="neither")
-    if Nmap_min == Nmap:
+    if n_map_min == n_map:
         raise InvalidParameterError(
-            "adaptive=True with Nmap_min == Nmap is a no-op; "
-            "set Nmap_min < Nmap or pass adaptive=False."
+            "adaptive=True with n_map_min == n_map is a no-op; "
+            "set n_map_min < n_map or pass adaptive=False."
         )
-    return Nmap_min, float(tol)
+    return n_map_min, float(tol)
 
 
 def _default_sweep_grid(
@@ -352,8 +352,8 @@ def _warmup_kernel(
 
 def _sweep_metadata(
     *,
-    Nitera: int,
-    Nmap: int,
+    n_iter: int,
+    n_map: int,
     n_initial: int,
     alpha: float,
     beta: float,
@@ -361,15 +361,15 @@ def _sweep_metadata(
     kaiser_beta: float,
     bandwidth: float,
     adaptive: bool,
-    Nmap_min: int,
+    n_map_min: int,
     tol: float,
     fallback_mode: int,
     n_fallback: NDArray[Any],
 ) -> dict[str, Any]:
     """Build the ``SweepResult.metadata`` mapping."""
     return {
-        "Nitera": Nitera,
-        "Nmap": Nmap,
+        "n_iter": n_iter,
+        "n_map": n_map,
         "n_initial": n_initial,
         "alpha": alpha,
         "beta": beta,
@@ -377,7 +377,7 @@ def _sweep_metadata(
         "kaiser_beta": kaiser_beta,
         "bandwidth": bandwidth,
         "adaptive": adaptive,
-        "Nmap_min": Nmap_min if adaptive else None,
+        "n_map_min": n_map_min if adaptive else None,
         "tol": tol if adaptive else None,
         "fallback_mode": fallback_mode,
         "n_fallback": int(np.sum(n_fallback)),
@@ -392,8 +392,8 @@ def run_sweep(
     *,
     num_taps_grid: Sequence[int] | NDArray[np.int64] | None = None,
     cutoff_grid: NDArray[np.float64] | None = None,
-    Nitera: int = 500,
-    Nmap: int = 3000,
+    n_iter: int = 500,
+    n_map: int = 3000,
     n_initial: int = 25,
     alpha: float = 1.4,
     beta: float = 0.3,
@@ -402,7 +402,7 @@ def run_sweep(
     kaiser_beta: float = _KAISER_BETA,
     bandwidth: float = 0.05,
     adaptive: bool = False,
-    Nmap_min: int = 500,
+    n_map_min: int = 500,
     tol: float = 1e-3,
     fallback_mode: int = 1,
     per_ic: bool = False,
@@ -424,10 +424,10 @@ def run_sweep(
     cutoff_grid
         Cutoff frequencies. Defaults to 100 points linearly spaced in
         ``(0, 1)``.
-    Nitera
+    n_iter
         Burn-in iterations applied to the map before starting the
         Lyapunov accumulation.
-    Nmap
+    n_map
         Maximum number of iterations used to estimate each Lyapunov
         exponent. Also the exact iteration count when ``adaptive=False``.
     bandwidth
@@ -445,7 +445,7 @@ def run_sweep(
         Shape parameter of the Kaiser window.
     adaptive
         When ``True``, enable adaptive early-stop in the Lyapunov kernels.
-    Nmap_min
+    n_map_min
         Minimum iterations before the adaptive criterion may fire.
     tol
         Convergence tolerance for the adaptive criterion.
@@ -503,7 +503,7 @@ def run_sweep(
     ...     "hamming", "lowpass",
     ...     num_taps_grid=np.array([3, 5]),
     ...     cutoff_grid=np.array([0.25, 0.5]),
-    ...     Nmap=300, n_initial=3, warmup=False,
+    ...     n_map=300, n_initial=3, warmup=False,
     ... )
     >>> res.h.shape
     (2, 2)
@@ -533,8 +533,8 @@ def run_sweep(
         raise InvalidParameterError(f"warmup must be a bool, got {warmup!r}")
     if not isinstance(per_ic, bool):
         raise InvalidParameterError(f"per_ic must be a bool, got {per_ic!r}")
-    Nitera = require_positive_int("Nitera", Nitera, min_value=0)
-    Nmap = require_positive_int("Nmap", Nmap, min_value=1)
+    n_iter = require_positive_int("n_iter", n_iter, min_value=0)
+    n_map = require_positive_int("n_map", n_map, min_value=1)
     n_initial = require_positive_int("n_initial", n_initial, min_value=1)
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
@@ -543,7 +543,7 @@ def run_sweep(
     seed = require_seed("seed", seed)
     policy = require_divergence_policy(on_divergence)
 
-    kernel_Nmap_min, kernel_tol = _resolve_adaptive_params(adaptive, Nmap_min, Nmap, tol)
+    kernel_n_map_min, kernel_tol = _resolve_adaptive_params(adaptive, n_map_min, n_map, tol)
     orders_arr, cutoffs_arr = _default_sweep_grid(num_taps_grid, cutoff_grid, filter_type)
 
     fir_bank, gains = _resolve_fir_bank(
@@ -580,9 +580,9 @@ def run_sweep(
             gains,
             perturbations,
             task_order,
-            Nitera,
-            Nmap,
-            kernel_Nmap_min,
+            n_iter,
+            n_map,
+            kernel_n_map_min,
             kernel_tol,
             n_initial,
             alpha,
@@ -599,9 +599,9 @@ def run_sweep(
             gains,
             perturbations,
             task_order,
-            Nitera,
-            Nmap,
-            kernel_Nmap_min,
+            n_iter,
+            n_map,
+            kernel_n_map_min,
             kernel_tol,
             n_initial,
             alpha,
@@ -616,8 +616,8 @@ def run_sweep(
         )
 
     metadata = _sweep_metadata(
-        Nitera=Nitera,
-        Nmap=Nmap,
+        n_iter=n_iter,
+        n_map=n_map,
         n_initial=n_initial,
         alpha=alpha,
         beta=beta,
@@ -625,7 +625,7 @@ def run_sweep(
         kaiser_beta=kaiser_beta,
         bandwidth=bandwidth,
         adaptive=adaptive,
-        Nmap_min=Nmap_min,
+        n_map_min=n_map_min,
         tol=tol,
         fallback_mode=fallback_mode,
         n_fallback=n_fallback,

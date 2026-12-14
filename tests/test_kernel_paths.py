@@ -102,8 +102,8 @@ def test_partial_divergence_averages_survivors():
         filter_type=PARTIAL["filter_type"],
         num_taps_grid=[PARTIAL["ns"]],
         cutoff_grid=np.array([PARTIAL["cutoff"]]),
-        Nitera=NITERA,
-        Nmap=NMAP,
+        n_iter=NITERA,
+        n_map=NMAP,
         n_initial=25,
         seed=42,
         warmup=False,
@@ -126,8 +126,8 @@ def test_short_symmetric_window_is_divergent(window, filter_type):
         filter_type=filter_type,
         num_taps_grid=[2],
         cutoff_grid=np.array([0.3]),
-        Nitera=NITERA,
-        Nmap=NMAP,
+        n_iter=NITERA,
+        n_map=NMAP,
         n_initial=25,
         seed=42,
         warmup=False,
@@ -141,7 +141,7 @@ def test_adaptive_checkpoint_needs_two_checks_and_waits_for_500():
     ns = 3
     lyap_sum = np.array([0.30, 0.10, 0.05])
     cur, streak, _, brk = _adaptive_checkpoint(lyap_sum, ns, ns, 500, 500, 1e-3, 0.0, 0, 500)
-    assert not brk and streak == 0, "must not fire at n_done == Nitera_min"
+    assert not brk and streak == 0, "must not fire at n_done == n_iter_min"
     cur, streak, _, brk = _adaptive_checkpoint(lyap_sum, ns, ns, 600, 500, 1e-3, cur, streak, 600)
     assert not brk and streak == 1, "one stable check is not enough"
     _, streak, _, brk = _adaptive_checkpoint(lyap_sum, ns, ns, 700, 500, 1e-3, cur, streak, 700)

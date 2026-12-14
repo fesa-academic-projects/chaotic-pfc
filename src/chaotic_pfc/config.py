@@ -143,13 +143,13 @@ class LyapunovConfig:
 
     Attributes
     ----------
-    Nitera, Ndiscard
+    n_iter, n_discard
         Iterations used for the estimate and the transient to discard
         before starting to accumulate.
     perturbation
         Half-width of the IC sampling box around the fixed point,
         as a fraction of the coordinate (±10% by default).
-    Gz
+    dc_gain
         Filter gain term used in the 4-D pole-filtered system.
     pole_radius
         Pole radius ``r ∈ (0, 1)``. Larger values make the filter
@@ -162,13 +162,13 @@ class LyapunovConfig:
         Directory for ensemble CSV output.
     """
 
-    Nitera: int = 2000
-    Ndiscard: int = 1000
+    n_iter: int = 2000
+    n_discard: int = 1000
     perturbation: float = 0.1
     n_ci: int = 20
     data_dir: str = "data/lyapunov"
     # Pole-filter params
-    Gz: float = 1.0
+    dc_gain: float = 1.0
     pole_radius: float = 0.975
     w0: float = 0.0
 
@@ -193,9 +193,9 @@ class SweepConfig:
 
     Attributes
     ----------
-    Nitera
+    n_iter
         Burn-in iterations applied before computing the estimator.
-    Nmap
+    n_map
         Iterations accumulated into the Lyapunov estimator.
     n_initial
         Number of random initial conditions averaged per grid point.
@@ -217,8 +217,8 @@ class SweepConfig:
         (used for bandpass/bandstop filter types).
     """
 
-    Nitera: int = 500
-    Nmap: int = 3000
+    n_iter: int = 500
+    n_map: int = 3000
     n_initial: int = 25
     n_bootstrap: int = 1000
     n_z_max: int = 40
@@ -270,8 +270,8 @@ class ExperimentConfig:
             internal_cutoff=self.internal_fir.cutoff,
             steps=50,
             epsilon=1e-4,
-            Nitera=self.lyapunov.Nitera,
-            Ndiscard=self.lyapunov.Ndiscard,
+            n_iter=self.lyapunov.n_iter,
+            n_discard=self.lyapunov.n_discard,
             pole_radius=self.lyapunov.pole_radius,
             w0=self.lyapunov.w0,
             n_ci=self.lyapunov.n_ci,

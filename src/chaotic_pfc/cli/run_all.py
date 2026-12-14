@@ -30,7 +30,7 @@ Run the sweep in quick mode (tiny grid, seconds): useful for CI::
     chaotic-pfc run all --no-display --quick-sweep
 
 Run the sweep with adaptive Lyapunov early-stop (≈3-4× speedup, mean
-\\|Δλ\\| < 0.001 vs. the fixed-Nmap reference)::
+\\|Δλ\\| < 0.001 vs. the fixed-n_map reference)::
 
     chaotic-pfc run all --no-display --adaptive
 
@@ -109,22 +109,22 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     )
     # Adaptive Lyapunov early-stop. Defaults to off to preserve
     # bit-exactness with previous releases. See cli/sweep/_compute.py for the
-    # full justification of the default Nmap_min / tol values.
+    # full justification of the default n_map_min / tol values.
     p.add_argument(
         "--adaptive",
         action="store_true",
         help=(
             "Enable adaptive Lyapunov early-stop in the sweep step. "
             "Typical speedup: 3-4× on the full sweep. Mean \\|Δλ\\| vs the "
-            "fixed-Nmap reference is < 0.001. Mutually exclusive with "
+            "fixed-n_map reference is < 0.001. Mutually exclusive with "
             "--quick-sweep."
         ),
     )
     p.add_argument(
-        "--Nmap-min",
+        "--n-map-min",
         type=int,
         default=500,
-        dest="Nmap_min",
+        dest="n_map_min",
         help=(
             "Minimum Lyapunov iterations before --adaptive may fire "
             "(default: 500). Ignored without --adaptive."
@@ -180,7 +180,7 @@ def _run_all_sweeps(
     shared: dict[str, Any],
     quick: bool,
     adaptive: bool,
-    Nmap_min: int,
+    n_map_min: int,
     tol: float,
     progress_args: Any = None,
 ) -> None:
@@ -191,7 +191,7 @@ def _run_all_sweeps(
     (160 total), for 184 checkpoints overall.
 
     When ``adaptive`` is True, every sweep enables the Lyapunov
-    early-stop with the supplied ``Nmap_min`` and ``tol`` parameters.
+    early-stop with the supplied ``n_map_min`` and ``tol`` parameters.
     """
     if quick:
         num_taps_grid_lp, num_taps_grid_hp, cutoff_grid, params = quick_sweep_params()
@@ -199,14 +199,14 @@ def _run_all_sweeps(
         num_taps_grid_lp = None  # → run_sweep default (np.arange(2, 42))
         num_taps_grid_hp = None  # → run_sweep default (np.arange(3, 43, 2))
         cutoff_grid = None
-        params = QuickSweepConfig(Nitera=500, Nmap=3000, n_initial=25, bandwidth=0.05)
+        params = QuickSweepConfig(n_iter=500, n_map=3000, n_initial=25, bandwidth=0.05)
 
     # Adaptive parameters propagated only when the user opted in.
     adaptive_kwargs: dict[str, Any] = {"adaptive": adaptive}
     if adaptive:
-        adaptive_kwargs["Nmap_min"] = Nmap_min
+        adaptive_kwargs["n_map_min"] = n_map_min
         adaptive_kwargs["tol"] = tol
-        print(f"[07] adaptive enabled: Nmap_min={Nmap_min}, tol={tol}")
+        print(f"[07] adaptive enabled: n_map_min={n_map_min}, tol={tol}")
 
     warmup_needed = True
     total_start = time.perf_counter()
@@ -261,7 +261,7 @@ def _run_all_sweeps(
             if ni.size:
                 print(
                     f"     Iters used:   mean={ni.mean():.0f} / "
-                    f"max={int(ni.max())} (budget {result.metadata['Nmap']})"
+                    f"max={int(ni.max())} (budget {result.metadata['n_map']})"
                 )
         save_sweep(result, out_path)
         print(f"     Saved -> {out_path}")
@@ -286,7 +286,7 @@ def run(args: argparse.Namespace) -> int:
     if adaptive and args.quick_sweep:
         print(
             "run all: --adaptive and --quick-sweep are redundant "
-            "(quick mode already uses Nmap=200; adaptive early-stop has "
+            "(quick mode already uses n_map=200; adaptive early-stop has "
             "no meaningful budget left to save). Pass at most one."
         )
         return 2
@@ -325,7 +325,7 @@ def run(args: argparse.Namespace) -> int:
             shared=shared,
             quick=bool(args.quick_sweep),
             adaptive=adaptive,
-            Nmap_min=args.Nmap_min,
+            n_map_min=args.n_map_min,
             tol=args.tol,
             progress_args=args,
         )

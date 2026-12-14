@@ -28,8 +28,8 @@ class TestIO(unittest.TestCase):
             filter_type="highpass",
             num_taps_grid=np.array([3, 5]),  # highpass requires odd num_taps_grid
             cutoff_grid=np.linspace(0.2, 0.8, 3),
-            Nitera=20,
-            Nmap=100,
+            n_iter=20,
+            n_map=100,
             n_initial=2,
             seed=0,
             warmup=False,
@@ -58,13 +58,13 @@ class TestIO(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            Nitera=30,
-            Nmap=200,
+            n_iter=30,
+            n_map=200,
             n_initial=3,
             seed=42,
             warmup=False,
             adaptive=True,
-            Nmap_min=50,
+            n_map_min=50,
             tol=1e-2,
         )
         self.assertIsNotNone(result.n_iters_used)
@@ -95,8 +95,8 @@ class TestHelpers(unittest.TestCase):
         self.assertLess(len(num_taps_grid_lp), 10)
         self.assertLess(len(cutoff_grid), 20)
         self.assertIsInstance(params, dict)
-        self.assertIn("Nitera", params)
-        self.assertLess(params["Nitera"], 500)
+        self.assertIn("n_iter", params)
+        self.assertLess(params["n_iter"], 500)
 
     def test_build_task_order_covers_all_combos(self):
         num_taps_grid = np.arange(2, 5)
@@ -155,7 +155,7 @@ class TestHelpers(unittest.TestCase):
             cutoff_grid=np.array([0.2, 0.8]),
             window="hamming",
             filter_type="lowpass",
-            metadata={"Nitera": 500, "Nmap": 3000, "kaiser_beta": 5.0},
+            metadata={"n_iter": 500, "n_map": 3000, "kaiser_beta": 5.0},
         )
         with TemporaryDirectory() as td:
             path = Path(td) / "safe.npz"
@@ -212,4 +212,4 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(len(paths), 184)
         for p in paths:
             sr = load_sweep(p)
-            self.assertIn("Nmap", sr.metadata)
+            self.assertIn("n_map", sr.metadata)

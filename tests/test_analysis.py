@@ -46,7 +46,7 @@ class TestAnalysis(unittest.TestCase):
                 cutoff_grid=np.linspace(0.1, 0.9, 4),
                 window=w,
                 filter_type=ft,
-                metadata={"Nitera": 10, "Nmap": 50},
+                metadata={"n_iter": 10, "n_map": 50},
             )
             out = cls.root / f"{w} ({ft})" / "variables_lyapunov.npz"
             save_sweep(result, out)

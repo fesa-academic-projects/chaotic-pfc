@@ -115,8 +115,8 @@ msgid ":math:`-1.203\\,973`"
 msgstr ":math:`-1.203\\,973`"
 
 #: ../../validation.rst:41
-msgid "**This work** (Nitera = 20 000)"
-msgstr "**Este trabalho** (Nitera = 20 000)"
+msgid "**This work** (n_iter = 20 000)"
+msgstr "**Este trabalho** (n_iter = 20 000)"
 
 #: ../../validation.rst:42
 msgid ":math:`+0.417\\,567`"

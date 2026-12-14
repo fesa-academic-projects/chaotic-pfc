@@ -144,7 +144,7 @@ def _adaptive_checkpoint(
     Ns: Any,
     n_use: Any,
     n_done: Any,
-    Nitera_min: Any,
+    n_iter_min: Any,
     tol: Any,
     prev_est: Any,
     streak: Any,
@@ -161,7 +161,7 @@ def _adaptive_checkpoint(
         val = lyap_sum[k] / n_done
         if val > cur:
             cur = val
-    if n_done > Nitera_min:
+    if n_done > n_iter_min:
         if abs(cur - prev_est) < tol:
             streak += 1
             if streak >= _ADAPTIVE_STREAK:
@@ -176,8 +176,8 @@ def _lyap_online_core(
     xx: Any,
     ww: Any,
     lyap_sum: Any,
-    Nitera: Any,
-    Nitera_min: Any,
+    n_iter: Any,
+    n_iter_min: Any,
     tol: Any,
     Ns: Any,
     _step_id: Any,
@@ -219,13 +219,13 @@ def _lyap_online_core(
             ww[0, i, j] = 1.0 if i == j else 0.0
         lyap_sum[i] = 0.0
 
-    adaptive = Nitera_min < Nitera
+    adaptive = n_iter_min < n_iter
     prev_est = 0.0
     streak = 0
-    n_used = Nitera
+    n_used = n_iter
     tick = 0
 
-    for it in range(Nitera):
+    for it in range(n_iter):
         # Propagate tangent vectors + map (J@W only, no MGS)
         if _step_id == 0:
             tick = _propagate_n12(tick, xx, ww, Ns, c, alpha, beta)
@@ -249,8 +249,8 @@ def _lyap_online_core(
             n_done = it + 1
             do_scan = (n_done % _ADAPTIVE_CHECKPOINT_EVERY == 0) or (
                 adaptive
-                and n_done >= Nitera_min
-                and (n_done - Nitera_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
+                and n_done >= n_iter_min
+                and (n_done - n_iter_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
             )
             if do_scan:
                 w_diverged = False
@@ -270,11 +270,11 @@ def _lyap_online_core(
 
             if (
                 adaptive
-                and n_done >= Nitera_min
-                and (n_done - Nitera_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
+                and n_done >= n_iter_min
+                and (n_done - n_iter_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
             ):
                 prev_est, streak, n_used, should_break = _adaptive_checkpoint(
-                    lyap_sum, Ns, n_use, n_done, Nitera_min, tol, prev_est, streak, n_used
+                    lyap_sum, Ns, n_use, n_done, n_iter_min, tol, prev_est, streak, n_used
                 )
                 if should_break:
                     break
@@ -306,8 +306,8 @@ def _lyap_online_core_v(
     xx: Any,
     vv: Any,
     lyap_sum: Any,
-    Nitera: Any,
-    Nitera_min: Any,
+    n_iter: Any,
+    n_iter_min: Any,
     tol: Any,
     Ns: Any,
     _step_id: Any,
@@ -331,13 +331,13 @@ def _lyap_online_core_v(
         vv[0, i] = 1.0 if i == 0 else 0.0
     lyap_sum[0] = 0.0
 
-    adaptive = Nitera_min < Nitera
+    adaptive = n_iter_min < n_iter
     prev_est = 0.0
     streak = 0
-    n_used = Nitera
+    n_used = n_iter
     tick = 0
 
-    for it in range(Nitera):
+    for it in range(n_iter):
         if _step_id == 0:
             tick = _propagate_v_n12(tick, xx, vv, Ns, c, alpha, beta)
         else:
@@ -354,8 +354,8 @@ def _lyap_online_core_v(
             n_done = it + 1
             do_scan = (n_done % _ADAPTIVE_CHECKPOINT_EVERY == 0) or (
                 adaptive
-                and n_done >= Nitera_min
-                and (n_done - Nitera_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
+                and n_done >= n_iter_min
+                and (n_done - n_iter_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
             )
             if do_scan:
                 v_slab = vv[tick]
@@ -371,11 +371,11 @@ def _lyap_online_core_v(
 
             if (
                 adaptive
-                and n_done >= Nitera_min
-                and (n_done - Nitera_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
+                and n_done >= n_iter_min
+                and (n_done - n_iter_min) % _ADAPTIVE_CHECKPOINT_EVERY == 0
             ):
                 prev_est, streak, n_used, should_break = _adaptive_checkpoint(
-                    lyap_sum, 1, 1, n_done, Nitera_min, tol, prev_est, streak, n_used
+                    lyap_sum, 1, 1, n_done, n_iter_min, tol, prev_est, streak, n_used
                 )
                 if should_break:
                     break
@@ -446,8 +446,8 @@ def _lyap_online_n12(
     xx: Any,
     ww: Any,
     lyap_sum: Any,
-    Nitera: Any,
-    Nitera_min: Any,
+    n_iter: Any,
+    n_iter_min: Any,
     tol: Any,
     Ns: Any,
     c: Any,
@@ -456,7 +456,7 @@ def _lyap_online_n12(
     n_use: Any = 0,
 ) -> tuple[Any, Any]:
     """Lyapunov kernel for Ns ∈ {1, 2}. Delegates to :func:`_lyap_online_core`."""
-    return _lyap_online_core(xx, ww, lyap_sum, Nitera, Nitera_min, tol, 2, 0, c, alpha, beta, n_use)
+    return _lyap_online_core(xx, ww, lyap_sum, n_iter, n_iter_min, tol, 2, 0, c, alpha, beta, n_use)
 
 
 @njit(cache=True, inline="always")
@@ -537,8 +537,8 @@ def _lyap_online_nN(
     xx: Any,
     ww: Any,
     lyap_sum: Any,
-    Nitera: Any,
-    Nitera_min: Any,
+    n_iter: Any,
+    n_iter_min: Any,
     tol: Any,
     Ns: Any,
     c: Any,
@@ -548,7 +548,7 @@ def _lyap_online_nN(
 ) -> tuple[Any, Any]:
     """Lyapunov kernel for Ns ≥ 3. Delegates to :func:`_lyap_online_core`."""
     return _lyap_online_core(
-        xx, ww, lyap_sum, Nitera, Nitera_min, tol, Ns, 1, c, alpha, beta, n_use
+        xx, ww, lyap_sum, n_iter, n_iter_min, tol, Ns, 1, c, alpha, beta, n_use
     )
 
 
@@ -592,14 +592,14 @@ def _build_task_order(orders_arr: NDArray[Any], Ncut: int) -> NDArray[Any]:
 
 
 @njit(cache=True)
-def _burn_in_n12(xx: Any, Nitera: Any, alpha: Any, beta: Any, c: Any) -> None:
+def _burn_in_n12(xx: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> None:
     """Discard the Ns<=2 transient in place, leaving the state in row 0.
 
     Non-finite states are absorbing, so the loop stops early (checked every 64
     iterations); the post-condition check is left to the caller.
     """
     tick = 0
-    for it_t in range(Nitera):
+    for it_t in range(n_iter):
         _henon_n12_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
         tick = 1 - tick
         if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -610,10 +610,10 @@ def _burn_in_n12(xx: Any, Nitera: Any, alpha: Any, beta: Any, c: Any) -> None:
 
 
 @njit(cache=True)
-def _burn_in_nN(xx: Any, Ns: Any, Nitera: Any, alpha: Any, beta: Any, c: Any) -> None:
+def _burn_in_nN(xx: Any, Ns: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> None:
     """Discard the Ns>=3 transient in place, leaving the state in row 0."""
     tick = 0
-    for it_t in range(Nitera):
+    for it_t in range(n_iter):
         _henon_nN_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
         tick = 1 - tick
         if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -656,9 +656,9 @@ def _sweep_kernel(
     gains: NDArray[Any],
     perturbations: NDArray[Any],
     task_order: NDArray[Any],
-    Nitera: int,
-    Nmap: int,
-    Nmap_min: int,
+    n_iter: int,
+    n_map: int,
+    n_map_min: int,
     tol: float,
     n_initial: int,
     alpha: float,
@@ -740,12 +740,12 @@ def _sweep_kernel(
                 else:
                     xx[0, 0] = 0.1 * noise[0] + p1
                     xx[0, 1] = 0.1 * noise[1] + p2
-                _burn_in_n12(xx, Nitera, alpha, beta, c)
+                _burn_in_n12(xx, n_iter, alpha, beta, c)
                 if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                     diverged = True
                     break
                 lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, 2, 0, c, alpha, beta
+                    xx, vv, lyap_sum, n_map, n_map_min, tol, 2, 0, c, alpha, beta
                 )
                 h_samples[ci] = lam
                 iters_samples[ci] = n_used
@@ -755,12 +755,12 @@ def _sweep_kernel(
                 xx[0, 2] = 0.1 * noise[2] + p3
                 for k in range(3, Ns):
                     xx[0, k] = 0.1 * noise[k] + p1
-                _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
                 if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                     diverged = True
                     break
                 lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, Ns, 1, c, alpha, beta
+                    xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, 1, c, alpha, beta
                 )
                 h_samples[ci] = lam
                 iters_samples[ci] = n_used
@@ -791,15 +791,15 @@ def _sweep_kernel(
                             else:
                                 xx[0, 0] = 0.1 * noise[0] + p1
                                 xx[0, 1] = 0.1 * noise[1] + p2
-                            _burn_in_n12(xx, Nitera, alpha, beta, c)
+                            _burn_in_n12(xx, n_iter, alpha, beta, c)
                             if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                                 continue
                             lam, n_used = _lyap_online_n12(
                                 xx,
                                 ww,
                                 lyap_sum_full,
-                                Nmap,
-                                Nmap_min,
+                                n_map,
+                                n_map_min,
                                 tol,
                                 2,
                                 c,
@@ -815,15 +815,15 @@ def _sweep_kernel(
                             xx[0, 2] = 0.1 * noise[2] + p3
                             for k in range(3, Ns):
                                 xx[0, k] = 0.1 * noise[k] + p1
-                            _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                            _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
                             if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                                 continue
                             lam, n_used = _lyap_online_nN(
                                 xx,
                                 ww,
                                 lyap_sum_full,
-                                Nmap,
-                                Nmap_min,
+                                n_map,
+                                n_map_min,
                                 tol,
                                 Ns,
                                 c,
@@ -863,9 +863,9 @@ def _sweep_kernel_ic(
     gains: NDArray[Any],
     perturbations: NDArray[Any],
     task_order: NDArray[Any],
-    Nitera: int,
-    Nmap: int,
-    Nmap_min: int,
+    n_iter: int,
+    n_map: int,
+    n_map_min: int,
     tol: float,
     n_initial: int,
     alpha: float,
@@ -951,13 +951,13 @@ def _sweep_kernel_ic(
                 else:
                     xx[0, 0] = 0.1 * noise[0] + p1
                     xx[0, 1] = 0.1 * noise[1] + p2
-                _burn_in_n12(xx, Nitera, alpha, beta, c)
+                _burn_in_n12(xx, n_iter, alpha, beta, c)
                 if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                     ic_class[i, j, ci] = 2
                     ic_iters[ci] = 0
                     continue
                 lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, 2, 0, c, alpha, beta
+                    xx, vv, lyap_sum, n_map, n_map_min, tol, 2, 0, c, alpha, beta
                 )
             else:
                 xx[0, 0] = 0.1 * noise[0] + p1
@@ -965,13 +965,13 @@ def _sweep_kernel_ic(
                 xx[0, 2] = 0.1 * noise[2] + p3
                 for k in range(3, Ns):
                     xx[0, k] = 0.1 * noise[k] + p1
-                _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
                 if np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]):
                     ic_class[i, j, ci] = 2
                     ic_iters[ci] = 0
                     continue
                 lam, n_used = _lyap_online_core_v(
-                    xx, vv, lyap_sum, Nmap, Nmap_min, tol, Ns, 1, c, alpha, beta
+                    xx, vv, lyap_sum, n_map, n_map_min, tol, Ns, 1, c, alpha, beta
                 )
             ic_iters[ci] = n_used
 
@@ -987,14 +987,14 @@ def _sweep_kernel_ic(
                     else:
                         xx[0, 0] = 0.1 * noise[0] + p1
                         xx[0, 1] = 0.1 * noise[1] + p2
-                    _burn_in_n12(xx, Nitera, alpha, beta, c)
+                    _burn_in_n12(xx, n_iter, alpha, beta, c)
                     if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
                         lam, n_used = _lyap_online_n12(
                             xx,
                             ww,
                             lyap_sum_full,
-                            Nmap,
-                            Nmap_min,
+                            n_map,
+                            n_map_min,
                             tol,
                             2,
                             c,
@@ -1013,14 +1013,14 @@ def _sweep_kernel_ic(
                     xx[0, 2] = 0.1 * noise[2] + p3
                     for k in range(3, Ns):
                         xx[0, k] = 0.1 * noise[k] + p1
-                    _burn_in_nN(xx, Ns, Nitera, alpha, beta, c)
+                    _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
                     if not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0])):
                         lam, n_used = _lyap_online_nN(
                             xx,
                             ww,
                             lyap_sum_full,
-                            Nmap,
-                            Nmap_min,
+                            n_map,
+                            n_map_min,
                             tol,
                             Ns,
                             c,

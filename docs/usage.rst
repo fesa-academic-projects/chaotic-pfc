@@ -162,7 +162,7 @@ Results are saved as ``data/sweeps/<display-name>/variables_lyapunov.npz``.
 
    # Adaptive early-stop: 3-4× speedup with negligible accuracy loss
    chaotic-pfc run sweep compute --window hamming --filter lowpass \
-       --adaptive --Nmap-min 500 --tol 1e-3
+       --adaptive --n-map-min 500 --tol 1e-3
 
 Sweep plot
 ~~~~~~~~~~

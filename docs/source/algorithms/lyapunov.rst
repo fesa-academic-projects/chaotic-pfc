@@ -84,13 +84,13 @@ Pseudocode
    #   x     : initial condition (dimension D)
    #   f     : map iteration
    #   J     : Jacobian of f
-   #   Nitera: number of QR steps
+   #   n_iter: number of QR steps
    # Output: Lyapunov spectrum (D-vector)
 
    W = identity(D, D)          # orthonormal basis
    λ = zeros(D)                # accumulator
 
-   for k = 1 to Nitera:
+   for k = 1 to n_iter:
        x = f(x)                # evolve the orbit
        Z = J(x) @ W            # evolve the basis
        for i = 1 to D:         # Modified Gram-Schmidt
@@ -102,7 +102,7 @@ Pseudocode
            Q[:, i] = v_i / max(n, 1e-300)
        W = Q
 
-   return λ / Nitera
+   return λ / n_iter
 
 Adaptations in ``chaotic-pfc``
 ------------------------------

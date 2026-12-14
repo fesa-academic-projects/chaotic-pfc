@@ -114,8 +114,8 @@ class SweepResult:
     n_iters_used : ndarray, shape (Ncoef, Ncut), optional
         Average number of Lyapunov iterations actually used per grid
         point (across non-divergent ICs). In non-adaptive sweeps every
-        finite cell equals ``Nmap``; in adaptive sweeps it ranges from
-        ``Nmap_min`` to ``Nmap``, providing a "difficulty map" of the
+        finite cell equals ``n_map``; in adaptive sweeps it ranges from
+        ``n_map_min`` to ``n_map``, providing a "difficulty map" of the
         parameter space. ``None`` when loaded from a legacy ``.npz``
         without this field.
     v_mean : ndarray, shape (Ncoef, Ncut), optional

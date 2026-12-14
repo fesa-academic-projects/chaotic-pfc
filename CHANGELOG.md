@@ -803,7 +803,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `chaotic-pfc run sweep beta-sweep` for Kaiser beta sweeps.
 - `chaotic-pfc run sweep plot-3d` for Plotly 3-D visualisation.
 - `chaotic-pfc run sweep compute --bandwidth` flag.
-- `chaotic-pfc run all --adaptive` with `--Nmap-min` and `--tol`.
+- `chaotic-pfc run all --adaptive` with `--n-map-min` and `--tol`.
 - `py.typed` marker (PEP 561).
 - `chaotic_pfc.__version__`.
 - `CHANGELOG.md` following Keep a Changelog.

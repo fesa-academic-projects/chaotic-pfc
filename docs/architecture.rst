@@ -160,8 +160,8 @@ optional Numba dependency:
     _precompute_perturbations()           →  noise tensor (default_rng(seed))
 
     _sweep_kernel(prange)                 ← Numba JIT (or pure-Python fallback)
-    ├── burn-in (Nitera iters)            →  state buffer
-    ├── Lyapunov (Nmap iters, MGS)        →  λ_max per IC
+    ├── burn-in (n_iter iters)            →  state buffer
+    ├── Lyapunov (n_map iters, MGS)        →  λ_max per IC
     └── aggregate (n_initial ICs)         →  mean, std
 
     SweepResult                          →  .npz checkpoint (data/sweeps/)
@@ -255,7 +255,7 @@ dataclasses:
     num_taps = cfg.channel.num_taps       # 201
 
     # Sweep parameters
-    Nmap = cfg.sweep.Nmap                 # 3000
+    n_map = cfg.sweep.n_map                 # 3000
     N_initial_conditions = cfg.sweep.n_initial  # 25
 
 Experiment scripts import ``DEFAULT_CONFIG`` and override only the

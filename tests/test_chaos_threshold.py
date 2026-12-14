@@ -58,8 +58,8 @@ def test_run_sweep_records_threshold_and_single_vector_mean(tmp_path: Path) -> N
         "lowpass",
         num_taps_grid=np.array([3]),
         cutoff_grid=np.array([0.5]),
-        Nitera=50,
-        Nmap=300,
+        n_iter=50,
+        n_map=300,
         n_initial=4,
         warmup=False,
     )

@@ -8,9 +8,9 @@ unit DC gain and the kernel reduces to the bare two-dimensional Hénon map).
 * Standard Hénon map, ``alpha = 1.4``, ``beta = 0.3``: the largest Lyapunov
   exponent is the value reported by Sprott (2003) and Wolf et al. (1985),
   ``lambda_1 ~ 0.419``. The tolerance is 5e-3 because the kernel estimates the
-  exponent from a finite orbit of ``Nmap`` iterations; the deviation of the
+  exponent from a finite orbit of ``n_map`` iterations; the deviation of the
   finite-time estimate is bounded by the convergence rate documented in the
-  algorithm page (well below 1% at ``Nmap = 20000``).
+  algorithm page (well below 1% at ``n_map = 20000``).
 
 * Analytic case ``alpha = 2``, ``beta = 0``: the map becomes
   ``x -> 2 - x^2``, topologically conjugate to the logistic map at ``r = 4``,
@@ -34,8 +34,8 @@ def _single_tap_sweep(alpha: float, beta: float) -> float:
         filter_type="lowpass",
         num_taps_grid=[1],
         cutoff_grid=[0.5],
-        Nitera=1000,
-        Nmap=20000,
+        n_iter=1000,
+        n_map=20000,
         n_initial=10,
         adaptive=False,
         seed=42,
@@ -74,11 +74,11 @@ def test_production_path_adaptive_single_vector() -> None:
         filter_type="lowpass",
         num_taps_grid=[1],
         cutoff_grid=[0.5],
-        Nitera=500,
-        Nmap=3000,
+        n_iter=500,
+        n_map=3000,
         n_initial=25,
         adaptive=True,
-        Nmap_min=500,
+        n_map_min=500,
         tol=1e-3,
         seed=42,
     )

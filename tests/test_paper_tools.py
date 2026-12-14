@@ -159,15 +159,15 @@ def test_seed_cache_key_invalidates_when_npz_changes(
 
     tree = tmp_path / "sweeps"
     metadata = {
-        "Nitera": 1,
-        "Nmap": 2,
+        "n_iter": 1,
+        "n_map": 2,
         "n_initial": 1,
         "kaiser_beta": 5.0,
         "bandwidth": 0.05,
         "alpha": 1.4,
         "beta": 0.3,
         "adaptive": False,
-        "Nmap_min": 1,
+        "n_map_min": 1,
         "tol": 1e-3,
     }
     recs: list[SweepResult] = []
