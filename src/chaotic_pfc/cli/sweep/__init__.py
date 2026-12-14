@@ -2,12 +2,10 @@
 
 Nested under ``chaotic-pfc run sweep ...`` with four sub-subcommands:
 
-* ``compute``: run the actual numerical sweep for one or more
+* ``compute``: run the numerical sweep for one or more
   ``(window, filter)`` combinations and save ``.npz`` checkpoints.
-  Originally ``scripts/07_henon_sweep_compute.py``.
 * ``plot``: turn previously saved ``.npz`` checkpoints into the four
-  standard classification figures. Originally
-  ``scripts/08_henon_sweep_plot.py``.
+  standard classification figures.
 * ``beta-sweep``: run Kaiser β-sweeps across multiple β values.
 * ``plot-3d``: render an interactive 3-D surface stack of Kaiser β-sweeps.
 

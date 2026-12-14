@@ -1,10 +1,8 @@
 r"""Run every experiment in sequence.
 
-Nested under ``chaotic-pfc run all``. Previously the top-level
-``run_all.py`` script, which shelled out to each numbered script via
-``subprocess``. The in-process version here is faster (no fork
-overhead, the Numba cache is shared across experiments) and makes the
-control flow much easier to follow.
+Nested under ``chaotic-pfc run all``. Every experiment runs in the same
+process: there is no subprocess per stage, the Numba cache is shared across
+experiments, and the whole pipeline has a single control flow.
 
 Usage examples
 --------------
@@ -141,7 +139,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
 
 
 def _banner(title: str) -> None:
-    """Print a section banner that matches the legacy run_all.py output."""
+    """Print the banner shown before each pipeline step."""
     print(f"\n{'=' * 60}\nRunning: {title}\n{'=' * 60}")
 
 
