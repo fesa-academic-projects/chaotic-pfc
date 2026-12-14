@@ -78,12 +78,6 @@ def henon_standard(
         ``(alpha, beta) = (1.4, 0.3)``; smaller ``alpha`` yields periodic
         orbits, larger ``alpha`` yields unbounded trajectories for most ICs.
 
-    Examples
-    --------
-    >>> X, _ = henon_standard(4, x0=0.1, y0=0.1)
-    >>> [round(float(v), 4) for v in X]
-    [0.1, 1.086, -0.6212, 0.7856, -0.0505]
-
     Returns
     -------
     X, Y : ndarray, shape (steps + 1,)
@@ -97,6 +91,12 @@ def henon_standard(
         is non-finite.
     DivergenceError
         If the trajectory diverges and ``on_divergence='raise'``.
+
+    Examples
+    --------
+    >>> X, _ = henon_standard(4, x0=0.1, y0=0.1)
+    >>> [round(float(v), 4) for v in X]
+    [0.1, 1.086, -0.6212, 0.7856, -0.0505]
     """
     steps = require_positive_int("steps", steps, min_value=1)
     x0 = require_finite("x0", x0)

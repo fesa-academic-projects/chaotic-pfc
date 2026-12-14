@@ -94,6 +94,12 @@ def receive(
 
     Implements: :class:`~chaotic_pfc.comms.protocols.Receiver`.
 
+    Raises
+    ------
+    InvalidParameterError
+        If ``r`` is not a non-empty 1-D finite array, ``mu == 0``, or
+        any scalar parameter is non-finite.
+
     Examples
     --------
     With the transmitter and the local oscillator started from the same state
@@ -103,12 +109,6 @@ def receive(
     >>> m_hat = receive(transmit(m, x0=0.1, y0=0.1), y0=0.1, z0=0.1)
     >>> np.allclose(m_hat, m)
     True
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``r`` is not a non-empty 1-D finite array, ``mu == 0``, or
-        any scalar parameter is non-finite.
     """
     r_arr = require_1d_nonempty("r", r)
     mu = require_finite("mu", mu)

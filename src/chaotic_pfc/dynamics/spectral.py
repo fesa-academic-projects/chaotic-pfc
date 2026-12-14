@@ -75,6 +75,13 @@ def psd_normalised(
         Peak-normalised PSD. ``psd.max() == 1.0``.  Raises ``ValueError``
         when the input is identically zero.
 
+    Raises
+    ------
+    InvalidParameterError
+        If ``x`` is empty or non-finite, ``nfft``/``window_length``/``fs``
+        are out of range, ``window``/``kaiser_beta`` is invalid, or the
+        signal has zero power.
+
     Notes
     -----
     Welch's method divides ``x`` into overlapping segments, applies the
@@ -85,13 +92,6 @@ def psd_normalised(
 
     Segment overlap is left at the scipy default of 50 %
     (``noverlap = nperseg // 2``).
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``x`` is empty or non-finite, ``nfft``/``window_length``/``fs``
-        are out of range, ``window``/``kaiser_beta`` is invalid, or the
-        signal has zero power.
     """
     x_arr = require_1d_nonempty("x", x)
     window_length = require_positive_int("window_length", window_length, min_value=1)

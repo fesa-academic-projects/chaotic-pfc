@@ -75,6 +75,14 @@ def transmit(
     ndarray, shape (N,)
         The transmitted carrier ``s[n] = x_1[n] + μ · m[n]``.
 
+    Raises
+    ------
+    InvalidParameterError
+        If ``message`` is not a non-empty 1-D finite array or any
+        scalar parameter is non-finite.
+    DivergenceError
+        If the carrier diverges and ``on_divergence='raise'``.
+
     Notes
     -----
     The recurrence implemented is
@@ -96,14 +104,6 @@ def transmit(
     >>> s = transmit(binary_message(4, period=4), x0=0.1, y0=0.1)
     >>> [round(float(v), 4) for v in s]
     [0.11, 1.4279, -0.6189, 1.4323]
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``message`` is not a non-empty 1-D finite array or any
-        scalar parameter is non-finite.
-    DivergenceError
-        If the carrier diverges and ``on_divergence='raise'``.
     """
     msg = require_1d_nonempty("message", message)
     mu = require_finite("mu", mu)

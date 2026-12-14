@@ -217,18 +217,18 @@ def plot_attractor(
         If given, the figure is written to this path. The extension
         selects the format (``.svg``, ``.png``, etc.).
 
+    Returns
+    -------
+    Figure
+        The matplotlib ``Figure`` object. Returned so callers can
+        inspect or further annotate it before showing / closing.
+
     Notes
     -----
     The scatter artist is rasterized (``rasterized=True``) and the figure is
     saved at 300 dpi, so the SVG keeps the axes and text as vectors while the
     point cloud becomes a compact raster.  SVG output is deterministic: the
     ``Date``/``Creator`` metadata are suppressed and a fixed hash salt is used.
-
-    Returns
-    -------
-    Figure
-        The matplotlib ``Figure`` object. Returned so callers can
-        inspect or further annotate it before showing / closing.
     """
     fig, ax = plt.subplots(figsize=(6, 5))
     ax.plot(X, Y, ".", color=COLORS["traj"], alpha=0.8, markersize=0.5, rasterized=True)

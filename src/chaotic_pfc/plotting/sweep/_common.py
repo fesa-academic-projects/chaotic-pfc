@@ -107,15 +107,15 @@ def classify(lambda_max: NDArray[np.float64]) -> NDArray[np.int64]:
     The integer values match the :class:`matplotlib.colors.BoundaryNorm` bins
     used below.
 
-    Examples
-    --------
-    >>> classify(np.array([np.nan, -0.5, 0.5])).tolist()
-    [2, -1, 0]
-
     Raises
     ------
     InvalidParameterError
         If ``lambda_max`` is not a non-empty real numeric array or contains ``+/-inf``.
+
+    Examples
+    --------
+    >>> classify(np.array([np.nan, -0.5, 0.5])).tolist()
+    [2, -1, 0]
     """
     if isinstance(lambda_max, (str, bytes, dict, set)):
         raise InvalidParameterError(

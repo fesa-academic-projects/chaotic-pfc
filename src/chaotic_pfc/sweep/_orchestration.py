@@ -94,16 +94,16 @@ def precompute_fir_bank(
     gains : ndarray, shape (Ncoef, Ncut)
         DC gain (sum of coefficients) of each filter.
 
+    Raises
+    ------
+    InvalidParameterError
+        If any grid or filter parameter is invalid.
+
     Examples
     --------
     >>> _, gains = precompute_fir_bank(np.array([3, 5]), np.array([0.3]), "lowpass", "hamming")
     >>> [round(float(g), 3) for g in gains[:, 0]]
     [1.0, 1.0]
-
-    Raises
-    ------
-    InvalidParameterError
-        If any grid or filter parameter is invalid.
     """
     if filter_type not in FILTER_TYPES:
         raise InvalidParameterError(
@@ -490,9 +490,26 @@ def run_sweep(
     SweepResult
         Full result object.
 
+    Raises
+    ------
+    InvalidParameterError
+        If any simulation or filter parameter is invalid.
+    DivergenceError
+        If all grid cells diverge and ``on_divergence='raise'``.
+
     See Also
     --------
     :doc:`/source/algorithms/sweep` : Parallel architecture and divergence handling.
+
+    Notes
+    -----
+    The initial-condition perturbations are drawn as a positional tensor of
+    shape ``(num_taps, cutoffs, n_initial, max_taps)``. The same ``seed``
+    therefore binds the draw to the *position* in ``cutoff_grid``: permuting
+    cutoffs yields a different, statistically equivalent draw per cell. The
+    positional invariance guaranteed by the kernel is that permuting cutoffs,
+    FIR coefficients and perturbations together permutes the ``h`` columns
+    bit for bit (pinned by ``tests/test_metamorphic.py``).
 
     Examples
     --------
@@ -509,23 +526,6 @@ def run_sweep(
     (2, 2)
     >>> res.num_taps_grid.tolist()
     [3, 5]
-
-    Raises
-    ------
-    InvalidParameterError
-        If any simulation or filter parameter is invalid.
-    DivergenceError
-        If all grid cells diverge and ``on_divergence='raise'``.
-
-    Notes
-    -----
-    The initial-condition perturbations are drawn as a positional tensor of
-    shape ``(num_taps, cutoffs, n_initial, max_taps)``. The same ``seed``
-    therefore binds the draw to the *position* in ``cutoff_grid``: permuting
-    cutoffs yields a different, statistically equivalent draw per cell. The
-    positional invariance guaranteed by the kernel is that permuting cutoffs,
-    FIR coefficients and perturbations together permutes the ``h`` columns
-    bit for bit (pinned by ``tests/test_metamorphic.py``).
     """
     if isinstance(fallback_mode, bool) or fallback_mode not in (0, 1, 2):
         raise InvalidParameterError(f"fallback_mode must be 0, 1 or 2, got {fallback_mode!r}")

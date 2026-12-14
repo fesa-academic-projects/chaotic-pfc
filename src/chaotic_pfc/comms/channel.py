@@ -105,18 +105,18 @@ def fir_channel(
         Filter coefficients, useful for overlaying the channel response
         on PSD plots.
 
+    Raises
+    ------
+    InvalidParameterError
+        If ``s`` is not a non-empty 1-D finite array, ``num_taps < 1``,
+        ``cutoff`` is outside ``(0, 1)``, or ``window`` is invalid.
+
     Notes
     -----
     Unlike :func:`ideal_channel`, this function returns the filter
     taps alongside the filtered signal.  It therefore does **not**
     satisfy :class:`~chaotic_pfc.comms.protocols.Channel` (which
     expects a single ``NDArray[np.float64]`` return).
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``s`` is not a non-empty 1-D finite array, ``num_taps < 1``,
-        ``cutoff`` is outside ``(0, 1)``, or ``window`` is invalid.
     """
     s_arr = require_1d_nonempty("s", s)
     num_taps = require_positive_int("num_taps", num_taps, min_value=1)

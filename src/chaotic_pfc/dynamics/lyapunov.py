@@ -313,6 +313,20 @@ def lyapunov_spectrum(
         Returns an array of ``NaN`` if the state or the tangent product
         ``J @ W`` becomes non-finite during the burn-in or the QR loop.
 
+    Raises
+    ------
+    InvalidParameterError
+        If ``iterate``/``jacobian`` is not callable, ``x0`` is not a
+        non-empty finite 1-D array, ``jacobian(x0)`` does not have shape
+        ``(dim, dim)``, or ``n_iter``/``n_discard`` is out of range.
+    DivergenceError
+        If the trajectory diverges and ``on_divergence='raise'``.
+
+    See Also
+    --------
+    lyapunov_max : The largest exponent only.
+    lyapunov_henon2d : Hénon wrapper using this estimator.
+
     Examples
     --------
     The standard Hénon map, ``x1' = 1.4 - x1**2 + 0.3*x2``, ``x2' = x1``, has a
@@ -327,20 +341,6 @@ def lyapunov_spectrum(
     ... )
     >>> bool(spectrum[0] > 0.40)
     True
-
-    See Also
-    --------
-    lyapunov_max : The largest exponent only.
-    lyapunov_henon2d : Hénon wrapper using this estimator.
-
-    Raises
-    ------
-    InvalidParameterError
-        If ``iterate``/``jacobian`` is not callable, ``x0`` is not a
-        non-empty finite 1-D array, ``jacobian(x0)`` does not have shape
-        ``(dim, dim)``, or ``n_iter``/``n_discard`` is out of range.
-    DivergenceError
-        If the trajectory diverges and ``on_divergence='raise'``.
     """
     if not callable(iterate):
         raise InvalidParameterError(f"iterate must be callable, got {iterate!r}")
@@ -457,15 +457,15 @@ def lyapunov_max_pole_filtered(
     LyapunovResult
         With fields: lyapunov_max, all_exponents, fixed_point, eigenvalues, stable.
 
-    See Also
-    --------
-    lyapunov_henon2d : Standard 2‑D Hénon (no filter).
-    :doc:`/source/algorithms/lyapunov` : Algorithm overview and validation.
-
     Raises
     ------
     InvalidParameterError
         If any parameter is non-finite or out of its valid domain.
+
+    See Also
+    --------
+    lyapunov_henon2d : Standard 2‑D Hénon (no filter).
+    :doc:`/source/algorithms/lyapunov` : Algorithm overview and validation.
     """
     dim = 4
     alpha = require_finite("alpha", alpha)
@@ -659,6 +659,11 @@ def lyapunov_henon2d(
         With fields: lyapunov_max, all_exponents, fixed_point_p,
         fixed_point_n, eigenvalues_p, eigenvalues_n, stable_p, stable_n.
 
+    Raises
+    ------
+    InvalidParameterError
+        If any parameter is non-finite or out of its valid domain.
+
     See Also
     --------
     lyapunov_henon2d_ensemble : Multi-IC protocol.
@@ -675,11 +680,6 @@ def lyapunov_henon2d(
        Physica D, vol. 16, pp. 285-317, 1985.
     .. [Sprott03] J. C. Sprott. "Chaos and Time-Series Analysis."
        Oxford University Press, 2003.
-
-    Raises
-    ------
-    InvalidParameterError
-        If any parameter is non-finite or out of its valid domain.
     """
     dim = 2
     alpha = require_finite("alpha", alpha)
@@ -1049,15 +1049,15 @@ def lyapunov_henon2d_ensemble(
     -------
     EnsembleResult
 
-    See Also
-    --------
-    lyapunov_henon2d : Single‑IC version.
-    :doc:`/source/algorithms/lyapunov` : Algorithm overview and ensemble motivation.
-
     Raises
     ------
     InvalidParameterError
         If any parameter is non-finite or out of its valid domain.
+
+    See Also
+    --------
+    lyapunov_henon2d : Single‑IC version.
+    :doc:`/source/algorithms/lyapunov` : Algorithm overview and ensemble motivation.
     """
     alpha = require_finite("alpha", alpha)
     beta = require_finite("beta", beta)
