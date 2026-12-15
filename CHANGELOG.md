@@ -10,28 +10,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking
 - The ``.npz`` sweep checkpoints use the API vocabulary: the ``coef`` key
   (number of coefficients) is ``num_taps_grid`` and ``wcorte`` is
-  ``cutoff_grid``. ``load_sweep`` no longer reads the old keys or legacy
-  pickled metadata: such files are rejected and must be opened with
-  ``chaotic-pfc 0.8`` and saved again.
+  ``cutoff_grid``. ``load_sweep`` rejects the old keys and pickled metadata:
+  files written before 0.9 must be opened with ``chaotic-pfc 0.8`` and saved
+  again.
 - `requires-python` is now `>=3.13` (SPEC 0): Python 3.12 is no longer
   supported. The dependency floors are NumPy 2.2, SciPy 1.15 and Matplotlib
   3.11, and a CI job installs exactly those minimums and runs the suite.
-- The standalone scripts in `tools/` are replaced by CLI subcommands:
-  `tools/paper_numbers.py` and `tools/audit_paper.py` by
-  `chaotic-pfc paper numbers|audit`; `tools/regenerate_sweeps.py`,
-  `compare_sweeps.py` and `report_sweep_stats.py` by
-  `chaotic-pfc sweeps regenerate|compare|stats`; and `tools/jcis_figures.py`
-  by `chaotic-pfc paper figures`. Only `tools/check_pt_br_translations.sh`
-  (documentation tooling) remains in `tools/`.
+- The standalone manuscript and sweep scripts were replaced by packaged CLI
+  subcommands: `chaotic-pfc paper numbers|audit|figures` and
+  `chaotic-pfc checkpoints regenerate|compare|per-ic|stats`. The
+  `chaotic-pfc run paper-figures` command still renders the camera-ready
+  figures. `tools/` now holds only repository checks, benchmarking and review
+  scripts.
 - The JCIS manuscript moved from `jcis/` to `articles/jcis/`; the frozen
-  VIII SIMAC record now lives in `articles/simac/`. The `make` targets keep
-  their names (`paper-pdf`, `paper-diff`, `check-paper`, `jcis-figures`).
+  VIII SIMAC record lives in `articles/simac/`. The `make` targets keep their
+  names (`paper-pdf`, `paper-diff`, `check-paper`, `jcis-figures`).
 - `chaotic-pfc run sweep beta-sweep` writes to `data/sweeps/kaiser/` (the
   layout `run all` and the analysis tools read) instead of `data/sweeps/beta/`.
 - The 4-D pole-filtered Lyapunov estimator `lyapunov_max` is renamed
   `lyapunov_max_pole_filtered`; the name `lyapunov_max` now denotes the generic
   estimator for an arbitrary map.
-- Old-to-new names (per function/parameter):
+- Old-to-new parameter and function names:
 
   | Function | Old | New |
   |---|---|---|
@@ -51,13 +50,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `transmit(message, *, mu, alpha, beta, x0, y0)`,
   `fir_channel(s, *, num_taps, cutoff, window)`; the filter argument order is
   `num_taps` then `cutoff`.
-- The remaining public functions that return a mapping already carry a named
-  element type and keep the mapping: `bootstrap_confidence`,
-  `compare_filter_types`, `kaiser_beta_optimal`, `lmax_distribution`,
-  `sweet_spot_per_filter`, `top_k_per_filter` (`dict[str, <TypedDict>]`) and
-  `consolidate_kaiser`, `load_all_sweeps` (`dict[tuple[str, str], SweepResult]`).
-  Their key set is data-dependent (a filter type or a window may be absent), so a
-  fixed-key `TypedDict` would over-constrain them.
+- The remaining public functions that return a mapping carry a named element
+  type and keep the mapping: `bootstrap_confidence`, `compare_filter_types`,
+  `kaiser_beta_optimal`, `lmax_distribution`, `sweet_spot_per_filter`,
+  `top_k_per_filter` (`dict[str, <TypedDict>]`) and `consolidate_kaiser`,
+  `load_all_sweeps` (`dict[tuple[str, str], SweepResult]`). Their key set is
+  data-dependent (a filter type or a window may be absent), so a fixed-key
+  `TypedDict` would over-constrain them.
 
 ### Moved
 - The package layout is flat. The old modules map to the new ones as follows;
@@ -73,16 +72,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `chaotic_pfc.sweeps` | `chaotic_pfc.checkpoints` |
 
 ### Renamed
-- Parameters and fields now follow ``snake_case``; the on-disk ``.npz`` keys
-  and the JSON metadata keys are unchanged. CLI flags use descriptive
-  kebab-case names and the old spellings are rejected without aliases.
+- Parameters and fields follow ``snake_case``; the on-disk ``.npz`` metadata
+  keys stay unchanged (the sweep burn-in is still stored as ``Nitera``).
+  CLI flags use descriptive kebab-case names and the old spellings are
+  rejected without aliases.
 
   | Old | New |
   |---|---|
-  | `Nitera` | `n_iter` |
-  | `Ndiscard` | `n_discard` |
+  | `Nitera` (`LyapunovConfig`) | `n_iter` |
+  | `Ndiscard` (`LyapunovConfig`) | `n_discard` |
+  | `Nitera` (`SweepConfig`, `run_sweep`, `QuickSweepConfig`) | `n_discard` |
   | `Nmap` | `n_map` |
   | `Nmap_min` | `n_map_min` |
+  | `N` (`CommConfig`) | `n_samples` |
   | `N` (`binary_message`, `sinusoidal_message`, `text_message`) | `n_samples` |
   | `--N` (`run comm-ideal`, `run comm-fir`, `run comm-order-n`) | `--n-samples` |
   | `--Nc` (`run comm-order-n`) | `--internal-num-taps` |
@@ -100,23 +102,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `SweepResult.v_mean` records the per-cell single-vector mean, and every new
   checkpoint stores `chaos_threshold` and `vonly_margin` in its metadata. The
-  diagnostic array lets the previous golden comparison reconstruct the fallback
-  trigger without re-running the estimator.
+  diagnostic array lets the golden comparison reconstruct the fallback trigger
+  without re-running the estimator.
 - A production-path validation test for the unfiltered Hénon map with 25
   initial conditions, adaptive early stopping and seed 42, plus threshold
   regression tests for `classify`, `area_summary` and the checkpoint metadata.
 - Mutation testing with `mutmut` for `_validate.py`, `comms/metrics.py`,
-  `analysis/stats/_ranking.py`, `analysis/stats/_summary.py` and
-  `analysis/latex_export.py`, plus a weekly advisory workflow. New exporter
-  tests for the consolidated and Kaiser-beta tables and extra
-  validator/metric boundary tests raised the killed-mutant share from 46.8 %
-  to 59.1 % of all generated mutants.
+  `stats/_ranking.py`, `stats/_summary.py` and `stats/latex.py`, plus a weekly
+  advisory workflow. New exporter tests for the consolidated and Kaiser-beta
+  tables and extra validator/metric boundary tests raised the killed-mutant
+  share from 46.8 % to 59.1 % of all generated mutants.
 - Repository guard rails: pre-commit hooks that reject staged edits under
   `data/sweeps/`, `articles/simac/` and `articles/jcis/Figures/` (override with
-  `CHAOTIC_PFC_ALLOW_FROZEN=1`) and verify both `SHA256SUMS` manifests, plus
+  `CHAOTIC_PFC_ALLOW_FROZEN=1`) and verify both `SHA256SUMS` manifests,
   importable GitHub rulesets (`.github/rulesets/main.json` and `tags.json`)
   documenting signed commits, linear history, force-push/deletion blocking and
-  the required status checks.
+  the required status checks, and repository tests for README rendering,
+  shared lock pins and translation invariants.
 - `.semgrep/chaotic-pfc.yml` with one rule per past incident (unsafe
   `allow_pickle`, `_sweep_kernel` float cast, NumPy `round` over percentages,
   `N_s` stored as `N_z`, swallowed exceptions, global `np.seterr`), a CI
@@ -126,8 +128,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   regenerate every `data/analysis_output/tables/**/*.tex` from the versioned
   `.npz` files and compare byte for byte, then compile each table inside the
   pinned TeX Live image (`booktabs`, `longtable`, `amsmath`, `graphicx`).
-- `TestThreadDeterminism`: `run_sweep` produces bit-identical `h`, `lambda_std` and
-  `n_iters_used` with one Numba thread and with the maximum available.
+- `TestThreadDeterminism`: `run_sweep` produces bit-identical `lambda_max`,
+  `lambda_std` and `n_iters_used` with one Numba thread and with the maximum
+  available.
 - `tests/test_metamorphic.py`: spectrum-sum identity (`sum(lambda) = mean
   log|det J|`) for the 2-D and expanded filtered Hénon maps, a 50-digit
   `mpmath` reference for `_fixed_point_positive` (4 ulp), and the positional
@@ -138,12 +141,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or mutated arguments ends in a coherent return or a domain error. Markers
   `contract` (normal CI) and `contract_deep` (weekly workflow), plus a CI job
   that runs the contract and kernel suites with `NUMBA_DISABLE_JIT=1`.
+- `tests/test_docstrings.py` checks the NumPy-style docstring sections and that
+  every public signature parameter is documented.
 - `on_divergence: Literal["nan", "warn", "raise"] = "nan"` keyword-only policy
   across `henon_*`, `lyapunov_*`, `transmit*`, `receive*` and `run_sweep` (where
   `"warn"` and `"raise"` apply only when all grid cells diverge).
 - `chaotic_pfc.errors` (`ChaoticPFCError`, `InvalidParameterError`,
-  `DivergenceError`, `DivergenceWarning`) and boundary
-  validation (`chaotic_pfc._validate`) across all public API functions in
+  `DivergenceError`, `DivergenceWarning`) and boundary validation
+  (`chaotic_pfc._validate`) across all public API functions in
   `chaotic_pfc.__all__`.
 - A `minimums` CI job installs the SPEC 0 floors (Python 3.13, NumPy 2.2,
   SciPy 1.15, Matplotlib 3.11) and runs the whole suite; a `release-pypi` job
@@ -152,30 +157,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security and compliance: `SECURITY.md`, `CODEOWNERS`, CodeQL (Python) and
   OpenSSF Scorecard workflows, REUSE (`LICENSES/`, `REUSE.toml`, `reuse lint`
   in CI), `codemeta.json` and `.zenodo.json`.
-- `make paper-pdf` now compiles the manuscript inside the pinned image
+- `make paper-pdf` compiles the manuscript inside the pinned image
   `texlive/texlive@sha256:acd65bd2…` (TeX Live 2026; needs Docker or Podman, and
   `make setup` warns when neither is installed), so `articles/jcis/article.pdf`
   is byte-reproducible; `make paper-pdf-local` builds a system-TeX-Live preview
   into `articles/jcis/build/` (gitignored). The CI job *Manuscript PDF
   reproducibility* rebuilds the PDF in the same image and requires it to be
-  byte-identical to the versioned file (other TeX Live distributions are not
-  byte-identical; the caveat is documented in the README and RELEASING).
+  byte-identical to the versioned file.
 - `articles/simac/SHA256SUMS` pins the two frozen SIMAC PDFs and the two
   reconstructed `.docx` files, with `tests/test_simac_manifest.py` validating
   the manifest on every test run.
 - Audit check **C8** (`chaotic-pfc paper audit --sweep-dir data/sweeps`) verifies
   that every number cited in the Results and the Final Remarks matches a
   `paper numbers` label (compared as half-up roundings), with a documented list
-  of intentional ignores (map/harness constants, figure-layout lengths,
-  publication years, values derived inline). `make check-paper` passes
-  `--sweep-dir data/sweeps`, so the check runs in the manuscript-audit CI job.
+  of intentional ignores. `make check-paper` passes `--sweep-dir data/sweeps`,
+  so the check runs in the manuscript-audit CI job.
 - `chaotic-pfc paper numbers|audit|figures` and
-  `chaotic-pfc sweeps regenerate|compare|stats`: the manuscript and sweep
-  tooling now lives in the package (`chaotic_pfc.paper`, `chaotic_pfc.sweeps`)
-  and is driven from the CLI; the DOI whitelist ships as package data and is
-  read with `importlib.resources`.
+  `chaotic-pfc checkpoints regenerate|compare|per-ic|stats`: the manuscript and
+  sweep tooling lives in the package (`chaotic_pfc.paper`,
+  `chaotic_pfc.checkpoints`) and is driven from the CLI; the DOI whitelist
+  ships as package data and is read with `importlib.resources`.
 - `data/sweeps/SHA256SUMS`, the sha256 of the 184 checkpoints, rewritten by
-  `chaotic-pfc sweeps regenerate` and verified by an always-on test.
+  `chaotic-pfc checkpoints regenerate` and verified by an always-on test.
 - `articles/`: the JCIS manuscript under `articles/jcis/` and the frozen
   VIII SIMAC record (its PDFs, the reconstructed `.docx` files, and an errata)
   under `articles/simac/`.
@@ -184,25 +187,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   other job and by the release.
 - `make setup` (venv + extras + pre-commit hooks + optional-tool checks) and
   `make install` aligned with the README.
-- CLI (clig.dev): global `--debug` (or `$CHAOTIC_PFC_DEBUG=1`, full traceback),
-  `--quiet`/`--verbose`, `--color {auto,always,never}` (an explicit value wins;
-  `auto` honours a non-empty `$NO_COLOR`), `--no-progress`, and a help string on
-  every argument. Long operations (`sweeps regenerate`, `run all`,
-  `sweep compute`, `run sweep beta-sweep`, `paper numbers`) print a
+- CLI conventions: global `--debug` (or `$CHAOTIC_PFC_DEBUG=1`, full traceback),
+  `--quiet`/`-q`, `--color {auto,always,never}` (an explicit value wins; `auto`
+  honours a non-empty `$NO_COLOR`), `--no-progress`, and a help string on every
+  argument. Long operations (`checkpoints regenerate`, `run all`,
+  `sweep compute`, `run sweep beta-sweep`, `paper numbers`) print an
   `index/total label` progress counter to stderr only when stderr is a terminal
   and neither `--quiet` nor `--no-progress` was passed (never on stdout, even
-  with `--json`). `sweeps regenerate --dry-run` lists what would be regenerated
-  without writing anything.
+  with `--json`). `checkpoints regenerate --dry-run` lists what would be
+  regenerated without writing anything.
 - `.editorconfig` and a pull-request template.
 - Regression and validation tests for the sweep kernel: the partial-divergence
   rule, the non-finite Hann/Bartlett filters at `N_s = 2`, the adaptive
   early-stop streak, and the frequency response of the designed filters.
 - `fallback_mode` policy for the hybrid Lyapunov estimator (`0`, `1`, `2`),
   with `1` (full-spectrum recomputation of marginal cells) as the default.
-- `tests/test_cli_paper_sweeps.py` covering the new CLI groups.
+- `tests/test_cli_paper_checkpoints.py` covering the new CLI groups.
 - `data/sweeps/ENVIRONMENT.json` recording the stack that regenerated the 184
   checkpoints, with `tests/test_sweep_environment.py` pinning the lock file, the
-  `coef` field of the checkpoints and a byte fingerprint of the
+  `num_taps_grid` field of the checkpoints and a byte fingerprint of the
   `scipy.signal.firwin` coefficient banks.
 - Tests for the manuscript tooling (`tests/test_paper_tools.py`) on a synthetic
   sweep tree: `paper numbers` (every section), the `paper.figures` generators
@@ -217,7 +220,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `lyapunov_spectrum(iterate, jacobian, x0)` and `lyapunov_max(...)`: a public,
   map-agnostic Lyapunov estimator with doctests and tests against the standard
   Hénon map and the analytic `alpha=2, beta=0` map (`ln 2`).
-- `OrbitClass` (`IntEnum`): the `classify` codes `-1`/`0`/`2` now have names
+- `OrbitClass` (`IntEnum`): the `classify` codes `-1`/`0`/`2` have names
   (`PERIODIC`/`CHAOTIC`/`DIVERGENT`); the values are unchanged.
 - `run_sweep(fir_bank=...)` and `run_sweep(fir_design=...)`: sweep a
   user-supplied FIR coefficient bank or design function, validated and
@@ -225,18 +228,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `chaotic_pfc._formulas`: the single definition of the cancellation-free
   positive fixed point and the 2-D Hénon step used by the kernel and the
   Python code.
+- Package metadata: `Changelog` and `Documentation` project URLs in
+  `pyproject.toml`.
 
 ### Changed
-- The `chaotic-pfc sweeps` group is now `chaotic-pfc checkpoints`. The
-  subcommands (`regenerate`, `compare`, `per-ic`, `stats`) keep their names.
-- Chaos classification now uses the named boundary
+- The sweep CLI group is `chaotic-pfc checkpoints` with the `regenerate`,
+  `compare`, `per-ic` and `stats` subcommands. Its `stats --sweep-dir` help
+  reports the default path.
+- Chaos classification uses the named boundary
   `LAMBDA_CHAOS_THRESHOLD = 5e-3` instead of zero. The hybrid full-spectrum
   fallback is centred on that boundary (`|lambda - theta| < _VONLY_MARGIN`),
-  and every user-facing class label now reads non-chaotic or divergent.
+  and every user-facing class label reads non-chaotic or divergent.
 - The default Kaiser grid runs from beta 0.5 to 20.0 in steps of 0.5, so
   `chaotic-pfc run all` and `chaotic-pfc run sweep beta-sweep` cover the 184
   canonical configurations. `chaotic-pfc run all --dry-run` lists them.
-- Documentation now refers to the 184 canonical checkpoints and the 184-entry
+- Documentation refers to the 184 canonical checkpoints and the 184-entry
   full ranking. No numeric values from `tab_sweet_spots.tex` are quoted in
   `README.md`, `docs/` or this changelog; the table is cited by name only.
 - Window-agreement statistics exclude grid points whose FIR coefficients are
@@ -247,45 +253,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `uvx semgrep==1.181.0` in CI), `pip-audit` is clean without exceptions, and
   `gitleaks` is the official binary at 8.30.1 with a verified SHA-256 checksum
   (`gitleaks git --redact --exit-code 1`).
-- `requirements-lock.txt` now pins every distribution with SHA-256 hashes
+- `requirements-lock.txt` pins every distribution with SHA-256 hashes
   (`pip-compile --generate-hashes`) and is installed with
-  `pip install --require-hashes`. The scientific-core versions still match
+  `pip install --require-hashes`. The scientific-core versions match
   `data/sweeps/ENVIRONMENT.json`.
-- Added supply-chain checks: a `--require-hashes` lock-install job,
+- Supply-chain checks include a `--require-hashes` lock-install job,
   `pip-audit` over the lock, `zizmor` over the workflows (checkout credentials
-  are no longer persisted and caches are read-only), and `gitleaks` over the
-  history. The release build now emits a CycloneDX SBOM and an
+  are not persisted and caches are read-only), and `gitleaks` over the history.
+  The release build emits a CycloneDX SBOM and an
   `actions/attest-build-provenance` attestation for the wheel and sdist.
-  Semgrep runs from an exact `uvx` version outside the lock, so the dev
-  environment and the audit have no shared vulnerable transitive package.
-- Deprecated keyword aliases `henon_standard(a=, b=)` and `run_sweep(orders=,
-  cutoffs=)` emit `DeprecationWarning`, reject a simultaneous old/new pair, and
-  are scheduled for removal in 1.0; the policy is documented in
-  `CONTRIBUTING.md`.
 - `save_sweep` serialises `metadata` as a JSON string (`dtype='<U'`) rather
   than a pickled `object` array, and `load_sweep` always opens archives with
   `allow_pickle=False`. A pickled object array is rejected with `ValueError`
-  and is never deserialised. `sweeps.report` delegates to `load_sweep`.
-- `run_sweep` now records `bandwidth` in `SweepResult.metadata` for newly
-  generated sweeps, and `chaotic_pfc.paper.numbers` reads `bandwidth` from
-  metadata with a `0.05` fallback for the existing checkpoints.
-- Raised the `[fast]` extra floor from `numba>=0.59` to `numba>=0.61.2` (the
-  first Numba release with both Python 3.13 wheels and `numpy<2.3,>=1.24`
-  support) and pinned `numba==0.61.2` in the `minimums` CI job.
+  and is never deserialised. `checkpoints.report` delegates to `load_sweep`.
+- `run_sweep` records `bandwidth` in `SweepResult.metadata` for newly generated
+  sweeps, and `chaotic_pfc.paper.numbers` reads `bandwidth` from metadata with
+  a `0.05` fallback for the existing checkpoints. The in-memory metadata key
+  for the sweep burn-in is `n_discard`; the persisted key remains `Nitera`.
+- The `[fast]` extra floor is `numba>=0.61.2` (the first Numba release with
+  both Python 3.13 wheels and `numpy<2.3,>=1.24` support), pinned as
+  `numba==0.61.2` in the `minimums` CI job.
 - Regenerated the reference LaTeX analysis tables under
-  `data/analysis_output/tables/{pt,en}/` with `chaotic-pfc run analysis
-  export-tables`, adding the previously missing `en/` directory and reflecting
-  the `N_z = N_s - 1`, `longtable` and `ROUND_HALF_UP` fixes.
-- Dependencies updated to the latest stable compatible with the SPEC 0 floors:
-  NumPy 2.5.4, SciPy 1.18.1, Numba 0.68.0, llvmlite 0.50.0, Matplotlib 3.11.2
-  (plus the dev/docs stacks); `requirements-lock.txt` was regenerated from the
-  new environment. The 184 sweep checkpoints were regenerated with the new
-  kernel: **no number changed** (`sweeps compare`: 0 class changes,
+  `data/analysis_output/tables/{pt,en}/` with
+  `chaotic-pfc run analysis export-tables`, adding the previously missing
+  `en/` directory and reflecting the `N_z = N_s - 1`, `longtable` and
+  `ROUND_HALF_UP` fixes.
+- Dependencies were updated to the latest stable compatible with the SPEC 0
+  floors: NumPy 2.5.4, SciPy 1.18.1, Numba 0.68.0, llvmlite 0.50.0, Matplotlib
+  3.11.2 (plus the dev/docs stacks); `requirements-lock.txt` was regenerated
+  from the new environment. The 184 sweep checkpoints were regenerated with the
+  new kernel: **no number changed** (`checkpoints compare`: 0 class changes,
   `max |Δλ| = 0`; `paper numbers`: 0 diffs; the JCIS figures and the exported
-  tables are byte-identical), so the manuscript, the figures and the bit-exact
-  baseline are untouched.
-- The Brazilian-Portuguese filter names in the exported LaTeX tables are now
-  plural (`Passa-baixas`, `Passa-altas`); the eight tables under
+  tables are byte-identical).
+- The Brazilian-Portuguese filter names in the exported LaTeX tables are plural
+  (`Passa-baixas`, `Passa-altas`); the eight tables under
   `data/analysis_output/tables/pt/` were regenerated (all numbers unchanged,
   and the JCIS/SIMAC figures are untouched).
 - All GitHub Actions are pinned by commit SHA (with a version comment), and
@@ -294,71 +295,77 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that need them.
 - `pyproject.toml` uses a PEP 639 licence expression and `license-files`, the
   `Typing :: Typed` classifier and a minimal `build-system`
-  (`setuptools>=77`); the CI lists and checks the sdist/wheel contents. REUSE
-  declares BSD-3-Clause for the whole tree.
+  (`setuptools>=77`); CI checks the sdist/wheel contents. REUSE declares
+  BSD-3-Clause for the whole tree.
 - Dependabot groups NumPy, SciPy and Numba into a single `scientific-core`
   pull request, separate from the other dependencies.
-- `chaotic_pfc.analysis.sweep_plotting` and `chaotic_pfc.analysis.stats` were
-  split into private subpackages (`sweep_plotting/`, `stats/`) behind unchanged
-  facades; `tests/test_sweep.py` was split by subject.
-- The `release` job now runs only after `lint`, `typecheck`, `test` and
-  `baseline` pass on the tag (those jobs no longer skip tags), and it publishes
-  the artefact built once by `build`.
-- `chaotic-pfc paper audit` now fails with exit code 1 and
+- Tests were split by subject (`tests/test_sweep_*.py`, adaptive/fallback tests,
+  CLI tests), and the package internals were split into private modules behind
+  the public API.
+- The release jobs run only after `lint`, `typecheck`, `test` and `baseline`
+  pass on the tag (those jobs no longer skip tags), and they publish the
+  artefact built once by `build`.
+- `chaotic-pfc paper audit` fails with exit code 1 and
   `error: missing input file …` when the `.tex` or `.bib` does not exist
   (it previously printed a warning and exited 0).
-- `chaotic-pfc.paper.audit` and `chaotic-pfc.paper.numbers` import each other
-  normally (no more `tools/` sibling loading); the JCIS classification panels
-  are defined once and shared with `chaotic-pfc run paper-figures`.
+- `chaotic_pfc.paper.audit` and `chaotic_pfc.paper.numbers` import each other
+  normally (no `tools/` sibling loading); the JCIS classification panels are
+  defined once and shared with `chaotic-pfc run paper-figures`.
 - `make paper-pdf`'s `SOURCE_DATE_EPOCH` is stable across the
   `jcis/` → `articles/jcis/` move, so the committed PDF is unchanged.
-- The Lyapunov sweep kernel now inlines the cancellation-free positive fixed
-  point (`2α / ((1−β) + √((1−β)² + 4αG²))`), stable as `G → 0`.
+- The Lyapunov sweep kernel inlines the cancellation-free positive fixed point
+  (`2α / ((1−β) + √((1−β)² + 4αG²))`), stable as `G → 0`.
 - The 184 versioned sweeps in `data/sweeps/` were regenerated with the current
-  kernel; `tests/test_sweep_regressions.py` reproduces them bit for bit with
-  Numba and `fallback_mode=1`.
+  kernel; `tests/test_sweep_regressions.py` reproduces four frozen
+  configurations bit for bit with Numba and `fallback_mode=1`, and
+  `make regen-sweeps` checks the full tree.
 - `requirements-lock.txt` is aligned to the environment that regenerated the
-  184 checkpoints (`data/sweeps/ENVIRONMENT.json`), and now includes
-  `hypothesis` so the test suite (and the bit-exact baseline) runs from the
-  lock.
-- The shared figure-writing helper moved to `chaotic_pfc._figure_io`, so the
-  `analysis` package no longer imports a private name from `plotting`
-  (`tests/test_layering.py` keeps the edge removed).
+  184 checkpoints (`data/sweeps/ENVIRONMENT.json`), and includes `hypothesis`
+  so the test suite (and the bit-exact baseline) runs from the lock.
+- The shared figure-writing helper lives in `chaotic_pfc._figure_io`, so the
+  sweep and plotting layers share reproducible SVG output without private
+  cross-package imports (`tests/test_layering.py`).
 - The expected overflow of the diverging map in the pure-Python loops
   (`transmit`/`receive` and the `henon_*` iterators) is silenced with
   `np.errstate`; the Numba kernels never emitted the warning.
-- Every CLI command now routes expected failures through the `guard` helper
+- Every CLI command routes expected failures through the `guard` helper
   (one-line `error: …` on stderr, exit code 1); an unreadable `.npz` reports
   `invalid or corrupted checkpoint: <path>`, and `paper numbers` filters the
   expected SciPy `firwin` `RuntimeWarning` and explains it on stderr.
 - `mypy --strict` is enforced across `src/chaotic_pfc` (`strict = true`, plus
   `--strict` in the `typecheck` Makefile target and the CI job). The only
-  overrides are the third-party `numba`/`scipy`/`matplotlib` stubs.
-- `classify` now returns an `NDArray[np.int64]` array carrying the `OrbitClass`
+  overrides are third-party `numba`/`scipy`/`matplotlib` stubs.
+- `classify` returns an `NDArray[np.int64]` array carrying the `OrbitClass`
   codes (it returned `float64` before); the classification figures are
   unchanged.
-- The public-API array annotations carry the concrete element type:
-  `NDArray[np.float64]` for states, signals, coefficients, cutoffs and exponents
-  and `NDArray[np.int64]` for the tap counts and the `classify`/`OrbitClass`
-  codes (`classify` now returns an `int64` array). Only the `eigenvalues` fields
-  keep `NDArray[Any]`, because they are real or complex depending on the
-  Jacobian.
-- `save_figure` now writes reproducible SVGs (fixed hash salt, no Date or
-  Creator metadata), so regenerating a figure without data changes does not
-  alter the file.
+- Public API array annotations carry the concrete element type:
+  `NDArray[np.float64]` for states, signals, coefficients, cutoffs and
+  exponents and `NDArray[np.int64]` for the tap counts and the
+  `classify`/`OrbitClass` codes. Only the `eigenvalues` fields keep
+  `NDArray[Any]`, because they are real or complex depending on the Jacobian.
+- `save_figure` writes reproducible SVGs (fixed hash salt, no Date or Creator
+  metadata), so regenerating a figure without data changes does not alter the
+  file. The standard Hénon attractor title uses `alpha` and `beta`, and the
+  versioned attractor SVGs were regenerated.
+- `CommConfig.N` is now `CommConfig.n_samples`, matching the signal and
+  transmission APIs; the CLI defaults, namespace builder, articles scripts and
+  documentation were updated. The sweep burn-in field is `n_discard` across
+  `run_sweep`, `SweepConfig` and `QuickSweepConfig`.
+- CLI flags use descriptive names throughout (`--n-samples`,
+  `--internal-num-taps`, `--sweep-dir`, `--output-dir`), and every help string
+  is capitalised and punctuated.
 
 ### Removed
-- The `--verbose`/`-v` flag, which was parsed but never read.
 - The manuscript table exporters (`export_*_table`,
   `export_consolidated_*`) and `export_summary_json` from the top-level
   namespace. They remain in `chaotic_pfc.stats.latex` and
   `chaotic_pfc.stats`.
-- The 0.8 keyword aliases: `a=`/`b=` on `henon_standard` and
+- The 0.8 keyword names `a=`/`b=` on `henon_standard` and
   `orders=`/`cutoffs=` on `run_sweep`. Pass `alpha=`/`beta=` and
   `num_taps_grid=`/`cutoff_grid=` instead.
 - Legacy pickle support in `load_sweep`: `trust_legacy_pickle`, the compiled
   `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
-  `UntrustedDataError` were removed. Checkpoints are always opened with
+  `UntrustedDataError`. Checkpoints are always opened with
   `allow_pickle=False`.
 - `henon_fir_sequence`, deprecated since 0.8. Use `henon_order_n` with
   pre-computed FIR coefficients.
@@ -368,13 +375,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `validation_ns1` from `paper.numbers`.
 
 ### Fixed
-- `--quiet` now suppresses the status messages of `checkpoints` and the
-  figure generators; requested reports and tables still go to stdout.
-- The `main` ruleset now names the real job contexts
-  (`Compile every exported table`, `Analyze (python)`), and a repository test
-  fails when a required check has no matching `pull_request` job without
-  `paths` filters. `RELEASING.md` documents that the review-count rule needs
-  more than one active maintainer or explicit bypass actors.
+- `--quiet` suppresses the status messages of `checkpoints` and the figure
+  generators; requested reports and tables still go to stdout.
+- The `main` ruleset names the real job contexts (`Compile every exported
+  table`, `Analyze (python)`), and a repository test fails when a required check
+  has no matching `pull_request` job without `paths` filters. `RELEASING.md`
+  documents that the review-count rule needs more than one active maintainer or
+  explicit bypass actors.
 - The checkpoint loader never deserialises pickles: it opens every archive with
   `allow_pickle=False` and raises a clear `ValueError` for a pickled object
   array, without running its payload. A Semgrep rule forbids
@@ -382,96 +389,94 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `lmax_statistics` short-circuits constant samples (zero variance) instead of
   letting scipy's BCa emit an invalid-divide `RuntimeWarning`, and wraps the
   remaining BCa arithmetic in `np.errstate`.
-- `precompute_fir_bank` and `fir_channel` silence the
-  expected `firwin` invalid-divide for two-tap Hann/Bartlett windows at the
-  source (those cells are classified as divergent on purpose).
+- `precompute_fir_bank` and `fir_channel` silence the expected `firwin`
+  invalid-divide for two-tap Hann/Bartlett windows at the source (those cells
+  are classified as divergent on purpose).
 - The sweep-plotting tests close every pyplot figure, eliminating the
-  "more than 20 figures" `RuntimeWarning`. A CI job now runs the fast suite
-  with `-W error::RuntimeWarning`.
+  "more than 20 figures" `RuntimeWarning`. A CI job runs the fast suite with
+  `-W error::RuntimeWarning`.
 - `chaotic-pfc run analysis plot-chaotic-map` and `plot-chaotic-density` no
   longer print a `.png` output line when only the `.svg` figure is written.
-- `load_all_sweeps` now keys its in-memory cache by `(resolved_dir, ((name,
-  mtime_ns, size), ...))` and returns a shallow copy of the cached mapping so
-  caller mutations or new `.npz` files do not serve stale entries.
-- `estimate_delay` now reuses the zero-lag dot-product correlation (with the
+- `load_all_sweeps` keys its in-memory cache by
+  `(resolved_dir, ((name, mtime_ns, size), ...))` and returns a shallow copy of
+  the cached mapping so caller mutations or new `.npz` files do not serve stale
+  entries.
+- `estimate_delay` reuses the zero-lag dot-product correlation (with the
   zero-norm guard) for `corr_at_zero` instead of calling `np.corrcoef`, and
   `comm_metrics` raises `ValueError` when `delay < 0` or fewer than
   `bit_period` samples remain.
-- `transmit_order_n` now validates `len(fir_coeffs) >= 3` with `ValueError`
+- `transmit_order_n` validates `len(fir_coeffs) >= 3` with `ValueError`
   (matching `henon_order_n` and `receive_order_n`) and both `transmit_order_n`
   and `receive_order_n` silence overflow/invalid `RuntimeWarning`s on diverging
   trajectories.
-- `_sample_ics` now orders interval bounds with `np.minimum`/`np.maximum` so
+- `_sample_ics` orders interval bounds with `np.minimum`/`np.maximum` so
   negative fixed-point components do not raise `ValueError: low >= high` in
   `rng.uniform`, and `lyapunov_henon2d`, `lyapunov_max_ensemble` and
-  `lyapunov_henon2d_ensemble` now validate `perturbation > 0`.
-- `_lyapunov_spectrum` now runs inside `np.errstate(over="ignore",
+  `lyapunov_henon2d_ensemble` validate `perturbation > 0`.
+- `_lyapunov_spectrum` runs inside `np.errstate(over="ignore",
   invalid="ignore")`, returns `np.full(dim, np.nan)` immediately when the state
   or `J @ W` becomes non-finite, and documents the QR column ordering in
   `lyapunov_spectrum` and `lyapunov_max`.
 - Replaced deprecated `Colormap.set_bad` and `Colormap.set_under` calls in
-  `chaotic_pfc.analysis.sweep_plotting` with `cmap.with_extremes(bad=...,
+  `chaotic_pfc.plotting.sweep` with `cmap.with_extremes(bad=...,
   under=...)`.
-- `chaotic_pfc.plotting.figures.latex_available` and `setup_rc` now run a lazy,
+- `chaotic_pfc.plotting.figures.latex_available` and `setup_rc` run a lazy,
   cached render probe with `text.usetex=True` and the project `mathptmx`
   preamble instead of only checking `shutil.which("latex")`, falling back to
   STIX mathtext when the TeX installation is incomplete.
-- `_warmup_kernel` now passes `int64` tap counts (matching `run_sweep` so Numba
+- `_warmup_kernel` passes `int64` tap counts (matching `run_sweep` so Numba
   compiles `_sweep_kernel` once) and bounds the warmup cutoff count with
   `min(3, len(cutoffs_arr))` so grids with fewer than 3 cutoffs do not index
   out of bounds.
-- Updated `benchmarks/` (`standalone.py`, `test_henon_bench.py`,
-  `test_lyapunov_bench.py`, `test_sweep_bench.py`) to the 0.9 public API names
-  (`alpha`/`beta`, `lyapunov_max_pole_filtered`, `num_taps_grid`/`cutoff_grid`)
-  and added a `pytest benchmarks --benchmark-disable -q` smoke step to the CI
-  `test` job.
-- `chaotic_pfc.analysis.stats` now uses `Decimal` with `ROUND_HALF_UP` from
-  exact integer counts (shared with `paper.numbers`) instead of NumPy
-  round-half-to-even, so half-way percentages (such as `434/4000 = 10.9%` and
-  `149/2000 = 7.5%`) match the manuscript tables.
-- `chaotic_pfc.sweeps.report` and `chaotic_pfc.paper.numbers` now share a single
-  `WINDOW_SIDELOBE_DB` table (13/27/32/43/58/92 dB, Harris sidelobe levels),
-  fixing the inverted Hann/Hamming rank order in `chaotic-pfc sweeps stats`.
-- `export_full_ranking_table` and `export_consolidated_full_ranking` now emit
+- Benchmarks were updated to the 0.9 public API names (`alpha`/`beta`,
+  `lyapunov_max_pole_filtered`, `num_taps_grid`/`cutoff_grid`, `n_discard`) and
+  CI runs a `pytest benchmarks --benchmark-disable -q` smoke step.
+- `chaotic_pfc.stats` uses `Decimal` with `ROUND_HALF_UP` from exact integer
+  counts (shared with `paper.numbers`) instead of NumPy round-half-to-even, so
+  half-way percentages (such as `434/4000 = 10.9%` and `149/2000 = 7.5%`) match
+  the manuscript tables.
+- `chaotic_pfc.checkpoints.report` and `chaotic_pfc.paper.numbers` share a
+  single `WINDOW_SIDELOBE_DB` table (13/27/32/43/58/92 dB, Harris sidelobe
+  levels), fixing the inverted Hann/Hamming rank order in
+  `chaotic-pfc checkpoints stats`.
+- `export_full_ranking_table` and `export_consolidated_full_ranking` emit
   valid LaTeX `longtable` syntax with the column specification `{col_spec}` and
   place `\caption` and `\label` followed by `\\` inside `\begin{longtable}`.
-- `sweet_spot_per_filter` and `optimal_parameters` now record the filter order
+- `sweet_spot_per_filter` and `optimal_parameters` record the filter order
   `N_z = N_s - 1` instead of the tap count `N_s` (`num_taps_grid[i]`).
-- The pure-Python Lyapunov wrappers (`chaotic_pfc.dynamics.lyapunov`) were
-  reverted to their own NumPy Hénon step and fixed point. The single-formula refactor
-  had swapped them for the Numba-compiled `_formulas` versions, which differ by
-  ~1 ULP (first divergence at iteration 6750, amplified by the chaotic map) and
-  moved the single-seed validation value from `0.41756661` to `0.42280037`. The
-  sweep kernel keeps the shared compiled formula, so the versioned `.npz`, the
-  `paper numbers` and the bit-exact baseline are unchanged; a new
-  `tests/test_lyapunov_regression.py` pins the published values.
-- Every bibliography entry now carries an identifier: `Sprott2003` and
+- The pure-Python Lyapunov wrappers (`chaotic_pfc.dynamics.lyapunov`) keep their
+  own NumPy Hénon step and fixed point. The shared compiled `_formulas`
+  versions differ by ~1 ULP (first divergence at iteration 6750, amplified by
+  the chaotic map) and moved the single-seed validation value from
+  `0.41756661` to `0.42280037`. The sweep kernel keeps the shared compiled
+  formula, so the versioned `.npz`, the `paper numbers` and the bit-exact
+  baseline are unchanged; `tests/test_lyapunov_regression.py` pins the
+  published values.
+- Every bibliography entry carries an identifier: `Sprott2003` and
   `Oppenheim2009` (books with no publisher DOI) keep their ISBN and gained a
   publisher URL, and `articles/jcis/article.pdf` was rebuilt.
-- `make check-paper` now scans the article figure tree
+- `make check-paper` scans the article figure tree
   (`--figures articles/jcis/Figures --all-figures`), verifying the 9 SVGs of
   the manuscript; it previously pointed at the unrelated `figures/` tree and
   skipped the scan.
-- The CI coverage gate (`--cov-fail-under=75`) is met again (70.33 % before
-  the coverage work): the manuscript tooling moved into the package is now covered by
-  `tests/test_paper_tools.py`.
+- The CI coverage gate (`--cov-fail-under=75`) is met: the manuscript tooling
+  moved into the package is covered by `tests/test_paper_tools.py`.
 - The JCIS manuscript (`articles/jcis/article.tex`) no longer ends the
   Subsection IV-B paragraph with the leftover fragment "The lowpass filter
-  with", the remainder of a removed sentence about Experiment V of the earlier
-  study; `articles/jcis/article.pdf` was rebuilt.
+  with"; `articles/jcis/article.pdf` was rebuilt.
 - `make paper-pdf` pins `SOURCE_DATE_EPOCH` to the last commit that changed the
   manuscript sources, so the committed `articles/jcis/article.pdf` is
   reproducible across unrelated commits.
-- The Hypothesis property tests are reproducible again. The strategies in
+- The Hypothesis property tests are reproducible: the strategies in
   `tests/_hypothesis_strategies.py` no longer call the unseeded
   `np.random.default_rng()` (the NaN masks are drawn from Hypothesis), the `ci`
-  profile sets `derandomize=True`, and
-  `test_standard_henon_yields_positive_lyapunov_max`, whose premise (λ_max > 0
-  for every bounded orbit in the box around (1.4, 0.3)) is false inside the
-  periodic windows, is replaced by a deterministic check of the canonical
-  chaotic point (λ_max ≈ 0.41922) plus the invariants λ1 + λ2 = ln|b| and
-  λ1 ≥ λ2 for bounded orbits. This removes an intermittent failure of the test
-  suite.
+  profile sets `derandomize=True`, and the standard-Hénon property test is
+  replaced by a deterministic check of the canonical chaotic point
+  (λ_max ≈ 0.41922) plus the invariants λ1 + λ2 = ln|β| and λ1 ≥ λ2 for
+  bounded orbits.
+- The tag `v0.6.0` points to commit `6231e57` outside `main`, whose message
+  reads `release: bump version to 0.5.0`; its contents are those of the 0.6.0
+  release.
 
 ### Documentation
 - Replaced the remaining em dashes in the consolidated full-ranking table
@@ -483,39 +488,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and Li 2006) and `docs/reliability.rst` FMEA with severity/occurrence/
   detection/RPN, a detection test or job per row, and lessons from Therac-25
   and Ariane 501. Both pages have complete pt-BR catalogues and `SECURITY.md`
-  now lists 0.9.x support, the threat-model link and response targets.
-- Updated `sweeps.report` usage and function references, `.github/pull_request_template.md`,
-  `CONTRIBUTING.md` (`sweeps compare --old/--new`), `comms.channel` channel count
-  (five), `docs/contributing.rst` (`_pkg_version`), and `README.md` /
-  `README_pt-BR.md` (SVG-only figure output).
-- The pt-BR catalogue check now fails on an entry whose `msgstr` still equals
-  its `msgid` (unless it is listed in the new
-  `docs/locale/pt_BR/translation-exceptions.txt`) and on forbidden glossary
-  terms (`taps`, `esfera`, singular `passa-baixa`, and the pt-PT forms
-  `partilh*`, `secç*`, `registad*`, `ficheir*`, `utilizador*`, `ecrã`).
-- The narrative documentation follows the Diátaxis split (Tutorial,
-  How-to guides, Reference, Explanation); the tutorial is self-contained and
-  the main public functions (`henon_standard`, `classify`,
-  `precompute_fir_bank`, `run_sweep`, `load_sweep`, `transmit`, `receive`,
-  `lyapunov_spectrum`, …) carry executable doctests run by `make docs-strict`
-  (25 tests).
+  lists 0.9.x support, the threat-model link and response targets.
+- Updated `checkpoints.report` usage and function references,
+  `.github/pull_request_template.md`, `CONTRIBUTING.md` (`checkpoints compare
+  --old/--new`, `paper numbers --sweep-dir`), `comms.channel` channel count
+  (five), `docs/contributing.rst` (`_pkg_version` and the `[dev]` extra), and
+  `README.md` / `README_pt-BR.md` (SVG-only figure output and migration notes).
+- The pt-BR catalogue checks fail on an entry whose `msgstr` equals its
+  `msgid` unless it is listed in `docs/locale/pt_BR/translation-exceptions.txt`,
+  on forbidden glossary terms (`taps`, `esfera`, singular `passa-baixa`, and the
+  pt-PT forms `partilh*`, `secç*`, `registad*`, `ficheir*`, `utilizador*`,
+  `ecrã`), and on line-break, math-content or markup-count divergences from the
+  source. The 7 formula blocks with literal `\n` were fixed, formulas and
+  markup in the catalogues were restored, and the English and pt-BR HTML pages
+  have matching element counts.
+- The narrative documentation follows the Diátaxis split (Tutorial, How-to
+  guides, Reference, Explanation); the tutorial is self-contained and the main
+  public functions (`henon_standard`, `classify`, `precompute_fir_bank`,
+  `run_sweep`, `load_sweep`, `transmit`, `receive`, `lyapunov_spectrum`, …)
+  carry executable doctests run by `make docs-strict` (25 tests).
 - A terminology glossary (English + pt-BR, with the forms to avoid) was added to
-  `docs/symbols.rst`.
-- Corrections in the algorithm pages: the estimator narrative now describes the
+  `docs/symbols.rst`, and the narrative pages were corrected against the
+  approved PFC, JCIS and SIMAC manuscripts (stale facts, bibliography entries,
+  terminology and safety wording).
+- Corrections in the algorithm pages: the estimator narrative describes the
   production path (single tangent vector renormalised every ten iterations plus
   the full-spectrum fallback for marginal cells), the reproducibility section
-  also names SciPy's `firwin`, the adaptive early-stop documents its measured
+  names SciPy's `firwin`, the adaptive early-stop documents its measured
   horizon, and the fallback section records the full-grid Table II measurement
   and the `C8` cost; the stale "CI only smoke-tests" claim was fixed.
-- The README documents the project scope, the global CLI flags and
-  the 0.9 migration table (linked to this changelog), corrects the
-  `paper numbers` example, and documents the `CHAOTIC_PFC_RUN_BASELINE` baseline,
-  `python3`, the LaTeX/Inkscape toolchain and the badges; `docs/usage.rst` gains
-  the same CLI/API sections.
-- `docs/conf.py`: `nitpick_ignore_regex` was narrowed to the external libraries
-  and NumPy-style type tokens; the references to the project's own symbols are
-  now qualified in the source, and the `n_initial` special case was removed by
-  writing the shape as a literal.
+- The README documents the project scope, the global CLI flags and the 0.9
+  migration table (linked to this changelog), corrects the `paper numbers`
+  example, documents the `CHAOTIC_PFC_RUN_BASELINE` baseline, `python3`, the
+  LaTeX/Inkscape toolchain and the badges, and restores the Markdown blank
+  lines and Read the Docs links. `docs/usage.rst` gains the same CLI/API
+  sections.
+- The API reference lists packages (`chaotic_pfc.dynamics`, `comms`, `sweep`,
+  `stats`, `plotting`, `config`, `errors`, `cli`) recursively, with package
+  landing pages that do not duplicate the submodule reference.
+- `make docs-strict` and the CI *Documentation* job build the English HTML,
+  EPUB and single-page HTML formats with warnings as errors, like Read the
+  Docs, and run the doctests and pt-BR catalogue checks.
+- `docs/conf.py`: `nitpick_ignore_regex` covers external libraries and
+  NumPy-style type/`shape` tokens; references to project symbols are qualified
+  in the source, and the `n_initial` special case was removed by writing the
+  shape as a literal.
 
 ## [0.8.0] - 2026-09-13
 
