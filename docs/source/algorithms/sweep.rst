@@ -247,8 +247,10 @@ The hybrid fallback is also applied per condition, on
 than on the mean.  :func:`~chaotic_pfc.sweep.aggregate_ic_classes`
 assigns each point the class with the strict majority of its conditions, and a
 tie at the maximum becomes *indeterminate* (class ``3``), counted separately.
-The default mode is unchanged and keeps reproducing the versioned checkpoints
-bit for bit.
+The per-IC codes are ``0`` non-chaotic, ``1`` chaotic, ``2`` divergent and
+``3`` indeterminate, which is a separate scheme from ``OrbitClass``
+(``-1``/``0``/``2``).  The default mode is unchanged and keeps reproducing the
+versioned checkpoints bit for bit.
 
 The original implementation used a sentinel value
 :math:`-1 \times 10^{30}` to mark those points; **Option B** (applied in

@@ -13,6 +13,12 @@ enough to reproduce the aggregation.  ``SUMMARY.json`` records, per
 configuration, how many points reproduce the versioned ``h`` bit for bit and
 how many changed class.  ``SHA256SUMS`` and ``ENVIRONMENT.json`` follow the
 same pattern as ``data/sweeps``.
+
+The stored per-condition and plurality class codes use their own scheme:
+``0`` non-chaotic, ``1`` chaotic, ``2`` divergent, and ``3`` for an
+indeterminate plurality tie.  This differs from ``OrbitClass`` in the
+plotting layer (``-1`` non-chaotic, ``0`` chaotic, ``2`` divergent); the
+data keep the per-IC scheme.
 """
 
 from __future__ import annotations
@@ -41,7 +47,11 @@ _SUMMARY_NAME = "SUMMARY.json"
 
 
 def _mean_class(lambda_max: np.ndarray) -> np.ndarray:
-    """Default classification from the mean exponent: 0, 1 or 2."""
+    """Default classification from the mean exponent: 0 non-chaotic, 1 chaotic, 2 divergent.
+
+    These codes differ from ``OrbitClass`` (``-1``/``0``/``2``); see the
+    module docstring.
+    """
     lambda_max = np.asarray(lambda_max, dtype=np.float64)
     return np.where(
         np.isnan(lambda_max),
