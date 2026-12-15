@@ -40,8 +40,12 @@ msgid ":math:`\\alpha`"
 msgstr ":math:`\\alpha`"
 
 #: ../../symbols.rst:15
-msgid "Hénon quadratic term"
-msgstr "Termo quadrático de Hénon"
+msgid ""
+"Hénon nonlinearity parameter (constant term of the generalised form; "
+"coefficient of :math:`x^2` in the standard form)"
+msgstr ""
+"Parâmetro de não linearidade de Hénon (termo constante da forma generalizada; "
+"coeficiente de :math:`x^2` na forma padrão)"
 
 #: ../../symbols.rst:16
 #: ../../symbols.rst:23

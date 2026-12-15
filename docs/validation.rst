@@ -24,11 +24,11 @@ independent sources, alongside the value computed by
      - :math:`\lambda_1`
      - :math:`\lambda_2`
      - :math:`\lambda_1 + \lambda_2`
-   * - Wolf et al. (1985) [1]_
+   * - Wolf et al. (1985) [Wolf1985]_
      - :math:`+0.418`
      - :math:`-1.622`
      - :math:`-1.204`
-   * - Sprott (2003) [2]_
+   * - Sprott (2003) [Sprott2003]_
      - :math:`+0.4192`
      - :math:`-1.6232`
      - :math:`-1.2040`
@@ -110,15 +110,3 @@ Known limitations
 * **Orbit divergence.**  Not every :math:`(\alpha, \beta)` pair yields a
   bounded attractor.  The test suite uses only parameter sets known to
   produce bounded orbits in the long-time limit.
-
-References
-----------
-
-.. [1] A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano,
-   "Determining Lyapunov exponents from a time series,"
-   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985.
-   DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_
-
-.. [2] J. C. Sprott, *Chaos and Time-Series Analysis*,
-   Oxford University Press, 2003, Section 5.2.
-   ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001

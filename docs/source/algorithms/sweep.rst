@@ -7,8 +7,9 @@ Motivation
 ----------
 
 The Hénon map has two parameters :math:`(\alpha, \beta)`; the FIR-filtered
-version adds the filter order :math:`N_z` and the normalised cutoff frequency
-:math:`\omega_c`.  The central question of the project is the following:
+version adds the filter order :math:`N_z` and the cutoff frequency
+:math:`\omega_c`, normalised as :math:`\omega_c/\pi`.  The central question of
+the project is the following:
 for which :math:`(N_z, \omega_c)` combinations does the map remain chaotic?
 
 A single Lyapunov computation answers this for one grid point.  The
@@ -26,8 +27,8 @@ The sweep runs over:
   Highpass and bandstop filters require an even filter order :math:`N_z`
   (an odd number of coefficients), so they sweep
   :math:`N_z \in \{2, 4, \dots, 40\}` only.
-* **Cutoff frequencies** :math:`\omega_c \in (0, 1)`: normalised cutoff
-  frequency.
+* **Cutoff frequencies** :math:`\omega_c/\pi \in (0, 1)`: normalised cutoff
+  frequency, with :math:`\omega_c` the cutoff frequency in rad/sample.
 
 For each grid point :math:`(N_z, \omega_c)`:
 
@@ -87,18 +88,18 @@ Adaptive early-stop
 Computing :math:`\lambda_{\max}` with :math:`N_{\text{map}} = 3000`
 iterations gives a precise estimate; doing that for every grid point
 is slow.  **Adaptive early‑stop** monitors the running estimate of
-:math:`\lambda_{\max}` at checkpoints (every :math:`K = 100` iterations)
+:math:`\lambda_{\max}` at checkpoints (every :math:`K_c = 100` iterations)
 and exits early when the estimate stabilises.
 
 The convergence criterion:
 
 .. math::
 
-   \left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|
+   \left| \bar{\lambda}_k - \bar{\lambda}_{k-K_c} \right|
    < \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
 
 where :math:`\bar{\lambda}_k` is the running mean at checkpoint :math:`k`.
-Default values: :math:`K = 100`, :math:`M = 2`, :math:`\varepsilon = 10^{-3}`.
+Default values: :math:`K_c = 100`, :math:`M = 2`, :math:`\varepsilon = 10^{-3}`.
 
 Across the 184 versioned sweeps the effective accumulation horizon lands in a
 narrow band: the median number of iterations per configuration is between about
@@ -122,7 +123,7 @@ factors for the Lyapunov spectrum (the log of the determinant adds
 correctly), up to finite-precision rounding.
 
 The block period divides the adaptive checkpoint interval
-(:math:`K \mid K_{\text{checkpoint}} = 100`), so every convergence
+(:math:`K \mid K_c = 100`), so every convergence
 checkpoint falls on an orthonormalisation tick. A final partial-block
 MGS runs when :math:`N_{\text{map}}` is not a multiple of :math:`K`
 (the warmup divergence early-exit bypasses the partial block because the
@@ -282,9 +283,9 @@ regen-sweeps``.  A ``pipeline`` job smoke-tests the orchestration with
 Known limitations
 -----------------
 
-* **Sweep duration.**  The complete 184-sweep campaign took 622.8 s on an
-  Intel Core i7-8550U with eight threads (``data/sweeps/ENVIRONMENT.json``),
-  about 10 min on a four-core laptop as reported in the JCIS manuscript. An
+* **Sweep duration.**  The complete 184-sweep campaign took 622.8 s (about
+  10 min) on a four-core Intel Core i7-8550U with eight threads, as reported in
+  the JCIS manuscript (``data/sweeps/ENVIRONMENT.json``). An
   individual 4,000-point configuration takes seconds with Numba. The
   quick-mode parameters (~6 orders × 10 cutoffs × 3 ICs, with 50 burn-in
   iterations and 200 Lyapunov iterations) run in seconds and are used for

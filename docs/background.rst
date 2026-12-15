@@ -26,9 +26,9 @@ signal:
   spectrum, resembling white noise.
 * **Noise-like appearance**: the waveform shows no discernible pattern
   to an observer lacking the system parameters.
-* **Sensitivity to initial conditions (SDIC)**: small mismatches in the
-  generator parameters cause exponential divergence of the trajectories,
-  preventing synchronisation without the transmitter parameters.
+* **Sensitivity to initial conditions (SDIC)**: nearby initial states
+  separate exponentially because :math:`\lambda_1 > 0`, so the carrier
+  cannot be predicted long-term without the exact state.
 
 The message is embedded in a chaotic orbit, so the transmitted signal is
 not a conventionally encrypted payload. The scheme does not provide
@@ -345,10 +345,10 @@ overhead of the Python loop, enabling sweeps with up to :math:`N_s = 41`
 filter coefficients, :math:`N_{\text{IC}} = 25` initial conditions per grid
 point, and :math:`N_{\text{map}} = 3\,000` iterations per IC, totalling up
 to :math:`40 \times 100 = 4\,000` grid points per configuration (2,000 for
-the filter types that use even orders only). The 184-sweep
-campaign took 622.8 s on an Intel Core i7-8550U with eight threads
-(about 10 min on a four-core laptop), as reported in the JCIS manuscript;
-without Numba the same sweeps require considerably more time.
+the filter types that use even orders only). The 184-sweep campaign took
+622.8 s (about 10 min) on a four-core Intel Core i7-8550U with eight threads,
+as reported in the JCIS manuscript; without Numba the same sweeps require
+considerably more time.
 
 Pecora-Carroll synchronisation
 -------------------------------

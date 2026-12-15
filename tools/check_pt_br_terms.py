@@ -10,7 +10,7 @@ auto-generated ``api/generated``) and reports:
   ``docs/locale/pt_BR/translation-exceptions.txt`` (a genuinely identical entry:
   code, maths, tool names, bibliographic entries, bilingual glossary cells);
 * a translated entry whose newline count differs from the ``msgid``, whose
-  math content differs from the ``msgid`` (only the decimal comma is accepted),
+  math content differs from the ``msgid``,
   whose ``msgstr`` contains a literal backslash-n where the ``msgid`` does, or
   whose literal, role or bold markup count differs from the ``msgid``;
 * a forbidden term in a translated string (the glossary lists the forms to
@@ -90,24 +90,14 @@ def _entries(path: Path):
         yield unq(m.group(1)), unq(m.group(2))
 
 
-def _canonical_math(text: str) -> str:
-    return text.replace("{,}", ".")
-
-
 def _math_problem(decoded_id: str, decoded_str: str) -> str | None:
     id_spans = _MATH_SPAN.findall(decoded_id)
     str_spans = _MATH_SPAN.findall(decoded_str)
     if len(id_spans) != len(str_spans):
         return "math span count"
-    if any(
-        _canonical_math(a) != _canonical_math(b) for a, b in zip(id_spans, str_spans, strict=True)
-    ):
+    if any(a != b for a, b in zip(id_spans, str_spans, strict=True)):
         return "math span content"
-    if (
-        "\\" in decoded_id
-        and ":math:`" not in decoded_id
-        and _canonical_math(decoded_id) != _canonical_math(decoded_str)
-    ):
+    if "\\" in decoded_id and ":math:`" not in decoded_id and decoded_id != decoded_str:
         return "math block content"
     return None
 

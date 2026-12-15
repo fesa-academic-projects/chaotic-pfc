@@ -41,7 +41,7 @@ Project structure
 
     chaotic-pfc/
     ├── src/chaotic_pfc/          # package source code
-    ├── tests/                    # test suite (mirrors src/ structure)
+    ├── tests/                    # test suite (one file per subject)
     ├── docs/                     # Sphinx documentation (English + pt_BR)
     ├── examples/                 # tutorial notebook
     ├── articles/                 # PFC, JCIS, FTT and SIMAC manuscripts
@@ -85,7 +85,7 @@ Tooling
 .. code-block:: bash
 
     # Run the full quality suite
-    make check-all          # lint + format-check + typecheck + test-fast
+    make check-all          # lint + format-check + typecheck + test-fast + notebook
 
     # Individual commands
     make test               # full test suite
@@ -99,8 +99,9 @@ Tooling
 Testing
 -------
 
-Tests live under ``tests/`` and mirror the source structure. Every
-source module has a corresponding test file.
+Tests live under ``tests/`` as a flat tree, one file per subject (maps,
+Lyapunov estimators, sweep kernel, CLI, plotting, and so on), not one file
+per source module.
 
 .. code-block:: bash
 

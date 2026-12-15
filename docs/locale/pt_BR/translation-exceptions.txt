@@ -138,7 +138,7 @@ Replace :math:`W \leftarrow Q`.
 \lambda_{\max}n= \lim_{N \to \infty} \frac{1}{N}n \sum_{k=1}^{N} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_{k-1} \|},
 
 # source/algorithms/sweep.po
-\left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
+\left| \bar{\lambda}_k - \bar{\lambda}_{k-K_c} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
 \text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{map}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
 
 # reliability.po
@@ -238,11 +238,11 @@ Tutorial
 :math:`\lambda_1`
 :math:`\lambda_2`
 :math:`\lambda_1 + \lambda_2`
-Wolf et al. (1985) [1]_
+Wolf et al. (1985) [Wolf1985]_
 :math:`+0.418`
 :math:`-1.622`
 :math:`-1.204`
-Sprott (2003) [2]_
+Sprott (2003) [Sprott2003]_
 :math:`+0.419`
 :math:`-1.623`
 :math:`\ln|\beta| = \ln(0.3)`
@@ -319,11 +319,11 @@ A. Wolf, J. B. Swift, H. L. Swinney, J. A. Vastano. "Determining Lyapunov Expone
 :math:`\lambda_1`
 :math:`\lambda_2`
 :math:`\lambda_1 + \lambda_2`
-Wolf et al. (1985) [1]_
+Wolf et al. (1985) [Wolf1985]_
 :math:`+0.418`
 :math:`-1.622`
 :math:`-1.204`
-Sprott (2003) [2]_
+Sprott (2003) [Sprott2003]_
 :math:`+0.4192`
 :math:`-1.6232`
 :math:`-1.2040`
@@ -432,10 +432,11 @@ passa-baixas, passa-altas, passa-faixa, rejeita-faixa
 
 # source/algorithms/sweep.po
 \text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{map}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
-\left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
+\left| \bar{\lambda}_k - \bar{\lambda}_{k-K_c} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
 
 # citing.po
 Software
 
 # background.po
 \|\mathbf{x}[n] - \hat{\mathbf{x}}[n]\| \to 0n\quad \text{as} \quad n \to \infty
+(\alpha, \beta) = (1.4, 0.3)

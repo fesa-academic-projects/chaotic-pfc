@@ -139,13 +139,15 @@ msgstr "``pytest --cov=chaotic_pfc``"
 msgid "Testing"
 msgstr "Testes"
 
-#: ../../development.rst:97
+#: ../../development.rst:102
 msgid ""
-"Tests live under ``tests/`` and mirror the source structure. Every source "
-"module has a corresponding test file."
+"Tests live under ``tests/`` as a flat tree, one file per subject (maps, "
+"Lyapunov estimators, sweep kernel, CLI, plotting, and so on), not one "
+"file per source module."
 msgstr ""
-"Os testes residem em ``tests/`` e espelham a estrutura do código-fonte. Cada "
-"módulo fonte possui um arquivo de teste correspondente."
+"Os testes ficam em ``tests/`` como uma árvore plana, um arquivo por assunto "
+"(mapas, estimadores de Lyapunov, kernel da varredura, CLI, plotagem e assim "
+"por diante), não um arquivo por módulo fonte."
 
 #: ../../development.rst:117
 msgid "**Test categories:**"

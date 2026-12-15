@@ -12,7 +12,8 @@ Symbols glossary
      - Appears in
 
    * - :math:`\alpha`
-     - Hénon quadratic term
+     - Hénon nonlinearity parameter (constant term of the generalised form;
+       coefficient of :math:`x^2` in the standard form)
      - :func:`~chaotic_pfc.dynamics.maps.henon_standard`,
        :func:`~chaotic_pfc.dynamics.maps.henon_generalised`,
        :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`,
