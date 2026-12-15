@@ -1,11 +1,11 @@
-"""Internationalisation layer for figure titles and labels.
+r"""Internationalisation layer for figure titles and labels.
 
 Usage::
 
     from chaotic_pfc._i18n import t
 
     title = t("attractor.standard", lang="pt")
-    # → "Atrator de Henon Padrao (a=1.4, b=0.3)"
+    # → "Atrator de Hénon Padrão (\alpha=1.4, \beta=0.3)"
 
 Languages are two-letter codes (``"pt"``, ``"en"``). The default is
 ``"pt"`` because the accompanying academic article is written in
@@ -25,8 +25,8 @@ def _default_lang() -> str:
 _STRINGS: dict[str, dict[str, str]] = {
     # ── Attractors ─────────────────────────────────────────────────
     "attractor.standard": {
-        "pt": r"Atrator de Hénon Padrão ($a=1.4,\; b=0.3$)",
-        "en": r"Standard Hénon Attractor ($a=1.4,\; b=0.3$)",
+        "pt": r"Atrator de Hénon Padrão ($\alpha=1.4,\; \beta=0.3$)",
+        "en": r"Standard Hénon Attractor ($\alpha=1.4,\; \beta=0.3$)",
     },
     "attractor.generalised": {
         "pt": r"Atrator de Hénon Generalizado ($\alpha=1.4,\; \beta=0.3$)",

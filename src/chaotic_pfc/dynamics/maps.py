@@ -6,10 +6,10 @@ Four Henon map variants and one chaotic-sequence generator are provided:
 
   .. math::
 
-      x[n+1] &= 1 - a \\, x[n]^2 + y[n] \\\\
-      y[n+1] &= b \\, x[n]
+      x[n+1] &= 1 - \\alpha \\, x[n]^2 + y[n] \\\\
+      y[n+1] &= \\beta \\, x[n]
 
-  chaotic at ``(a, b) = (1.4, 0.3)``.
+  chaotic at ``(alpha, beta) = (1.4, 0.3)``.
 
 * :func:`henon_generalised`: the parametric form preferred in
   communications literature,

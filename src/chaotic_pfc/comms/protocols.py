@@ -7,8 +7,8 @@ self-documenting contracts that codify the pipeline's data flow:
 transmitter → channel → receiver.
 
 The ``**kwargs: Any`` signature is intentionally loose; each
-concrete function has its own keyword parameters (``mu``, ``a``,
-``b``, ``cutoff``, etc.) and the Protocols do not attempt to
+concrete function has its own keyword parameters (``mu``, ``alpha``,
+``beta``, ``cutoff``, etc.) and the Protocols do not attempt to
 enumerate them all. This means mypy does not verify argument-level
 compatibility, but the Protocols still serve as readable contracts
 for developers.

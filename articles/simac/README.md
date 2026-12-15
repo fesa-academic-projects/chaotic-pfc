@@ -41,7 +41,7 @@ Reprodução da linha de `f517e0a`:
 
 ```bash
 git archive f517e0a data/sweeps | tar -x -C /tmp/simac
-chaotic-pfc paper numbers --sweeps /tmp/simac/data/sweeps --json /tmp/simac.json
+chaotic-pfc paper numbers --sweep-dir /tmp/simac/data/sweeps --json /tmp/simac.json
 # T3.rank21 = highpass | Hamming | Nc=72  | rho_fin=3.8 | mean=0.0234
 # T3.rank10 = bandpass | Hamming | Nc=294 | rho_fin=7.9 | mean=0.0273
 # T3.rank23 = bandstop | Hamming | Nc=55  | rho_fin=35.5 | mean=0.0874
