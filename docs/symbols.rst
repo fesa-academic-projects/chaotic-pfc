@@ -12,24 +12,18 @@ Symbols glossary
      - Appears in
 
    * - :math:`\alpha`
-     - Hénon constant term (generalised form)
-     - :func:`~chaotic_pfc.dynamics.maps.henon_generalised`,
+     - Hénon quadratic term
+     - :func:`~chaotic_pfc.dynamics.maps.henon_standard`,
+       :func:`~chaotic_pfc.dynamics.maps.henon_generalised`,
        :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`,
        ``_sweep_kernel``
 
    * - :math:`\beta`
      - Hénon coupling / dissipation parameter
-     - :func:`~chaotic_pfc.dynamics.maps.henon_generalised`,
+     - :func:`~chaotic_pfc.dynamics.maps.henon_standard`,
+       :func:`~chaotic_pfc.dynamics.maps.henon_generalised`,
        :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`,
        ``_sweep_kernel``
-
-   * - :math:`a`
-     - Hénon nonlinear parameter (classic form)
-     - :func:`~chaotic_pfc.dynamics.maps.henon_standard`
-
-   * - :math:`b`
-     - Hénon coupling parameter (classic form)
-     - :func:`~chaotic_pfc.dynamics.maps.henon_standard`
 
    * - :math:`\mu`
      - Modulation depth
@@ -46,10 +40,10 @@ Symbols glossary
      - ``_sweep_kernel``,
        :func:`~chaotic_pfc.sweep.precompute_fir_bank`
 
-   * - :math:`N`
+   * - ``n_samples``
      - Number of samples in a transmitted sequence
      - :func:`~chaotic_pfc.config.CommConfig`,
-       :func:`~chaotic_pfc.comms.transmitter.transmit`
+       :func:`~chaotic_pfc.dynamics.signals.binary_message`
 
    * - :math:`\omega_c`, :math:`f_c`
      - Normalised cutoff frequency, :math:`\omega_c / \pi \in (0, 1)`
@@ -64,7 +58,8 @@ Symbols glossary
    * - :math:`G`
      - Filter DC gain, :math:`G = \sum_k c_k`
      - ``_sweep_kernel``,
-       ``_fixed_point``
+       ``_fixed_point_positive``,
+       ``_fixed_triplet``
 
    * - :math:`u_n`
      - FIR filter output, :math:`u_n = \sum_k c_k x_{n-k}`
@@ -119,7 +114,7 @@ Symbols glossary
 
    * - :math:`\text{BER}`
      - Bit error rate
-     - :func:`~chaotic_pfc.comms.receiver.receive` (via MSE proxy)
+     - :func:`~chaotic_pfc.comms.metrics.comm_metrics`
 
 Terminology
 -----------

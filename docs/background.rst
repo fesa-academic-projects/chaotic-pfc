@@ -41,10 +41,6 @@ could be synchronised [PecoraCarroll90]_. This discovery proved
 that the apparent unpredictability inherent to chaos could be exploited
 in a controlled and reproducible manner.
 
-The strategic relevance of CBCS is evidenced by its application in
-frontier areas such as 5G network standards, ultra-wideband (UWB)
-communications, and Internet of Things (IoT) systems.
-
 The Hénon map
 -------------
 
@@ -199,7 +195,7 @@ Shrimps and bifurcation cascades
 
 Investigations by Borges and Eisencraft (2022) revealed that FIR
 filtering introduces unexpected dynamical complexity
-[BorgesEisencraft22]_. The linear filter interacts non-trivially
+[BorgesCSF2022]_. The linear filter interacts non-trivially
 with the map's nonlinearity, potentially inducing:
 
 * **Bifurcation cascades**: sequences of period-doubling transitions
@@ -260,10 +256,11 @@ Classification
 
 .. important::
 
-   The condition :math:`\lambda_{\max} > 0` is the **mathematical
-   imperative** that guarantees SDIC and, consequently, the security of
-   concealed transmission. This is the metric used throughout the sweep
-   pipeline to classify each (order, cutoff) grid point.
+   The condition :math:`\lambda_{\max} > 0` is the operational indicator
+   that nearby trajectories separate exponentially (SDIC). This is the metric
+   used throughout the sweep pipeline to classify each (order, cutoff) grid
+   point; it does not by itself guarantee secure communication (see
+   :doc:`security`).
 
 Combinatorial validation protocol
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -284,7 +281,7 @@ fixed point :math:`\mathbf{p}^+`.
 3. **Transient discard**: the first :math:`N_{\text{discard}}`
 iterations are discarded to eliminate transient dynamics.
 
-4. **Lyapunov estimation**: :math:`N_{\text{itera}}` iterations are
+4. **Lyapunov estimation**: :math:`N_{\text{map}}` iterations are
 performed, propagating a **single tangent vector** multiplied by the Jacobian
 and renormalised every ten iterations; the full :math:`N_s`-vector
 Gram-Schmidt spectrum is computed only for the marginal cells
@@ -302,17 +299,21 @@ exponential growth of these vectors would quickly cause numerical
 overflow or collapse (all vectors aligning with the dominant
 eigen-direction).
 
-The **Modified Gram-Schmidt (MGS)** procedure is applied at every
-iteration to re-orthonormalise the perturbation vectors, with the
-logarithmic scaling factors accumulated for the final estimate of
-:math:`\lambda_{\max}`. The implementation uses QR factorisation
-compiled via Numba JIT for performance.
+In the sweep kernel, the production path propagates a single tangent vector
+multiplied by the Jacobian and renormalises it every ten iterations (see
+:doc:`/source/algorithms/sweep`). The full **Modified Gram-Schmidt (MGS)**
+procedure re-orthonormalises the :math:`N_s` perturbation vectors in blocks of
+ten iterations when a marginal cell is recomputed with the full-spectrum
+fallback (``fallback_mode=1``); the standalone validation estimators apply MGS
+at every iteration. The logarithmic scaling factors are accumulated for the
+final estimate of :math:`\lambda_{\max}`, and the kernels are compiled with
+Numba JIT for performance.
 
 Fixed-point stability
 ~~~~~~~~~~~~~~~~~~~~~
 
 For the filtered Hénon map, the stability analysis also requires the
-Jacobian matrix of the expanded :math:`K'`-dimensional system.
+Jacobian matrix of the expanded :math:`K`-dimensional system.
 Convergent results from Borges, Silva, and Eisencraft (2024) demonstrate
 that:
 
@@ -320,7 +321,7 @@ that:
   gain :math:`G`.
 * The **stability** of these points is highly sensitive to the
   individual coefficient distribution and the zero locations of the
-  filter in the complex plane [BorgesSilvaEisencraft24]_.
+  filter in the complex plane [BorgesCNSNS2024]_.
 
 This dependence motivates the need for a systematic (rather than
 pointwise) characterisation of the filters employed.
@@ -333,11 +334,11 @@ The inner loop of the Lyapunov computation is
 :math:`N_s` tangent vectors. Numba JIT compilation
 reduces this to practical execution times, enabling sweeps with up to
 :math:`N_s = 41` filter taps, :math:`N_{\text{IC}} = 25` initial
-conditions per grid point, and :math:`N_{\text{itera}} = 3\,000`
+conditions per grid point, and :math:`N_{\text{map}} = 3\,000`
 iterations per IC, totalling :math:`40 \times 100 = 4\,000` grid
 points, each with :math:`25 \times 3\,000 = 75\,000` orbit
-evaluations. Without Numba, this would require tens of hours; with
-JIT, it completes in minutes on a modern multicore processor.
+evaluations. Without Numba the same sweep requires considerably more time;
+with Numba JIT the full sweep takes hours on consumer hardware.
 
 Pecora-Carroll synchronisation
 -------------------------------
@@ -395,13 +396,14 @@ References
    "Chaos-based communication systems: Current trends and challenges."
    Springer, 2021.
 
-.. [BorgesEisencraft22] V. S. Borges, M. Eisencraft.
-   "A filtered Hénon map."
-   Chaos, Solitons and Fractals, vol. 165, 2022.
+.. [BorgesCSF2022] V. S. Borges, M. Eisencraft.
+   "A Filtered Hénon Map."
+   Chaos, Solitons & Fractals, vol. 165, p. 112865, 2022.
 
-.. [BorgesSilvaEisencraft24] V. S. Borges, R. Silva, M. Eisencraft.
-   "Stability analysis of the filtered Hénon map."
-   (preprint), 2024.
+.. [BorgesCNSNS2024] V. S. Borges, M. T. M. Silva, M. Eisencraft.
+   "Chaotic Properties of an FIR Filtered Hénon Map."
+   Communications in Nonlinear Science and Numerical Simulation, vol. 131,
+   p. 107845, 2024.
 
 .. [FontesEisencraft16] R. Fontes, M. Eisencraft.
    "A digital bandlimited chaotic communication system."

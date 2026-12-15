@@ -15,12 +15,12 @@ The motivation is two‑fold:
 
 1. **Band‑limiting.**  Chaotic signals produced by the unfiltered Hénon
    map have a broad, flat spectrum.  Real communication channels have
-   limited bandwidth ; the FIR filter constrains the chaotic signal to
+   limited bandwidth; the FIR filter constrains the chaotic signal to
    occupy only the desired frequency band.
 
 2. **Controllable chaos.**  By varying the filter order and cutoff, we
    can study which filter parameters *preserve* chaos and which
-   *suppress* it : the core empirical question of the PFC.
+   *suppress* it: the core empirical question of the PFC.
 
 ``firwin`` vs. MATLAB ``fir1``
 ------------------------------
@@ -133,8 +133,8 @@ window itself, matching Table I of the article (adapted from
 :math:`\beta` controls the trade‑off between main‑lobe width and
 sidelobe level.  The project includes a dedicated :math:`\beta`-sweep
 (``chaotic-pfc run sweep beta-sweep``) that evaluates Lyapunov exponents
-across :math:`\beta \in [2, 14]` in steps of :math:`0.5` for each filter
-type.
+across :math:`\beta \in [0.5, 20]` in steps of :math:`0.5` (40 values)
+for each filter type.
 
 Stability and the fixed point
 -----------------------------
@@ -177,7 +177,7 @@ Known limitations
   (:math:`N_s = 41`).
 
 * **DC gain.**  FIR filters designed with ``firwin`` have a DC gain
-  of approximately 1.0 for lowpass , but not exactly, due to window
+  of approximately 1.0 for lowpass, but not exactly, due to window
   tapering.  The chaotic map is sensitive to the exact coefficient
   magnitudes, which is why the FIR bank is precomputed once rather
   than reconstructed per grid point.

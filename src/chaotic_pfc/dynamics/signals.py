@@ -40,7 +40,7 @@ def binary_message(n_samples: int, period: int = 20) -> NDArray[np.float64]:
 
     Returns
     -------
-    ndarray, shape (n_samples,)
+    ndarray, shape (N,)
         The message samples, each ``+1.0`` or ``-1.0``.
 
     Raises
@@ -90,7 +90,7 @@ def text_message(text: str, n_samples: int, *, bit_period: int = 20) -> NDArray[
 
     Returns
     -------
-    ndarray, shape (n_samples,)
+    ndarray, shape (N,)
         The BPSK message samples, each ``+1.0`` or ``-1.0``.
 
     Raises
@@ -145,7 +145,7 @@ def sinusoidal_message(n_samples: int, normalised_freq: float = 0.1) -> NDArray[
 
     Returns
     -------
-    ndarray, shape (n_samples,)
+    ndarray, shape (N,)
         The samples ``sin(2π · normalised_freq · n)`` for
         ``n = 0, 1, …, n_samples − 1``.
 

@@ -181,7 +181,7 @@ Optional dependencies
 The project has these optional extras:
 
 * ``[fast]``: **numba** for JIT acceleration.
-* ``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**.
+* ``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**, **build**.
 * ``[test]``: **mpmath**, **sympy**.
 * ``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, **jupyter**.
 * ``[viz3d]``: **plotly** for 3-D visualisation.

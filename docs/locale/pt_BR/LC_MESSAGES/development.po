@@ -48,8 +48,8 @@ msgid "**Git** for version control."
 msgstr "**Git** para controle de versão."
 
 #: ../../development.rst:16
-msgid "Optional: **Numba** 0.59+ for JIT acceleration (via ``[fast]`` extra)."
-msgstr "Opcional: **Numba** 0.59+ para aceleração JIT (via extra ``[fast]``)."
+msgid "Optional: **Numba** 0.61.2+ for JIT acceleration (via ``[fast]`` extra)."
+msgstr "Opcional: **Numba** 0.61.2+ para aceleração JIT (via extra ``[fast]``)."
 
 #: ../../development.rst:38
 msgid "Project structure"
@@ -191,44 +191,121 @@ msgstr ""
 msgid "CI/CD"
 msgstr "CI/CD"
 
-#: ../../development.rst:134
-msgid "GitHub Actions runs on every push and pull request:"
-msgstr "GitHub Actions é executado a cada push e pull request:"
-
-#: ../../development.rst:136
-msgid "**Lint**: ``ruff check`` on the entire codebase."
-msgstr "**Lint** - ``ruff check`` em toda a base de código."
-
-#: ../../development.rst:137
-msgid "**Format check**: ``ruff format --check``."
-msgstr "**Verificação de formatação** - ``ruff format --check``."
-
-#: ../../development.rst:138
-msgid "**Type check**: ``mypy`` on ``src/chaotic_pfc``."
-msgstr "**Verificação de tipos** - ``mypy`` em ``src/chaotic_pfc``."
-
 #: ../../development.rst:139
-msgid "**Tests**: ``pytest`` (full suite) with ``--cov``."
-msgstr "**Testes** - ``pytest`` (suíte completa) com ``--cov``."
-
-#: ../../development.rst:140
 msgid ""
-"**Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-sweep``."
+"GitHub Actions runs on every push and pull request "
+"(``.github/workflows/ci.yml``):"
 msgstr ""
-"**Teste de fumaça do pipeline** - ``chaotic-pfc run all --no-display --quick-"
-"sweep``."
+"GitHub Actions é executado a cada push e pull request "
+"(``.github/workflows/ci.yml``):"
 
 #: ../../development.rst:141
-msgid "**Codecov upload**: coverage report to Codecov."
-msgstr "**Upload Codecov** - relatório de cobertura para Codecov."
+msgid ""
+"**Build distribution**: builds the wheel and sdist, verifies their "
+"contents and generates a CycloneDX SBOM; later jobs reuse the ``dist`` "
+"artefact."
+msgstr ""
+"**Distribuição do build**: constrói o wheel e o sdist, verifica seu conteúdo "
+"e gera um SBOM CycloneDX; os jobs seguintes reutilizam o artefato ``dist``."
 
 #: ../../development.rst:143
 msgid ""
-"On ``git tag v*`` push, an additional **release** job builds and publishes "
-"the wheel and sdist to TestPyPI via OIDC trusted publishing."
+"**Lint (Ruff)** and **Type check (mypy)**: static analysis of the "
+"codebase and of ``src/chaotic_pfc``."
 msgstr ""
-"No push ``git tag v*``, um job adicional de **release** constrói e publica o "
-"wheel e sdist no TestPyPI via publicação confiável OIDC."
+"**Lint (Ruff)** e **Verificação de tipos (mypy)**: análise estática do código "
+"e de ``src/chaotic_pfc``."
+
+#: ../../development.rst:145
+msgid ""
+"**Unit tests (pytest)**: full suite on the Python 3.13 and 3.14 matrix, "
+"with coverage uploaded to Codecov."
+msgstr ""
+"**Testes unitários (pytest)**: suíte completa na matriz Python 3.13 e 3.14, "
+"com cobertura enviada ao Codecov."
+
+#: ../../development.rst:147
+msgid ""
+"**Minimum versions (SPEC 0)**: installs the declared dependency floors "
+"and runs the suite."
+msgstr ""
+"**Versões mínimas (SPEC 0)**: instala os pisos de dependências declarados e "
+"executa a suíte."
+
+#: ../../development.rst:149
+msgid "**Static analysis (Semgrep)**: repository-specific rules."
+msgstr "**Análise estática (Semgrep)**: regras específicas do repositório."
+
+#: ../../development.rst:150
+msgid ""
+"**Contract fuzzing (pure Python)** and **RuntimeWarning gate**: the "
+"contract and kernel suites with ``NUMBA_DISABLE_JIT=1``, and the suite "
+"with ``-W error::RuntimeWarning``."
+msgstr ""
+"**Fuzzing de contrato (Python puro)** e **Portão RuntimeWarning**: as suítes "
+"de contrato e de kernels com ``NUMBA_DISABLE_JIT=1``, e a suíte com ``-W "
+"error::RuntimeWarning``."
+
+#: ../../development.rst:153
+msgid ""
+"**Numba baseline regression** and **Pure-Python fallback (no Numba)**: "
+"the bit-exact checkpoint baseline and the fallback compatibility suite."
+msgstr ""
+"**Regressão de linha de base com Numba** e **Fallback em Python puro (sem "
+"Numba)**: a linha de base bit a bit dos checkpoints e a suíte de "
+"compatibilidade do fallback."
+
+#: ../../development.rst:155
+msgid ""
+"**Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-"
+"sweep`` on pushes."
+msgstr ""
+"**Teste de fumaça do pipeline**: ``chaotic-pfc run all --no-display "
+"--quick-sweep`` em pushes."
+
+#: ../../development.rst:157
+msgid "**Tutorial notebook**: executes ``examples/tour.ipynb``."
+msgstr "**Notebook tutorial**: executa ``examples/tour.ipynb``."
+
+#: ../../development.rst:158
+msgid ""
+"**Performance benchmarks**: advisory base-versus-head comparison on pull "
+"requests."
+msgstr ""
+"**Benchmarks de desempenho**: comparação consultiva entre base e head em pull "
+"requests."
+
+#: ../../development.rst:160
+msgid ""
+"**REUSE compliance**, **Manuscript audit (check-paper)**, **Manuscript "
+"PDF reproducibility** and **Documentation (Sphinx)**: licence, "
+"manuscript, manuscript-PDF and strict HTML/EPUB/singlehtml builds."
+msgstr ""
+"**Conformidade REUSE**, **Auditoria do manuscrito (check-paper)**, "
+"**Reprodutibilidade do PDF do manuscrito** e **Documentação (Sphinx)**: "
+"licença, manuscrito, PDF do manuscrito e builds estritos de "
+"HTML/EPUB/singlehtml."
+
+#: ../../development.rst:163
+msgid ""
+"**Hashed lock install**, **Dependency audit (pip-audit)**, **Workflow "
+"audit (zizmor)** and **Secret scan (gitleaks)**: supply-chain and "
+"repository integrity checks."
+msgstr ""
+"**Instalação do lock com hashes**, **Auditoria de dependências (pip-audit)**, "
+"**Auditoria de workflows (zizmor)** e **Verificação de segredos (gitleaks)**: "
+"verificação de integridade da cadeia de suprimentos e do repositório."
+
+#: ../../development.rst:167
+msgid ""
+"On ``git tag v*`` push, the ``release-testpypi`` job publishes the wheel "
+"and sdist to TestPyPI and the ``release-pypi`` job publishes the same "
+"artefacts to PyPI, both via OIDC trusted publishing (see "
+"``RELEASING.md``)."
+msgstr ""
+"Em push ``git tag v*``, o job ``release-testpypi`` publica o wheel e o sdist "
+"no TestPyPI e o job ``release-pypi`` publica os mesmos artefatos no PyPI, "
+"ambos via publicação confiável OIDC (veja ``RELEASING.md``)."
 
 #: ../../development.rst:147
 msgid "Documentation"

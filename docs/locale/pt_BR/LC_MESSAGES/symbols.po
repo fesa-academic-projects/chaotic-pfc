@@ -40,16 +40,20 @@ msgid ":math:`\\alpha`"
 msgstr ":math:`\\alpha`"
 
 #: ../../symbols.rst:15
-msgid "Hénon constant term (generalised form)"
-msgstr "Termo constante de Hénon (forma generalizada)"
+msgid "Hénon quadratic term"
+msgstr "Termo quadrático de Hénon"
 
-#: ../../symbols.rst:16 ../../symbols.rst:22
+#: ../../symbols.rst:16
+#: ../../symbols.rst:23
 msgid ""
-":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc."
-"dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``"
+":func:`~chaotic_pfc.dynamics.maps.henon_standard`, "
+":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, "
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, "
+"``_sweep_kernel``"
 msgstr ""
-":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc."
-"dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``"
+":func:`~chaotic_pfc.dynamics.maps.henon_standard`, "
+":func:`~chaotic_pfc.dynamics.maps.henon_generalised`, "
+":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``"
 
 #: ../../symbols.rst:20
 msgid ":math:`\\beta`"
@@ -58,26 +62,6 @@ msgstr ":math:`\\beta`"
 #: ../../symbols.rst:21
 msgid "Hénon coupling / dissipation parameter"
 msgstr "Parâmetro de acoplamento / dissipação de Hénon"
-
-#: ../../symbols.rst:26
-msgid ":math:`a`"
-msgstr ":math:`a`"
-
-#: ../../symbols.rst:27
-msgid "Hénon nonlinear parameter (classic form)"
-msgstr "Parâmetro não linear de Hénon (forma clássica)"
-
-#: ../../symbols.rst:28 ../../symbols.rst:32
-msgid ":func:`~chaotic_pfc.dynamics.maps.henon_standard`"
-msgstr ":func:`~chaotic_pfc.dynamics.maps.henon_standard`"
-
-#: ../../symbols.rst:30
-msgid ":math:`b`"
-msgstr ":math:`b`"
-
-#: ../../symbols.rst:31
-msgid "Hénon coupling parameter (classic form)"
-msgstr "Parâmetro de acoplamento de Hénon (forma clássica)"
 
 #: ../../symbols.rst:34
 msgid ":math:`\\mu`"
@@ -115,21 +99,21 @@ msgstr ":math:`N_z = N_s - 1`"
 msgid "FIR filter order (number of zeros)"
 msgstr "Ordem do filtro FIR (número de zeros)"
 
-#: ../../symbols.rst:49
-msgid ":math:`N`"
-msgstr ":math:`N`"
+#: ../../symbols.rst:43
+msgid "``n_samples``"
+msgstr "``n_samples``"
 
 #: ../../symbols.rst:50
 msgid "Number of samples in a transmitted sequence"
 msgstr "Número de amostras em uma sequência transmitida"
 
-#: ../../symbols.rst:51
+#: ../../symbols.rst:45
 msgid ""
-":func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.comms."
-"transmitter.transmit`"
+":func:`~chaotic_pfc.config.CommConfig`, "
+":func:`~chaotic_pfc.dynamics.signals.binary_message`"
 msgstr ""
-":func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.comms."
-"transmitter.transmit`"
+":func:`~chaotic_pfc.config.CommConfig`, "
+":func:`~chaotic_pfc.dynamics.signals.binary_message`"
 
 #: ../../symbols.rst:54
 msgid ":math:`\\omega_c`, :math:`f_c`"
@@ -168,9 +152,9 @@ msgstr ":math:`G`"
 msgid "Filter DC gain, :math:`G = \\sum_k c_k`"
 msgstr "Ganho DC do filtro, :math:`G = \\sum_k c_k`"
 
-#: ../../symbols.rst:66
-msgid "``_sweep_kernel``, ``_fixed_point``"
-msgstr "``_sweep_kernel``, ``_fixed_point``"
+#: ../../symbols.rst:60
+msgid "``_sweep_kernel``, ``_fixed_point_positive``, ``_fixed_triplet``"
+msgstr "``_sweep_kernel``, ``_fixed_point_positive``, ``_fixed_triplet``"
 
 #: ../../symbols.rst:69
 msgid ":math:`u_n`"
@@ -331,9 +315,9 @@ msgstr ":math:`\\text{BER}`"
 msgid "Bit error rate"
 msgstr "Taxa de erro de bit"
 
-#: ../../symbols.rst:122
-msgid ":func:`~chaotic_pfc.comms.receiver.receive` (via MSE proxy)"
-msgstr ":func:`~chaotic_pfc.comms.receiver.receive` (via MSE proxy)"
+#: ../../symbols.rst:117
+msgid ":func:`~chaotic_pfc.comms.metrics.comm_metrics`"
+msgstr ":func:`~chaotic_pfc.comms.metrics.comm_metrics`"
 
 #: ../../symbols.rst:125
 msgid "Terminology"

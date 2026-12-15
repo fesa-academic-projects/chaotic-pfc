@@ -49,14 +49,15 @@ msgstr "você escreve:"
 
 #: ../../testing.rst:31
 msgid ""
-"Hypothesis generates hundreds of random ``(a, b, n)`` tuples and checks the "
-"invariant for every one. When a counterexample is found, Hypothesis "
-"**shrinks** it to the simplest failing case and prints a minimal "
-"reproduction."
+"Hypothesis generates hundreds of random ``(alpha, beta, n)`` tuples and "
+"checks the invariant for every one. When a counterexample is found, "
+"Hypothesis **shrinks** it to the simplest failing case and prints a "
+"minimal reproduction."
 msgstr ""
-"O Hypothesis gera centenas de tuplas ``(a, b, n)`` aleatórias e verifica o "
-"invariante para cada uma. Quando um contraexemplo é encontrado, o Hypothesis "
-"o **reduz** ao caso mais simples que falha e imprime uma reprodução mínima."
+"O Hypothesis gera centenas de tuplas ``(alpha, beta, n)`` aleatórias e "
+"verifica o invariante para cada uma. Quando um contraexemplo é encontrado, o "
+"Hypothesis o **reduz** ao caso mais simples que falha e imprime uma "
+"reprodução mínima."
 
 #: ../../testing.rst:37
 msgid "Properties currently tested"
@@ -99,14 +100,16 @@ msgid "``lyapunov_henon2d``"
 msgstr "``lyapunov_henon2d``"
 
 #: ../../testing.rst:51
-msgid "For (a,b) very near (1.4, 0.3), if orbit stays bounded, λ_max > 0."
+msgid ""
+"For (alpha, beta) very near (1.4, 0.3), if the orbit stays bounded, λ_max"
+" > 0."
 msgstr ""
-"Para (a,b) muito próximos de (1.4, 0.3), se a órbita permanece limitada, "
-"λ_max > 0."
+"Para (alpha, beta) muito próximos de (1.4, 0.3), se a órbita permanece "
+"limitada, λ_max > 0."
 
 #: ../../testing.rst:53
-msgid "λ₁ + λ₂ = ln(b) for any bounded orbit (analytical identity)."
-msgstr "λ₁ + λ₂ = ln(b) para qualquer órbita limitada (identidade analítica)."
+msgid "λ₁ + λ₂ = ln(beta) for any bounded orbit (analytical identity)."
+msgstr "λ₁ + λ₂ = ln(beta) para qualquer órbita limitada (identidade analítica)."
 
 #: ../../testing.rst:54
 msgid "``binary_message``"
@@ -220,8 +223,8 @@ msgstr ""
 "py``:"
 
 #: ../../testing.rst:105
-msgid "``safe_henon_params()``: (a, b) in bounded-chaos regime"
-msgstr "``safe_henon_params()`` - (a, b) no regime de caos limitado"
+msgid "``safe_henon_params()``: (alpha, beta) in the bounded-chaos regime"
+msgstr "``safe_henon_params()``: (alpha, beta) no regime de caos limitado"
 
 #: ../../testing.rst:106
 msgid "``finite_initial_conditions(dim)``: IC vectors avoiding overflow"
@@ -297,27 +300,52 @@ msgstr "Fuzzing"
 
 #: ../../testing.rst:132
 msgid ""
-"Fuzzing does not apply to this package: it parses no untrusted input. The "
-"relevant input space is numerical and is covered by the Hypothesis property "
-"tests above (``tests/test_properties.py``)."
+"The public API is covered by contract fuzzing in "
+"``tests/test_contract.py``. The test discovers every function and class "
+"in ``__all__``, exercises each with valid baseline arguments, and then "
+"with one or two mutated arguments. The contract requires each call to "
+"return a value of the documented shape or raise ``InvalidParameterError``"
+" (or ``TypeError`` for wrong Python types); any other exception, silent "
+"``NaN`` or incoherent shape fails."
 msgstr ""
-"Fuzzing não se aplica a este pacote: ele não analisa entradas não "
-"confiáveis. O espaço de entrada relevante é numérico e é coberto pelos "
-"testes de propriedade com Hypothesis acima (``tests/test_properties.py``)."
+"A API pública é coberta por fuzzing de contrato em "
+"``tests/test_contract.py``. O teste descobre cada função e classe em "
+"``__all__``, exercita cada uma com argumentos de linha de base válidos e "
+"depois com um ou dois argumentos mutados. O contrato exige que cada chamada "
+"retorne um valor da forma documentada ou levante ``InvalidParameterError`` "
+"(ou ``TypeError`` para tipos Python errados); qualquer outra exceção, ``NaN`` "
+"silencioso ou forma incoerente falha."
+
+#: ../../testing.rst:139
+msgid ""
+"The regular CI ``contract`` job runs the short profile with Numba JIT "
+"disabled (``NUMBA_DISABLE_JIT=1``) together with the kernel suites. The "
+"weekly ``contract-deep`` workflow runs the longer ``contract_deep`` "
+"profile with the ``ci`` Hypothesis profile."
+msgstr ""
+"O job ``contract`` regular do CI executa o perfil curto com o JIT do Numba "
+"desabilitado (``NUMBA_DISABLE_JIT=1``) junto com as suítes de kernels. O "
+"workflow semanal ``contract-deep`` executa o perfil ``contract_deep`` mais "
+"longo com o perfil ``ci`` do Hypothesis."
 
 #: ../../testing.rst:137
 msgid "Performance benchmarks"
 msgstr "Benchmarks de desempenho"
 
-#: ../../testing.rst:139
+#: ../../testing.rst:147
 msgid ""
 "In addition to correctness tests, ``chaotic-pfc`` includes a `pytest-"
-"benchmark <https://pytest-benchmark.readthedocs.io>`__ suite measuring hot-"
-"path performance and comparing against a committed baseline."
+"benchmark <https://pytest-benchmark.readthedocs.io>`__ suite measuring "
+"hot-path performance. Local runs can compare against the committed "
+"baseline, while the CI ``benchmark`` job runs only on pull requests and "
+"compares the pull-request head against its base commit on the same "
+"runner."
 msgstr ""
-"Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte `pytest-"
-"benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o desempenho "
-"dos caminhos críticos e compara com uma linha de base versionada."
+"Além dos testes de correção, o ``chaotic-pfc`` inclui uma suíte "
+"`pytest-benchmark <https://pytest-benchmark.readthedocs.io>`__ que mede o "
+"desempenho dos caminhos críticos. Execuções locais podem comparar com a linha "
+"de base versionada, enquanto o job ``benchmark`` do CI executa apenas em pull "
+"requests e compara o head do pull request com seu commit base no mesmo runner."
 
 #: ../../testing.rst:146
 msgid "Benchmark"
@@ -439,10 +467,13 @@ msgstr "Varredura em modo rápido, 30 pontos da grade"
 msgid "~2330"
 msgstr "~2330"
 
-#: ../../testing.rst:187
+#: ../../testing.rst:197
 msgid ""
-"The CI ``benchmark`` job runs only on pull requests.  The 25% threshold "
-"accounts for hardware variance in shared GitHub runners."
+"The CI ``benchmark`` job is advisory (``continue-on-error: true``): it "
+"runs the suite on the base and head revisions, compares their mean times "
+"with a 25% threshold, and publishes the comparison to the workflow "
+"summary without blocking the pull request."
 msgstr ""
-"O job ``benchmark`` do CI executa apenas em pull requests.  O limiar de 25% "
-"considera a variância de hardware nos runners compartilhados do GitHub."
+"O job ``benchmark`` do CI é consultivo (``continue-on-error: true``): executa "
+"a suíte nas revisões base e head, compara seus tempos médios com um limiar de "
+"25% e publica a comparação no resumo do workflow sem bloquear o pull request."

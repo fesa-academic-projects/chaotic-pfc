@@ -10,8 +10,8 @@ Numba kernel architecture
 -------------------------
 
 The performance-critical kernels of the sweep pipeline are written in
-Python with Numba JIT decorators, compiled to machine code at import
-time. This section describes the key internal functions.
+Python with Numba JIT decorators, compiled to machine code on first call
+and cached on disk. This section describes the key internal functions.
 
 Hénon map iterators
 ~~~~~~~~~~~~~~~~~~~
@@ -195,7 +195,7 @@ Channel models
 --------------
 
 Beyond the basic :func:`~chaotic_pfc.comms.channel.ideal_channel` and
-:func:`~chaotic_pfc.comms.channel.fir_channel`.
+:func:`~chaotic_pfc.comms.channel.fir_channel`, the package provides:
 
 :func:`~chaotic_pfc.comms.channel.awgn`
   Additive white Gaussian noise with configurable SNR (dB).
@@ -247,6 +247,6 @@ float, str) or nested dataclasses with primitives. This design enables:
 
 * ``dataclasses.replace(cfg, seed=7)`` for test isolation.
 * ``dataclasses.asdict(cfg)`` for serialisation.
-* Type-safe access through attribute paths (``cfg.comm.henon.a``).
+* Type-safe access through attribute paths (``cfg.comm.henon.alpha``).
 * Clear ownership: every configuration field belongs to exactly one
   subsystem.

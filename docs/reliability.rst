@@ -121,9 +121,8 @@ FMEA
      - 6
      - 6
      - 216
-     - Keyword aliases with warnings; contract fuzzing over ``__all__``
-     - ``test_contract.py``; ``test_maps``/``test_sweep_orchestration`` alias
-       tests
+     - Contract fuzzing over ``__all__`` and docstring signature checks
+     - ``test_contract.py``; ``test_docstrings.py``
 
 Lessons from Therac-25 and Ariane 501
 -------------------------------------

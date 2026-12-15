@@ -13,7 +13,7 @@ Requirements:
 
 * **Python 3.13+** (3.13, 3.14 tested in CI).
 * **Git** for version control.
-* Optional: **Numba** 0.59+ for JIT acceleration (via ``[fast]`` extra).
+* Optional: **Numba** 0.61.2+ for JIT acceleration (via ``[fast]`` extra).
 
 .. code-block:: bash
 
@@ -39,17 +39,22 @@ Project structure
 
 .. code-block:: text
 
-    chaotic_pfc/
+    chaotic-pfc/
     ├── src/chaotic_pfc/          # package source code
     ├── tests/                    # test suite (mirrors src/ structure)
     ├── docs/                     # Sphinx documentation (English + pt_BR)
+    ├── examples/                 # tutorial notebook
+    ├── articles/                 # PFC, JCIS, FTT and SIMAC manuscripts
     ├── benchmarks/               # standalone + pytest-benchmark suites
+    ├── tools/                    # repository checks and review scripts
     ├── data/                     # Lyapunov output CSVs, sweep .npz checkpoints
     ├── figures/                  # generated SVG/PNG figures
     ├── .github/                  # CI workflows + issue templates
     ├── pyproject.toml            # package metadata + tool configuration
     ├── Makefile                  # convenience targets (test, lint, docs, …)
-    └── requirements-lock.txt     # byte-exact dependency lock for CI
+    ├── requirements-lock.txt     # byte-exact dependency lock for CI
+    ├── requirements-ci.txt       # hashed CI environment
+    └── requirements-tools.txt    # hashed tooling environment
 
 Tooling
 -------
@@ -131,17 +136,37 @@ Numba.
 CI/CD
 -----
 
-GitHub Actions runs on every push and pull request:
+GitHub Actions runs on every push and pull request (``.github/workflows/ci.yml``):
 
-1. **Lint**: ``ruff check`` on the entire codebase.
-2. **Format check**: ``ruff format --check``.
-3. **Type check**: ``mypy`` on ``src/chaotic_pfc``.
-4. **Tests**: ``pytest`` (full suite) with ``--cov``.
-5. **Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-sweep``.
-6. **Codecov upload**: coverage report to Codecov.
+* **Build distribution**: builds the wheel and sdist, verifies their contents
+  and generates a CycloneDX SBOM; later jobs reuse the ``dist`` artefact.
+* **Lint (Ruff)** and **Type check (mypy)**: static analysis of the codebase
+  and of ``src/chaotic_pfc``.
+* **Unit tests (pytest)**: full suite on the Python 3.13 and 3.14 matrix, with
+  coverage uploaded to Codecov.
+* **Minimum versions (SPEC 0)**: installs the declared dependency floors and
+  runs the suite.
+* **Static analysis (Semgrep)**: repository-specific rules.
+* **Contract fuzzing (pure Python)** and **RuntimeWarning gate**: the contract
+  and kernel suites with ``NUMBA_DISABLE_JIT=1``, and the suite with
+  ``-W error::RuntimeWarning``.
+* **Numba baseline regression** and **Pure-Python fallback (no Numba)**: the
+  bit-exact checkpoint baseline and the fallback compatibility suite.
+* **Pipeline smoke test**: ``chaotic-pfc run all --no-display --quick-sweep``
+  on pushes.
+* **Tutorial notebook**: executes ``examples/tour.ipynb``.
+* **Performance benchmarks**: advisory base-versus-head comparison on pull
+  requests.
+* **REUSE compliance**, **Manuscript audit (check-paper)**, **Manuscript PDF
+  reproducibility** and **Documentation (Sphinx)**: licence, manuscript,
+  manuscript-PDF and strict HTML/EPUB/singlehtml builds.
+* **Hashed lock install**, **Dependency audit (pip-audit)**, **Workflow audit
+  (zizmor)** and **Secret scan (gitleaks)**: supply-chain and repository
+  integrity checks.
 
-On ``git tag v*`` push, an additional **release** job builds and
-publishes the wheel and sdist to TestPyPI via OIDC trusted publishing.
+On ``git tag v*`` push, the ``release-testpypi`` job publishes the wheel and
+sdist to TestPyPI and the ``release-pypi`` job publishes the same artefacts to
+PyPI, both via OIDC trusted publishing (see ``RELEASING.md``).
 
 Documentation
 -------------

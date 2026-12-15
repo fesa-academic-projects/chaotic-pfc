@@ -16,7 +16,7 @@ system is periodic or stable.
 For chaotic communication, :math:`\lambda_{\max}` is the single most
 important diagnostic: it tells us whether the Hénon map with a given
 FIR filter still preserves chaos, or whether the filter *killed* the
-chaos (making the scheme useless for physical-layer security).
+chaos (rendering the carrier unsuitable for chaos-based communication).
 
 Mathematical definition
 -----------------------
@@ -136,11 +136,11 @@ Validation
 
 The implementation has been validated against published reference values
 from Wolf et al. (1985).  For the standard Hénon map
-:math:`(a = 1.4, b = 0.3)`, our code with :math:`N_{\text{itera}} = 20\,000`
+:math:`(\alpha = 1.4, \beta = 0.3)`, our code with :math:`n_{\text{iter}} = 20\,000`
 yields :math:`\lambda_1 = 0.417567` (Wolf reports :math:`0.418`, error
 :math:`0.10\%`).  See :doc:`/validation` for the full validation report.
 
-A mathematical identity (:math:`\lambda_1 + \lambda_2 = \ln|b|`) is also
+A mathematical identity (:math:`\lambda_1 + \lambda_2 = \ln|\beta|`) is also
 verified routinely in the test suite (:ref:`validation`), confirming
 correctness at machine precision independently of any published reference.
 
@@ -148,17 +148,17 @@ Known limitations
 -----------------
 
 - **Finite-time convergence.**  Published values correspond to
-  :math:`N \to \infty`.  With the sweep default of :math:`N = 3\,000`, the
+  :math:`N \to \infty`.  With the sweep default of :math:`n_{\text{map}} = 3\,000`, the
   estimate can deviate by ~2 to 3% from the asymptotic value (the adaptive
-  early-stop may stop as early as :math:`N_{\text{map,min}} = 500`).  The sum
-  identity :math:`\lambda_1 + \lambda_2 = \ln|b|` remains exact at any
+  early-stop may stop as early as :math:`n_{\text{map,min}} = 500`).  The sum
+  identity :math:`\lambda_1 + \lambda_2 = \ln|\beta|` remains exact at any
   :math:`N`, confirming that the bias is a convergence-rate issue, not a
   bug.
 
 - **Orbit divergence.**  Some parameter combinations cause the orbit to
   diverge to infinity.  In those cases the QR loop produces NaN (instead
   of the historical sentinel :math:`-1 \times 10^{30}`).  NaN is the
-  correct mathematical answer : the exponent is undefined when the
+  correct mathematical answer: the exponent is undefined when the
   attractor does not exist.
 
 - **QR cost.**  The :math:`O(D^3)` QR step is the bottleneck.  For the

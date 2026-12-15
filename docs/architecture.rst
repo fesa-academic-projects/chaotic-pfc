@@ -147,7 +147,7 @@ The full end-to-end communication chain:
 The transmitter embeds a binary message into the chaotic carrier via
 Pecora-Carroll modulation: :math:`s[n] = x_1[n] + \mu \cdot m[n]`.
 The channel applies distortion (ideal pass-through, FIR band-limiting,
-AWGN, multipath, or composite urban model). The receiver synchronises
+AWGN, impulsive noise, or multipath). The receiver synchronises
 to the carrier and recovers the message estimate
 :math:`\hat{m}[n] \approx m[n]`.
 
@@ -181,8 +181,8 @@ The sweep hot loop is Numba-JIT compiled. The standalone map and Lyapunov
 helpers are NumPy/Python. The outer loop is a single ``prange`` where tasks
 are **interleaved** (not chunked) via the
 permuted task order, balancing thread load across the heterogeneous
-(high-cutoff = many-tap = slow, low-cutoff = few-tap = fast) grid
-points.
+grid points (cost grows with the filter order, which sets the number of
+coefficients; the cutoff does not change that count).
 
 Key design decisions
 --------------------

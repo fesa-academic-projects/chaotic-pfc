@@ -6,10 +6,10 @@ Parameter sweep architecture
 Motivation
 ----------
 
-The Hénon map has two parameters :math:`(a, b)`; the FIR-filtered version
-adds the filter order :math:`N_z` and the normalised cutoff frequency
-:math:`\omega_c`.  The central question of the project is: **for which
-:math:`(N_z, \omega_c)` combinations does the map remain chaotic?**
+The Hénon map has two parameters :math:`(\alpha, \beta)`; the FIR-filtered
+version adds the filter order :math:`N_z` and the normalised cutoff frequency
+:math:`\omega_c`.  The central question of the project is the following:
+for which :math:`(N_z, \omega_c)` combinations does the map remain chaotic?
 
 A single Lyapunov computation answers this for one grid point.  The
 **parameter sweep** answers it for the entire 2‑D grid, producing the
@@ -51,7 +51,7 @@ The total cost therefore depends on the fraction :math:`f` of marginal cells:
 .. math::
 
    \text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}
-   \times N_{\text{CI}} \times N_{\text{itera}}
+   \times N_{\text{CI}} \times N_{\text{map}}
    \times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
 
 Parallel architecture
@@ -82,7 +82,7 @@ JIT kernel as a read‑only input.
 Adaptive early-stop
 -------------------
 
-Computing :math:`\lambda_{\max}` with :math:`N_{\text{itera}} = 3000`
+Computing :math:`\lambda_{\max}` with :math:`N_{\text{map}} = 3000`
 iterations gives a precise estimate; doing that for every grid point
 is slow.  **Adaptive early‑stop** monitors the running estimate of
 :math:`\lambda_{\max}` at checkpoints (every :math:`K = 100` iterations)
@@ -105,7 +105,7 @@ fire), and the cap of 3000 is reached at only 6 of the 552000 grid points.
 
 In practice this provides a 3x to 4x speedup on typical sweeps with negligible
 accuracy loss (the exponent estimate is already converged long before
-:math:`N_{\text{itera}} = 3000` for stable orbits).
+:math:`N_{\text{map}} = 3000` for stable orbits).
 
 Benettin block reorthonormalisation
 ------------------------------------
@@ -132,7 +132,7 @@ Safety margins for :math:`K = 10`:
 The block period divides the adaptive checkpoint interval
 (:math:`K \mid K_{\text{checkpoint}} = 100`), so every convergence
 checkpoint falls on an orthonormalisation tick.  A final partial-block
-MGS runs when :math:`N_{\text{itera}}` is not a multiple of :math:`K`
+MGS runs when :math:`N_{\text{map}}` is not a multiple of :math:`K`
 (the warmup divergence early-exit bypasses the partial block because the
 Lyapunov sum is already NaN).
 
@@ -329,9 +329,10 @@ Every sweep is **deterministic** given the same seed:
 
 Running the same sweep twice with the same seed produces byte‑identical
 ``.npz`` files.  This is critical for scientific reproducibility.  The CI runs a
-dedicated ``baseline`` job that reproduces the 184 versioned checkpoints **bit
-for bit** (``CHAOTIC_PFC_RUN_BASELINE=1 pytest tests/test_sweep_regressions.py``)
-and a ``pipeline`` job that smoke-tests the orchestration with
+dedicated ``baseline`` job that reproduces four frozen configurations **bit
+for bit** (``CHAOTIC_PFC_RUN_BASELINE=1 pytest tests/test_sweep_regressions.py``);
+the full 184-checkpoint comparison is done deliberately with ``make
+regen-sweeps``.  A ``pipeline`` job smoke-tests the orchestration with
 ``chaotic-pfc run all --quick-sweep``.
 
 Known limitations
@@ -339,13 +340,14 @@ Known limitations
 
 * **Sweep duration.**  A full sweep (40 orders × 100 cutoffs × 25 ICs ×
   3000 iterations) takes hours on consumer hardware.  The quick‑mode
-  parameters (~6 orders × 10 cutoffs × 3 ICs × 50 iterations) run in
-  seconds and are used for CI smoke testing.
+  parameters (~6 orders × 10 cutoffs × 3 ICs, with 50 burn-in iterations
+  and 200 Lyapunov iterations) run in seconds and are used for CI smoke
+  testing.
 
 * **Memory.**  The FIR coefficient bank for 40 orders × 100 cutoffs
   requires ~320 KB, negligible.  The bottleneck is CPU, not memory.
 
 * **Warmup compilation.**  The first call to ``_sweep_kernel`` triggers
-   Numba's JIT compilation, which adds a few seconds of startup time.
-   The orchestration layer runs a tiny warmup sweep (:code:`warmup=True`)
-   so that the actual sweep benefits from the cached native code.
+  Numba's JIT compilation, which adds a few seconds of startup time.
+  The orchestration layer runs a tiny warmup sweep (``warmup=True``)
+  so that the actual sweep benefits from the cached native code.

@@ -349,16 +349,14 @@ msgid "Silent ``TypeError`` in examples or benchmarks"
 msgstr "``TypeError`` silencioso em exemplos ou benchmarks"
 
 #: ../../reliability.rst:124
-msgid "Keyword aliases with warnings; contract fuzzing over ``__all__``"
+msgid "Contract fuzzing over ``__all__`` and docstring signature checks"
 msgstr ""
-"Aliases de palavra-chave com avisos; fuzzing de contrato sobre ``__all__``"
+"Fuzzing de contrato sobre ``__all__`` e verificações de assinatura de "
+"docstrings"
 
 #: ../../reliability.rst:125
-msgid ""
-"``test_contract.py``; ``test_maps``/``test_sweep_orchestration`` alias tests"
-msgstr ""
-"``test_contract.py``; testes de alias em ``test_maps``/"
-"``test_sweep_orchestration``"
+msgid "``test_contract.py``; ``test_docstrings.py``"
+msgstr "``test_contract.py``; ``test_docstrings.py``"
 
 #: ../../reliability.rst:129
 msgid "Lessons from Therac-25 and Ariane 501"

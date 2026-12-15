@@ -28,7 +28,7 @@ you write:
        X, Y = henon_standard(n, alpha=alpha, beta=beta)
        assert len(X) == n + 1
 
-Hypothesis generates hundreds of random ``(a, b, n)`` tuples and
+Hypothesis generates hundreds of random ``(alpha, beta, n)`` tuples and
 checks the invariant for every one. When a counterexample is found,
 Hypothesis **shrinks** it to the simplest failing case and prints a
 minimal reproduction.
@@ -48,9 +48,9 @@ Properties currently tested
    * - ``henon_filtered``
      - With stable lowpass FIR, output has correct shape.
    * - ``lyapunov_henon2d``
-     - For (a,b) very near (1.4, 0.3), if orbit stays bounded, λ_max > 0.
+     - For (alpha, beta) very near (1.4, 0.3), if the orbit stays bounded, λ_max > 0.
    * - ``lyapunov_henon2d``
-     - λ₁ + λ₂ = ln(b) for any bounded orbit (analytical identity).
+     - λ₁ + λ₂ = ln(beta) for any bounded orbit (analytical identity).
    * - ``binary_message``
      - Output values in {−1, +1}, shape (N,).
    * - ``sinusoidal_message``
@@ -102,7 +102,7 @@ Custom strategies
 
 Reusable input generators live in ``tests/_hypothesis_strategies.py``:
 
-* ``safe_henon_params()``: (a, b) in bounded-chaos regime
+* ``safe_henon_params()``: (alpha, beta) in the bounded-chaos regime
 * ``finite_initial_conditions(dim)``: IC vectors avoiding overflow
 * ``lowpass_fir_params()``: (N_filter, wc) for stable lowpass FIR
 * ``finite_ndarrays(shape)``: arbitrary finite arrays
@@ -129,16 +129,26 @@ Adding a new property test
 Fuzzing
 -------
 
-Fuzzing does not apply to this package: it parses no untrusted input. The
-relevant input space is numerical and is covered by the Hypothesis property
-tests above (``tests/test_properties.py``).
+The public API is covered by contract fuzzing in ``tests/test_contract.py``.
+The test discovers every function and class in ``__all__``, exercises each with
+valid baseline arguments, and then with one or two mutated arguments. The
+contract requires each call to return a value of the documented shape or raise
+``InvalidParameterError`` (or ``TypeError`` for wrong Python types); any other
+exception, silent ``NaN`` or incoherent shape fails.
+
+The regular CI ``contract`` job runs the short profile with Numba JIT disabled
+(``NUMBA_DISABLE_JIT=1``) together with the kernel suites. The weekly
+``contract-deep`` workflow runs the longer ``contract_deep`` profile with the
+``ci`` Hypothesis profile.
 
 Performance benchmarks
 ----------------------
 
 In addition to correctness tests, ``chaotic-pfc`` includes a
 `pytest-benchmark <https://pytest-benchmark.readthedocs.io>`__ suite
-measuring hot-path performance and comparing against a committed baseline.
+measuring hot-path performance. Local runs can compare against the committed
+baseline, while the CI ``benchmark`` job runs only on pull requests and
+compares the pull-request head against its base commit on the same runner.
 
 .. list-table::
    :header-rows: 1
@@ -184,5 +194,7 @@ measuring hot-path performance and comparing against a committed baseline.
      --benchmark-compare=benchmarks/baseline/baseline_v0_7_0.json \\
      --benchmark-compare-fail=mean:25%
 
-The CI ``benchmark`` job runs only on pull requests.  The 25% threshold
-accounts for hardware variance in shared GitHub runners.
+The CI ``benchmark`` job is advisory (``continue-on-error: true``): it runs
+the suite on the base and head revisions, compares their mean times with a
+25% threshold, and publishes the comparison to the workflow summary without
+blocking the pull request.

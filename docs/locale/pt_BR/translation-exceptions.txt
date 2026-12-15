@@ -48,11 +48,11 @@ Regime
 y_1[n+1] &= \alpha - r[n]^2 + \beta \, y_2[n] \\ny_2[n+1] &= y_1[n]
 \hat{m}[n] \approx m[n] = \frac{r[n] - y_1[n]}{\mu}
 M. S. Baptista. "Chaos-based communication systems: Current trends and challenges." Springer, 2021.
-V. S. Borges, M. Eisencraft. "A filtered Hénon map." Chaos, Solitons and Fractals, vol. 165, 2022.
-V. S. Borges, R. Silva, M. Eisencraft. "Stability analysis of the filtered Hénon map." (preprint), 2024.
 L. M. Pecora, T. L. Carroll. "Synchronization in chaotic systems." Physical Review Letters, v. 64, n. 8, p. 821, 1990.
 \lambda_{\max} = \lim_{n \to \infty} \frac{1}{n}n\sum_{k=1}^{n} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_0 \|}
 \|\mathbf{x}(t) - \hat{\mathbf{x}}(t)\| \to 0n\quad \text{as} \quad t \to \infty
+V. S. Borges, M. Eisencraft. "A Filtered Hénon Map." Chaos, Solitons & Fractals, vol. 165, p. 112865, 2022.
+V. S. Borges, M. T. M. Silva, M. Eisencraft. "Chaotic Properties of an FIR Filtered Hénon Map." Communications in Nonlinear Science and Numerical Simulation, vol. 131, p. 107845, 2024.
 
 # changelog.po
 
@@ -60,10 +60,10 @@ L. M. Pecora, T. L. Carroll. "Synchronization in chaotic systems." Physical Revi
 Software
 
 # contributing.po
-``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**.
 ``[test]``: **mpmath**, **sympy**.
 ``[docs]``: **sphinx**, **furo**, **sphinx-copybutton**, **sphinx-intl**, **jupyter**.
 Docstrings
+``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**, **build**.
 
 # development.po
 **pytest**
@@ -138,22 +138,20 @@ Replace :math:`W \leftarrow Q`.
 \lambda_{\max}n= \lim_{N \to \infty} \frac{1}{N}n \sum_{k=1}^{N} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_{k-1} \|},
 
 # source/algorithms/sweep.po
-\text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{itera}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
 \left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
+\text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{map}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
+
+# reliability.po
+``test_contract.py``; ``test_docstrings.py``
 
 # symbols.po
 :math:`\alpha`
-:func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``
 :math:`\beta`
-:math:`a`
-:func:`~chaotic_pfc.dynamics.maps.henon_standard`
-:math:`b`
 :math:`\mu`
 :func:`~chaotic_pfc.comms.transmitter.transmit`, :func:`~chaotic_pfc.comms.receiver.receive`
 :math:`N_s`
 ``_sweep_kernel``, :func:`~chaotic_pfc.sweep.precompute_fir_bank`
 :math:`N_z = N_s - 1`
-:math:`N`
 :func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.comms.transmitter.transmit`
 :math:`\omega_c`, :math:`f_c`
 :func:`~chaotic_pfc.sweep.precompute_fir_bank`, :func:`~chaotic_pfc.config.InternalFIRConfig`
@@ -191,6 +189,11 @@ checkpoint
 **checkpoint** (``.npz``)
 **checkpoint**
 passa-baixas, passa-altas, passa-faixa, rejeita-faixa
+:func:`~chaotic_pfc.dynamics.maps.henon_standard`, :func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``
+``n_samples``
+:func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.dynamics.signals.binary_message`
+``_sweep_kernel``, ``_fixed_point_positive``, ``_fixed_triplet``
+:func:`~chaotic_pfc.comms.metrics.comm_metrics`
 
 # testing.po
 ``henon_standard``

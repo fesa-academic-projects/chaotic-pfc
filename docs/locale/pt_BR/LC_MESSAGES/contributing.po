@@ -246,11 +246,12 @@ msgstr "``[fast]`` - **numba** para aceleração JIT."
 
 #: ../../contributing.rst:184
 msgid ""
-"``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, "
-"**ruff**, **mypy**, **pre-commit**, **mutmut**."
+"``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, "
+"**hypothesis**, **ruff**, **mypy**, **pre-commit**, **mutmut**, "
+"**build**."
 msgstr ""
 "``[dev]``: **pytest**, **pytest-cov**, **pytest-benchmark**, **hypothesis**, "
-"**ruff**, **mypy**, **pre-commit**, **mutmut**."
+"**ruff**, **mypy**, **pre-commit**, **mutmut**, **build**."
 
 #: ../../contributing.rst:185
 msgid "``[test]``: **mpmath**, **sympy**."

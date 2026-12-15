@@ -37,13 +37,14 @@ msgstr "Arquitetura dos kernels Numba"
 
 #: ../../internals.rst:12
 msgid ""
-"The performance-critical kernels of the sweep pipeline are written in Python "
-"with Numba JIT decorators, compiled to machine code at import time. This "
-"section describes the key internal functions."
+"The performance-critical kernels of the sweep pipeline are written in "
+"Python with Numba JIT decorators, compiled to machine code on first call "
+"and cached on disk. This section describes the key internal functions."
 msgstr ""
 "Os kernels críticos de desempenho do pipeline de varredura são escritos em "
-"Python com decoradores Numba JIT, compilados para código de máquina no "
-"momento da importação. Esta seção descreve as principais funções internas."
+"Python com decoradores Numba JIT, compilados para código de máquina na "
+"primeira chamada e armazenados em cache em disco. Esta seção descreve as "
+"principais funções internas."
 
 #: ../../internals.rst:17
 msgid "Hénon map iterators"
@@ -211,11 +212,11 @@ msgstr ""
 
 #: ../../internals.rst:86
 msgid ""
-"The ``n_iter`` burn-in is applied by ``_sweep_kernel`` *before* these "
-"kernels are called, and the aggregation across ``n_initial`` independent ICs "
-"is also performed by ``_sweep_kernel``."
+"The ``n_discard`` burn-in is applied by ``_sweep_kernel`` *before* these "
+"kernels are called, and the aggregation across ``n_initial`` independent "
+"ICs is also performed by ``_sweep_kernel``."
 msgstr ""
-"O burn-in ``n_iter`` é aplicado por ``_sweep_kernel`` *antes* de chamar "
+"O burn-in ``n_discard`` é aplicado por ``_sweep_kernel`` *antes* de chamar "
 "esses kernels, e a agregação entre as ``n_initial`` CIs independentes também "
 "é feita por ``_sweep_kernel``."
 
@@ -479,11 +480,11 @@ msgstr "Modelos de canal"
 
 #: ../../internals.rst:197
 msgid ""
-"Beyond the basic :func:`~chaotic_pfc.comms.channel.ideal_channel` and :func:"
-"`~chaotic_pfc.comms.channel.fir_channel`."
+"Beyond the basic :func:`~chaotic_pfc.comms.channel.ideal_channel` and "
+":func:`~chaotic_pfc.comms.channel.fir_channel`, the package provides:"
 msgstr ""
-"Além dos canais básicos :func:`~chaotic_pfc.comms.channel.ideal_channel` e :"
-"func:`~chaotic_pfc.comms.channel.fir_channel`."
+"Além dos canais básicos :func:`~chaotic_pfc.comms.channel.ideal_channel` e "
+":func:`~chaotic_pfc.comms.channel.fir_channel`, o pacote fornece:"
 
 #: ../../internals.rst:200
 msgid ":func:`~chaotic_pfc.comms.channel.awgn`"
@@ -583,9 +584,8 @@ msgid "``dataclasses.asdict(cfg)`` for serialisation."
 msgstr "``dataclasses.asdict(cfg)`` para serialização."
 
 #: ../../internals.rst:250
-msgid "Type-safe access through attribute paths (``cfg.comm.henon.a``)."
-msgstr ""
-"Acesso type-safe através de caminhos de atributos (``cfg.comm.henon.a``)."
+msgid "Type-safe access through attribute paths (``cfg.comm.henon.alpha``)."
+msgstr "Acesso type-safe através de caminhos de atributos (``cfg.comm.henon.alpha``)."
 
 #: ../../internals.rst:251
 msgid ""

@@ -97,8 +97,10 @@ Threats and mitigations
        ``pip-audit``, ``zizmor``, ``gitleaks``, CycloneDX SBOM and build
        provenance attestations.
    * - Renamed API used with old keywords
-     - Deprecated aliases warn and reject ambiguous combinations. They are
-       removed at 1.0.
+     - Old keyword aliases are rejected rather than forwarded. Contract
+       fuzzing exercises every function in ``__all__`` and
+       ``tests/test_docstrings.py`` checks that every public signature
+       parameter is documented.
 
 Security layers, in order of defence
 ------------------------------------

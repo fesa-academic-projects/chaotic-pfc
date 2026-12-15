@@ -112,6 +112,10 @@ msgstr ""
 "``cutoff_grid`` para a varredura e as funções de plotagem;"
 
 #: ../../usage.rst:37
+msgid "``QuickSweepParams.orders_*`` gives way to ``.num_taps_grid_*``;"
+msgstr "``QuickSweepParams.orders_*`` dá lugar a ``.num_taps_grid_*``;"
+
+#: ../../usage.rst:37
 msgid ""
 "the 4-D ``lyapunov_max`` is now ``lyapunov_max_pole_filtered`` and "
 "``lyapunov_max``/``lyapunov_spectrum`` are the generic estimators;"
@@ -119,9 +123,29 @@ msgstr ""
 "o ``lyapunov_max`` 4-D agora é ``lyapunov_max_pole_filtered`` e "
 "``lyapunov_max``/``lyapunov_spectrum`` são os estimadores genéricos;"
 
-#: ../../usage.rst:39
-msgid "``classify`` returns ``int64`` codes (``OrbitClass``)."
-msgstr "``classify`` devolve códigos ``int64`` (``OrbitClass``)."
+#: ../../usage.rst:40
+msgid "``classify`` returns ``int64`` codes (``OrbitClass``);"
+msgstr "``classify`` devolve códigos ``int64`` (``OrbitClass``);"
+
+#: ../../usage.rst:41
+msgid ""
+"the 0.8 keyword aliases ``a=``, ``b=``, ``orders=`` and ``cutoffs=`` are "
+"rejected;"
+msgstr ""
+"os aliases de palavra-chave da 0.8 ``a=``, ``b=``, ``orders=`` e ``cutoffs=`` "
+"são rejeitados;"
+
+#: ../../usage.rst:43
+msgid ""
+"``Nitera`` becomes ``n_discard`` in the sweep (still stored as ``Nitera``"
+" in the ``.npz`` metadata), ``Nmap`` becomes ``n_map``, "
+"``SweepResult.h``/``.h_std`` become ``.lambda_max``/``.lambda_std`` and "
+"``data_dir`` becomes ``sweep_dir``."
+msgstr ""
+"``Nitera`` torna-se ``n_discard`` na varredura (ainda gravado como ``Nitera`` "
+"nos metadados do ``.npz``), ``Nmap`` torna-se ``n_map``, "
+"``SweepResult.h``/``.h_std`` tornam-se ``.lambda_max``/``.lambda_std`` e "
+"``data_dir`` torna-se ``sweep_dir``."
 
 #: ../../usage.rst:42
 msgid "Full pipeline (quick mode)"
@@ -587,21 +611,22 @@ msgstr ""
 msgid "Checkpoint maintenance"
 msgstr "Manutenção de checkpoints"
 
-#: ../../usage.rst:361
+#: ../../usage.rst:368
 msgid ""
 "``chaotic-pfc checkpoints`` groups the maintenance commands for the "
 "versioned checkpoints. ``regenerate`` recomputes them with the current "
 "kernel and rewrites the ``SHA256SUMS`` manifest (``--manifest-only`` "
-"refreshes just the manifest), ``compare`` diffs two sweep directories file "
-"by file, ``per-ic`` recomputes them keeping every initial condition, and "
-"``stats`` dumps the per-configuration table as CSV:"
+"refreshes just the manifest), ``compare`` diffs two sweep directories "
+"file by file, ``per-ic`` recomputes them keeping every initial condition,"
+" and ``stats`` prints the per-configuration table, with optional CSV "
+"output via ``--csv PATH``:"
 msgstr ""
 "``chaotic-pfc checkpoints`` agrupa os comandos de manutenção dos checkpoints "
 "versionados. ``regenerate`` os recalcula com o kernel atual e regrava o "
 "manifesto ``SHA256SUMS`` (``--manifest-only`` atualiza só o manifesto), "
-"``compare`` compara dois diretórios de varredura arquivo a arquivo, ``per-"
-"ic`` os recalcula mantendo cada condição inicial, e ``stats`` despeja a "
-"tabela por configuração em CSV:"
+"``compare`` compara dois diretórios de varredura arquivo a arquivo, "
+"``per-ic`` os recalcula mantendo cada condição inicial, e ``stats`` imprime a "
+"tabela por configuração, com saída CSV opcional via ``--csv PATH``:"
 
 #: ../../usage.rst:376
 msgid ""

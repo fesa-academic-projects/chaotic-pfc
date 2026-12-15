@@ -34,9 +34,16 @@ The 0.9 public API renames several parameters and one function (see the
   functions);
 * ``num_taps``/``cutoff`` for a single filter and ``num_taps_grid``/
   ``cutoff_grid`` for the sweep and plotting functions;
+* ``QuickSweepParams.orders_*`` gives way to ``.num_taps_grid_*``;
 * the 4-D ``lyapunov_max`` is now ``lyapunov_max_pole_filtered`` and
   ``lyapunov_max``/``lyapunov_spectrum`` are the generic estimators;
-* ``classify`` returns ``int64`` codes (``OrbitClass``).
+* ``classify`` returns ``int64`` codes (``OrbitClass``);
+* the 0.8 keyword aliases ``a=``, ``b=``, ``orders=`` and ``cutoffs=`` are
+  rejected;
+* ``Nitera`` becomes ``n_discard`` in the sweep (still stored as ``Nitera``
+  in the ``.npz`` metadata), ``Nmap`` becomes ``n_map``,
+  ``SweepResult.h``/``.h_std`` become ``.lambda_max``/``.lambda_std`` and
+  ``data_dir`` becomes ``sweep_dir``.
 
 Full pipeline (quick mode)
 --------------------------
@@ -362,8 +369,8 @@ Checkpoint maintenance
 checkpoints. ``regenerate`` recomputes them with the current kernel and
 rewrites the ``SHA256SUMS`` manifest (``--manifest-only`` refreshes just the
 manifest), ``compare`` diffs two sweep directories file by file, ``per-ic``
-recomputes them keeping every initial condition, and ``stats`` dumps the
-per-configuration table as CSV:
+recomputes them keeping every initial condition, and ``stats`` prints the
+per-configuration table, with optional CSV output via ``--csv PATH``:
 
 .. code-block:: bash
 
