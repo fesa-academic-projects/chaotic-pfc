@@ -15,16 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   again.
 - `requires-python` is now `>=3.13` (SPEC 0): Python 3.12 is no longer
   supported. The dependency floors are NumPy 2.2, SciPy 1.15 and Matplotlib
-  3.11, and a CI job installs exactly those minimums and runs the suite.
-- The standalone manuscript and sweep scripts were replaced by packaged CLI
-  subcommands: `chaotic-pfc paper numbers|audit|figures` and
-  `chaotic-pfc checkpoints regenerate|compare|per-ic|stats`. The
-  `chaotic-pfc run paper-figures` command still renders the camera-ready
-  figures. `tools/` now holds only repository checks, benchmarking and review
-  scripts.
-- The JCIS manuscript moved from `jcis/` to `articles/jcis/`; the frozen
-  VIII SIMAC record lives in `articles/simac/`. The `make` targets keep their
-  names (`paper-pdf`, `paper-diff`, `check-paper`, `jcis-figures`).
+  3.11.
 - `chaotic-pfc run sweep beta-sweep` writes to `data/sweeps/kaiser/` (the
   layout `run all` and the analysis tools read) instead of `data/sweeps/beta/`.
 - The 4-D pole-filtered Lyapunov estimator `lyapunov_max` is renamed
@@ -69,7 +60,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `chaotic_pfc.analysis.latex_export` | `chaotic_pfc.stats.latex` |
   | `chaotic_pfc.analysis.sweep_plotting` | `chaotic_pfc.plotting.sweep` |
   | `chaotic_pfc.analysis.sweep_plotting_3d` | `chaotic_pfc.plotting.volume3d` |
-  | `chaotic_pfc.sweeps` | `chaotic_pfc.checkpoints` |
 
 ### Renamed
 - Parameters and fields follow ``snake_case``; the on-disk ``.npz`` metadata
@@ -88,8 +78,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `N` (`binary_message`, `sinusoidal_message`, `text_message`) | `n_samples` |
   | `--N` (`run comm-ideal`, `run comm-fir`, `run comm-order-n`) | `--n-samples` |
   | `--Nc` (`run comm-order-n`) | `--internal-num-taps` |
-  | `--sweeps` (`paper numbers`, `paper audit`, `paper.ftt_audit`) | `--sweep-dir` |
-  | `--out-dir` (`paper figures`, `paper.ftt_figures`) | `--output-dir` |
   | `Gz` | `dc_gain` |
   | `SweepResult.h` | `SweepResult.lambda_max` |
   | `SweepResult.h_std` | `SweepResult.lambda_std` |
@@ -108,10 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   initial conditions, adaptive early stopping and seed 42, plus threshold
   regression tests for `classify`, `area_summary` and the checkpoint metadata.
 - Mutation testing with `mutmut` for `_validate.py`, `comms/metrics.py`,
-  `stats/_ranking.py`, `stats/_summary.py` and `stats/latex.py`, plus a weekly
-  advisory workflow. New exporter tests for the consolidated and Kaiser-beta
-  tables and extra validator/metric boundary tests raised the killed-mutant
-  share from 46.8 % to 59.1 % of all generated mutants.
+  `stats/_ranking.py`, `stats/_summary.py` and `stats/latex.py`, a weekly
+  advisory workflow, and new exporter and validator/metric boundary tests.
 - Repository guard rails: pre-commit hooks that reject staged edits under
   `data/sweeps/`, `articles/simac/` and `articles/jcis/Figures/` (override with
   `CHAOTIC_PFC_ALLOW_FROZEN=1`) and verify both `SHA256SUMS` manifests,
@@ -157,6 +143,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security and compliance: `SECURITY.md`, `CODEOWNERS`, CodeQL (Python) and
   OpenSSF Scorecard workflows, REUSE (`LICENSES/`, `REUSE.toml`, `reuse lint`
   in CI), `codemeta.json` and `.zenodo.json`.
+- Supply-chain hardening: `requirements-lock.txt` pins every distribution with
+  SHA-256 hashes and is installed with `pip install --require-hashes`; CI runs
+  `pip-audit`, `zizmor` and `gitleaks` 8.30.1 (official binary with a verified
+  checksum), and `semgrep` from `uvx semgrep==1.181.0`. The release build emits
+  a CycloneDX SBOM and an `actions/attest-build-provenance` attestation for the
+  wheel and sdist.
 - `make paper-pdf` compiles the manuscript inside the pinned image
   `texlive/texlive@sha256:acd65bd2…` (TeX Live 2026; needs Docker or Podman, and
   `make setup` warns when neither is installed), so `articles/jcis/article.pdf`
@@ -179,6 +171,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ships as package data and is read with `importlib.resources`.
 - `data/sweeps/SHA256SUMS`, the sha256 of the 184 checkpoints, rewritten by
   `chaotic-pfc checkpoints regenerate` and verified by an always-on test.
+- `data/analysis_output/tables/en/`: the English reference tables, alongside
+  the existing `pt/` set.
 - `articles/`: the JCIS manuscript under `articles/jcis/` and the frozen
   VIII SIMAC record (its PDFs, the reconstructed `.docx` files, and an errata)
   under `articles/simac/`.
@@ -221,7 +215,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   map-agnostic Lyapunov estimator with doctests and tests against the standard
   Hénon map and the analytic `alpha=2, beta=0` map (`ln 2`).
 - `OrbitClass` (`IntEnum`): the `classify` codes `-1`/`0`/`2` have names
-  (`PERIODIC`/`CHAOTIC`/`DIVERGENT`); the values are unchanged.
+  (`NON_CHAOTIC`/`CHAOTIC`/`DIVERGENT`); the values are unchanged.
 - `run_sweep(fir_bank=...)` and `run_sweep(fir_design=...)`: sweep a
   user-supplied FIR coefficient bank or design function, validated and
   documented (FIR only).
@@ -232,9 +226,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pyproject.toml`.
 
 ### Changed
-- The sweep CLI group is `chaotic-pfc checkpoints` with the `regenerate`,
-  `compare`, `per-ic` and `stats` subcommands. Its `stats --sweep-dir` help
-  reports the default path.
 - Chaos classification uses the named boundary
   `LAMBDA_CHAOS_THRESHOLD = 5e-3` instead of zero. The hybrid full-spectrum
   fallback is centred on that boundary (`|lambda - theta| < _VONLY_MARGIN`),
@@ -242,30 +233,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The default Kaiser grid runs from beta 0.5 to 20.0 in steps of 0.5, so
   `chaotic-pfc run all` and `chaotic-pfc run sweep beta-sweep` cover the 184
   canonical configurations. `chaotic-pfc run all --dry-run` lists them.
-- Documentation refers to the 184 canonical checkpoints and the 184-entry
-  full ranking. No numeric values from `tab_sweet_spots.tex` are quoted in
-  `README.md`, `docs/` or this changelog; the table is cited by name only.
 - Window-agreement statistics exclude grid points whose FIR coefficients are
   non-finite (two-tap Hann and Bartlett), while maps and counts keep those
   points as divergent.
-- Supply-chain tools no longer share the development environment: `semgrep`
-  was removed from the `dev` extra and from the hashed lock (run with
-  `uvx semgrep==1.181.0` in CI), `pip-audit` is clean without exceptions, and
-  `gitleaks` is the official binary at 8.30.1 with a verified SHA-256 checksum
-  (`gitleaks git --redact --exit-code 1`).
-- `requirements-lock.txt` pins every distribution with SHA-256 hashes
-  (`pip-compile --generate-hashes`) and is installed with
-  `pip install --require-hashes`. The scientific-core versions match
-  `data/sweeps/ENVIRONMENT.json`.
-- Supply-chain checks include a `--require-hashes` lock-install job,
-  `pip-audit` over the lock, `zizmor` over the workflows (checkout credentials
-  are not persisted and caches are read-only), and `gitleaks` over the history.
-  The release build emits a CycloneDX SBOM and an
-  `actions/attest-build-provenance` attestation for the wheel and sdist.
 - `save_sweep` serialises `metadata` as a JSON string (`dtype='<U'`) rather
-  than a pickled `object` array, and `load_sweep` always opens archives with
-  `allow_pickle=False`. A pickled object array is rejected with `ValueError`
-  and is never deserialised. `checkpoints.report` delegates to `load_sweep`.
+  than a pickled `object` array, and `load_sweep` opens every archive with
+  `allow_pickle=False`: a pickled object array raises `ValueError` and is
+  never deserialised.
 - `run_sweep` records `bandwidth` in `SweepResult.metadata` for newly generated
   sweeps, and `chaotic_pfc.paper.numbers` reads `bandwidth` from metadata with
   a `0.05` fallback for the existing checkpoints. The in-memory metadata key
@@ -273,22 +247,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `[fast]` extra floor is `numba>=0.61.2` (the first Numba release with
   both Python 3.13 wheels and `numpy<2.3,>=1.24` support), pinned as
   `numba==0.61.2` in the `minimums` CI job.
-- Regenerated the reference LaTeX analysis tables under
-  `data/analysis_output/tables/{pt,en}/` with
-  `chaotic-pfc run analysis export-tables`, adding the previously missing
-  `en/` directory and reflecting the `N_z = N_s - 1`, `longtable` and
-  `ROUND_HALF_UP` fixes.
 - Dependencies were updated to the latest stable compatible with the SPEC 0
   floors: NumPy 2.5.4, SciPy 1.18.1, Numba 0.68.0, llvmlite 0.50.0, Matplotlib
-  3.11.2 (plus the dev/docs stacks); `requirements-lock.txt` was regenerated
-  from the new environment. The 184 sweep checkpoints were regenerated with the
-  new kernel: **no number changed** (`checkpoints compare`: 0 class changes,
-  `max |Δλ| = 0`; `paper numbers`: 0 diffs; the JCIS figures and the exported
-  tables are byte-identical).
+  3.11.2 (plus the dev/docs stacks). `requirements-lock.txt` was regenerated
+  from the new environment, includes `hypothesis` so the test suite and the
+  bit-exact baseline run from the lock, and matches
+  `data/sweeps/ENVIRONMENT.json`.
 - The Brazilian-Portuguese filter names in the exported LaTeX tables are plural
-  (`Passa-baixas`, `Passa-altas`); the eight tables under
-  `data/analysis_output/tables/pt/` were regenerated (all numbers unchanged,
-  and the JCIS/SIMAC figures are untouched).
+  (`Passa-baixas`, `Passa-altas`), and the `pt/` tables carry the change.
 - All GitHub Actions are pinned by commit SHA (with a version comment), and
   every workflow declares `permissions: contents: read` at the top, granting
   extra scopes (`id-token: write`, `security-events: write`) only to the jobs
@@ -305,23 +271,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The release jobs run only after `lint`, `typecheck`, `test` and `baseline`
   pass on the tag (those jobs no longer skip tags), and they publish the
   artefact built once by `build`.
-- `chaotic-pfc paper audit` fails with exit code 1 and
-  `error: missing input file …` when the `.tex` or `.bib` does not exist
-  (it previously printed a warning and exited 0).
-- `chaotic_pfc.paper.audit` and `chaotic_pfc.paper.numbers` import each other
-  normally (no `tools/` sibling loading); the JCIS classification panels are
-  defined once and shared with `chaotic-pfc run paper-figures`.
-- `make paper-pdf`'s `SOURCE_DATE_EPOCH` is stable across the
-  `jcis/` → `articles/jcis/` move, so the committed PDF is unchanged.
 - The Lyapunov sweep kernel inlines the cancellation-free positive fixed point
   (`2α / ((1−β) + √((1−β)² + 4αG²))`), stable as `G → 0`.
-- The 184 versioned sweeps in `data/sweeps/` were regenerated with the current
-  kernel; `tests/test_sweep_regressions.py` reproduces four frozen
-  configurations bit for bit with Numba and `fallback_mode=1`, and
-  `make regen-sweeps` checks the full tree.
-- `requirements-lock.txt` is aligned to the environment that regenerated the
-  184 checkpoints (`data/sweeps/ENVIRONMENT.json`), and includes `hypothesis`
-  so the test suite (and the bit-exact baseline) runs from the lock.
+- `data/sweeps/` holds the 184 canonical checkpoints;
+  `tests/test_sweep_regressions.py` reproduces four frozen configurations bit
+  for bit with Numba and `fallback_mode=1`, and `make regen-sweeps` checks the
+  full tree.
 - The shared figure-writing helper lives in `chaotic_pfc._figure_io`, so the
   sweep and plotting layers share reproducible SVG output without private
   cross-package imports (`tests/test_layering.py`).
@@ -347,13 +302,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   metadata), so regenerating a figure without data changes does not alter the
   file. The standard Hénon attractor title uses `alpha` and `beta`, and the
   versioned attractor SVGs were regenerated.
-- `CommConfig.N` is now `CommConfig.n_samples`, matching the signal and
-  transmission APIs; the CLI defaults, namespace builder, articles scripts and
-  documentation were updated. The sweep burn-in field is `n_discard` across
-  `run_sweep`, `SweepConfig` and `QuickSweepConfig`.
-- CLI flags use descriptive names throughout (`--n-samples`,
-  `--internal-num-taps`, `--sweep-dir`, `--output-dir`), and every help string
-  is capitalised and punctuated.
 
 ### Removed
 - The manuscript table exporters (`export_*_table`,
@@ -363,29 +311,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The 0.8 keyword names `a=`/`b=` on `henon_standard` and
   `orders=`/`cutoffs=` on `run_sweep`. Pass `alpha=`/`beta=` and
   `num_taps_grid=`/`cutoff_grid=` instead.
-- Legacy pickle support in `load_sweep`: `trust_legacy_pickle`, the compiled
+- The legacy-pickle escape hatch: `trust_legacy_pickle`, the compiled
   `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
-  `UntrustedDataError`. Checkpoints are always opened with
-  `allow_pickle=False`.
+  `UntrustedDataError`.
 - `henon_fir_sequence`, deprecated since 0.8. Use `henon_order_n` with
   pre-computed FIR coefficients.
 - The unused `SweepConfig` fields `order_lo`, `order_hi`, `default_window`,
   `default_filter_type`, and `fig_fmts`.
-- The unused `fig_comm_bandlimited` and `fig_comm_ideal` paper figure helpers
-  and `validation_ns1` from `paper.numbers`.
 
 ### Fixed
-- `--quiet` suppresses the status messages of `checkpoints` and the figure
-  generators; requested reports and tables still go to stdout.
-- The `main` ruleset names the real job contexts (`Compile every exported
-  table`, `Analyze (python)`), and a repository test fails when a required check
-  has no matching `pull_request` job without `paths` filters. `RELEASING.md`
-  documents that the review-count rule needs more than one active maintainer or
-  explicit bypass actors.
-- The checkpoint loader never deserialises pickles: it opens every archive with
-  `allow_pickle=False` and raises a clear `ValueError` for a pickled object
-  array, without running its payload. A Semgrep rule forbids
-  `allow_pickle=True` in `src/`.
 - `lmax_statistics` short-circuits constant samples (zero variance) instead of
   letting scipy's BCa emit an invalid-divide `RuntimeWarning`, and wraps the
   remaining BCa arithmetic in `np.errstate`.
@@ -413,10 +347,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   negative fixed-point components do not raise `ValueError: low >= high` in
   `rng.uniform`, and `lyapunov_henon2d`, `lyapunov_max_ensemble` and
   `lyapunov_henon2d_ensemble` validate `perturbation > 0`.
-- `_lyapunov_spectrum` runs inside `np.errstate(over="ignore",
-  invalid="ignore")`, returns `np.full(dim, np.nan)` immediately when the state
-  or `J @ W` becomes non-finite, and documents the QR column ordering in
-  `lyapunov_spectrum` and `lyapunov_max`.
 - Replaced deprecated `Colormap.set_bad` and `Colormap.set_under` calls in
   `chaotic_pfc.plotting.sweep` with `cmap.with_extremes(bad=...,
   under=...)`.
@@ -428,45 +358,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compiles `_sweep_kernel` once) and bounds the warmup cutoff count with
   `min(3, len(cutoffs_arr))` so grids with fewer than 3 cutoffs do not index
   out of bounds.
-- Benchmarks were updated to the 0.9 public API names (`alpha`/`beta`,
-  `lyapunov_max_pole_filtered`, `num_taps_grid`/`cutoff_grid`, `n_discard`) and
-  CI runs a `pytest benchmarks --benchmark-disable -q` smoke step.
 - `chaotic_pfc.stats` uses `Decimal` with `ROUND_HALF_UP` from exact integer
   counts (shared with `paper.numbers`) instead of NumPy round-half-to-even, so
   half-way percentages (such as `434/4000 = 10.9%` and `149/2000 = 7.5%`) match
   the manuscript tables.
-- `chaotic_pfc.checkpoints.report` and `chaotic_pfc.paper.numbers` share a
-  single `WINDOW_SIDELOBE_DB` table (13/27/32/43/58/92 dB, Harris sidelobe
-  levels), fixing the inverted Hann/Hamming rank order in
-  `chaotic-pfc checkpoints stats`.
 - `export_full_ranking_table` and `export_consolidated_full_ranking` emit
   valid LaTeX `longtable` syntax with the column specification `{col_spec}` and
   place `\caption` and `\label` followed by `\\` inside `\begin{longtable}`.
 - `sweet_spot_per_filter` and `optimal_parameters` record the filter order
   `N_z = N_s - 1` instead of the tap count `N_s` (`num_taps_grid[i]`).
-- The pure-Python Lyapunov wrappers (`chaotic_pfc.dynamics.lyapunov`) keep their
-  own NumPy Hénon step and fixed point. The shared compiled `_formulas`
-  versions differ by ~1 ULP (first divergence at iteration 6750, amplified by
-  the chaotic map) and moved the single-seed validation value from
-  `0.41756661` to `0.42280037`. The sweep kernel keeps the shared compiled
-  formula, so the versioned `.npz`, the `paper numbers` and the bit-exact
-  baseline are unchanged; `tests/test_lyapunov_regression.py` pins the
-  published values.
-- Every bibliography entry carries an identifier: `Sprott2003` and
-  `Oppenheim2009` (books with no publisher DOI) keep their ISBN and gained a
-  publisher URL, and `articles/jcis/article.pdf` was rebuilt.
-- `make check-paper` scans the article figure tree
-  (`--figures articles/jcis/Figures --all-figures`), verifying the 9 SVGs of
-  the manuscript; it previously pointed at the unrelated `figures/` tree and
-  skipped the scan.
-- The CI coverage gate (`--cov-fail-under=75`) is met: the manuscript tooling
-  moved into the package is covered by `tests/test_paper_tools.py`.
-- The JCIS manuscript (`articles/jcis/article.tex`) no longer ends the
-  Subsection IV-B paragraph with the leftover fragment "The lowpass filter
-  with"; `articles/jcis/article.pdf` was rebuilt.
-- `make paper-pdf` pins `SOURCE_DATE_EPOCH` to the last commit that changed the
-  manuscript sources, so the committed `articles/jcis/article.pdf` is
-  reproducible across unrelated commits.
 - The Hypothesis property tests are reproducible: the strategies in
   `tests/_hypothesis_strategies.py` no longer call the unseeded
   `np.random.default_rng()` (the NaN masks are drawn from Hypothesis), the `ci`
@@ -479,29 +379,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   release.
 
 ### Documentation
-- Replaced the remaining em dashes in the consolidated full-ranking table
-  captions with colons and regenerated the `pt`/`en` reference tables.
-- Replaced the em dash in the `mutmut` section comment of `pyproject.toml`,
-  keeping the repository free of the character.
 - New `docs/security.rst` threat model (assets, trust boundaries, threats and
   mitigations, the eleven security layers, explicit non-goals citing Alvarez
   and Li 2006) and `docs/reliability.rst` FMEA with severity/occurrence/
   detection/RPN, a detection test or job per row, and lessons from Therac-25
   and Ariane 501. Both pages have complete pt-BR catalogues and `SECURITY.md`
   lists 0.9.x support, the threat-model link and response targets.
-- Updated `checkpoints.report` usage and function references,
-  `.github/pull_request_template.md`, `CONTRIBUTING.md` (`checkpoints compare
-  --old/--new`, `paper numbers --sweep-dir`), `comms.channel` channel count
-  (five), `docs/contributing.rst` (`_pkg_version` and the `[dev]` extra), and
-  `README.md` / `README_pt-BR.md` (SVG-only figure output and migration notes).
 - The pt-BR catalogue checks fail on an entry whose `msgstr` equals its
   `msgid` unless it is listed in `docs/locale/pt_BR/translation-exceptions.txt`,
   on forbidden glossary terms (`taps`, `esfera`, singular `passa-baixa`, and the
   pt-PT forms `partilh*`, `secç*`, `registad*`, `ficheir*`, `utilizador*`,
   `ecrã`), and on line-break, math-content or markup-count divergences from the
-  source. The 7 formula blocks with literal `\n` were fixed, formulas and
-  markup in the catalogues were restored, and the English and pt-BR HTML pages
-  have matching element counts.
+  source. The English and pt-BR HTML pages have matching element counts.
 - The narrative documentation follows the Diátaxis split (Tutorial, How-to
   guides, Reference, Explanation); the tutorial is self-contained and the main
   public functions (`henon_standard`, `classify`, `precompute_fir_bank`,
@@ -533,6 +422,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   NumPy-style type/`shape` tokens; references to project symbols are qualified
   in the source, and the `n_initial` special case was removed by writing the
   shape as a literal.
+- Replaced the remaining em dashes in the consolidated full-ranking table
+  captions with colons and regenerated the `pt`/`en` reference tables.
 
 ## [0.8.0] - 2026-09-13
 
