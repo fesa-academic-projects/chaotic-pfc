@@ -89,13 +89,17 @@ msgstr ":math:`-1.204`"
 msgid "Sprott (2003) [2]_"
 msgstr "Sprott (2003) [2]_"
 
+#: ../../validation.rst:32
+msgid ":math:`+0.4192`"
+msgstr ":math:`+0.4192`"
+
 #: ../../validation.rst:33
-msgid ":math:`+0.419`"
-msgstr ":math:`+0.419`"
+msgid ":math:`-1.6232`"
+msgstr ":math:`-1.6232`"
 
 #: ../../validation.rst:34
-msgid ":math:`-1.623`"
-msgstr ":math:`-1.623`"
+msgid ":math:`-1.2040`"
+msgstr ":math:`-1.2040`"
 
 #: ../../validation.rst:36 ../../validation.rst:63
 msgid "Analytical identity"
@@ -149,9 +153,9 @@ msgstr "0,10 %"
 msgid ":math:`\\lambda_1` vs. Sprott 2003"
 msgstr ":math:`\\lambda_1` vs. Sprott 2003"
 
-#: ../../validation.rst:54
-msgid "0.34 %"
-msgstr "0,34 %"
+#: ../../validation.rst:53
+msgid "0.39 %"
+msgstr "0,39 %"
 
 #: ../../validation.rst:55
 msgid ":math:`\\lambda_2` vs. Wolf 1985"
@@ -165,10 +169,6 @@ msgstr "0,03 %"
 msgid ":math:`\\lambda_2` vs. Sprott 2003"
 msgstr ":math:`\\lambda_2` vs. Sprott 2003"
 
-#: ../../validation.rst:58
-msgid "0.09 %"
-msgstr "0,09 %"
-
 #: ../../validation.rst:59
 msgid "Sum vs. :math:`\\ln(0.3)`"
 msgstr "Soma vs. :math:`\\ln(0{,}3)`"
@@ -176,7 +176,7 @@ msgstr "Soma vs. :math:`\\ln(0{,}3)`"
 #: ../../validation.rst:60
 #, python-brace-format
 msgid ":math:`2.2 \\times 10^{-16}` (machine precision)"
-msgstr ":math:`2.2 \\times 10^{-16}` (machine precision)"
+msgstr ":math:`2.2 \\times 10^{-16}` (precisão de máquina)"
 
 #: ../../validation.rst:65
 msgid ""
@@ -228,13 +228,13 @@ msgstr "Como executar os testes de validação"
 
 #: ../../validation.rst:91
 msgid ""
-"All nine tests pass (≈ 4 s on a modern CPU).  The Wolf and Sprott "
-"comparisons use :math:`n_{\\text{iter}} = 20\\,000`; the analytical "
-"identity tests use :math:`10\\,000`."
+"All nine tests pass. The Wolf and Sprott comparisons use "
+":math:`n_{\\text{iter}} = 20\\,000`; the analytical identity tests use "
+":math:`10\\,000`."
 msgstr ""
-"Todos os nove testes passam (≈ 4 s em uma CPU moderna).  As comparações com "
-"Wolf e Sprott usam :math:`n_{\\text{iter}} = 20\\,000`; os testes de "
-"identidade analítica usam :math:`10\\,000`."
+"Todos os nove testes passam. As comparações com Wolf e Sprott usam "
+":math:`n_{\\text{iter}} = 20\\,000`; os testes de identidade analítica usam "
+":math:`10\\,000`."
 
 #: ../../validation.rst:97
 msgid "Known limitations"
@@ -249,19 +249,19 @@ msgid ""
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, not of the "
 "order-cutoff sweeps, which use :math:`n_{\\text{discard}} = 500` and "
 ":math:`n_{\\text{map}} = 3\\,000`) produces :math:`\\lambda_1 \\approx "
-"0.408`, a 2.4 % deviation from Wolf.  The error decreases to 0.10 % at "
+"0.408`, a 2.5 % deviation from Wolf. The error decreases to 0.10 % at "
 ":math:`20\\,000` iterations. The default iteration count is a conscious "
 "trade-off between sweep throughput and per-point accuracy; the analytical"
 " identity confirms the implementation is correct at *any* iteration "
 "count."
 msgstr ""
-"**Convergência em tempo finito.**  Os valores de Lyapunov publicados "
-"correspondem ao limite assintótico :math:`n_{\\text{iter}} \\to \\infty`.  "
+"**Convergência em tempo finito.** Os valores de Lyapunov publicados "
+"correspondem ao limite assintótico :math:`n_{\\text{iter}} \\to \\infty`. "
 "Nosso código com :math:`n_{\\text{iter}} = 2\\,000` (o padrão de "
 ":func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, não das varreduras "
 "de ordem-corte, que usam :math:`n_{\\text{discard}} = 500` e "
-":math:`n_{\\text{map}} = 3\\,000`) produz :math:`\\lambda_1 \\approx 0.408` - "
-"um desvio de 2,4 % em relação a Wolf.  O erro cai para 0,10 % com "
+":math:`n_{\\text{map}} = 3\\,000`) produz :math:`\\lambda_1 \\approx 0.408`, "
+"um desvio de 2,5 % em relação a Wolf. O erro cai para 0,10 % com "
 ":math:`20\\,000` iterações. A contagem padrão de iterações é uma troca "
 "consciente entre vazão da varredura e precisão por ponto; a identidade "
 "analítica confirma que a implementação está correta em *qualquer* contagem de "
@@ -293,10 +293,12 @@ msgstr ""
 "vol. 16, no. 3, pp. 285-317, 1985. DOI: `10.1016/0167-2789(85)90011-9 "
 "<https://doi.org/10.1016/0167-2789(85)90011-9>`_"
 
-#: ../../validation.rst:123
+#: ../../validation.rst:122
 msgid ""
 "J. C. Sprott, *Chaos and Time-Series Analysis*, Oxford University Press, "
-"2003, Section 5.2. ISBN: 978-0-19-850840-3"
+"2003, Section 5.2. ISBN: 978-0198508397. DOI: "
+"10.1093/oso/9780198508397.001.0001"
 msgstr ""
 "J. C. Sprott, *Chaos and Time-Series Analysis*, Oxford University Press, "
-"2003, Seção 5.2. ISBN: 978-0-19-850840-3"
+"2003, Section 5.2. ISBN: 978-0198508397. DOI: "
+"10.1093/oso/9780198508397.001.0001"

@@ -170,7 +170,7 @@ optional Numba dependency:
 
     _sweep_kernel(prange)                 ← Numba JIT (or pure-Python fallback)
     ├── burn-in (n_discard iters)         →  state buffer
-    ├── Lyapunov (n_map iters, MGS)        →  λ_max per IC
+    ├── Lyapunov (single vector; MGS fallback on marginal cells)
     └── aggregate (n_initial ICs)         →  mean, std
 
     SweepResult                          →  .npz checkpoint (data/sweeps/)
@@ -192,13 +192,11 @@ correctly without Numba installed. All JIT-compiled kernels fall back
 to pure Python via ``chaotic_pfc._compat``: a thin compatibility
 layer that no-ops ``njit``, aliases ``prange`` to ``range``, and
 returns ``1`` for ``get_num_threads()``. Install the ``[fast]`` extra for
-the measured sweep speedup. On ``mini_sweep_30_points``, pure Python is
-53.3x slower than Numba with one thread. The parallel factor comes from the
-canonical lowpass Hamming 4,000-point sweep: eight threads are 3.58x faster
-than one thread on the four physical cores of the i7-8550U. The 30-point
-load is dominated by fixed thread overhead and is not used for the parallel
-factor. The other benchmarked loads are NumPy/Python or SciPy-bound and stay
-close to 1x. See ``benchmarks/baseline/pfc_bench_i7_8550u.json``.
+the measured sweep speedup. On the 30-point load, Numba with one thread is
+about 53x faster than the interpreted path, matching the PFC manuscript.
+The parallel factor is measured on the lowpass Hamming 4,000-point sweep;
+the other benchmarked loads are NumPy/Python or SciPy-bound and stay close
+to 1x. See ``benchmarks/baseline/pfc_bench_i7_8550u.json``.
 
 **Deterministic reproducibility.** Perturbation vectors are
 pre-generated on the Python side using ``default_rng(seed)`` and passed as
@@ -237,9 +235,9 @@ mix of light and heavy tasks.
 **Adaptive early-stop.** The Lyapunov estimator implements an optional
 early-stop criterion: if :math:`\lambda_{\max}` stabilises within a
 specified tolerance for a streak of consecutive checkpoints, the
-remaining iterations are skipped. This provides 3x to 4x speedup over
-fixed-iteration computation with negligible accuracy loss (< 0.1% in
-:math:`\lambda_{\max}`).
+remaining iterations are skipped. On the Hamming lowpass sweep used for
+the communication link, the median number of accumulated iterations
+falls from 3,000 to 708.
 
 Configuration
 -------------

@@ -48,9 +48,9 @@ The generic estimator takes any map and its Jacobian:
    chaotic-pfc run all --no-display --quick-sweep
 
 This runs every experiment with a reduced Lyapunov grid (seconds instead of
-hours): attractor portraits, the SDIC visualisation, the communication figures,
-the Lyapunov tables, the sweep checkpoints and the classification maps. Drop
-``--quick-sweep`` for the full-resolution sweep.
+a full-resolution run): attractor portraits, the SDIC visualisation, the
+communication figures, the Lyapunov tables, the sweep checkpoints and the
+classification maps. Drop ``--quick-sweep`` for the full-resolution sweep.
 
 4. The notebook
 ---------------

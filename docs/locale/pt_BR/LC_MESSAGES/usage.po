@@ -151,15 +151,15 @@ msgstr ""
 msgid "Full pipeline (quick mode)"
 msgstr "Pipeline Completo (modo rápido)"
 
-#: ../../usage.rst:48
+#: ../../usage.rst:55
 msgid ""
-"Runs every experiment in sequence using a reduced Lyapunov grid (seconds of "
-"compute time rather than hours). Produces attractor portraits, SDIC "
-"visualisation, communication figures, Lyapunov CSV tables, sweep ``.npz`` "
-"checkpoints, and classification maps."
+"Runs every experiment in sequence using a reduced Lyapunov grid (seconds "
+"of compute time rather than minutes). Produces attractor portraits, SDIC "
+"visualisation, communication figures, Lyapunov CSV tables, sweep ``.npz``"
+" checkpoints, and classification maps."
 msgstr ""
 "Executa todos os experimentos em sequência usando uma grade de Lyapunov "
-"reduzida (segundos de tempo de computação em vez de horas). Produz retratos "
+"reduzida (segundos de tempo de computação em vez de minutos). Produz retratos "
 "de atratores, visualização SDIC, figuras de comunicação, tabelas CSV de "
 "Lyapunov, checkpoints ``.npz`` de varredura e mapas de classificação."
 
@@ -319,13 +319,13 @@ msgstr ""
 "**Mapa de calor** - :math:`\\lambda_{\\max}` contínuo sobre :math:`(N_z, "
 "\\omega_c / \\pi)`."
 
-#: ../../usage.rst:191
+#: ../../usage.rst:198
 msgid ""
-"**Classification interleaved**: discrete map with periodic (blue), chaotic "
-"(red), and unbounded (grey) cells."
+"**Classification interleaved**: discrete map with non-chaotic (teal), "
+"chaotic (purple), and divergent (light gray) cells."
 msgstr ""
-"**Classificação intercalada**: mapa discreto com células periódicas (azul), "
-"caóticas (vermelho) e ilimitadas (cinza)."
+"**Classificação intercalada**: mapa discreto com células não caóticas "
+"(verde-azulado), caóticas (roxo) e divergentes (cinza-claro)."
 
 #: ../../usage.rst:193
 msgid ""
@@ -390,13 +390,13 @@ msgstr ""
 "Exibe um relatório abrangente de 10 seções resumindo todos os resultados de "
 "varredura encontrados em ``data/sweeps/``:"
 
-#: ../../usage.rst:239
+#: ../../usage.rst:246
 msgid ""
-"**Summary table**: one row per sweep with chaotic/periodic/divergent "
+"**Summary table**: one row per sweep with chaotic/non-chaotic/divergent "
 "percentages."
 msgstr ""
-"**Tabela de resumo** - uma linha por varredura com percentuais caótico/"
-"periódico/divergente."
+"**Tabela de resumo**: uma linha por varredura com percentuais caótico/não "
+"caótico/divergente."
 
 #: ../../usage.rst:240
 msgid ""

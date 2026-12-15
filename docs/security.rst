@@ -133,15 +133,21 @@ Non-goals
 ---------
 
 The Pecora-Carroll chaos-based scheme implemented here is **not
-cryptographically secure**. Its security relies on synchronous chaotic
-dynamics, and several attacks against such schemes are known in the
-literature; see G. Alvarez and S. Li, "Some basic cryptographic requirements
-for chaos-based cryptosystems", *International Journal of Bifurcation and
-Chaos*, vol. 16, no. 8, pp. 2129-2151, 2006, doi:10.1142/S0218127406015970.
+cryptographically secure** and does not provide a cryptographic guarantee.
+It is a complementary physical-layer mechanism that can make interception
+harder, increasing privacy without guaranteeing secrecy; the generator
+parameters act as a shared secret, not as a managed cryptographic key.
+Several attacks against chaos-based schemes are known in the literature; see
+G. Alvarez, F. Montoya, M. Romera and G. Pastor, "Cryptanalysis of a chaotic
+secure communication system", *Physics Letters A*, vol. 306, no. 4,
+pp. 200-205, 2003, doi:10.1016/S0375-9601(02)01502-5, and G. Alvarez and
+S. Li, "Some basic cryptographic requirements for chaos-based
+cryptosystems", *International Journal of Bifurcation and Chaos*, vol. 16,
+no. 8, pp. 2129-2151, 2006, doi:10.1142/S0218127406015970.
 
 In particular:
 
-* the library does not provide confidentiality, authentication or key
+* the library does not provide confidentiality, authentication, or key
   management;
 * the chaotic carrier must not be used as a replacement for a standard
   authenticated cipher;

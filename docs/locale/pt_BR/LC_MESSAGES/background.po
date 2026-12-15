@@ -25,43 +25,37 @@ msgstr "Fundamentação Teórica"
 
 #: ../../background.rst:6
 msgid ""
-"This page presents the complete theoretical foundations of ``chaotic-pfc``, "
-"covering the physics, mathematics, and engineering principles behind chaos-"
-"based digital communication with FIR-filtered Hénon maps."
+"This page presents the theoretical foundations of ``chaotic-pfc``, "
+"covering the dynamics, signal processing, and communication principles "
+"behind chaos-based digital communication with FIR-filtered Hénon maps."
 msgstr ""
-"Esta página apresenta os fundamentos teóricos completos do ``chaotic-pfc``, "
-"abrangendo os princípios de física, matemática e engenharia por trás da "
-"comunicação digital baseada em caos com mapas de Hénon filtrados por FIR."
+"Esta página apresenta os fundamentos teóricos do ``chaotic-pfc``, abrangendo "
+"a dinâmica, o processamento de sinais e os princípios de comunicação por trás "
+"da comunicação digital baseada em caos com mapas de Hénon filtrados por FIR."
 
 #: ../../background.rst:12
 msgid "Physical-layer security and chaos-based communication"
 msgstr "Segurança na camada física e comunicação baseada em caos"
 
-#: ../../background.rst:14
+#: ../../background.rst:13
 msgid ""
-"The protection of critical communication infrastructures has become a "
-"central element of digital sovereignty and information security in the "
-"contemporary landscape, especially in a context shaped by \"information "
-"warfare\" and the constant threat of interception and denial-of-service "
-"attacks [OliveiraFilgueiras22]_ [Sapinski23]_."
+"Chaos-Based Communication Systems (CBCS) use chaotic carriers whose "
+"broadband spectrum and noise-like appearance make interception harder, "
+"which motivates their use as carriers in communication systems "
+"[Baptista2021]_ [Kaddoum2016]_. Because of these properties, CBCS are "
+"often discussed among physical-layer security (PLS) approaches "
+"[Mukherjee2014]_, and surveys of wireless chaos-based systems list the "
+"spreading of the transmitted spectrum and robustness to multipath fading "
+"among their motivations [Kaddoum2016]_."
 msgstr ""
-"A proteção de infraestruturas críticas de comunicação consolidou-se como um "
-"elemento central da soberania digital e da segurança da informação no "
-"cenário contemporâneo, especialmente em um contexto moldado pela \"guerra de "
-"informação\" e pela ameaça constante de interceptação e ataques de negação "
-"de serviço [OliveiraFilgueiras22]_ [Sapinski23]_."
-
-#: ../../background.rst:20
-msgid ""
-"While conventional cryptographic methods operate predominantly at the upper "
-"layers of the OSI model (Transport, Application), a strategic advantage of "
-"**Chaos-Based Communication Systems (CBCS)** is providing security directly "
-"at the *Physical Layer* [Baptista21]_."
-msgstr ""
-"Enquanto os métodos criptográficos convencionais operam majoritariamente nas "
-"camadas superiores do modelo OSI (Transporte, Aplicação), uma vantagem "
-"estratégica dos **Sistemas de Comunicação Baseados em Caos (CBCS)** é prover "
-"segurança diretamente na *Camada Física* [Baptista21]_."
+"Os Sistemas de Comunicação Baseados em Caos (CBCS) usam portadoras caóticas "
+"cujo espectro de banda larga e aparência semelhante a ruído dificultam a "
+"interceptação, o que motiva seu uso como portadoras em sistemas de "
+"comunicação [Baptista2021]_ [Kaddoum2016]_. Por essas propriedades, os CBCS "
+"são frequentemente discutidos entre as abordagens de segurança na camada "
+"física (PLS) [Mukherjee2014]_, e levantamentos de sistemas sem fio baseados "
+"em caos citam o espalhamento do espectro transmitido e a robustez ao "
+"desvanecimento por multipropagação entre suas motivações [Kaddoum2016]_."
 
 #: ../../background.rst:25
 msgid ""
@@ -86,51 +80,58 @@ msgstr ""
 "**Aparência de ruído** - a forma de onda não apresenta padrão discernível "
 "para um observador que não possua os parâmetros do sistema."
 
-#: ../../background.rst:32
+#: ../../background.rst:29
 msgid ""
-"**Sensitivity to initial conditions (SDIC)**: infinitesimal parameter "
-"mismatches cause exponential divergence, preventing unauthorised "
-"synchronisation."
+"**Sensitivity to initial conditions (SDIC)**: small mismatches in the "
+"generator parameters cause exponential divergence of the trajectories, "
+"preventing synchronisation without the transmitter parameters."
 msgstr ""
-"**Sensibilidade às condições iniciais (SDIC)** - disparidades infinitesimais "
-"de parâmetros causam divergência exponencial, impedindo a sincronização não "
-"autorizada."
+"**Sensibilidade às condições iniciais (SDIC)**: pequenas discrepâncias nos "
+"parâmetros do gerador causam divergência exponencial das trajetórias, "
+"impedindo a sincronização sem os parâmetros do transmissor."
 
-#: ../../background.rst:36
+#: ../../background.rst:33
 msgid ""
-"Together these properties enable *concealed transmission*, where the message "
-"is not merely encrypted but physically embedded into a chaotic orbit. The "
+"The message is embedded in a chaotic orbit, so the transmitted signal is "
+"not a conventionally encrypted payload. The scheme does not provide "
+"cryptographic security: proposals based on chaotic masking have been "
+"broken by cryptanalysis [Alvarez2003]_ [AlvarezLi2006]_, and the "
+"generator parameters act as a shared secret without cryptographic key "
+"management or a guarantee of secrecy. Chaos is therefore treated as a "
+"complementary low-probability-of-interception layer that increases "
+"privacy without guaranteeing secrecy (see :doc:`security`). The "
 "scientific foundation for CBCS was established in 1990 when Pecora and "
-"Carroll demonstrated that two independent chaotic systems could be "
-"synchronised [PecoraCarroll90]_. This discovery proved that the apparent "
-"unpredictability inherent to chaos could be exploited in a controlled and "
-"reproducible manner."
+"Carroll demonstrated that two chaotic systems could be synchronised "
+"[Pecora1990]_."
 msgstr ""
-"Em conjunto, essas propriedades possibilitam a *transmissão oculta*, em que "
-"a mensagem não é meramente criptografada, mas fisicamente incorporada em uma "
-"órbita caótica. A base científica dos CBCS foi estabelecida em 1990, quando "
-"Pecora e Carroll demonstraram que dois sistemas caóticos independentes "
-"podiam ser sincronizados [PecoraCarroll90]_. Essa descoberta provou que a "
-"imprevisibilidade aparente inerente ao caos podia ser explorada de forma "
-"controlada e reproduzível."
+"A mensagem é embutida em uma órbita caótica, então o sinal transmitido não é "
+"uma carga útil convencionalmente cifrada. O esquema não oferece segurança "
+"criptográfica: propostas baseadas em mascaramento caótico foram quebradas por "
+"criptoanálise [Alvarez2003]_ [AlvarezLi2006]_, e os parâmetros do gerador "
+"atuam como um segredo compartilhado sem gestão criptográfica de chaves nem "
+"garantia de sigilo. O caos é, portanto, tratado como uma camada complementar "
+"de baixa probabilidade de interceptação que aumenta a privacidade sem "
+"garantir sigilo (ver :doc:`security`). O fundamento científico dos CBCS foi "
+"estabelecido em 1990, quando Pecora e Carroll demonstraram que dois sistemas "
+"caóticos podiam ser sincronizados [Pecora1990]_."
 
 #: ../../background.rst:49
 msgid "The Hénon map"
 msgstr "O mapa de Hénon"
 
-#: ../../background.rst:51
+#: ../../background.rst:47
 msgid ""
-"The Hénon map is a two-dimensional discrete dynamical system introduced by "
-"Michel Hénon in 1976 as a simplified model of a Poincaré section of "
-"continuous systems. Its widespread use as a paradigm for chaotic signal "
-"generation stems from the combination of mathematical simplicity with rich "
-"dynamical behaviour [Henon76]_."
+"The Hénon map is a two-dimensional discrete-time dynamical system "
+"introduced by Michel Hénon in 1976 as a simplified model of a Poincaré "
+"section of continuous systems. Its mathematical simplicity, analytic "
+"Jacobian, and rich dynamics make it a standard paradigm for chaotic "
+"signal generation [Henon1976]_ [Alligood1996]_."
 msgstr ""
 "O mapa de Hénon é um sistema dinâmico discreto bidimensional introduzido por "
 "Michel Hénon em 1976 como um modelo simplificado de uma seção de Poincaré de "
-"sistemas contínuos. Seu uso disseminado como paradigma para geração de "
-"sinais caóticos decorre da combinação de simplicidade matemática com riqueza "
-"de comportamento dinâmico [Henon76]_."
+"sistemas contínuos. Sua simplicidade matemática, jacobiano analítico e "
+"dinâmica rica o tornam um paradigma padrão para a geração de sinais caóticos "
+"[Henon1976]_ [Alligood1996]_."
 
 #: ../../background.rst:58
 msgid "Generalised form"
@@ -152,20 +153,22 @@ msgstr ""
 "x_1[n+1] &= \\alpha - x_1[n]^2 + \\beta \\, x_2[n] \\\\\n"
 "x_2[n+1] &= x_1[n]"
 
-#: ../../background.rst:68
+#: ../../background.rst:64
 #, python-brace-format
 msgid ""
-"where :math:`x_1[n]` and :math:`x_2[n]` are the state variables at discrete "
-"time :math:`n`, and the parameters :math:`(\\alpha, \\beta)` control the "
-"dynamical behaviour.  This form is equivalent to the classic Hénon map "
-"(which uses :math:`1 - a\\,x_n^2 + y_n`, :math:`y_{n+1} = b\\,x_n`) under a "
-"linear change of variables; both share the same Lyapunov spectrum."
+"where :math:`x_1[n]` and :math:`x_2[n]` are the state variables at "
+"discrete time :math:`n`, and the parameters :math:`(\\alpha, \\beta)` "
+"control the dynamical behaviour. This form is equivalent to the classic "
+"Hénon map (which uses :math:`1 - a\\,x_n^2 + y_n`, :math:`y_{n+1} = "
+"b\\,x_n`) under a linear change of variables; both share the same "
+"Lyapunov spectrum."
 msgstr ""
 "onde :math:`x_1[n]` e :math:`x_2[n]` são as variáveis de estado no tempo "
-"discreto :math:`n`, e os parâmetros :math:`(\\alpha, \\beta)` controlam o "
-"comportamento dinâmico.  Esta forma é equivalente ao mapa de Hénon clássico "
-"(que usa :math:`1 - a\\,x_n^2 + y_n`, :math:`y_{n+1} = b\\,x_n`) sob uma "
-"mudança linear de variáveis; ambos compartilham o mesmo espectro de Lyapunov."
+"discreto :math:`n`, e os parâmetros :math:`(\\alpha, \\beta)` controlam o"
+" comportamento dinâmico.  Esta forma é equivalente ao mapa de Hénon "
+"clássico (que usa :math:`1 - a\\,x_n^2 + y_n`, :math:`y_{n+1} = b\\,x_n`)"
+" sob uma mudança linear de variáveis; ambos compartilham o mesmo espectro"
+" de Lyapunov."
 
 #: ../../background.rst:76
 msgid "Canonical chaotic regime"
@@ -179,83 +182,53 @@ msgstr "Para o par de parâmetros"
 msgid "(\\alpha, \\beta) = (1.4, 0.3)"
 msgstr "(\\alpha, \\beta) = (1{,}4, 0{,}3)"
 
-#: ../../background.rst:84
-msgid "the map exhibits a **strange attractor** with:"
-msgstr "o mapa exibe um **atrator estranho** com:"
-
-#: ../../background.rst:86
-msgid "Fractal dimension :math:`\\approx 1.26`"
-msgstr "Dimensão fractal :math:`\\approx 1{,}26`"
-
-#: ../../background.rst:87
+#: ../../background.rst:80
 msgid ""
-"Largest Lyapunov exponent :math:`\\lambda_1 \\approx 0.42` (positive, "
-"confirming chaos)"
+"the map exhibits a **strange attractor** with a positive largest Lyapunov"
+" exponent :math:`\\lambda_1 \\approx 0.42`, which confirms chaos "
+"[Sprott2003]_, and sensitive dependence on initial conditions (SDIC): "
+"nearby trajectories separate exponentially fast."
 msgstr ""
-"Maior expoente de Lyapunov :math:`\\lambda_1 \\approx 0{,}42` (positivo, "
-"confirmando caos)"
-
-#: ../../background.rst:89
-#, python-brace-format
-msgid ""
-"SDIC: trajectories with initial separation :math:`10^{-4}` diverge beyond "
-"recognition within tens of iterations"
-msgstr ""
-"SDIC: trajetórias com separação inicial :math:`10^{-4}` divergem a ponto de "
-"se tornarem irreconhecíveis em dezenas de iterações"
-
-#: ../../background.rst:91
-msgid ""
-"Phase-space structure resembling a \"boomerang\" or \"seagull wing\" shape"
-msgstr ""
-"Estrutura no espaço de fase que lembra o formato de um \"bumerangue\" ou "
-"\"asa de gaivota\""
+"o mapa exibe um **atrator estranho** com maior expoente de Lyapunov positivo "
+":math:`\\lambda_1 \\approx 0.42`, o que confirma o caos [Sprott2003]_, e "
+"dependência sensível das condições iniciais (SDIC): trajetórias próximas se "
+"separam exponencialmente rápido."
 
 #: ../../background.rst:94
 msgid "Parameter dependence"
 msgstr "Dependência paramétrica"
 
+#: ../../background.rst:88
+msgid ""
+"Depending on the parameters and on the initial condition, an orbit may "
+"converge to a fixed point, converge to a periodic orbit, behave "
+"chaotically, or diverge (become unbounded) [Alligood1996]_. For example, "
+"with :math:`\\alpha = 0.9` and :math:`\\beta = 0.3`, two nearby orbits "
+"converge to the same period-2 orbit, whereas :math:`(\\alpha, \\beta) = "
+"(1.4, 0.3)` is chaotic. The parameter space contains organised regions of"
+" periodic, chaotic, and diverging orbits [Gallas1993]_."
+msgstr ""
+"Dependendo dos parâmetros e da condição inicial, uma órbita pode convergir "
+"para um ponto fixo, convergir para uma órbita periódica, comportar-se de "
+"forma caótica ou divergir (tornar-se não limitada) [Alligood1996]_. Por "
+"exemplo, com :math:`\\alpha = 0.9` e :math:`\\beta = 0.3`, duas órbitas "
+"próximas convergem para a mesma órbita de período 2, enquanto "
+":math:`(\\alpha, \\beta) = (1.4, 0.3)` é caótico. O espaço de parâmetros "
+"contém regiões organizadas de órbitas periódicas, caóticas e divergentes "
+"[Gallas1993]_."
+
 #: ../../background.rst:96
+#, python-brace-format
 msgid ""
-"The qualitative behaviour of the Hénon map depends critically on :math:"
-"`(\\alpha, \\beta)`:"
+"The parameter :math:`\\beta` controls area contraction: since "
+":math:`\\det \\mathbf{J} = -\\beta`, :math:`|\\beta| < 1` makes the map "
+"area-contracting (dissipative), while :math:`|\\beta| > 1` makes it area-"
+"expanding [Alligood1996]_."
 msgstr ""
-"O comportamento qualitativo do mapa de Hénon depende criticamente de :math:"
-"`(\\alpha, \\beta)`:"
-
-#: ../../background.rst:99
-msgid ""
-"For :math:`\\alpha < 1.06`: the system is periodic (the fixed point is "
-"stable)."
-msgstr ""
-"Para :math:`\\alpha < 1{,}06`: o sistema é periódico (o ponto fixo é "
-"estável)."
-
-#: ../../background.rst:101
-msgid ""
-"For :math:`1.06 \\lesssim \\alpha \\lesssim 1.43`: the system is chaotic, "
-"with the canonical chaotic regime at :math:`(1.4, 0.3)`."
-msgstr ""
-"Para :math:`1{,}06 \\lesssim \\alpha \\lesssim 1{,}43`: o sistema é caótico, "
-"com o regime caótico canônico em :math:`(1{,}4, 0{,}3)`."
-
-#: ../../background.rst:103
-msgid ""
-"For :math:`\\alpha > 1.43`: most initial conditions diverge to infinity, "
-"rendering the system inoperable for communication."
-msgstr ""
-"Para :math:`\\alpha > 1{,}43`: a maioria das condições iniciais diverge para "
-"o infinito, tornando o sistema inoperável para comunicação."
-
-#: ../../background.rst:106
-msgid ""
-"The parameter :math:`\\beta` controls dissipation: :math:`|\\beta| < 1` "
-"makes the map area-contracting (dissipative), while :math:`|\\beta| > 1` "
-"would be area-expanding."
-msgstr ""
-"O parâmetro :math:`\\beta` controla a dissipação: :math:`|\\beta| < 1` torna "
-"o mapa contrativo em área (dissipativo), enquanto :math:`|\\beta| > 1` seria "
-"expansivo em área."
+"O parâmetro :math:`\\beta` controla a contração de área: como :math:`\\det "
+"\\mathbf{J} = -\\beta`, :math:`|\\beta| < 1` torna o mapa contrativo em área "
+"(dissipativo), enquanto :math:`|\\beta| > 1` o torna expansivo em área "
+"[Alligood1996]_."
 
 #: ../../background.rst:111
 msgid "Variants implemented in the package"
@@ -291,10 +264,9 @@ msgstr ""
 msgid "**Filtered Hénon** (:func:`~chaotic_pfc.dynamics.maps.henon_filtered`)"
 msgstr "**Hénon Filtrado** (:func:`~chaotic_pfc.dynamics.maps.henon_filtered`)"
 
-#: ../../background.rst:125
-msgid "Passes the state through a 2-tap FIR filter before feeding back:"
-msgstr ""
-"Passa o estado por um filtro FIR de 2 coeficientes antes da realimentação:"
+#: ../../background.rst:116
+msgid "Passes the state through a two-coefficient FIR filter before feeding back:"
+msgstr "Passa o estado por um filtro FIR de 2 coeficientes antes da realimentação:"
 
 #: ../../background.rst:127
 msgid "x_1[n+1] = \\alpha - (c_0 x_1[n] + c_1 x_1[n-1])^2 + \\beta \\, x_2[n]"
@@ -315,17 +287,19 @@ msgid "**Order-N Hénon** (:func:`~chaotic_pfc.dynamics.maps.henon_order_n`)"
 msgstr ""
 "**Hénon de Ordem N** (:func:`~chaotic_pfc.dynamics.maps.henon_order_n`)"
 
-#: ../../background.rst:136
+#: ../../background.rst:127
 msgid ""
-"Generalises to :math:`N_c` filter taps, yielding an :math:`N_c`-dimensional "
-"state vector. This is the main workhorse of the parameter-sweep pipeline. "
-"For :math:`N_c = 2` with :math:`c_0 = 1, c_1 = 0` it reproduces the standard "
-"map."
+"Generalises to :math:`N_s` filter coefficients (:math:`N_s \\ge 3`), "
+"yielding an :math:`N_s`-dimensional state vector. This is the main "
+"workhorse of the parameter-sweep pipeline. For :math:`N_s = 2`, the "
+"filtered Hénon map handles the two coefficients; with :math:`c_0 = 1, c_1"
+" = 0` it reproduces the standard map."
 msgstr ""
-"Generaliza para :math:`N_c` coeficientes de filtro, produzindo um vetor de "
-"estado de dimensão :math:`N_c`. Esta é a principal ferramenta do pipeline de "
-"varredura de parâmetros. Para :math:`N_c = 2` com :math:`c_0 = 1, c_1 = 0`, "
-"reproduz o mapa generalizado."
+"Generaliza para :math:`N_s` coeficientes de filtro (:math:`N_s \\ge 3`), "
+"produzindo um vetor de estado de dimensão :math:`N_s`. Esta é a principal "
+"ferramenta do pipeline de varredura de parâmetros. Para :math:`N_s = 2`, o "
+"mapa de Hénon filtrado trata os dois coeficientes; com :math:`c_0 = 1, c_1 = "
+"0` ele reproduz o mapa padrão."
 
 #: ../../background.rst:142
 msgid "FIR filtering and band-limited chaos"
@@ -359,26 +333,29 @@ msgstr ""
 "sem adaptação resulta em distorção severa, comprometendo tanto a qualidade "
 "da sincronização quanto a recuperação da mensagem."
 
-#: ../../background.rst:158
-msgid "The Fontes-Eisencraft solution"
-msgstr "A solução de Fontes-Eisencraft"
+#: ../../background.rst:150
+msgid "Filter in the feedback loop"
+msgstr "Filtro na malha de realimentação"
 
-#: ../../background.rst:160
+#: ../../background.rst:152
 msgid ""
-"To reconcile bandwidth constraints with chaotic signal generation, Fontes "
-"and Eisencraft (2016) proposed inserting **finite impulse response (FIR) "
-"filters** directly into the feedback loop of the chaotic generator "
-"[FontesEisencraft16]_. The filter design relies on classical signal-"
-"processing techniques: windowing methods (Hamming, Blackman, Kaiser), as "
-"established by Oppenheim and Schafer [OppenheimSchafer09]_."
+"To reconcile bandwidth constraints with chaotic signal generation, "
+"Eisencraft et al. (2009) proposed inserting a discrete-time linear filter"
+" in the feedback loop of the chaotic generator [Eisencraft2009]_, and "
+"Fontes and Eisencraft (2016) showed that a finite impulse response (FIR) "
+"filter does not prevent synchronisation [Fontes2016]_. The filter design "
+"relies on classical signal-processing techniques: windowing methods "
+"(Hamming, Blackman, Kaiser), as established by Oppenheim and Schafer and "
+"by Harris [Oppenheim2009]_ [Harris1978]_."
 msgstr ""
 "Para conciliar as restrições de largura de banda com a geração de sinais "
-"caóticos, Fontes e Eisencraft (2016) propuseram inserir **filtros de "
-"resposta ao impulso finita (FIR)** diretamente no laço de realimentação do "
-"gerador caótico [FontesEisencraft16]_. O projeto do filtro baseia-se em "
-"técnicas clássicas de processamento de sinais: métodos de janelamento "
-"(Hamming, Blackman, Kaiser), conforme estabelecido por Oppenheim e Schafer "
-"[OppenheimSchafer09]_."
+"caóticos, Eisencraft et al. (2009) propuseram inserir um filtro linear de "
+"tempo discreto na malha de realimentação do gerador caótico "
+"[Eisencraft2009]_, e Fontes e Eisencraft (2016) mostraram que um filtro de "
+"resposta ao impulso finita (FIR) não impede a sincronização [Fontes2016]_. O "
+"projeto do filtro baseia-se em técnicas clássicas de processamento de sinais: "
+"métodos de janelamento (Hamming, Blackman, Kaiser), conforme estabelecido por "
+"Oppenheim e Schafer e por Harris [Oppenheim2009]_ [Harris1978]_."
 
 #: ../../background.rst:168
 #, python-brace-format
@@ -394,32 +371,37 @@ msgstr ""
 "^{N_s-1} c_k \\, x_1[n-k]`, onde :math:`c_k` são os :math:`N_s` coeficientes "
 "FIR e a ordem do filtro é :math:`N_z = N_s - 1` (o número de zeros)."
 
-#: ../../background.rst:174
+#: ../../background.rst:167
 msgid ""
-"The result is a **band-limited chaotic signal** whose spectrum is shaped by "
-"the FIR filter, making it compatible with practical channel bandwidth "
+"The result is a **band-limited chaotic signal** whose spectrum is shaped "
+"by the FIR filter, making it compatible with practical channel bandwidth "
 "constraints without sacrificing chaotic behaviour, *provided* the filter "
-"parameters are chosen within regions that preserve the chaotic regime."
+"parameters are chosen within regions that preserve the chaotic regime. At"
+" the orders studied, the realised filters can depart from their nominal "
+"specification, so the preservation of chaos and the actual spectral "
+"confinement must be verified for each design."
 msgstr ""
-"O resultado é um **sinal caótico com banda limitada** cujo espectro é "
-"moldado pelo filtro FIR, tornando-o compatível com as restrições práticas de "
-"largura de banda do canal sem sacrificar o comportamento caótico, *desde "
-"que* os parâmetros do filtro sejam escolhidos dentro de regiões que "
-"preservem o regime caótico."
+"O resultado é um **sinal caótico com banda limitada** cujo espectro é moldado "
+"pelo filtro FIR, tornando-o compatível com as restrições práticas de largura "
+"de banda do canal sem sacrificar o comportamento caótico, *desde que* os "
+"parâmetros do filtro sejam escolhidos dentro de regiões que preservem o "
+"regime caótico. Nas ordens estudadas, os filtros realizados podem se afastar "
+"da especificação nominal, então a preservação do caos e o confinamento "
+"espectral efetivo devem ser verificados para cada projeto."
 
 #: ../../background.rst:181
 msgid "Dimensionality expansion"
 msgstr "Expansão da dimensionalidade"
 
-#: ../../background.rst:183
+#: ../../background.rst:178
 msgid ""
 "Inserting an FIR filter into the feedback loop expands the system "
-"dimensionality. For an :math:`N_s`-tap filter the resulting filtered system "
-"has dimension"
+"dimensionality. For a filter with :math:`N_s` coefficients the resulting "
+"filtered system has dimension"
 msgstr ""
-"A inserção de um filtro FIR no laço de realimentação expande a "
-"dimensionalidade do sistema. Para um filtro de :math:`N_s` coeficientes, o "
-"sistema filtrado resultante possui dimensão"
+"A inserção de um filtro FIR na malha de realimentação expande a "
+"dimensionalidade do sistema. Para um filtro com :math:`N_s` coeficientes, o "
+"sistema filtrado resultante tem dimensão"
 
 #: ../../background.rst:187
 msgid "K = N_s \\quad (N_s \\ge 3), \\qquad K = 2 \\quad (N_s \\le 2),"
@@ -439,63 +421,50 @@ msgstr ""
 "reserva um espaço auxiliar extra no estado para :math:`N_s = 3`, o que nunca "
 "afeta a dinâmica.)"
 
-#: ../../background.rst:198
-msgid "Shrimps and bifurcation cascades"
-msgstr "Shrimps e cascatas de bifurcação"
+#: ../../background.rst:193
+msgid "Bifurcation cascades and coexisting attractors"
+msgstr "Cascatas de bifurcação e atratores coexistentes"
 
-#: ../../background.rst:196
+#: ../../background.rst:195
 msgid ""
-"Investigations by Borges and Eisencraft (2022) revealed that FIR "
-"filtering introduces unexpected dynamical complexity [BorgesCSF2022]_. "
-"The linear filter interacts non-trivially with the map's nonlinearity, "
-"potentially inducing:"
+"Borges and Eisencraft showed numerically that, for a two-coefficient "
+"filter, the coefficients determine whether the generated signals converge"
+" to a fixed point, are periodic or chaotic, or diverge, with bifurcation "
+"cascades, coexisting attractors, and crises [BorgesCSF2022]_. The linear "
+"filter interacts non-trivially with the map's nonlinearity, so the regime"
+" can change abruptly as the coefficients vary."
 msgstr ""
-"Investigações de Borges e Eisencraft (2022) revelaram que a filtragem FIR "
-"introduz complexidade dinâmica inesperada [BorgesCSF2022]_. O filtro linear "
-"interage de forma não trivial com a não linearidade do mapa, podendo induzir:"
+"Borges e Eisencraft mostraram numericamente que, para um filtro de dois "
+"coeficientes, os coeficientes determinam se os sinais gerados convergem para "
+"um ponto fixo, são periódicos ou caóticos, ou divergem, com cascatas de "
+"bifurcação, atratores coexistentes e crises [BorgesCSF2022]_. O filtro linear "
+"interage de forma não trivial com a não linearidade do mapa, então o regime "
+"pode mudar abruptamente conforme os coeficientes variam."
 
-#: ../../background.rst:205
+#: ../../background.rst:202
 msgid ""
-"**Bifurcation cascades**: sequences of period-doubling transitions that "
-"accumulate toward chaos from a periodic state."
+"Regular regimes matter for link design: if quantisation errors or "
+"hardware variations move the system into a fixed-point or periodic "
+"regime, the carrier becomes predictable and loses the low-probability-of-"
+"interception advantage of chaos."
 msgstr ""
-"**Cascatas de bifurcação** - sequências de transições de duplicação de "
-"período que acumulam em direção ao caos a partir de um estado periódico."
-
-#: ../../background.rst:207
-msgid ""
-"**\"Shrimps\"**: islands of periodicity immersed within chaotic regions of "
-"the parameter space. Named for their characteristic shape in parameter-space "
-"diagrams."
-msgstr ""
-"**\"Shrimps\"** - ilhas de periodicidade imersas em regiões caóticas do "
-"espaço de parâmetros. Assim denominadas por seu formato característico em "
-"diagramas de espaço de parâmetros."
-
-#: ../../background.rst:211
-msgid ""
-"The presence of shrimps is critical for communication security: if the "
-"system enters a periodic regime due to quantisation errors or hardware "
-"variations, the signal becomes predictable and vulnerable to spectral "
-"analysis."
-msgstr ""
-"A presença de shrimps é crítica para a segurança da comunicação: se o "
-"sistema entrar em regime periódico devido a erros de quantização ou "
-"variações de hardware, o sinal se torna previsível e vulnerável à análise "
-"espectral."
+"Regimes regulares importam para o projeto do enlace: se erros de quantização "
+"ou variações de hardware levarem o sistema a um regime de ponto fixo ou "
+"periódico, a portadora torna-se previsível e perde a vantagem de baixa "
+"probabilidade de interceptação do caos."
 
 #: ../../background.rst:216
 msgid ""
 "This interaction motivates the **central research question** of the project:"
 msgstr "Esta interação motiva a **questão central de pesquisa** do projeto:"
 
-#: ../../background.rst:219
+#: ../../background.rst:210
 msgid ""
 "*Under what conditions does FIR filtering preserve the chaotic regime "
-"necessary for physical-layer security under bandwidth constraints?*"
+"under bandwidth constraints?*"
 msgstr ""
-"*Sob quais condições a filtragem FIR preserva o regime caótico necessário "
-"para a segurança na camada física sob restrições de largura de banda?*"
+"*Sob quais condições a filtragem FIR preserva o regime caótico sob restrições "
+"de largura de banda?*"
 
 #: ../../background.rst:223
 msgid "Lyapunov exponents"
@@ -505,16 +474,16 @@ msgstr "Expoentes de Lyapunov"
 msgid "Definition"
 msgstr "Definição"
 
-#: ../../background.rst:228
+#: ../../background.rst:219
 #, python-brace-format
 msgid ""
-"The **largest Lyapunov exponent** :math:`\\lambda_{\\max}` quantifies the "
-"average rate of exponential divergence (or convergence) of infinitesimally "
-"close trajectories in phase space:"
+"The **largest Lyapunov exponent** :math:`\\lambda_{\\max}` quantifies the"
+" average rate of exponential divergence (or convergence) of "
+"infinitesimally close trajectories in phase space [Alligood1996]_:"
 msgstr ""
 "O **maior expoente de Lyapunov** :math:`\\lambda_{\\max}` quantifica a taxa "
 "média de divergência (ou convergência) exponencial de trajetórias "
-"infinitesimalmente próximas no espaço de fase:"
+"infinitesimalmente próximas no espaço de fase [Alligood1996]_:"
 
 #: ../../background.rst:232
 msgid ""
@@ -526,23 +495,23 @@ msgstr ""
 "\\sum_{k=1}^{n} \\ln \\frac{\\| \\delta \\mathbf{x}_k \\|}\n"
 "                          {\\| \\delta \\mathbf{x}_0 \\|}"
 
-#: ../../background.rst:238
+#: ../../background.rst:229
 #, python-brace-format
 msgid ""
-"where :math:`\\delta \\mathbf{x}_k` is the perturbation vector at iteration :"
-"math:`k`, evolved through the tangent map of the system."
+"where :math:`\\delta \\mathbf{x}_k` is the perturbation vector at "
+"iteration :math:`k`, evolved through the tangent map of the system "
+"[Wolf1985]_."
 msgstr ""
-"onde :math:`\\delta \\mathbf{x}_k` é o vetor de perturbação na iteração :"
-"math:`k`, evoluído através do mapa tangente do sistema."
+"onde :math:`\\delta \\mathbf{x}_k` é o vetor de perturbação na iteração "
+":math:`k`, evoluído através do mapa tangente do sistema [Wolf1985]_."
 
 #: ../../background.rst:242
 msgid "Classification"
 msgstr "Classificação"
 
-#: ../../background.rst:244
-#, python-brace-format
-msgid "Orbit classification by :math:`\\lambda_{\\max}`"
-msgstr "Classificação de órbitas por :math:`\\lambda_{\\max}`"
+#: ../../background.rst:236
+msgid "Orbit classification"
+msgstr "Classificação"
 
 #: ../../background.rst:248
 msgid "Condition"
@@ -552,14 +521,13 @@ msgstr "Condição"
 msgid "Meaning"
 msgstr "Significado"
 
-#: ../../background.rst:250
-msgid "Regime"
-msgstr "Regime"
+#: ../../background.rst:242
+msgid "Class"
+msgstr "Classe"
 
-#: ../../background.rst:251
-#, python-brace-format
-msgid ":math:`\\lambda_{\\max} > 0`"
-msgstr ":math:`\\lambda_{\\max} > 0`"
+#: ../../background.rst:243
+msgid "Bounded orbit with :math:`\\lambda_1 > \\theta`"
+msgstr "Órbita limitada com :math:`\\lambda_1 > \\theta`"
 
 #: ../../background.rst:252
 msgid "Exponential divergence of nearby trajectories; SDIC present"
@@ -569,47 +537,59 @@ msgstr "Divergência exponencial de trajetórias próximas; SDIC presente"
 msgid "**Chaotic**"
 msgstr "**Caótico**"
 
-#: ../../background.rst:254
-#, python-brace-format
-msgid ":math:`\\lambda_{\\max} \\leq 0`"
-msgstr ":math:`\\lambda_{\\max} \\leq 0`"
+#: ../../background.rst:246
+msgid "Bounded orbit with :math:`\\lambda_1 \\leq \\theta`"
+msgstr "Órbita limitada com :math:`\\lambda_1 \\leq \\theta`"
 
-#: ../../background.rst:255
-msgid "Trajectories converge or remain bounded without exponential growth"
+#: ../../background.rst:247
+msgid ""
+"Trajectory converges to a fixed point or a periodic/quasiperiodic orbit; "
+"weakly chaotic orbits below the threshold are also counted here"
 msgstr ""
-"Trajetórias convergem ou permanecem limitadas sem crescimento exponencial"
+"A trajetória converge para um ponto fixo ou uma órbita periódica/quase "
+"periódica; órbitas fracamente caóticas abaixo do limiar também são contadas "
+"aqui"
 
-#: ../../background.rst:256
-msgid "**Periodic / quasiperiodic**"
-msgstr "**Periódico / quase periódico**"
+#: ../../background.rst:250
+msgid "**Non-chaotic**"
+msgstr "**Não caótico**"
 
-#: ../../background.rst:257
-#, python-brace-format
-msgid ":math:`\\lambda_{\\max} = \\text{NaN}`"
-msgstr ":math:`\\lambda_{\\max} = \\text{NaN}`"
+#: ../../background.rst:251
+msgid "Orbit becomes unbounded during the simulation"
+msgstr "A órbita torna-se não limitada durante a simulação"
+
+#: ../../background.rst:252
+msgid ""
+"State becomes non-finite (NaN or infinity); :math:`\\lambda_1` is "
+"returned as NaN"
+msgstr ""
+"O estado torna-se não finito (NaN ou infinito); :math:`\\lambda_1` é "
+"retornado como NaN"
+
+#: ../../background.rst:254
+msgid "**Divergent**"
+msgstr "**Divergente**"
 
 #: ../../background.rst:258
-msgid "Trajectory diverged to infinity within the simulation window"
-msgstr "Trajetória divergiu para o infinito dentro da janela de simulação"
-
-#: ../../background.rst:259
-msgid "**Divergent (unbounded)**"
-msgstr "**Divergente (não limitado)**"
-
-#: ../../background.rst:259
 #, python-brace-format
 msgid ""
-"The condition :math:`\\lambda_{\\max} > 0` is the operational indicator "
-"that nearby trajectories separate exponentially (SDIC). This is the "
-"metric used throughout the sweep pipeline to classify each (order, "
-"cutoff) grid point; it does not by itself guarantee secure communication "
-"(see :doc:`security`)."
+"The classification uses the threshold :math:`\\theta = 5 \\times "
+"10^{-3}`. An orbit that becomes unbounded during the simulation is "
+"classified as **divergent**, which describes the orbit class; the orbit "
+"itself is unbounded. The condition :math:`\\lambda_1 > \\theta` is the "
+"operational indicator that nearby trajectories separate exponentially "
+"(SDIC). This is the metric used throughout the sweep pipeline to classify"
+" each (order, cutoff frequency) grid point; it does not by itself "
+"guarantee secure communication (see :doc:`security`)."
 msgstr ""
-"A condição :math:`\\lambda_{\\max} > 0` é o indicador operacional de que "
-"trajetórias próximas se separam exponencialmente (SDIC). Esta é a métrica "
-"utilizada em todo o pipeline de varredura para classificar cada ponto da "
+"A classificação usa o limiar :math:`\\theta = 5 \\times 10^{-3}`. Uma órbita "
+"que se torna não limitada durante a simulação é classificada como "
+"**divergente**, o que descreve a classe da órbita; a órbita em si é não "
+"limitada. A condição :math:`\\lambda_1 > \\theta` é o indicador operacional "
+"de que trajetórias próximas se separam exponencialmente (SDIC). Esta é a "
+"métrica usada em todo o pipeline de varredura para classificar cada ponto da "
 "grade (ordem, frequência de corte); ela não garante por si só comunicação "
-"segura (veja :doc:`security`)."
+"segura (ver :doc:`security`)."
 
 #: ../../background.rst:269
 msgid "Combinatorial validation protocol"
@@ -649,13 +629,17 @@ msgstr ""
 "uniforme em :math:`[0,1)`, um cubo de aresta :math:`0{,}1` com um vértice no "
 "ponto fixo positivo :math:`\\mathbf{p}^+`."
 
-#: ../../background.rst:281
+#: ../../background.rst:283
 msgid ""
 "**Transient discard**: the first :math:`N_{\\text{discard}}` iterations "
-"are discarded to eliminate transient dynamics."
+"are discarded to eliminate transient dynamics. A grid point is classified"
+" as divergent when at least one of its initial conditions becomes non-"
+"finite during this burn-in."
 msgstr ""
 "**Descarte do transiente**: as primeiras :math:`N_{\\text{discard}}` "
-"iterações são descartadas para eliminar a dinâmica transiente."
+"iterações são descartadas para eliminar a dinâmica transiente. Um ponto da "
+"grade é classificado como divergente quando ao menos uma de suas condições "
+"iniciais se torna não finita durante esse aquecimento."
 
 #: ../../background.rst:284
 msgid ""
@@ -671,29 +655,34 @@ msgstr ""
 ":math:`N_s` vetores é calculado apenas para as células marginais "
 "(``fallback_mode=1``)."
 
-#: ../../background.rst:293
+#: ../../background.rst:294
+#, python-brace-format
 msgid ""
-"**Ensemble aggregation**: :math:`\\lambda_{\\max}` is reported as the mean "
-"over all :math:`N_{\\text{IC}}` initial conditions."
+"**Ensemble aggregation**: :math:`\\lambda_{\\max}` is reported as the "
+"mean over the finite initial conditions; an initial condition that "
+"becomes non-finite only after the burn-in is discarded."
 msgstr ""
-"**Agregação de ensemble** - :math:`\\lambda_{\\max}` é reportado como a "
-"média sobre todas as :math:`N_{\\text{IC}}` condições iniciais."
+"**Agregação de ensemble**: :math:`\\lambda_{\\max}` é reportado como a média "
+"sobre as condições iniciais finitas; uma condição inicial que se torna não "
+"finita apenas após o aquecimento é descartada."
 
 #: ../../background.rst:297
 msgid "Tangent-map method and Modified Gram-Schmidt"
 msgstr "Método do mapa tangente e Gram-Schmidt Modificado"
 
-#: ../../background.rst:299
+#: ../../background.rst:301
 msgid ""
 "The tangent-map method propagates both the main orbit and a set of "
-"linearised perturbation vectors simultaneously. However, the exponential "
-"growth of these vectors would quickly cause numerical overflow or collapse "
-"(all vectors aligning with the dominant eigen-direction)."
+"linearised perturbation vectors simultaneously [Alligood1996]_. However, "
+"the exponential growth of these vectors would quickly cause numerical "
+"overflow or collapse (all vectors aligning with the dominant eigen-"
+"direction)."
 msgstr ""
 "O método do mapa tangente propaga simultaneamente a órbita principal e um "
-"conjunto de vetores de perturbação linearizados. No entanto, o crescimento "
-"exponencial desses vetores causaria rapidamente estouro numérico ou colapso "
-"(todos os vetores se alinhando com a autodireção dominante)."
+"conjunto de vetores de perturbação linearizados [Alligood1996]_. No entanto, "
+"o crescimento exponencial desses vetores causaria rapidamente estouro "
+"numérico ou colapso (todos os vetores se alinhando com a autodireção "
+"dominante)."
 
 #: ../../background.rst:302
 #, python-brace-format
@@ -723,33 +712,34 @@ msgstr ""
 msgid "Fixed-point stability"
 msgstr "Estabilidade de ponto fixo"
 
-#: ../../background.rst:315
-msgid ""
-"For the filtered Hénon map, the stability analysis also requires the "
-"Jacobian matrix of the expanded :math:`K`-dimensional system. Convergent "
-"results from Borges, Silva, and Eisencraft (2024) demonstrate that:"
-msgstr ""
-"Para o mapa de Hénon filtrado, a análise de estabilidade também requer a "
-"matriz Jacobiana do sistema expandido de dimensão :math:`K`. Resultados "
-"convergentes de Borges, Silva e Eisencraft (2024) demonstram que:"
-
 #: ../../background.rst:319
+#, python-brace-format
 msgid ""
-"The **fixed-point locations** depend primarily on the total filter gain :"
-"math:`G`."
+"For the filtered Hénon map, the fixed points satisfy :math:`G^2 p^2 + "
+"(1-\\beta)p - \\alpha = 0`, where :math:`G = \\sum_k c_k` is the filter "
+"DC gain. The positive fixed point depends on the filter only through "
+":math:`G` [BorgesCNSNS2024]_. For :math:`G = 0`, the filter output "
+"vanishes at the fixed point, :math:`x_3 = Gp = 0`, and the linearisation "
+"of the map has eigenvalues :math:`\\pm\\sqrt{\\beta}` for the two-"
+"dimensional block; for :math:`|\\beta| < 1` they lie inside the unit "
+"circle, so the fixed point is locally stable for any choice of "
+"coefficients and nearby orbits converge to it. For nonzero :math:`G`, the"
+" location of the fixed point depends on :math:`G` and the remaining "
+"dynamics also depend on the coefficient distribution and on the zero "
+"locations of the filter in the complex plane [BorgesCNSNS2024]_."
 msgstr ""
-"A **localização dos pontos fixos** depende primordialmente do ganho total :"
-"math:`G` do filtro."
-
-#: ../../background.rst:322
-msgid ""
-"The **stability** of these points is highly sensitive to the individual "
-"coefficient distribution and the zero locations of the filter in the "
-"complex plane [BorgesCNSNS2024]_."
-msgstr ""
-"A **estabilidade** desses pontos é extremamente sensível à distribuição "
-"individual dos coeficientes e à localização dos zeros do filtro no plano "
-"complexo [BorgesCNSNS2024]_."
+"Para o mapa de Hénon filtrado, os pontos fixos satisfazem :math:`G^2 p^2 + "
+"(1-\\beta)p - \\alpha = 0`, onde :math:`G = \\sum_k c_k` é o ganho DC do "
+"filtro. O ponto fixo positivo depende do filtro apenas por meio de :math:`G` "
+"[BorgesCNSNS2024]_. Para :math:`G = 0`, a saída do filtro se anula no ponto "
+"fixo, :math:`x_3 = Gp = 0`, e a linearização do mapa tem autovalores "
+":math:`\\pm\\sqrt{\\beta}` para o bloco bidimensional; para :math:`|\\beta| < "
+"1` eles ficam dentro do círculo unitário, então o ponto fixo é localmente "
+"estável para qualquer escolha de coeficientes e órbitas próximas convergem "
+"para ele. Para :math:`G` não nulo, a localização do ponto fixo depende de "
+":math:`G` e a dinâmica restante também depende da distribuição dos "
+"coeficientes e das posições dos zeros do filtro no plano complexo "
+"[BorgesCNSNS2024]_."
 
 #: ../../background.rst:325
 msgid ""
@@ -763,28 +753,37 @@ msgstr ""
 msgid "Numba JIT acceleration"
 msgstr "Aceleração via Numba JIT"
 
-#: ../../background.rst:332
+#: ../../background.rst:338
 msgid ""
-"The inner loop of the Lyapunov computation is :math:`\\mathcal{O}(N_s^3)`"
-" due to the MGS re-orthonormalisation of the :math:`N_s` tangent vectors."
-" Numba JIT compilation reduces this to practical execution times, "
-"enabling sweeps with up to :math:`N_s = 41` filter taps, "
-":math:`N_{\\text{IC}} = 25` initial conditions per grid point, and "
-":math:`N_{\\text{map}} = 3\\,000` iterations per IC, totalling :math:`40 "
-"\\times 100 = 4\\,000` grid points, each with :math:`25 \\times 3\\,000 ="
-" 75\\,000` orbit evaluations. Without Numba the same sweep requires "
-"considerably more time; with Numba JIT the full sweep takes hours on "
-"consumer hardware."
+"The full-spectrum Lyapunov computation is :math:`\\mathcal{O}(N_s^3)` per"
+" iteration due to the MGS re-orthonormalisation of the :math:`N_s` "
+"tangent vectors. The production sweep reduces this cost by propagating a "
+"single tangent vector at :math:`\\mathcal{O}(N_s)` per iteration and "
+"recomputing with the full spectrum only for marginal cells. Numba JIT "
+"compilation avoids the overhead of the Python loop, enabling sweeps with "
+"up to :math:`N_s = 41` filter coefficients, :math:`N_{\\text{IC}} = 25` "
+"initial conditions per grid point, and :math:`N_{\\text{map}} = 3\\,000` "
+"iterations per IC, totalling up to :math:`40 \\times 100 = 4\\,000` grid "
+"points per configuration (2,000 for the filter types that use even orders"
+" only). The 184-sweep campaign took 622.8 s on an Intel Core i7-8550U "
+"with eight threads (about 10 min on a four-core laptop), as reported in "
+"the JCIS manuscript; without Numba the same sweeps require considerably "
+"more time."
 msgstr ""
-"O laço interno do cálculo de Lyapunov é :math:`\\mathcal{O}(N_s^3)` devido à "
-"re-ortonormalização MGS dos :math:`N_s` vetores tangentes. A compilação JIT "
-"via Numba reduz isso a tempos de execução práticos, permitindo varreduras com "
-"até :math:`N_s = 41` coeficientes de filtro, :math:`N_{\\text{IC}} = 25` "
+"O cálculo de Lyapunov com espectro completo custa :math:`\\mathcal{O}(N_s^3)` "
+"por iteração devido à re-ortonormalização MGS dos :math:`N_s` vetores "
+"tangentes. A varredura de produção reduz esse custo propagando um único vetor "
+"tangente a :math:`\\mathcal{O}(N_s)` por iteração e recalculando com o "
+"espectro completo apenas para células marginais. A compilação JIT via Numba "
+"evita a sobrecarga do laço em Python, permitindo varreduras com até "
+":math:`N_s = 41` coeficientes de filtro, :math:`N_{\\text{IC}} = 25` "
 "condições iniciais por ponto da grade e :math:`N_{\\text{map}} = 3\\,000` "
-"iterações por CI, totalizando :math:`40 \\times 100 = 4\\,000` pontos de "
-"grade, cada um com :math:`25 \\times 3\\,000 = 75\\,000` avaliações de "
-"órbita. Sem Numba, a mesma varredura exige consideravelmente mais tempo; com "
-"Numba JIT, a varredura completa leva horas em hardware de consumo."
+"iterações por condição inicial, totalizando até :math:`40 \\times 100 = "
+"4\\,000` pontos de grade por configuração (2.000 para os tipos de filtro que "
+"usam apenas ordens pares). A campanha de 184 varreduras levou 622,8 s em um "
+"Intel Core i7-8550U com oito threads (cerca de 10 min em um notebook de "
+"quatro núcleos), como reportado no manuscrito JCIS; sem Numba, as mesmas "
+"varreduras exigem consideravelmente mais tempo."
 
 #: ../../background.rst:343
 msgid "Pecora-Carroll synchronisation"
@@ -794,42 +793,53 @@ msgstr "Sincronização de Pecora-Carroll"
 msgid "Principle"
 msgstr "Princípio"
 
-#: ../../background.rst:348
+#: ../../background.rst:358
 #, python-brace-format
 msgid ""
-"The receiver runs a copy of the transmitter's chaotic oscillator driven by "
-"the received signal. This is formalised as a **conditional response "
-"subsystem**: given a master chaotic system with state vector :math:"
-"`\\mathbf{x}(t)`, a slave subsystem is synchronised when:"
+"The receiver runs a copy of the transmitter's chaotic oscillator driven "
+"by the received signal. This is formalised as a **conditional response "
+"subsystem**: given a master chaotic system with state vector "
+":math:`\\mathbf{x}[n]`, a slave subsystem is synchronised when:"
 msgstr ""
-"O receptor executa uma cópia do oscilador caótico do transmissor "
-"impulsionada pelo sinal recebido. Isso é formalizado como um **subsistema de "
-"resposta condicional**: dado um sistema caótico mestre com vetor de estado :"
-"math:`\\mathbf{x}(t)`, um subsistema escravo está sincronizado quando:"
+"O receptor executa uma cópia do oscilador caótico do transmissor acionada "
+"pelo sinal recebido. Isso é formalizado como um **subsistema de resposta "
+"condicional**: dado um sistema caótico mestre com vetor de estado "
+":math:`\\mathbf{x}[n]`, um subsistema escravo está sincronizado quando:"
 
-#: ../../background.rst:353
+#: ../../background.rst:363
 msgid ""
-"\\|\\mathbf{x}(t) - \\hat{\\mathbf{x}}(t)\\| \\to 0\n"
-"\\quad \\text{as} \\quad t \\to \\infty"
+"\\|\\mathbf{x}[n] - \\hat{\\mathbf{x}}[n]\\| \\to 0\n"
+"\\quad \\text{as} \\quad n \\to \\infty"
 msgstr ""
-"\\|\\mathbf{x}(t) - \\hat{\\mathbf{x}}(t)\\| \\to 0\n"
-"\\quad \\text{as} \\quad t \\to \\infty"
+"\\|\\mathbf{x}[n] - \\hat{\\mathbf{x}}[n]\\| \\to 0\n"
+"\\quad \\text{as} \\quad n \\to \\infty"
 
-#: ../../background.rst:358
-msgid "where :math:`\\hat{\\mathbf{x}}(t)` is the receiver state."
-msgstr "onde :math:`\\hat{\\mathbf{x}}(t)` é o estado do receptor."
+#: ../../background.rst:368
+msgid "where :math:`\\hat{\\mathbf{x}}[n]` is the receiver state."
+msgstr "onde :math:`\\hat{\\mathbf{x}}[n]` é o estado do receptor."
 
-#: ../../background.rst:360
+#: ../../background.rst:370
+#, python-brace-format
 msgid ""
-"The **necessary condition** for convergence is that all **conditional "
-"Lyapunov exponents** of the slave subsystem are negative, ensuring that "
-"perturbations in the state difference are attenuated over iterations "
-"[PecoraCarroll90]_ [Williams01]_."
+"A sufficient condition for convergence is that the **conditional Lyapunov"
+" exponents** of the slave subsystem are negative, so that perturbations "
+"in the state difference are attenuated over iterations [Pecora1990]_. For"
+" the unfiltered Hénon map, the error state of a receiver driven by the "
+"transmitted signal obeys :math:`e_1[n+1] = \\beta e_2[n]` and "
+":math:`e_2[n+1] = e_1[n]`, with eigenvalues :math:`\\pm\\sqrt{\\beta}`; "
+"for :math:`|\\beta| < 1` the error tends to zero. Inserting the same FIR "
+"filter in both transmitter and receiver preserves this synchronisation "
+"condition for any choice of coefficients [Fontes2016]_."
 msgstr ""
-"A **condição necessária** para convergência é que todos os **expoentes de "
-"Lyapunov condicionais** do subsistema escravo sejam negativos, garantindo "
-"que perturbações na diferença de estado sejam atenuadas ao longo das "
-"iterações [PecoraCarroll90]_ [Williams01]_."
+"Uma condição suficiente para convergência é que os **expoentes de Lyapunov "
+"condicionais** do subsistema escravo sejam negativos, de modo que "
+"perturbações na diferença de estados sejam atenuadas ao longo das iterações "
+"[Pecora1990]_. Para o mapa de Hénon não filtrado, o estado de erro de um "
+"receptor acionado pelo sinal transmitido obedece a :math:`e_1[n+1] = \\beta "
+"e_2[n]` e :math:`e_2[n+1] = e_1[n]`, com autovalores "
+":math:`\\pm\\sqrt{\\beta}`; para :math:`|\\beta| < 1` o erro tende a zero. "
+"Inserir o mesmo filtro FIR no transmissor e no receptor preserva essa "
+"condição de sincronização para qualquer escolha de coeficientes [Fontes2016]_."
 
 #: ../../background.rst:366
 msgid "Receiver equations for the 2-D Hénon"
@@ -859,113 +869,194 @@ msgstr ""
 "linearidade. Em vez disso, é impulsionado por :math:`r[n]`, que carrega o "
 "estado do transmissor mais a mensagem incorporada."
 
-#: ../../background.rst:380
+#: ../../background.rst:395
 msgid ""
-"After a short transient (typically 200 to 500 iterations), the receiver "
-"state converges: :math:`y_1[n] \\approx x_1[n]`. The message is then "
-"recovered by subtracting the local estimate:"
+"After the initial transient, the receiver state converges: :math:`y_1[n] "
+"\\approx x_1[n]`. The message is then recovered by subtracting the local "
+"estimate:"
 msgstr ""
-"Após um transiente curto (tipicamente 200 a 500 iterações), o estado do "
-"receptor converge: :math:`y_1[n] \\approx x_1[n]`. A mensagem é então "
-"recuperada subtraindo a estimativa local:"
+"Após o transiente inicial, o estado do receptor converge: :math:`y_1[n] "
+"\\approx x_1[n]`. A mensagem é então recuperada subtraindo a estimativa local:"
 
 #: ../../background.rst:384
 #, python-brace-format
 msgid "\\hat{m}[n] \\approx m[n] = \\frac{r[n] - y_1[n]}{\\mu}"
 msgstr "\\hat{m}[n] \\approx m[n] = \\frac{r[n] - y_1[n]}{\\mu}"
 
-#: ../../background.rst:388
+#: ../../background.rst:403
 msgid ""
-"where :math:`\\mu` is the modulation depth (a small positive constant, "
-"typically 0.01)."
+"where :math:`\\mu` is the modulation depth (a small positive constant; "
+":math:`\\mu = 0.01` in the communication experiments)."
 msgstr ""
 "onde :math:`\\mu` é a profundidade de modulação (uma constante positiva "
-"pequena, tipicamente 0,01)."
+"pequena; :math:`\\mu = 0.01` nos experimentos de comunicação)."
 
 #: ../../background.rst:392
 msgid "References"
 msgstr "Referências"
 
-#: ../../background.rst:394
+#: ../../background.rst:409
 msgid ""
-"M. S. Baptista. \"Chaos-based communication systems: Current trends and "
-"challenges.\" Springer, 2021."
+"K. T. Alligood, T. D. Sauer, J. A. Yorke. *Chaos: An Introduction to "
+"Dynamical Systems*. Springer-Verlag New York, 1996. DOI: 10.1007/b97589"
 msgstr ""
-"M. S. Baptista. \"Chaos-based communication systems: Current trends and "
-"challenges.\" Springer, 2021."
+"K. T. Alligood, T. D. Sauer, J. A. Yorke. *Chaos: An Introduction to "
+"Dynamical Systems*. Springer-Verlag New York, 1996. DOI: 10.1007/b97589"
 
-#: ../../background.rst:399
+#: ../../background.rst:413
 msgid ""
-"V. S. Borges, M. Eisencraft. \"A Filtered Hénon Map.\" Chaos, Solitons & "
-"Fractals, vol. 165, p. 112865, 2022."
+"G. Alvarez, F. Montoya, M. Romera, G. Pastor. \"Cryptanalysis of a "
+"chaotic secure communication system.\" *Physics Letters A*, vol. 306, no."
+" 4, pp. 200-205, 2003. DOI: 10.1016/S0375-9601(02)01502-5"
 msgstr ""
-"V. S. Borges, M. Eisencraft. \"A Filtered Hénon Map.\" Chaos, Solitons & "
-"Fractals, vol. 165, p. 112865, 2022."
+"G. Alvarez, F. Montoya, M. Romera, G. Pastor. \"Cryptanalysis of a chaotic "
+"secure communication system.\" *Physics Letters A*, vol. 306, no. 4, pp. "
+"200-205, 2003. DOI: 10.1016/S0375-9601(02)01502-5"
 
-#: ../../background.rst:403
+#: ../../background.rst:418
 msgid ""
-"V. S. Borges, M. T. M. Silva, M. Eisencraft. \"Chaotic Properties of an "
-"FIR Filtered Hénon Map.\" Communications in Nonlinear Science and "
-"Numerical Simulation, vol. 131, p. 107845, 2024."
+"G. Alvarez, S. Li. \"Some basic cryptographic requirements for chaos-"
+"based cryptosystems.\" *International Journal of Bifurcation and Chaos*, "
+"vol. 16, no. 8, pp. 2129-2151, 2006. DOI: 10.1142/S0218127406015970"
 msgstr ""
-"V. S. Borges, M. T. M. Silva, M. Eisencraft. \"Chaotic Properties of an FIR "
-"Filtered Hénon Map.\" Communications in Nonlinear Science and Numerical "
-"Simulation, vol. 131, p. 107845, 2024."
-
-#: ../../background.rst:406
-msgid ""
-"R. Fontes, M. Eisencraft. \"A digital bandlimited chaotic communication "
-"system.\" Commun. Nonlinear Sci. Numer. Simul., vol. 37, pp. 374--385, 2016."
-msgstr ""
-"R. Fontes, M. Eisencraft. \"A digital bandlimited chaotic communication "
-"system.\" Commun. Nonlinear Sci. Numer. Simul., vol. 37, pp. 374-385, 2016."
-
-#: ../../background.rst:411
-msgid ""
-"M. Hénon. \"A two-dimensional mapping with a strange attractor.\" Commun. "
-"Math. Phys., vol. 50, pp. 69--77, 1976."
-msgstr ""
-"M. Hénon. \"A two-dimensional mapping with a strange attractor.\" Commun. "
-"Math. Phys., vol. 50, pp. 69-77, 1976."
-
-#: ../../background.rst:416
-msgid ""
-"E. V. Oliveira, R. Filgueiras. \"A importância da segurança da informação "
-"para as organizações.\" Revista Alomorfia, v. 6, n. 1, pp. 438--447, 2022."
-msgstr ""
-"E. V. Oliveira, R. Filgueiras. \"A importância da segurança da informação "
-"para as organizações.\" Revista Alomorfia, v. 6, n. 1, pp. 438-447, 2022."
-
-#: ../../background.rst:420
-msgid ""
-"A. V. Oppenheim, R. W. Schafer. \"Discrete-Time Signal Processing.\" 3rd "
-"ed., Pearson, 2009."
-msgstr ""
-"A. V. Oppenheim, R. W. Schafer. \"Discrete-Time Signal Processing.\" 3ª ed., "
-"Pearson, 2009."
+"G. Alvarez, S. Li. \"Some basic cryptographic requirements for chaos-based "
+"cryptosystems.\" *International Journal of Bifurcation and Chaos*, vol. 16, "
+"no. 8, pp. 2129-2151, 2006. DOI: 10.1142/S0218127406015970"
 
 #: ../../background.rst:423
 msgid ""
-"L. M. Pecora, T. L. Carroll. \"Synchronization in chaotic systems.\" "
-"Physical Review Letters, v. 64, n. 8, p. 821, 1990."
+"M. S. Baptista. \"Chaos for Communication.\" *Nonlinear Dynamics*, vol. "
+"105, no. 2, pp. 1821-1841, 2021. DOI: 10.1007/s11071-021-06644-4"
 msgstr ""
-"L. M. Pecora, T. L. Carroll. \"Synchronization in chaotic systems.\" "
-"Physical Review Letters, v. 64, n. 8, p. 821, 1990."
+"M. S. Baptista. \"Chaos for Communication.\" *Nonlinear Dynamics*, vol. 105, "
+"no. 2, pp. 1821-1841, 2021. DOI: 10.1007/s11071-021-06644-4"
 
-#: ../../background.rst:427
+#: ../../background.rst:428
 msgid ""
-"A. Sapinski. \"The Importance and Challenges of Information Security in the "
-"Digital Age.\" Scientific Journal of Bielsko-Biala School of Finance and "
-"Law, v. 1, pp. 52--55, 2023."
+"V. S. Borges, M. Eisencraft. \"A Filtered Hénon Map.\" *Chaos, Solitons &"
+" Fractals*, vol. 165, p. 112865, 2022. DOI: 10.1016/j.chaos.2022.112865"
 msgstr ""
-"A. Sapinski. \"The Importance and Challenges of Information Security in the "
-"Digital Age.\" Scientific Journal of Bielsko-Biala School of Finance and "
-"Law, v. 1, pp. 52-55, 2023."
+"V. S. Borges, M. Eisencraft. \"A Filtered Hénon Map.\" *Chaos, Solitons & "
+"Fractals*, vol. 165, p. 112865, 2022. DOI: 10.1016/j.chaos.2022.112865"
 
-#: ../../background.rst:432
+#: ../../background.rst:433
 msgid ""
-"C. Williams. \"Chaotic communications over radio channels.\" IEEE Trans. "
-"Circuits Syst. I, v. 48, n. 12, pp. 1394--1404, 2001."
+"V. S. Borges, M. T. M. Silva, M. Eisencraft. \"Chaotic Properties of an "
+"FIR Filtered Hénon Map.\" *Communications in Nonlinear Science and "
+"Numerical Simulation*, vol. 131, p. 107845, 2024. DOI: "
+"10.1016/j.cnsns.2024.107845"
 msgstr ""
-"C. Williams. \"Chaotic communications over radio channels.\" IEEE Trans. "
-"Circuits Syst. I, v. 48, n. 12, pp. 1394-1404, 2001."
+"V. S. Borges, M. T. M. Silva, M. Eisencraft. \"Chaotic Properties of an FIR "
+"Filtered Hénon Map.\" *Communications in Nonlinear Science and Numerical "
+"Simulation*, vol. 131, p. 107845, 2024. DOI: 10.1016/j.cnsns.2024.107845"
+
+#: ../../background.rst:438
+msgid ""
+"M. Eisencraft, R. D. Fanganiello, L. A. Baccalá. \"Synchronization of "
+"Discrete-Time Chaotic Systems in Bandlimited Channels.\" *Mathematical "
+"Problems in Engineering*, vol. 2009, pp. 1-12, 2009. DOI: "
+"10.1155/2009/207971"
+msgstr ""
+"M. Eisencraft, R. D. Fanganiello, L. A. Baccalá. \"Synchronization of "
+"Discrete-Time Chaotic Systems in Bandlimited Channels.\" *Mathematical "
+"Problems in Engineering*, vol. 2009, pp. 1-12, 2009. DOI: 10.1155/2009/207971"
+
+#: ../../background.rst:443
+msgid ""
+"R. T. Fontes, M. Eisencraft. \"A Digital Bandlimited Chaos-Based "
+"Communication System.\" *Communications in Nonlinear Science and "
+"Numerical Simulation*, vol. 37, pp. 374-385, 2016. DOI: "
+"10.1016/j.cnsns.2015.12.023"
+msgstr ""
+"R. T. Fontes, M. Eisencraft. \"A Digital Bandlimited Chaos-Based "
+"Communication System.\" *Communications in Nonlinear Science and Numerical "
+"Simulation*, vol. 37, pp. 374-385, 2016. DOI: 10.1016/j.cnsns.2015.12.023"
+
+#: ../../background.rst:448
+msgid ""
+"J. A. C. Gallas. \"Structure of the Parameter Space of the Hénon Map.\" "
+"*Physical Review Letters*, vol. 70, no. 18, pp. 2714-2717, 1993. DOI: "
+"10.1103/PhysRevLett.70.2714"
+msgstr ""
+"J. A. C. Gallas. \"Structure of the Parameter Space of the Hénon Map.\" "
+"*Physical Review Letters*, vol. 70, no. 18, pp. 2714-2717, 1993. DOI: "
+"10.1103/PhysRevLett.70.2714"
+
+#: ../../background.rst:453
+msgid ""
+"F. J. Harris. \"On the Use of Windows for Harmonic Analysis With the "
+"Discrete Fourier Transform.\" *Proceedings of the IEEE*, vol. 66, no. 1, "
+"pp. 51-83, 1978. DOI: 10.1109/PROC.1978.10837"
+msgstr ""
+"F. J. Harris. \"On the Use of Windows for Harmonic Analysis With the Discrete "
+"Fourier Transform.\" *Proceedings of the IEEE*, vol. 66, no. 1, pp. 51-83, "
+"1978. DOI: 10.1109/PROC.1978.10837"
+
+#: ../../background.rst:458
+msgid ""
+"M. Hénon. \"A Two-Dimensional Mapping With a Strange Attractor.\" "
+"*Communications in Mathematical Physics*, vol. 50, no. 1, pp. 69-77, "
+"1976. DOI: 10.1007/BF01608556"
+msgstr ""
+"M. Hénon. \"A Two-Dimensional Mapping With a Strange Attractor.\" "
+"*Communications in Mathematical Physics*, vol. 50, no. 1, pp. 69-77, 1976. "
+"DOI: 10.1007/BF01608556"
+
+#: ../../background.rst:463
+msgid ""
+"G. Kaddoum. \"Wireless Chaos-Based Communication Systems: A Comprehensive"
+" Survey.\" *IEEE Access*, vol. 4, pp. 2621-2648, 2016. DOI: "
+"10.1109/ACCESS.2016.2572730"
+msgstr ""
+"G. Kaddoum. \"Wireless Chaos-Based Communication Systems: A Comprehensive "
+"Survey.\" *IEEE Access*, vol. 4, pp. 2621-2648, 2016. DOI: "
+"10.1109/ACCESS.2016.2572730"
+
+#: ../../background.rst:468
+msgid ""
+"A. Mukherjee, S. A. A. Fakoorian, J. Huang, A. L. Swindlehurst. "
+"\"Principles of Physical Layer Security in Multiuser Wireless Networks: A"
+" Survey.\" *IEEE Communications Surveys & Tutorials*, vol. 16, no. 3, pp."
+" 1550-1573, 2014. DOI: 10.1109/SURV.2014.012314.00178"
+msgstr ""
+"A. Mukherjee, S. A. A. Fakoorian, J. Huang, A. L. Swindlehurst. \"Principles "
+"of Physical Layer Security in Multiuser Wireless Networks: A Survey.\" *IEEE "
+"Communications Surveys & Tutorials*, vol. 16, no. 3, pp. 1550-1573, 2014. "
+"DOI: 10.1109/SURV.2014.012314.00178"
+
+#: ../../background.rst:474
+msgid ""
+"A. V. Oppenheim, R. W. Schafer. *Discrete-Time Signal Processing*. 3rd "
+"ed. Prentice Hall, 2009. ISBN: 978-0131988422"
+msgstr ""
+"A. V. Oppenheim, R. W. Schafer. *Discrete-Time Signal Processing*. 3rd ed. "
+"Prentice Hall, 2009. ISBN: 978-0131988422"
+
+#: ../../background.rst:478
+msgid ""
+"L. M. Pecora, T. L. Carroll. \"Synchronization in Chaotic Systems.\" "
+"*Physical Review Letters*, vol. 64, no. 8, pp. 821-824, 1990. DOI: "
+"10.1103/PhysRevLett.64.821"
+msgstr ""
+"L. M. Pecora, T. L. Carroll. \"Synchronization in Chaotic Systems.\" "
+"*Physical Review Letters*, vol. 64, no. 8, pp. 821-824, 1990. DOI: "
+"10.1103/PhysRevLett.64.821"
+
+#: ../../background.rst:483
+msgid ""
+"J. C. Sprott. *Chaos and Time-Series Analysis*. Oxford University Press, "
+"2003. ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001"
+msgstr ""
+"J. C. Sprott. *Chaos and Time-Series Analysis*. Oxford University Press, "
+"2003. ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001"
+
+#: ../../background.rst:487
+msgid ""
+"A. Wolf, J. B. Swift, H. L. Swinney, J. A. Vastano. \"Determining "
+"Lyapunov Exponents From a Time Series.\" *Physica D: Nonlinear "
+"Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: "
+"10.1016/0167-2789(85)90011-9"
+msgstr ""
+"A. Wolf, J. B. Swift, H. L. Swinney, J. A. Vastano. \"Determining Lyapunov "
+"Exponents From a Time Series.\" *Physica D: Nonlinear Phenomena*, vol. 16, "
+"no. 3, pp. 285-317, 1985. DOI: 10.1016/0167-2789(85)90011-9"

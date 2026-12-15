@@ -181,10 +181,3 @@ Known limitations
   tapering.  The chaotic map is sensitive to the exact coefficient
   magnitudes, which is why the FIR bank is precomputed once rather
   than reconstructed per grid point.
-
-References
-----------
-
-.. [Harris1978] F. J. Harris, "On the use of windows for harmonic analysis
-   with the discrete Fourier transform," *Proceedings of the IEEE*,
-   vol. 66, no. 1, pp. 51-83, 1978.

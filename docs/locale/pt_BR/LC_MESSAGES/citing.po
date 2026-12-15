@@ -57,15 +57,29 @@ msgstr ""
 "Versão 0.8.0: `10.5281/zenodo.22740318 <https://doi.org/10.5281/"
 "zenodo.22740318>`_"
 
-#: ../../citing.rst:37
+#: ../../citing.rst:39
+msgid "The manuscripts that use this package are:"
+msgstr "Os manuscritos que usam este pacote são:"
+
+#: ../../citing.rst:41
 msgid ""
-"The manuscript that uses this package is *\"Analysis of the Chaotic Regime "
-"in the Filtered Hénon Map: Effect of FIR Filter Type and Design Window\"* "
-"(sources in ``articles/jcis/article.tex``)."
+"*\"Análise da preservação do regime caótico no mapa de Hénon com filtros "
+"FIR\"* (2026), the undergraduate final project article in Portuguese "
+"(sources in ``articles/pfc/artigo.tex``);"
 msgstr ""
-"O manuscrito que faz uso deste pacote é *\"Analysis of the Chaotic Regime in "
-"the Filtered Hénon Map: Effect of FIR Filter Type and Design Window\"* "
-"(fontes em ``articles/jcis/article.tex``)."
+"*\"Análise da preservação do regime caótico no mapa de Hénon com filtros "
+"FIR\"* (2026), o artigo de trabalho de conclusão de curso em português "
+"(fontes em ``articles/pfc/artigo.tex``);"
+
+#: ../../citing.rst:44
+msgid ""
+"*\"Analysis of the Chaotic Regime in the Filtered Hénon Map: Effect of "
+"FIR Filter Type and Design Window\"* (2026), the journal manuscript in "
+"English (sources in ``articles/jcis/article.tex``)."
+msgstr ""
+"*\"Analysis of the Chaotic Regime in the Filtered Hénon Map: Effect of FIR "
+"Filter Type and Design Window\"* (2026), o manuscrito de periódico em "
+"inglês (fontes em ``articles/jcis/article.tex``)."
 
 #: ../../citing.rst:42
 msgid "License"

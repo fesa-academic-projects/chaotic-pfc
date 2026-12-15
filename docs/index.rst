@@ -11,7 +11,7 @@ band-limited channels, and demodulation through chaos synchronisation at
 the receiver. It is backed by a rigorous Lyapunov-exponent analysis of
 the underlying nonlinear dynamics. The library also includes a full
 numerical study that classifies regions of the (filter order, cutoff
-frequency) parameter space as chaotic, periodic, or divergent.
+frequency) parameter space as chaotic, non-chaotic, or divergent.
 
 .. admonition:: Status
    :class: note
@@ -74,7 +74,7 @@ Quick start
    chaotic-pfc run all --no-display --quick-sweep
 
 The ``--quick-sweep`` flag runs the full pipeline with a reduced
-Lyapunov grid, taking seconds of compute time rather than hours, and is
+Lyapunov grid, taking seconds of compute time rather than minutes, and is
 sufficient to smoke-test every component. Remove it to execute the
 full-resolution sweep.
 

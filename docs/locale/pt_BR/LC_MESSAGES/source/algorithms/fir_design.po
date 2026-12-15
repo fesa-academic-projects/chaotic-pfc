@@ -473,17 +473,3 @@ msgstr ""
 "janelamento.  O mapa caótico é sensível às magnitudes exatas dos "
 "coeficientes, razão pela qual o banco FIR é pré-computado uma vez em vez "
 "de reconstruído por ponto da grade."
-
-#: ../../source/algorithms/fir_design.rst:186
-msgid "References"
-msgstr "Referências"
-
-#: ../../source/algorithms/fir_design.rst:188
-msgid ""
-"F. J. Harris, \"On the use of windows for harmonic analysis with the "
-"discrete Fourier transform,\" *Proceedings of the IEEE*, vol. 66, no. 1, pp. "
-"51-83, 1978."
-msgstr ""
-"F. J. Harris, \"On the use of windows for harmonic analysis with the "
-"discrete Fourier transform,\" *Proceedings of the IEEE*, vol. 66, no. 1, pp. "
-"51-83, 1978."

@@ -287,3 +287,155 @@ RPN
 ``test_round_half_up_percentages``; Semgrep ``numpy-round``
 ``test_latex_probe_failure_falls_back_to_mathtext``
 ``TestThreadDeterminism``
+
+# New identities introduced by the documentation alignment.
+# background.po
+x_1[n+1] &= \alpha - x_1[n]^2 + \beta \, x_2[n] \\nx_2[n+1] &= x_1[n]
+x_1[n+1] = \alpha - x_1[n]^2 + \beta \, x_2[n]
+x_1[n+1] = \alpha - (c_0 x_1[n] + c_1 x_1[n-1])^2 + \beta \, x_2[n]
+K = N_s \quad (N_s \ge 3), \qquad K = 2 \quad (N_s \le 2),
+\lambda_{\max} = \lim_{n \to \infty} \frac{1}{n}n\sum_{k=1}^{n} \ln \frac{\| \delta \mathbf{x}_k \|}n {\| \delta \mathbf{x}_0 \|}
+y_1[n+1] &= \alpha - r[n]^2 + \beta \, y_2[n] \\ny_2[n+1] &= y_1[n]
+\hat{m}[n] \approx m[n] = \frac{r[n] - y_1[n]}{\mu}
+K. T. Alligood, T. D. Sauer, J. A. Yorke. *Chaos: An Introduction to Dynamical Systems*. Springer-Verlag New York, 1996. DOI: 10.1007/b97589
+G. Alvarez, F. Montoya, M. Romera, G. Pastor. "Cryptanalysis of a chaotic secure communication system." *Physics Letters A*, vol. 306, no. 4, pp. 200-205, 2003. DOI: 10.1016/S0375-9601(02)01502-5
+G. Alvarez, S. Li. "Some basic cryptographic requirements for chaos-based cryptosystems." *International Journal of Bifurcation and Chaos*, vol. 16, no. 8, pp. 2129-2151, 2006. DOI: 10.1142/S0218127406015970
+M. S. Baptista. "Chaos for Communication." *Nonlinear Dynamics*, vol. 105, no. 2, pp. 1821-1841, 2021. DOI: 10.1007/s11071-021-06644-4
+V. S. Borges, M. Eisencraft. "A Filtered Hénon Map." *Chaos, Solitons & Fractals*, vol. 165, p. 112865, 2022. DOI: 10.1016/j.chaos.2022.112865
+V. S. Borges, M. T. M. Silva, M. Eisencraft. "Chaotic Properties of an FIR Filtered Hénon Map." *Communications in Nonlinear Science and Numerical Simulation*, vol. 131, p. 107845, 2024. DOI: 10.1016/j.cnsns.2024.107845
+M. Eisencraft, R. D. Fanganiello, L. A. Baccalá. "Synchronization of Discrete-Time Chaotic Systems in Bandlimited Channels." *Mathematical Problems in Engineering*, vol. 2009, pp. 1-12, 2009. DOI: 10.1155/2009/207971
+R. T. Fontes, M. Eisencraft. "A Digital Bandlimited Chaos-Based Communication System." *Communications in Nonlinear Science and Numerical Simulation*, vol. 37, pp. 374-385, 2016. DOI: 10.1016/j.cnsns.2015.12.023
+J. A. C. Gallas. "Structure of the Parameter Space of the Hénon Map." *Physical Review Letters*, vol. 70, no. 18, pp. 2714-2717, 1993. DOI: 10.1103/PhysRevLett.70.2714
+F. J. Harris. "On the Use of Windows for Harmonic Analysis With the Discrete Fourier Transform." *Proceedings of the IEEE*, vol. 66, no. 1, pp. 51-83, 1978. DOI: 10.1109/PROC.1978.10837
+M. Hénon. "A Two-Dimensional Mapping With a Strange Attractor." *Communications in Mathematical Physics*, vol. 50, no. 1, pp. 69-77, 1976. DOI: 10.1007/BF01608556
+G. Kaddoum. "Wireless Chaos-Based Communication Systems: A Comprehensive Survey." *IEEE Access*, vol. 4, pp. 2621-2648, 2016. DOI: 10.1109/ACCESS.2016.2572730
+A. Mukherjee, S. A. A. Fakoorian, J. Huang, A. L. Swindlehurst. "Principles of Physical Layer Security in Multiuser Wireless Networks: A Survey." *IEEE Communications Surveys & Tutorials*, vol. 16, no. 3, pp. 1550-1573, 2014. DOI: 10.1109/SURV.2014.012314.00178
+A. V. Oppenheim, R. W. Schafer. *Discrete-Time Signal Processing*. 3rd ed. Prentice Hall, 2009. ISBN: 978-0131988422
+L. M. Pecora, T. L. Carroll. "Synchronization in Chaotic Systems." *Physical Review Letters*, vol. 64, no. 8, pp. 821-824, 1990. DOI: 10.1103/PhysRevLett.64.821
+J. C. Sprott. *Chaos and Time-Series Analysis*. Oxford University Press, 2003. ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001
+A. Wolf, J. B. Swift, H. L. Swinney, J. A. Vastano. "Determining Lyapunov Exponents From a Time Series." *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: 10.1016/0167-2789(85)90011-9
+
+# validation.po
+:math:`\lambda_1`
+:math:`\lambda_2`
+:math:`\lambda_1 + \lambda_2`
+Wolf et al. (1985) [1]_
+:math:`+0.418`
+:math:`-1.622`
+:math:`-1.204`
+Sprott (2003) [2]_
+:math:`+0.4192`
+:math:`-1.6232`
+:math:`-1.2040`
+:math:`\ln|\beta| = \ln(0.3)`
+n/a
+:math:`-1.203\,973`
+:math:`+0.417\,567`
+:math:`-1.621\,539`
+:math:`\lambda_1` vs. Wolf 1985
+:math:`\lambda_1` vs. Sprott 2003
+:math:`\lambda_2` vs. Wolf 1985
+:math:`\lambda_2` vs. Sprott 2003
+\lambda_1 + \lambda_2 = \ln|\det J| = \ln \beta.
+A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, "Determining Lyapunov exponents from a time series," *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_
+J. C. Sprott, *Chaos and Time-Series Analysis*, Oxford University Press, 2003, Section 5.2. ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001
+
+# testing.po
+``henon_standard``
+``henon_filtered``
+``lyapunov_henon2d``
+``binary_message``
+``sinusoidal_message``
+``area_summary``
+``lmax_statistics``
+``consolidate_kaiser``
+``max_examples``
+``dev``
+50
+``ci``
+500
+Fuzzing
+Benchmark
+``test_henon_standard_1000_iters``
+``test_henon_generalised_1000_iters``
+``test_henon_filtered_1000_iters``
+``test_henon_order_n_1000_iters``
+``test_henon_standard_10000_iters``
+``test_lyapunov_henon2d_2000_iters``
+``test_lyapunov_max_4d_2000_iters``
+``test_lyapunov_ensemble_25_ics``
+``test_mini_sweep_30_points``
+
+# architecture.po
+``dynamics``
+``comms``
+``sweep``
+``stats``
+``plotting``
+``checkpoints``
+``cli``
+``config``
+
+# tutorial.po
+Tutorial
+
+# index.po
+Tutorial
+
+# symbols.po
+:math:`\alpha`
+:func:`~chaotic_pfc.dynamics.maps.henon_standard`, :func:`~chaotic_pfc.dynamics.maps.henon_generalised`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``
+:math:`\beta`
+:math:`\mu`
+:func:`~chaotic_pfc.comms.transmitter.transmit`, :func:`~chaotic_pfc.comms.receiver.receive`
+:math:`N_s`
+``_sweep_kernel``, :func:`~chaotic_pfc.sweep.precompute_fir_bank`
+:math:`N_z = N_s - 1`
+``n_samples``
+:func:`~chaotic_pfc.config.CommConfig`, :func:`~chaotic_pfc.dynamics.signals.binary_message`
+:math:`\omega_c`, :math:`f_c`
+:func:`~chaotic_pfc.sweep.precompute_fir_bank`, :func:`~chaotic_pfc.config.InternalFIRConfig`
+:math:`c_k`, :math:`b_k`
+:func:`~chaotic_pfc.dynamics.maps.henon_order_n`, ``_henon_nN_inplace``
+:math:`G`
+``_sweep_kernel``, ``_fixed_point_positive``, ``_fixed_triplet``
+:math:`u_n`
+:math:`x_n, y_n`
+:func:`~chaotic_pfc.dynamics.maps.henon_standard`, :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`
+:math:`\lambda_1`, :math:`\lambda_{\max}`
+:func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, ``_sweep_kernel``
+:math:`s[n]`
+:func:`~chaotic_pfc.comms.transmitter.transmit`
+:math:`r[n]`
+:func:`~chaotic_pfc.comms.receiver.receive`, :func:`~chaotic_pfc.comms.channel.awgn`
+:math:`m[n]`
+:func:`~chaotic_pfc.dynamics.signals.binary_message`
+:math:`\hat{m}[n]`
+:func:`~chaotic_pfc.comms.receiver.receive`
+:math:`\beta_K`
+:func:`~chaotic_pfc.sweep.precompute_fir_bank`, ``run_beta_sweep``
+:math:`N_{\text{discard}}`
+:func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, :func:`~chaotic_pfc.config.LyapunovConfig`
+:math:`N_{\text{IC}}`
+:func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d_ensemble`, ``_sweep_kernel``
+:math:`\text{SNR}`, :math:`E_b/N_0`
+:func:`~chaotic_pfc.comms.channel.awgn`
+:math:`\text{BER}`
+:func:`~chaotic_pfc.comms.metrics.comm_metrics`
+**cobertura caótica**
+**janela de projeto**
+**ponto fixo**
+checkpoint
+**checkpoint** (``.npz``)
+**checkpoint**
+passa-baixas, passa-altas, passa-faixa, rejeita-faixa
+
+# source/algorithms/sweep.po
+\text{cost} \approx N_{\text{orders}} \times N_{\text{cutoffs}}n\times N_{\text{CI}} \times N_{\text{map}}n\times \left[ O(N_s) + f \cdot O(N_s^2 + N_s^3/K) \right]
+\left| \bar{\lambda}_k - \bar{\lambda}_{k-K} \right|n< \varepsilon \quad \text{for } M \text{ consecutive checkpoints}
+
+# citing.po
+Software
+
+# background.po
+\|\mathbf{x}[n] - \hat{\mathbf{x}}[n]\| \to 0n\quad \text{as} \quad n \to \infty

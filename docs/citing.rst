@@ -36,9 +36,14 @@ Identifiers
 * Version 0.8.0:
   `10.5281/zenodo.22740318 <https://doi.org/10.5281/zenodo.22740318>`_
 
-The manuscript that uses this package is *"Analysis of the Chaotic Regime
-in the Filtered Hénon Map: Effect of FIR Filter Type and Design Window"*
-(sources in ``articles/jcis/article.tex``).
+The manuscripts that use this package are:
+
+* *"Análise da preservação do regime caótico no mapa de Hénon com filtros
+  FIR"* (2026), the undergraduate final project article in Portuguese
+  (sources in ``articles/pfc/artigo.tex``);
+* *"Analysis of the Chaotic Regime in the Filtered Hénon Map: Effect of FIR
+  Filter Type and Design Window"* (2026), the journal manuscript in English
+  (sources in ``articles/jcis/article.tex``).
 
 License
 -------

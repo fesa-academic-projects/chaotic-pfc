@@ -164,11 +164,3 @@ Known limitations
 - **QR cost.**  The :math:`O(D^3)` QR step is the bottleneck.  For the
   4‑D filtered system, each iteration is ~10× more expensive than for
   the 2‑D standard map.
-
-References
-----------
-
-.. [Wolf1985] A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano,
-   "Determining Lyapunov exponents from a time series,"
-   *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985.
-   DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_

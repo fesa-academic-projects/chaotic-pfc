@@ -331,15 +331,3 @@ msgid ""
 msgstr ""
 "**Custo do QR.**  O passo QR :math:`O(D^3)` é o gargalo.  Para o sistema "
 "filtrado 4-D, cada iteração é ~10× mais cara do que para o mapa padrão 2-D."
-
-#: ../../source/algorithms/lyapunov.rst:169
-msgid "References"
-msgstr "Referências"
-
-#: ../../source/algorithms/lyapunov.rst:171
-msgid ""
-"A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, \"Determining "
-"Lyapunov exponents from a time series,\" *Physica D: Nonlinear Phenomena*, "
-"vol. 16, no. 3, pp. 285-317, 1985. DOI: `10.1016/0167-2789(85)90011-9 "
-"<https://doi.org/10.1016/0167-2789(85)90011-9>`_"
-msgstr "A. Wolf, J. B. Swift, H. L. Swinney, and J. A. Vastano, \\\"Determining Lyapunov exponents from a time series,\\\" *Physica D: Nonlinear Phenomena*, vol. 16, no. 3, pp. 285-317, 1985. DOI: `10.1016/0167-2789(85)90011-9 <https://doi.org/10.1016/0167-2789(85)90011-9>`_"

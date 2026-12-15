@@ -53,7 +53,7 @@ Full pipeline (quick mode)
    chaotic-pfc run all --no-display --quick-sweep
 
 Runs every experiment in sequence using a reduced Lyapunov grid
-(seconds of compute time rather than hours). Produces attractor
+(seconds of compute time rather than minutes). Produces attractor
 portraits, SDIC visualisation, communication figures, Lyapunov CSV
 tables, sweep ``.npz`` checkpoints, and classification maps.
 
@@ -166,7 +166,7 @@ Results are saved as ``data/sweeps/<display-name>/variables_lyapunov.npz``.
 
 .. code-block:: bash
 
-   # Adaptive early-stop: 3-4× speedup with negligible accuracy loss
+   # Adaptive early-stop: median 708 instead of 3000 iterations on this sweep
    chaotic-pfc run sweep compute --window hamming --filter lowpass \
        --adaptive --n-map-min 500 --tol 1e-3
 
@@ -195,8 +195,8 @@ Produces (per combination):
 
 * **Heatmap**: continuous :math:`\lambda_{\max}` over
   :math:`(N_z, \omega_c / \pi)`.
-* **Classification interleaved**: discrete map with periodic (blue),
-  chaotic (red), and unbounded (grey) cells.
+* **Classification interleaved**: discrete map with non-chaotic (teal),
+  chaotic (purple), and divergent (light gray) cells.
 * **Difficulty map**: adaptive iteration count per grid point
   (only for adaptive sweeps).
 * **Beta curves**: :math:`\lambda_{\max}` evolution across Kaiser
@@ -243,7 +243,7 @@ Statistical analysis
 Prints a comprehensive 10-section report summarising all sweep results
 found under ``data/sweeps/``:
 
-#. **Summary table**: one row per sweep with chaotic/periodic/divergent percentages.
+#. **Summary table**: one row per sweep with chaotic/non-chaotic/divergent percentages.
 #. **Filter-type comparison**: aggregates per filter type (lowpass, highpass, bandpass, bandstop).
 #. **Lambda-max distribution**: histogram with skewness statistics.
 #. **Transition boundaries**: first chaotic cutoff per filter order.

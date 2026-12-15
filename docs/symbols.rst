@@ -154,12 +154,12 @@ canonical form per concept; the table gives both, with the forms to avoid.
      - lowpass, highpass, bandpass, bandstop
      - passa-baixas, passa-altas, passa-faixa, rejeita-faixa
 
-The classification figures label the three orbit classes with **periodic
-orbits**, **chaotic orbits** and **unbounded orbits**. This follows the
-terminology of the advisor's article (reference [14] of the manuscript,
-``BorgesCNSNS2024``): V. S. Borges, M. T. M. Silva, M. Eisencraft, "Chaotic
-properties of an FIR filtered Hénon map", *Communications in Nonlinear Science
-and Numerical Simulation*, vol. 131, p. 107845, 2024, which uses "unbounded
-orbits" for the orbits that diverge to infinity (its classification lists
-periodic orbits in blue, chaotic orbits in red and divergence to infinity in
-gray). The manuscript's figure captions describe the same class as *divergent*.
+The classification figures label the three orbit classes with **chaotic**,
+**non-chaotic** and **divergent**. The first is shown in purple
+(``#440154``), the second in teal (``#21918c``) and the third in light gray
+(``#d9d9d9``), matching the JCIS manuscript. The class of the orbits that
+diverge to infinity is called *divergent*, as in the manuscript, and the
+orbits themselves are described as *unbounded*. Borges, Silva and Eisencraft,
+"Chaotic properties of an FIR filtered Hénon map", *Communications in
+Nonlinear Science and Numerical Simulation*, vol. 131, p. 107845, 2024,
+``BorgesCNSNS2024``, uses "unbounded orbits" for the same objects.

@@ -29,9 +29,9 @@ independent sources, alongside the value computed by
      - :math:`-1.622`
      - :math:`-1.204`
    * - Sprott (2003) [2]_
-     - :math:`+0.419`
-     - :math:`-1.623`
-     - :math:`-1.204`
+     - :math:`+0.4192`
+     - :math:`-1.6232`
+     - :math:`-1.2040`
    * - | Analytical identity
        | :math:`\ln|\beta| = \ln(0.3)`
      - n/a
@@ -50,11 +50,11 @@ independent sources, alongside the value computed by
    * - :math:`\lambda_1` vs. Wolf 1985
      - 0.10 %
    * - :math:`\lambda_1` vs. Sprott 2003
-     - 0.34 %
+     - 0.39 %
    * - :math:`\lambda_2` vs. Wolf 1985
      - 0.03 %
    * - :math:`\lambda_2` vs. Sprott 2003
-     - 0.09 %
+     - 0.10 %
    * - Sum vs. :math:`\ln(0.3)`
      - :math:`2.2 \times 10^{-16}` (machine precision)
 
@@ -88,9 +88,9 @@ How to run the validation tests
 
    pytest tests/test_scientific_validation.py -v
 
-All nine tests pass (≈ 4 s on a modern CPU).  The Wolf and Sprott
-comparisons use :math:`n_{\text{iter}} = 20\,000`; the analytical
-identity tests use :math:`10\,000`.
+All nine tests pass. The Wolf and Sprott comparisons use
+:math:`n_{\text{iter}} = 20\,000`; the analytical identity tests use
+:math:`10\,000`.
 
 Known limitations
 -----------------
@@ -101,8 +101,8 @@ Known limitations
   :func:`~chaotic_pfc.dynamics.lyapunov.lyapunov_henon2d`, not of the
   order-cutoff sweeps, which use :math:`n_{\text{discard}} = 500` and
   :math:`n_{\text{map}} = 3\,000`)
-  produces :math:`\lambda_1 \approx 0.408`, a 2.4 % deviation from
-  Wolf.  The error decreases to 0.10 % at :math:`20\,000` iterations.
+  produces :math:`\lambda_1 \approx 0.408`, a 2.5 % deviation from
+  Wolf. The error decreases to 0.10 % at :math:`20\,000` iterations.
   The default iteration count is a conscious trade-off between sweep
   throughput and per-point accuracy; the analytical identity confirms
   the implementation is correct at *any* iteration count.
@@ -121,4 +121,4 @@ References
 
 .. [2] J. C. Sprott, *Chaos and Time-Series Analysis*,
    Oxford University Press, 2003, Section 5.2.
-   ISBN: 978-0-19-850840-3
+   ISBN: 978-0198508397. DOI: 10.1093/oso/9780198508397.001.0001
