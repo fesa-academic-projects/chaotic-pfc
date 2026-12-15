@@ -226,7 +226,7 @@ or nested dataclasses of primitives, which enables trivial copying
 (``dataclasses.replace``), test isolation, and serialisation
 (``dataclasses.asdict``).
 
-**Single ``prange`` with load balancing.** The sweep kernel uses a
+**Single prange with load balancing.** The sweep kernel uses a
 single parallel region (not nested parallelism) with a permuted task
 order. Tasks with different filter orders have vastly different
 per-iteration costs (the MGS inner loop scales as
@@ -286,8 +286,8 @@ Subpackages and their responsibilities
        estimation (Welch), binary/sinusoidal message generators
    * - ``comms``
      - Chaotic modulation (transmitter), synchronised demodulation
-        (receiver), channel models (ideal, FIR low-pass)
-        with AWGN and multipath
+       (receiver), channel models (ideal, FIR low-pass)
+       with AWGN and multipath
    * - ``sweep``
      - Parameter-sweep orchestration and Numba JIT kernels for the
        filtered Hénon map

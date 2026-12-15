@@ -95,6 +95,7 @@ Key experiments
      - Single-IC and ensemble protocols: ``chaotic-pfc run lyapunov``
    * - **Parameter Sweep**
      - High-resolution (order × cutoff) grid: ``chaotic-pfc run sweep compute``
+
 .. toctree::
    :maxdepth: 2
    :caption: Tutorial

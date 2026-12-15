@@ -252,9 +252,8 @@ msgid "Adding a new property test"
 msgstr "Adicionando um novo teste de propriedade"
 
 #: ../../testing.rst:115
-msgid "Decide the invariant : what MUST be true for ALL valid inputs?"
-msgstr ""
-"Decida o invariante: o que DEVE ser verdade para TODAS as entradas válidas?"
+msgid "Decide the invariant: what MUST be true for ALL valid inputs?"
+msgstr "Decida o invariante: o que DEVE ser verdade para TODAS as entradas válidas?"
 
 #: ../../testing.rst:116
 msgid ""

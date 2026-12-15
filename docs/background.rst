@@ -271,21 +271,21 @@ of a 2-D grid of (filter order :math:`N_z`, cutoff frequency
 parameter space. For each grid point:
 
 1. **FIR bank precomputation**: all filter coefficient sets are
-computed once using SciPy's :func:`~scipy.signal.firwin`.
+   computed once using SciPy's :func:`~scipy.signal.firwin`.
 
 2. **Initial condition generation**: each component of the :math:`N_{\text{IC}}`
-initial conditions is drawn as :math:`p_k^+ + 0.1\,U`, with :math:`U` uniform
-in :math:`[0,1)`, a cube of edge :math:`0.1` with a vertex at the positive
-fixed point :math:`\mathbf{p}^+`.
+   initial conditions is drawn as :math:`p_k^+ + 0.1\,U`, with :math:`U` uniform
+   in :math:`[0,1)`, a cube of edge :math:`0.1` with a vertex at the positive
+   fixed point :math:`\mathbf{p}^+`.
 
 3. **Transient discard**: the first :math:`N_{\text{discard}}`
-iterations are discarded to eliminate transient dynamics.
+   iterations are discarded to eliminate transient dynamics.
 
 4. **Lyapunov estimation**: :math:`N_{\text{map}}` iterations are
-performed, propagating a **single tangent vector** multiplied by the Jacobian
-and renormalised every ten iterations; the full :math:`N_s`-vector
-Gram-Schmidt spectrum is computed only for the marginal cells
-(``fallback_mode=1``).
+   performed, propagating a **single tangent vector** multiplied by the Jacobian
+   and renormalised every ten iterations; the full :math:`N_s`-vector
+   Gram-Schmidt spectrum is computed only for the marginal cells
+   (``fallback_mode=1``).
 
 5. **Ensemble aggregation**: :math:`\lambda_{\max}` is reported as
    the mean over all :math:`N_{\text{IC}}` initial conditions.

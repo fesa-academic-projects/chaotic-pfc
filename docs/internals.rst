@@ -118,7 +118,7 @@ simulation:
 2. Assemble the Jacobian matrix :math:`\mathbf{J}` of the expanded
    :math:`K'`-dimensional system at the fixed point.
 3. Compute the eigenvalues of :math:`\mathbf{J}` via
-    :func:`numpy.linalg.eigvals`.
+   :func:`numpy.linalg.eigvals`.
 4. Classify: if :math:`\max |\lambda_i| < 1`, the fixed point is
    linearly stable (periodic); if :math:`\max |\lambda_i| > 1`, the
    fixed point is unstable, and the full Lyapunov estimator is needed

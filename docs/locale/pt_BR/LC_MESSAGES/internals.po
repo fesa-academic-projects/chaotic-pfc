@@ -292,12 +292,12 @@ msgstr ""
 
 #: ../../internals.rst:120
 #, python-brace-format
-msgid "Compute the eigenvalues of :math:`\\mathbf{J}` via"
-msgstr "Compute the eigenvalues of :math:`\\mathbf{J}` via"
-
-#: ../../internals.rst:121
-msgid ":func:`numpy.linalg.eigvals`."
-msgstr ":func:`numpy.linalg.eigvals`."
+msgid ""
+"Compute the eigenvalues of :math:`\\mathbf{J}` via "
+":func:`numpy.linalg.eigvals`."
+msgstr ""
+"Calcule os autovalores de :math:`\\mathbf{J}` via "
+":func:`numpy.linalg.eigvals`."
 
 #: ../../internals.rst:122
 msgid ""

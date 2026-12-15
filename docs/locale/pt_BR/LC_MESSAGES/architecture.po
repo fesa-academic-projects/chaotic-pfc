@@ -186,21 +186,21 @@ msgstr ""
 "primitivos, o que permite cópia trivial (``dataclasses.replace``), "
 "isolamento de testes e serialização (``dataclasses.asdict``)."
 
-#: ../../architecture.rst:220
+#: ../../architecture.rst:229
 #, python-brace-format
 msgid ""
-"**Single ``prange`` with load balancing.** The sweep kernel uses a single "
-"parallel region (not nested parallelism) with a permuted task order. Tasks "
-"with different filter orders have vastly different per-iteration costs (the "
-"MGS inner loop scales as :math:`\\mathcal{O}(N_s^3)`), so simple block "
-"partitioning would leave threads idle. Interleaving ensures that each thread "
-"sees a balanced mix of light and heavy tasks."
+"**Single prange with load balancing.** The sweep kernel uses a single "
+"parallel region (not nested parallelism) with a permuted task order. "
+"Tasks with different filter orders have vastly different per-iteration "
+"costs (the MGS inner loop scales as :math:`\\mathcal{O}(N_s^3)`), so "
+"simple block partitioning would leave threads idle. Interleaving ensures "
+"that each thread sees a balanced mix of light and heavy tasks."
 msgstr ""
-"**``prange`` único com balanceamento de carga.** O kernel da varredura usa "
-"uma única região paralela (sem paralelismo aninhado) com uma ordem de "
-"tarefas permutada. Tarefas com ordens de filtro diferentes têm custos por "
-"iteração muito distintos (o laço interno do MGS cresce como :math:"
-"`\\mathcal{O}(N_s^3)`), pelo que um particionamento em blocos simples "
+"**Único prange com balanceamento de carga.** O kernel da varredura usa uma "
+"única região paralela (sem paralelismo aninhado) com uma ordem de tarefas "
+"permutada. Tarefas com ordens de filtro diferentes têm custos por iteração "
+"muito distintos (o laço interno do MGS cresce como "
+":math:`\\mathcal{O}(N_s^3)`), pelo que um particionamento em blocos simples "
 "deixaria threads ociosas. O entrelaçamento garante que cada thread veja uma "
 "mistura balanceada de tarefas leves e pesadas."
 
@@ -270,16 +270,13 @@ msgstr ""
 msgid "``comms``"
 msgstr "``comms``"
 
-#: ../../architecture.rst:279
-msgid "Chaotic modulation (transmitter), synchronised demodulation"
-msgstr "Modulação caótica (transmissor), demodulação sincronizada"
-
-#: ../../architecture.rst:280
+#: ../../architecture.rst:288
 msgid ""
-"(receiver), channel models (ideal, FIR low-pass) with AWGN and multipath"
+"Chaotic modulation (transmitter), synchronised demodulation (receiver), "
+"channel models (ideal, FIR low-pass) with AWGN and multipath"
 msgstr ""
-"(receptor), modelos de canal (ideal, FIR passa-baixas) com AWGN e "
-"multipercurso"
+"Modulação caótica (transmissor), demodulação sincronizada (receptor), modelos "
+"de canal (ideal, FIR passa-baixas) com AWGN e multipercurso"
 
 #: ../../architecture.rst:282
 msgid "``sweep``"
