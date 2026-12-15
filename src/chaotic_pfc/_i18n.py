@@ -63,7 +63,7 @@ _STRINGS: dict[str, dict[str, str]] = {
         "en": r"Normalised PSD (Welch)",
     },
     "sweep.legend.non_chaotic": {
-        "pt": "Não-caóticas",
+        "pt": "Não caóticas",
         "en": "Non-chaotic",
     },
     "sweep.legend.chaotic": {

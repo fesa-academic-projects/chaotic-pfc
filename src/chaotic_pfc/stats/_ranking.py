@@ -532,8 +532,8 @@ def compare_filter_types(
             "mean_pct_chaotic": round_half_up(
                 float(np.mean([e["pct_chaotic"] for e in entries])), 1
             ),
-            "mean_pct_periodic": round_half_up(
-                float(np.mean([e["pct_periodic"] for e in entries])), 1
+            "mean_pct_non_chaotic": round_half_up(
+                float(np.mean([e["pct_non_chaotic"] for e in entries])), 1
             ),
             "mean_pct_divergent": round_half_up(
                 float(np.mean([e["pct_divergent"] for e in entries])), 1

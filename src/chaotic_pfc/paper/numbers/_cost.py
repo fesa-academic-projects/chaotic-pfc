@@ -90,17 +90,17 @@ def section_gain(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     """DC-gain (G = sum of coefficients) composition analysis."""
     n_low = n_per_low = n_cha_low = 0
     hp_cha_total = hp_cha_low = 0
-    lp_fin_chaotic = lp_fin_periodic = lp_fin_divergent = 0
+    lp_fin_chaotic = lp_fin_non_chaotic = lp_fin_divergent = 0
     for r in recs:
         gain = _abs_gain(r)
         h = np.asarray(r.lambda_max, dtype=np.float64)
         low = gain < LOW_GAIN
         nan = np.isnan(h)
         chaotic = h > LAMBDA_CHAOS_THRESHOLD
-        periodic = (~nan) & (h <= LAMBDA_CHAOS_THRESHOLD)
+        non_chaotic = (~nan) & (h <= LAMBDA_CHAOS_THRESHOLD)
 
         n_low += int(low.sum())
-        n_per_low += int((low & periodic).sum())
+        n_per_low += int((low & non_chaotic).sum())
         n_cha_low += int((low & chaotic).sum())
 
         if r.filter_type == "highpass":
@@ -110,7 +110,7 @@ def section_gain(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
         if r.filter_type == "lowpass":
             finite = np.isfinite(gain)
             lp_fin_chaotic += int((finite & chaotic).sum())
-            lp_fin_periodic += int((finite & periodic).sum())
+            lp_fin_non_chaotic += int((finite & non_chaotic).sum())
             lp_fin_divergent += int((finite & nan).sum())
 
     out["GAIN.n_absG_lt_0.1"] = str(n_low)
@@ -120,9 +120,9 @@ def section_gain(recs: Sequence[SweepResult], out: dict[str, Any]) -> None:
     out["GAIN.highpass.chaotic_absG_lt_0.1"] = str(hp_cha_low)
     out["GAIN.highpass.chaotic_total"] = str(hp_cha_total)
 
-    lp_fin_total = lp_fin_chaotic + lp_fin_periodic + lp_fin_divergent
+    lp_fin_total = lp_fin_chaotic + lp_fin_non_chaotic + lp_fin_divergent
     out["GAIN.lowpass.chaotic_pct"] = pct(lp_fin_chaotic, lp_fin_total, 1)
-    out["GAIN.lowpass.non_chaotic_pct"] = pct(lp_fin_periodic, lp_fin_total, 1)
+    out["GAIN.lowpass.non_chaotic_pct"] = pct(lp_fin_non_chaotic, lp_fin_total, 1)
     out["GAIN.lowpass.divergent_pct"] = pct(lp_fin_divergent, lp_fin_total, 1)
 
     _gain_band_table(recs, "highpass", out, "GAIN.highpass.Nz_x_wc")

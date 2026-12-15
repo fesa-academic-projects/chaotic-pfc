@@ -48,7 +48,7 @@ def test_area_summary_uses_the_threshold() -> None:
     )
     summary = area_summary(result)
     assert summary["n_chaotic"] == 1
-    assert summary["n_periodic"] == 2
+    assert summary["n_non_chaotic"] == 2
     assert summary["n_divergent"] == 1
 
 

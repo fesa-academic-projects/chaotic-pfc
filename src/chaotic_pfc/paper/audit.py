@@ -967,7 +967,7 @@ _TEXT_NUMBER_IGNORES: dict[str, str] = {
     "957": "lower end of the seed N_c range, inside the SEED label list",
     "720": "number of permutations of the six windows (6!)",
     "8.3": "ratio between configurations, derived in the text",
-    "4636": "bounded bandstop cells (TOT.bandstop.chaotic + periodic)",
+    "4636": "bounded bandstop cells (TOT.bandstop.chaotic + non_chaotic)",
     "62000": "highpass grid points (sum of TOT.highpass.*)",
     "184000": "lowpass grid points (sum of TOT.lowpass.*)",
     "552000": "total grid points across the 184 sweeps (derived)",

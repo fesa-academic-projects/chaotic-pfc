@@ -205,7 +205,7 @@ class TestAreaSummaryInvariants(unittest.TestCase):
             filter_type="lowpass",
         )
         s: AreaSummary = area_summary(result)
-        self.assertEqual(s["n_chaotic"] + s["n_periodic"] + s["n_divergent"], s["n_total"])
+        self.assertEqual(s["n_chaotic"] + s["n_non_chaotic"] + s["n_divergent"], s["n_total"])
 
     @given(data=small_sweep_results())
     @COMMON

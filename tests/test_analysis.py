@@ -69,7 +69,7 @@ class TestAnalysis(unittest.TestCase):
         s = area_summary(result)
         self.assertEqual(s["n_total"], 6)
         self.assertEqual(s["n_chaotic"], 2)  # 0.1, 0.5
-        self.assertEqual(s["n_periodic"], 2)  # -0.2, 0.0
+        self.assertEqual(s["n_non_chaotic"], 2)  # -0.2, 0.0
         self.assertEqual(s["n_divergent"], 2)  # two NaN
         self.assertAlmostEqual(s["pct_chaotic"], 100 * 2 / 6, delta=0.15)
         self.assertAlmostEqual(s["pct_chaotic_finite"], 100 * 2 / 4, delta=0.15)
@@ -86,7 +86,7 @@ class TestAnalysis(unittest.TestCase):
         )
         s = area_summary(result)
         self.assertEqual(s["n_chaotic"], 0)
-        self.assertEqual(s["n_periodic"], 0)
+        self.assertEqual(s["n_non_chaotic"], 0)
         self.assertEqual(s["n_divergent"], 6)
         self.assertAlmostEqual(s["pct_chaotic"], 0.0)
         self.assertAlmostEqual(s["pct_chaotic_finite"], 0.0)
@@ -132,7 +132,7 @@ class TestAnalysis(unittest.TestCase):
         stats = lmax_statistics(result, region="all_finite", n_bootstrap=50, seed=42)
         self.assertEqual(stats["n_used"], 3)
 
-    def test_lmax_statistics_periodic(self):
+    def test_lmax_statistics_non_chaotic(self):
         h = np.array([[0.1, -0.2, -0.3], [np.nan, -0.5, -0.1]], dtype=float)
         result = SweepResult(
             lambda_max=h,
@@ -142,7 +142,7 @@ class TestAnalysis(unittest.TestCase):
             window="hamming",
             filter_type="lowpass",
         )
-        stats = lmax_statistics(result, region="periodic", n_bootstrap=50, seed=42)
+        stats = lmax_statistics(result, region="non_chaotic", n_bootstrap=50, seed=42)
         self.assertEqual(stats["n_used"], 4)
         self.assertAlmostEqual(stats["max"], -0.1, delta=0.01)
         self.assertAlmostEqual(stats["min"], -0.5, delta=0.01)
@@ -180,10 +180,12 @@ class TestAnalysis(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 3)
         for row in rows:
             self.assertIn("pct_chaotic", row)
-            self.assertIn("pct_periodic", row)
+            self.assertIn("pct_non_chaotic", row)
             self.assertIn("pct_divergent", row)
             self.assertAlmostEqual(
-                row["pct_chaotic"] + row["pct_periodic"] + row["pct_divergent"], 100.0, delta=0.15
+                row["pct_chaotic"] + row["pct_non_chaotic"] + row["pct_divergent"],
+                100.0,
+                delta=0.15,
             )
 
     def test_best_chaos_preserving(self):

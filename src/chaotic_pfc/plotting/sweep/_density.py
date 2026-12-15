@@ -75,7 +75,8 @@ def plot_chaotic_map(
 ) -> Figure:
     """Binary union of chaotic regions across all window × filter sweeps.
 
-    At each grid point, if **any** sweep has λ_max > 0 the cell is
+    At each grid point, if **any** sweep has ``λ_max >
+    LAMBDA_CHAOS_THRESHOLD`` the cell is
     coloured; otherwise it is white.  The result is a single-colour
     silhouette of the full chaotic envelope.  The interleaved-column
     layout matches :func:`plot_classification_interleaved`.
@@ -184,7 +185,8 @@ def plot_chaotic_density(
 
     At each grid point counts the number of sweeps (across all
     windows, filter types, and Kaiser β values) for which
-    λ_max > 0.  Darker colours mean more configurations agree on
+    ``λ_max > LAMBDA_CHAOS_THRESHOLD``.  Darker colours mean more
+    configurations agree on
     chaos; white means none do.  The interleaved-column layout matches
     :func:`plot_classification_interleaved`.
 
@@ -325,7 +327,8 @@ def chaotic_density_norm_table(
     tuple[NDArray[Any], NDArray[Any], NDArray[Any], NDArray[Any]]
         ``(Nz, cutoff_grid, percent, n_containing)``.  ``percent[k, j]`` is the
         percentage of the sweeps containing ``Nz[k]`` in which the point
-        ``(Nz[k], cutoff_grid[j])`` has ``lambda_max > 0``; it is NaN where no
+        ``(Nz[k], cutoff_grid[j])`` has ``lambda_max > LAMBDA_CHAOS_THRESHOLD``;
+        it is NaN where no
         sweep contains ``Nz[k]``.
     """
     sweep_dir = Path(sweep_dir)
@@ -419,6 +422,9 @@ def plot_chaotic_density_norm(
         Size of the maximum marker.
     ytick_step, xtick_step
         Axis tick spacing.
+    strict
+        Propagate unreadable checkpoints when ``True`` (default). Ignored
+        when *sweeps* is given.
     sweeps
         Optional pre-loaded sweeps, counted instead of *sweep_dir*.
 

@@ -13,7 +13,7 @@ class SummaryRow(TypedDict):
     n_orders: int
     n_cutoffs: int
     pct_chaotic: float
-    pct_periodic: float
+    pct_non_chaotic: float
     pct_divergent: float
     mean_lmax: float
     max_lmax: float
@@ -25,7 +25,7 @@ class FilterTypeAggregate(TypedDict, total=False):
 
     n_sweeps: int
     mean_pct_chaotic: float
-    mean_pct_periodic: float
+    mean_pct_non_chaotic: float
     mean_pct_divergent: float
     mean_lmax: float
 
@@ -78,7 +78,7 @@ class AreaSummary(TypedDict):
     """
 
     n_chaotic: int
-    n_periodic: int
+    n_non_chaotic: int
     n_divergent: int
     n_total: int
     pct_chaotic: float

@@ -125,8 +125,9 @@ To assess the **statistical robustness** of the Lyapunov estimate,
 uniform box (:math:`\pm 10\%`, as a fraction of each coordinate) around the
 positive fixed point and computes the spectrum for each.  The
 output (:class:`~chaotic_pfc.dynamics.lyapunov.EnsembleResult`) reports
-the mean, maximum, and per-IC values, plus a count of how many ICs yield
-positive :math:`\lambda_{\max}` (chaotic) versus non-positive (periodic).
+the mean, maximum, and per-IC values, plus a count of how many ICs are
+classified as chaotic (:math:`\lambda_{\max} >` ``LAMBDA_CHAOS_THRESHOLD``)
+versus non-chaotic (finite values at or below the threshold).
 
 This is especially important when the attractor has multiple basins or
 when the filter parameters push the system close to the chaos boundary.

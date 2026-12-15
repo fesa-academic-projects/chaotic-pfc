@@ -133,9 +133,8 @@ msgid "``area_summary``"
 msgstr "``area_summary``"
 
 #: ../../testing.rst:59
-msgid "n_chaotic + n_periodic + n_divergent = n_total (counting invariant)."
-msgstr ""
-"n_chaotic + n_periodic + n_divergent = n_total (invariante de contagem)."
+msgid "n_chaotic + n_non_chaotic + n_divergent = n_total (counting invariant)."
+msgstr "n_chaotic + n_non_chaotic + n_divergent = n_total (invariante de contagem)."
 
 #: ../../testing.rst:60
 msgid "``lmax_statistics``"

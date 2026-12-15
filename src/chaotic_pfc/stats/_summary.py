@@ -27,7 +27,7 @@ def summary_table(
     """Return one row per sweep with key statistics.
 
     Each row is a :class:`SummaryRow` with: ``window``, ``filter_type``,
-    ``n_orders``, ``n_cutoffs``, ``pct_chaotic``, ``pct_periodic`` (the
+    ``n_orders``, ``n_cutoffs``, ``pct_chaotic``, ``pct_non_chaotic`` (the
     non-chaotic fraction), ``pct_divergent``, ``mean_lmax``, ``max_lmax``, ``beta`` (Kaiser only).
 
     This is the foundation of all downstream analyses; every other
@@ -47,7 +47,7 @@ def summary_table(
     for result in _discover_all(sweep_dir):
         h = result.lambda_max
         chaotic = np.sum((~np.isnan(h)) & (h > LAMBDA_CHAOS_THRESHOLD))
-        periodic = np.sum((~np.isnan(h)) & (h <= LAMBDA_CHAOS_THRESHOLD))
+        non_chaotic = np.sum((~np.isnan(h)) & (h <= LAMBDA_CHAOS_THRESHOLD))
         divergent = np.sum(np.isnan(h))
         total = h.size
 
@@ -59,7 +59,7 @@ def summary_table(
             "n_orders": len(result.num_taps_grid),
             "n_cutoffs": len(result.cutoff_grid),
             "pct_chaotic": pct_round(int(chaotic), total, 1),
-            "pct_periodic": pct_round(int(periodic), total, 1),
+            "pct_non_chaotic": pct_round(int(non_chaotic), total, 1),
             "pct_divergent": pct_round(int(divergent), total, 1),
             "mean_lmax": round_half_up(mean_lmax, 4),
             "max_lmax": round_half_up(max_lmax, 4),
@@ -73,9 +73,9 @@ def area_summary(sweep_result: SweepResult) -> AreaSummary:
     r"""Compute chaotic-area coverage for a single sweep.
 
     Classifies each grid point (order, cutoff) as chaotic
-    (:math:`\\lambda_{\\max} > 0`, finite), periodic
-    (:math:`\\lambda_{\\max} \\le 0`, finite), or divergent
-    (NaN or Inf). Returns absolute counts and two complementary
+    (:math:`\\lambda_{\\max} >` ``LAMBDA_CHAOS_THRESHOLD``, finite),
+    non-chaotic (:math:`\\lambda_{\\max} \\le` ``LAMBDA_CHAOS_THRESHOLD``,
+    finite), or divergent (NaN or Inf). Returns absolute counts and two complementary
     percentages: one over the full grid, another excluding
     divergent points so the chaotic proportion is not
     artificially deflated by parameter regions where the
@@ -106,7 +106,7 @@ def area_summary(sweep_result: SweepResult) -> AreaSummary:
         raise InvalidParameterError(f"sweep_result.lambda_max must be 2-D, got shape {h.shape}")
     finite = np.isfinite(h)
     chaotic = np.sum(finite & (h > LAMBDA_CHAOS_THRESHOLD))
-    periodic = np.sum(finite & (h <= LAMBDA_CHAOS_THRESHOLD))
+    non_chaotic = np.sum(finite & (h <= LAMBDA_CHAOS_THRESHOLD))
     divergent = np.sum(~finite)
     total = h.size
 
@@ -116,7 +116,7 @@ def area_summary(sweep_result: SweepResult) -> AreaSummary:
 
     return {
         "n_chaotic": int(chaotic),
-        "n_periodic": int(periodic),
+        "n_non_chaotic": int(non_chaotic),
         "n_divergent": int(divergent),
         "n_total": int(total),
         "pct_chaotic": pct_chaotic,
@@ -139,11 +139,11 @@ def lmax_statistics(
     Parameters
     ----------
     sweep_result : SweepResult
-    region : {"chaotic", "all_finite", "periodic"}
+    region : {"chaotic", "all_finite", "non_chaotic"}
         Subset of grid points to include:
-        * ``"chaotic"``: only points with :math:`\\lambda_{\\max} > 0` (finite)
+        * ``"chaotic"``: only points with :math:`\\lambda_{\\max} >` ``LAMBDA_CHAOS_THRESHOLD`` (finite)
         * ``"all_finite"``: all finite points (excludes NaN/Inf)
-        * ``"periodic"``: only points with :math:`\\lambda_{\\max} \\le 0` (finite)
+        * ``"non_chaotic"``: only points with :math:`\\lambda_{\\max} \\le` ``LAMBDA_CHAOS_THRESHOLD`` (finite)
     n_bootstrap : int
         Number of bootstrap resamples (default 1000).
     seed : int
@@ -182,13 +182,13 @@ def lmax_statistics(
 
     if region == "chaotic":
         mask = finite & (h > LAMBDA_CHAOS_THRESHOLD)
-    elif region == "periodic":
+    elif region == "non_chaotic":
         mask = finite & (h <= LAMBDA_CHAOS_THRESHOLD)
     elif region == "all_finite":
         mask = finite
     else:
         raise InvalidParameterError(
-            f"Unknown region {region!r}; expected 'chaotic', 'all_finite', or 'periodic'"
+            f"Unknown region {region!r}; expected 'chaotic', 'all_finite', or 'non_chaotic'"
         )
 
     vals = h[mask]

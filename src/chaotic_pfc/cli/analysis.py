@@ -282,12 +282,12 @@ def _section_filter_comparison(sweep_dir: Path) -> None:
         if not entries:
             continue
         pct_c = round(float(sum(e["pct_chaotic"] for e in entries) / len(entries)), 1)
-        pct_p = round(float(sum(e["pct_periodic"] for e in entries) / len(entries)), 1)
+        pct_nc = round(float(sum(e["pct_non_chaotic"] for e in entries) / len(entries)), 1)
         pct_d = round(float(sum(e["pct_divergent"] for e in entries) / len(entries)), 1)
         mn_l = round(float(sum(e["mean_lmax"] for e in entries) / len(entries)), 4)
         mx_l = round(float(max(e["max_lmax"] for e in entries)), 4)
         print(
-            f"  {ft:<12} {pct_c:>7.1f}% {pct_p:>11.1f}% {pct_d:>9.1f}%  {mn_l:>10.4f}  {mx_l:>10.4f}"
+            f"  {ft:<12} {pct_c:>7.1f}% {pct_nc:>11.1f}% {pct_d:>9.1f}%  {mn_l:>10.4f}  {mx_l:>10.4f}"
         )
 
 

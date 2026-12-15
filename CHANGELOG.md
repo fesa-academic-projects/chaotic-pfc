@@ -86,6 +86,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `data_dir` (sweep directories) | `sweep_dir` |
   | `LyapunovConfig.data_dir` | `LyapunovConfig.output_dir` |
   | `plotting.figures.C` | `plotting.figures.COLORS` |
+  | `pct_periodic` (`SummaryRow`, `summary_table`) | `pct_non_chaotic` |
+  | `mean_pct_periodic` (`FilterTypeAggregate`) | `mean_pct_non_chaotic` |
+  | `n_periodic` (`AreaSummary`, `area_summary`) | `n_non_chaotic` |
+  | `region="periodic"` (`lmax_statistics`) | `region="non_chaotic"` |
 
 ### Added
 - `SweepResult.v_mean` records the per-cell single-vector mean, and every new

@@ -145,11 +145,11 @@ def classify(lambda_max: NDArray[np.float64]) -> NDArray[np.int64]:
         )
     out = np.empty_like(h_arr, dtype=np.int64)
     mask_diverged = np.isnan(h_arr)
-    mask_periodic = (~mask_diverged) & (h_arr <= LAMBDA_CHAOS_THRESHOLD)
+    mask_non_chaotic = (~mask_diverged) & (h_arr <= LAMBDA_CHAOS_THRESHOLD)
     mask_chaotic = (~mask_diverged) & (h_arr > LAMBDA_CHAOS_THRESHOLD)
 
     out[mask_diverged] = int(OrbitClass.DIVERGENT)
-    out[mask_periodic] = int(OrbitClass.NON_CHAOTIC)
+    out[mask_non_chaotic] = int(OrbitClass.NON_CHAOTIC)
     out[mask_chaotic] = int(OrbitClass.CHAOTIC)
     return out
 

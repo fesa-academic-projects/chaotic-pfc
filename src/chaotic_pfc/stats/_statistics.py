@@ -170,7 +170,8 @@ def transition_boundary(
     """Find the cutoff where each order transitions from non-chaotic to chaotic.
 
     For each order, returns the *first* cutoff (lowest frequency) where
-    λ_max > 0, or NaN if no chaotic point exists.
+    the largest Lyapunov exponent exceeds ``LAMBDA_CHAOS_THRESHOLD``, or
+    NaN if no chaotic point exists.
 
     Parameters
     ----------
@@ -245,7 +246,8 @@ def chaos_margin(
     -------
     num_taps_grid : ndarray
     widths : ndarray
-        Fraction of cutoff_grid where λ_max > 0 per order.
+        Fraction of cutoff_grid where λ_max exceeds
+        ``LAMBDA_CHAOS_THRESHOLD`` per order.
 
     Raises
     ------

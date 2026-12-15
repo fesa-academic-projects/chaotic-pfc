@@ -56,7 +56,7 @@ Properties currently tested
    * - ``sinusoidal_message``
      - Output in [−1, 1], all finite.
    * - ``area_summary``
-     - n_chaotic + n_periodic + n_divergent = n_total (counting invariant).
+     - n_chaotic + n_non_chaotic + n_divergent = n_total (counting invariant).
    * - ``lmax_statistics``
      - When n_used ≥ 3, the 95% CI contains the mean.
    * - ``consolidate_kaiser``
