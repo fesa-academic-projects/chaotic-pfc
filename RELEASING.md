@@ -101,7 +101,7 @@ pip install --index-url https://test.pypi.org/simple/ chaotic-pfc
 2. Choose the tag just pushed (`vX.Y.Z`).
 3. Title: `vX.Y.Z`.
 4. Body: paste the relevant section from `CHANGELOG.md`.
-5. Mark as **pre-release** (until 1.0.0).
+5. Do not mark as pre-release.
 6. Publish.
 
 ### 6. Archive on Zenodo
@@ -141,24 +141,25 @@ https://chaotic-pfc.readthedocs.io/en/stable/ serves the released documentation.
 
 ## Initial configuration (one-time)
 
-Repository settings and external accounts configured once, before the first
-release from this branch. Nothing here is automated.
+Repository settings and external accounts configured once. Nothing here is
+automated.
 
 ### Repository protection (GitHub)
 
-- Branch protection on `main`: require a pull request and at least one approval,
-  require the status checks `Build distribution`, `Lint (Ruff)`,
-  `Type check (mypy)`, `Unit tests (pytest …)`, `Minimum versions (SPEC 0)`,
-  `Numba baseline regression`, `Pure-Python fallback (no Numba)`,
-  `Contract fuzzing (pure Python)`, `RuntimeWarning gate`,
-  `Static analysis (Semgrep)`, `Manuscript audit (check-paper)`,
-  `Manuscript tables (LaTeX)`, `REUSE compliance` and `CodeQL`, and
-  disallow force pushes.
-- Import the versioned rulesets instead of configuring the rules by hand:
-  `.github/rulesets/main.json` protects the default branch (signed commits,
-  linear history, no deletion or force push, required checks) and
-  `.github/rulesets/tags.json` protects the `v*` release tags. Apply them with
-  the GitHub CLI:
+- The `main` ruleset protects the default branch with four rules: no deletion,
+  no force push (`non_fast_forward`), linear history and signed commits. It has
+  no pull-request rule and no required status checks: there is a single
+  maintainer, who publishes by fast-forward directly to `main` with signed
+  commits. The CI runs after the push to `main` (and on pull requests and tags);
+  the release tag jobs publish only after `lint`, `typecheck`, `test` and
+  `baseline` pass.
+- `.github/rulesets/main.json` contains those rules for the default branch and
+  `.github/rulesets/tags.json` protects the `v*` release tags against deletion
+  and force push and requires signed tags. Import both versioned rulesets
+  instead of configuring the rules by hand. In the GitHub interface, open
+  **Settings > Rules > Rulesets > New ruleset > Import a ruleset** and select
+  `.github/rulesets/main.json`, then repeat for
+  `.github/rulesets/tags.json`. Alternatively, apply them with the GitHub CLI:
 
   ```bash
   gh api --method POST /repos/fesa-academic-projects/chaotic-pfc/rulesets \
@@ -167,16 +168,12 @@ release from this branch. Nothing here is automated.
     --input .github/rulesets/tags.json
   ```
 
-  The import requires repository-admin rights, so it is a manual step after
-  merging. Re-read the ruleset list with
+  The import requires repository-admin rights. Re-read the ruleset list with
   `gh api /repos/fesa-academic-projects/chaotic-pfc/rulesets` to confirm both
   are active.
-- The `main` ruleset requires `required_approving_review_count: 1` together
-  with `require_code_owner_review: true`. GitHub does not let an author approve
-  their own pull request, so the `maintainers` team must have **more than one
-  active member**, or an explicit `bypass_actors` entry must be added for the
-  release automation (and documented here). A single-maintainer team would
-  deadlock every pull request.
+- Commits are signed before pushing, for example by re-signing with
+  `git rebase --exec 'git commit --amend --no-edit -S' origin/main`, and `main`
+  is updated by fast-forward.
 - The pre-commit hooks `frozen-artifacts` and `artefact-manifests` reject
   staged edits under `data/sweeps/`, `articles/simac/` and
   `articles/jcis/Figures/` and verify the `SHA256SUMS` manifests. A deliberate
@@ -222,17 +219,3 @@ confirm the built documentation is green.
 
 Register the project and complete the questionnaire (aim for the "passing"
 badge).
-
-### Re-sign the commits and push
-
-The commits in this branch are unsigned by design. Before publishing, re-sign
-them and push:
-
-```bash
-git fetch origin
-git rebase --exec 'git commit --amend --no-edit -S' origin/main
-git push origin main
-```
-
-Watch the first full CI run and fix anything that only appears in CI before
-tagging.

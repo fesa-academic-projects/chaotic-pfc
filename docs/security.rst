@@ -117,17 +117,17 @@ Security layers, in order of defence
 9. **Remember the incidents** (Semgrep rules and Ruff rule families).
 10. **Audit the supply chain** (hashes, ``pip-audit``, ``zizmor``,
     ``gitleaks``, SBOM, provenance).
-11. **Guard the repository** (pre-commit hooks and importable rulesets).
+11. **Guard the repository** (pre-commit hooks and importable rulesets for
+    ``main`` and the release tags).
 
 Advisory dependency audits
 --------------------------
 
-``pip-audit`` and Dependabot run and report, but they are not required status
-checks. A vulnerability can be disclosed in a dependency after a change is
-opened, without any relation to that change; making the audit blocking would
-stop unrelated work. The audit output remains visible for triage, while the
-required checks cover the code, the data and the manuscript that the change
-actually touches.
+``pip-audit`` and Dependabot run and report, but they do not block a push or a
+release. A vulnerability can be disclosed in a dependency after a change is
+pushed, without any relation to that change; making the audit blocking would
+stop unrelated work. The audit output remains visible for triage, while the CI
+jobs cover the code, the data and the manuscript after each push to ``main``.
 
 Non-goals
 ---------

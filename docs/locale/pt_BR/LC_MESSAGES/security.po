@@ -387,31 +387,34 @@ msgstr ""
 "**Auditar a cadeia de suprimentos** (hashes, ``pip-audit``, ``zizmor``, "
 "``gitleaks``, SBOM, proveniência)."
 
-#: ../../security.rst:118
-msgid "**Guard the repository** (pre-commit hooks and importable rulesets)."
+#: ../../security.rst:120
+msgid ""
+"**Guard the repository** (pre-commit hooks and importable rulesets for "
+"``main`` and the release tags)."
 msgstr ""
-"**Proteger o repositório** (hooks de pre-commit e rulesets importáveis)."
+"**Proteger o repositório** (hooks de pre-commit e rulesets importáveis para "
+"``main`` e para as tags de release)."
 
 #: ../../security.rst:121
 msgid "Advisory dependency audits"
 msgstr "Auditorias consultivas de dependências"
 
-#: ../../security.rst:123
+#: ../../security.rst:126
 msgid ""
-"``pip-audit`` and Dependabot run and report, but they are not required "
-"status checks. A vulnerability can be disclosed in a dependency after a "
-"change is opened, without any relation to that change; making the audit "
+"``pip-audit`` and Dependabot run and report, but they do not block a push"
+" or a release. A vulnerability can be disclosed in a dependency after a "
+"change is pushed, without any relation to that change; making the audit "
 "blocking would stop unrelated work. The audit output remains visible for "
-"triage, while the required checks cover the code, the data and the "
-"manuscript that the change actually touches."
+"triage, while the CI jobs cover the code, the data and the manuscript "
+"after each push to ``main``."
 msgstr ""
 "``pip-audit`` e o Dependabot são executados e reportam resultados, mas não "
-"são verificações obrigatórias de status. Uma vulnerabilidade pode ser "
-"divulgada em uma dependência depois que uma alteração é aberta, sem qualquer "
-"relação com essa alteração; tornar a auditoria bloqueante interromperia "
-"trabalho não relacionado. A saída da auditoria permanece visível para "
-"triagem, enquanto as verificações obrigatórias cobrem o código, os dados e o "
-"manuscrito que a alteração realmente toca."
+"bloqueiam um push nem um release. Uma vulnerabilidade pode ser divulgada em "
+"uma dependência depois que uma alteração é enviada, sem qualquer relação com "
+"essa alteração; tornar a auditoria bloqueante interromperia trabalho não "
+"relacionado. A saída da auditoria permanece visível para triagem, enquanto os "
+"jobs de CI cobrem o código, os dados e o manuscrito depois de cada push para "
+"``main``."
 
 #: ../../security.rst:131
 msgid "Non-goals"
