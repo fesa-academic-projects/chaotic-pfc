@@ -24,7 +24,7 @@ with FIR-filtered Hénon map. Undergraduate final project (PFC).
 </p>
 
 <p align="center">
-  <em>Lyapunov exponent classification across filter orders and cutoffs: periodic (blue), chaotic (red), unbounded (grey).</em>
+  <em>Lyapunov exponent classification across filter orders and cutoffs: non-chaotic (teal), chaotic (purple), divergent (light gray).</em>
 </p>
 
 ## Where to start

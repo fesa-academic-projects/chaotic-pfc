@@ -21,11 +21,11 @@ Pecora-Carroll com mapa de Hénon filtrado por FIR.
 Projeto de PFC (*Projeto Final de Curso*).
 
 <p align="center">
-  <img src="figures/sweeps/Hamming (lowpass)/fig2_classification_interleaved.svg" width="600" alt="Mapa de classificação de Lyapunov: Hamming lowpass">
+  <img src="figures/sweeps/Hamming (lowpass)/fig2_classification_interleaved.svg" width="600" alt="Mapa de classificação de Lyapunov: Hamming passa-baixas">
 </p>
 
 <p align="center">
-  <em>Classificação dos expoentes de Lyapunov por ordem e frequência de corte: periódico (azul), caótico (vermelho), divergente (cinza).</em>
+  <em>Classificação dos expoentes de Lyapunov por ordem e frequência de corte: não caótico (verde-azulado), caótico (roxo), divergente (cinza-claro).</em>
 </p>
 
 ## Por onde começar
