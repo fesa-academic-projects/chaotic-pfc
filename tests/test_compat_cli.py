@@ -185,6 +185,54 @@ class TestRunAllSmoke(_IsolatedCwdMixin, unittest.TestCase):
         code = main(["run", "all", "--no-display", "--quick-sweep"])
         self.assertEqual(code, 0)
 
+    def test_full_resolution_sweep_parameters(self):
+        """The quick=False branch of ``_run_all_sweeps`` must pass the
+        full-resolution defaults and leave the grids as None so
+        ``run_sweep`` uses its own defaults."""
+        import contextlib
+        import io
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        import numpy as np
+
+        import chaotic_pfc.cli.run_all as run_all_mod
+
+        calls: list[dict] = []
+
+        def fake_run_sweep(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(
+                lambda_max=np.zeros((1, 1)),
+                display_name="Hamming (lowpass)",
+                metadata={"n_map": kwargs.get("n_map", 3000)},
+            )
+
+        with (
+            patch.object(run_all_mod, "run_sweep", fake_run_sweep),
+            patch.object(run_all_mod, "save_sweep", lambda *a, **k: None),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            run_all_mod._run_all_sweeps(
+                shared={},
+                quick=False,
+                adaptive=False,
+                n_map_min=500,
+                tol=1e-3,
+            )
+
+        self.assertEqual(len(calls), 184)
+        self.assertTrue(calls[0]["warmup"])
+        self.assertTrue(all(not c["warmup"] for c in calls[1:]))
+        for kwargs in calls:
+            self.assertIsNone(kwargs["num_taps_grid"])
+            self.assertIsNone(kwargs["cutoff_grid"])
+            self.assertEqual(kwargs["n_discard"], 500)
+            self.assertEqual(kwargs["n_map"], 3000)
+            self.assertEqual(kwargs["n_initial"], 25)
+            self.assertEqual(kwargs["bandwidth"], 0.05)
+            self.assertFalse(kwargs["adaptive"])
+
     def test_to_namespace_has_all_required_fields(self):
         """Every CLI subcommand reachable from ``run all`` reads its args
         from a Namespace built by ``ExperimentConfig.to_namespace``. Each
