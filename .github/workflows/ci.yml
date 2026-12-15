@@ -341,10 +341,23 @@ jobs:
           CHAOTIC_PFC_FORCE_LATEX: "0"
         run: |
           pytest -q \
+            --cov=chaotic_pfc \
+            --cov-report=xml \
             tests/test_contract.py \
             tests/test_kernel_paths.py \
             tests/test_sweep_kernel.py \
-            tests/test_compat.py
+            tests/test_compat.py \
+            tests/test_fallback_modes.py \
+            tests/test_per_ic.py
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        if: success()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          flags: nojit
+          fail_ci_if_error: false
 
   # ───────────────────────────────────────────────────────────────────────
   # Silent NaN/overflow gate: promote every RuntimeWarning to an error. Expected
