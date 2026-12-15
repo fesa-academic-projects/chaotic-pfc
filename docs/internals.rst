@@ -83,7 +83,7 @@ estimator kernels. They:
 3. Return ``(best, n_used)``: the :math:`\lambda_{\max}` estimate for
    a single initial condition and the number of iterations used.
 
-The ``n_iter`` burn-in is applied by ``_sweep_kernel`` *before* these
+The ``n_discard`` burn-in is applied by ``_sweep_kernel`` *before* these
 kernels are called, and the aggregation across ``n_initial`` independent
 ICs is also performed by ``_sweep_kernel``.
 
@@ -232,13 +232,13 @@ dataclasses:
 
     ExperimentConfig
     ├── comm: CommConfig
-    │   └── henon: HenonConfig          # a, b
+    │   └── henon: HenonConfig          # alpha, beta
     ├── channel: ChannelConfig          # cutoff, num_taps
     ├── internal_fir: InternalFIRConfig # cutoff, num_taps, fir_coeffs()
     ├── spectral: SpectralConfig        # nfft, window_length, window, ...
     ├── lyapunov: LyapunovConfig        # n_iter, n_discard, perturbation, ...
     ├── plot: PlotConfig                # time_window, dpi, figures_dir, fmt
-    ├── sweep: SweepConfig              # n_map, n_initial, order range, ...
+    ├── sweep: SweepConfig              # n_discard, n_map, n_initial, ...
     ├── seed: int = 42
     └── lang: str = "pt"
 

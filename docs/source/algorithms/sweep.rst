@@ -286,7 +286,7 @@ three steps, as in the article:
    reported as non-finite.
 2. **Burn-in.** A grid point is **divergent** when at least one of its
    ``n_initial`` initial conditions becomes non-finite during the
-   ``n_iter`` burn-in iterations.
+   ``n_discard`` burn-in iterations.
 3. **After the burn-in.** An initial condition that becomes non-finite
    only inside the ``n_map`` estimation window is **discarded**, and the
    value of the grid point is the mean of :math:`\lambda_1` over the

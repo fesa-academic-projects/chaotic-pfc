@@ -182,7 +182,7 @@ exemplo `a`/`b` → `alpha`/`beta` nos mapas e nas funções de comunicação,
 plotagem, `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renomeia o
 `lyapunov_max` 4-D para `lyapunov_max_pole_filtered` e faz `classify` devolver
 códigos `int64`. Os aliases de palavra-chave da 0.8 `a=`, `b=`, `orders=` e
-`cutoffs=` foram removidos. Os renomes mais usados são `Nitera` → `n_iter`,
+`cutoffs=` foram removidos. Os renomes mais usados são `Nitera` → `n_discard` na varredura,
 `Nmap` → `n_map`, `SweepResult.h` → `SweepResult.lambda_max` e
 `data_dir` → `sweep_dir`; a tabela `Renamed` completa está no CHANGELOG. O
 `henon_fir_sequence` foi removido; use `henon_order_n` com

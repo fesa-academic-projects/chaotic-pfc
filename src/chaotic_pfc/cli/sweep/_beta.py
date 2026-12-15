@@ -102,7 +102,7 @@ def run_beta_sweep(args: argparse.Namespace) -> int:
         num_taps_grid_hp = None
         cutoff_grid = None
         params = QuickSweepConfig(
-            n_iter=500, n_map=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
+            n_discard=500, n_map=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
         )
     num_taps_grid = (
         num_taps_grid_hp if args.filter_type in ("highpass", "bandstop") else num_taps_grid_lp

@@ -109,14 +109,14 @@ def _state(
     if Ns <= 2:
         xx[0, 0] = 0.1 * noise[0] + p
         xx[0, 1] = 0.0 if Ns == 1 else 0.1 * noise[1] + p
-        _burn_in_n12(xx, int(sr.metadata["n_iter"]), 1.4, 0.3, c)
+        _burn_in_n12(xx, int(sr.metadata["n_discard"]), 1.4, 0.3, c)
     else:
         xx[0, 0] = 0.1 * noise[0] + p
         xx[0, 1] = 0.1 * noise[1] + p
         xx[0, 2] = 0.1 * noise[2] + gain * p
         for k in range(3, Ns):
             xx[0, k] = 0.1 * noise[k] + p
-        _burn_in_nN(xx, Ns, int(sr.metadata["n_iter"]), 1.4, 0.3, c)
+        _burn_in_nN(xx, Ns, int(sr.metadata["n_discard"]), 1.4, 0.3, c)
     if not np.isfinite(xx[0, 0]):
         return None
     return xx, c, Ns

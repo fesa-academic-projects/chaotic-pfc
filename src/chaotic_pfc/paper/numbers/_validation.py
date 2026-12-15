@@ -57,7 +57,7 @@ def validation_single_vector() -> float:
         filter_type="lowpass",
         num_taps_grid=np.array([1], dtype=np.int64),
         cutoff_grid=np.array([0.5], dtype=np.float64),
-        n_iter=500,
+        n_discard=500,
         n_map=3000,
         n_initial=25,
         adaptive=True,

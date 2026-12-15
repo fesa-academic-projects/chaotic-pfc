@@ -23,12 +23,16 @@ from ._types import SweepResult
 
 # On-disk metadata keeps the 0.8 names used by the 368 versioned checkpoints.
 _METADATA_PERSISTED = {
-    "n_iter": "Nitera",
+    "n_discard": "Nitera",
     "n_map": "Nmap",
-    "n_discard": "Ndiscard",
     "n_map_min": "Nmap_min",
 }
-_METADATA_MEMORY = {stored: memory for memory, stored in _METADATA_PERSISTED.items()}
+_METADATA_MEMORY = {
+    "Nitera": "n_discard",
+    "Ndiscard": "n_discard",
+    "Nmap": "n_map",
+    "Nmap_min": "n_map_min",
+}
 
 
 def save_sweep(result: SweepResult, path: str | Path, *, store_ic_lambda: bool = True) -> Path:

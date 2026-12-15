@@ -177,7 +177,7 @@ stderr, only on a terminal and not with `--quiet` or `--no-progress`.
 `QuickSweepParams.orders_*` → `.num_taps_grid_*`), renames the 4-D
 `lyapunov_max` → `lyapunov_max_pole_filtered` and makes `classify` return `int64`
 codes. The 0.8 keyword aliases `a=`, `b=`, `orders=` and `cutoffs=` were
-removed. The most-used renames are `Nitera` → `n_iter`, `Nmap` → `n_map`,
+removed. The most-used renames are `Nitera` → `n_discard` in the sweep, `Nmap` → `n_map`,
 `SweepResult.h` → `SweepResult.lambda_max`, and `data_dir` → `sweep_dir`;
 the full `Renamed` table is in the CHANGELOG. `henon_fir_sequence` was
 removed; use `henon_order_n` with pre-computed

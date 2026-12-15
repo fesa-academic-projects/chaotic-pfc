@@ -76,7 +76,7 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=[1],
             cutoff_grid=np.linspace(0.1, 0.9, 3),
-            n_iter=50,
+            n_discard=50,
             n_map=100,
             n_initial=2,
             seed=42,
@@ -96,7 +96,7 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.2828326263]),
-            n_iter=500,
+            n_discard=500,
             n_map=3000,
             n_initial=25,
             seed=42,
@@ -116,7 +116,7 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.5]),
-            n_iter=500,
+            n_discard=500,
             n_map=3000,
             n_initial=25,
             seed=42,
@@ -140,7 +140,7 @@ class TestKernelFunctions(unittest.TestCase):
             filter_type="bandpass",
             num_taps_grid=[8],
             cutoff_grid=np.array([0.35]),
-            n_iter=500,
+            n_discard=500,
             n_map=3000,
             n_initial=25,
             seed=42,
@@ -283,7 +283,7 @@ class TestBenettinBlock(unittest.TestCase):
         self._assert_close(lam_new, lam_ref, 1e-3, "Ns=2")
 
     def test_ns3_non_multiple_block_vs_reference(self):
-        """Ns=3 (dim=4), n_iter=4995 not multiple of K: partial-block path."""
+        """Ns=3 (dim=4), n_discard=4995 not multiple of K: partial-block path."""
         Ns = 3
         dim = 4
         c = np.array([0.5, 0.3, 0.1])

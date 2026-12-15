@@ -572,7 +572,9 @@ def _comm_figure(
 def comm(st: Style) -> None:
     """Write the failure and the filtered-link eight-panel figures."""
     comm_cfg = CFG.comm
-    message = text_message(comm_cfg.message_text, comm_cfg.N, bit_period=comm_cfg.message_period)
+    message = text_message(
+        comm_cfg.message_text, comm_cfg.n_samples, bit_period=comm_cfg.message_period
+    )
 
     rng = np.random.default_rng(CFG.seed)
     sent = transmit(message, mu=comm_cfg.mu, alpha=1.4, beta=0.3, x0=0.0, y0=0.0)

@@ -166,7 +166,7 @@ def test_run_sweep_is_deterministic_per_cutoff_position() -> None:
         filter_type="lowpass",
         num_taps_grid=[2, 3],
         cutoff_grid=np.array([0.15, 0.35, 0.55]),
-        n_iter=20,
+        n_discard=20,
         n_map=100,
         n_initial=2,
         seed=42,

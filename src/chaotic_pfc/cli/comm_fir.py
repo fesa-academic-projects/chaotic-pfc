@@ -28,7 +28,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     p.add_argument(
         "--n-samples",
         type=int,
-        default=cfg.comm.N,
+        default=cfg.comm.n_samples,
         help="Number of samples (default: config).",
     )
     p.add_argument(

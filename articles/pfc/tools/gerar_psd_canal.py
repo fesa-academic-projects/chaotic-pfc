@@ -43,7 +43,7 @@ def spectrum(signal: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def main() -> int:
     """Write the two-spectrum figure."""
     cfg = CFG.comm
-    message = text_message(cfg.message_text, cfg.N, bit_period=cfg.message_period)
+    message = text_message(cfg.message_text, cfg.n_samples, bit_period=cfg.message_period)
 
     sent = transmit(message, mu=cfg.mu, alpha=1.4, beta=0.3, x0=0.0, y0=0.0)
     x1 = sent - cfg.mu * message

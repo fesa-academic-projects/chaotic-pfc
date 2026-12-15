@@ -172,7 +172,7 @@ def _sweep() -> SweepResult:
         window="hamming",
         filter_type="lowpass",
         n_iters_used=np.array([[100.0, 100.0], [100.0, np.nan]]),
-        metadata={"n_iter": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
+        metadata={"n_discard": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
     )
 
 
@@ -198,7 +198,7 @@ def _baselines() -> dict[str, dict[str, Any]]:
         window="kaiser",
         filter_type="lowpass",
         n_iters_used=np.array([[100.0, 100.0], [100.0, np.nan]]),
-        metadata={"n_iter": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
+        metadata={"n_discard": 10, "n_map": 100, "n_initial": 5, "kaiser_beta": 5.0},
     )
     kaiser_results = {("lowpass", "kaiser_5.00"): kaiser}
     return {
@@ -243,7 +243,7 @@ def _baselines() -> dict[str, dict[str, Any]]:
         "run_sweep": {
             "num_taps_grid": [2, 3],
             "cutoff_grid": np.array([0.2, 0.5]),
-            "n_iter": 5,
+            "n_discard": 5,
             "n_map": 20,
             "n_initial": 1,
             "warmup": False,

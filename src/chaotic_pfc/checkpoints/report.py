@@ -9,7 +9,7 @@ a caveat, not a measurement, and the ``NaN`` count per configuration is
 printed so the assumption is visible.
 
 Divergence rule, read from the kernel (``_kernel.py``): a cell becomes ``NaN``
-when at least one of the 25 initial conditions diverges during the ``n_iter``
+when at least one of the 25 initial conditions diverges during the ``n_discard``
 burn-in (an OR over the ensemble in ``_burn_in_n12`` and ``_burn_in_nN`` inside
 ``_sweep_kernel``). An IC that diverges later, inside the ``n_map`` Lyapunov
 window, is dropped and the cell value is the mean over the remaining finite ICs

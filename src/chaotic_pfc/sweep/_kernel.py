@@ -592,14 +592,14 @@ def _build_task_order(orders_arr: NDArray[Any], Ncut: int) -> NDArray[Any]:
 
 
 @njit(cache=True)
-def _burn_in_n12(xx: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> None:
+def _burn_in_n12(xx: Any, n_discard: Any, alpha: Any, beta: Any, c: Any) -> None:
     """Discard the Ns<=2 transient in place, leaving the state in row 0.
 
     Non-finite states are absorbing, so the loop stops early (checked every 64
     iterations); the post-condition check is left to the caller.
     """
     tick = 0
-    for it_t in range(n_iter):
+    for it_t in range(n_discard):
         _henon_n12_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
         tick = 1 - tick
         if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -610,10 +610,10 @@ def _burn_in_n12(xx: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> None:
 
 
 @njit(cache=True)
-def _burn_in_nN(xx: Any, Ns: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> None:
+def _burn_in_nN(xx: Any, Ns: Any, n_discard: Any, alpha: Any, beta: Any, c: Any) -> None:
     """Discard the Ns>=3 transient in place, leaving the state in row 0."""
     tick = 0
-    for it_t in range(n_iter):
+    for it_t in range(n_discard):
         _henon_nN_inplace(xx[tick], xx[1 - tick], alpha, beta, c)
         tick = 1 - tick
         if (it_t & 63) == 63 and not np.isfinite(xx[tick, 0]):
@@ -684,12 +684,12 @@ def _initial_state(xx: Any, noise: Any, Ns: Any, p1: Any, p2: Any, p3: Any) -> N
 
 
 @njit(cache=True, inline="always")
-def _burn_in_ok(xx: Any, Ns: Any, n_iter: Any, alpha: Any, beta: Any, c: Any) -> bool:
+def _burn_in_ok(xx: Any, Ns: Any, n_discard: Any, alpha: Any, beta: Any, c: Any) -> bool:
     """Burn in the state and return whether row 0 stayed finite."""
     if Ns <= 2:
-        _burn_in_n12(xx, n_iter, alpha, beta, c)
+        _burn_in_n12(xx, n_discard, alpha, beta, c)
     else:
-        _burn_in_nN(xx, Ns, n_iter, alpha, beta, c)
+        _burn_in_nN(xx, Ns, n_discard, alpha, beta, c)
     return not (np.isnan(xx[0, 0]) or np.isinf(xx[0, 0]))
 
 
@@ -740,7 +740,7 @@ def _sweep_kernel(
     gains: NDArray[Any],
     perturbations: NDArray[Any],
     task_order: NDArray[Any],
-    n_iter: int,
+    n_discard: int,
     n_map: int,
     n_map_min: int,
     tol: float,
@@ -811,7 +811,7 @@ def _sweep_kernel(
             noise = perturbations[i, j, ci, :Ns]
 
             _initial_state(xx, noise, Ns, p1, p2, p3)
-            if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+            if not _burn_in_ok(xx, Ns, n_discard, alpha, beta, c):
                 diverged = True
                 break
             lam, n_used = _single_vector(
@@ -840,7 +840,7 @@ def _sweep_kernel(
                         noise = perturbations[i, j, ci, :Ns]
 
                         _initial_state(xx, noise, Ns, p1, p2, p3)
-                        if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                        if not _burn_in_ok(xx, Ns, n_discard, alpha, beta, c):
                             continue
                         lam, n_used = _full_spectrum(
                             xx,
@@ -887,7 +887,7 @@ def _sweep_kernel_ic(
     gains: NDArray[Any],
     perturbations: NDArray[Any],
     task_order: NDArray[Any],
-    n_iter: int,
+    n_discard: int,
     n_map: int,
     n_map_min: int,
     tol: float,
@@ -961,7 +961,7 @@ def _sweep_kernel_ic(
             noise = perturbations[i, j, ci, :Ns]
 
             _initial_state(xx, noise, Ns, p1, p2, p3)
-            if not _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+            if not _burn_in_ok(xx, Ns, n_discard, alpha, beta, c):
                 ic_class[i, j, ci] = 2
                 ic_iters[ci] = 0
                 continue
@@ -976,7 +976,7 @@ def _sweep_kernel_ic(
                 and abs(lam - LAMBDA_CHAOS_THRESHOLD) < _VONLY_MARGIN
             ):
                 _initial_state(xx, noise, Ns, p1, p2, p3)
-                if _burn_in_ok(xx, Ns, n_iter, alpha, beta, c):
+                if _burn_in_ok(xx, Ns, n_discard, alpha, beta, c):
                     lam, n_used = _full_spectrum(
                         xx,
                         ww,

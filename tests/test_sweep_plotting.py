@@ -64,7 +64,7 @@ def _dummy_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
         cutoff_grid=np.linspace(0.1, 0.9, ncut),
         window="hamming",
         filter_type="lowpass",
-        metadata={"n_iter": 10, "n_map": 50, "n_initial": 2},
+        metadata={"n_discard": 10, "n_map": 50, "n_initial": 2},
     )
 
 
@@ -89,7 +89,7 @@ def _adaptive_result(ncoef: int = 4, ncut: int = 6) -> SweepResult:
         filter_type="lowpass",
         n_iters_used=n_iters,
         metadata={
-            "n_iter": 500,
+            "n_discard": 500,
             "n_map": 3000,
             "n_initial": 25,
             "adaptive": True,
@@ -356,7 +356,7 @@ class TestChaoticRegions(unittest.TestCase):
                     cutoff_grid=np.linspace(0.1, 0.9, 6, dtype=np.float64),
                     window=w_key,
                     filter_type=ft,
-                    metadata={"n_iter": 10, "n_map": 50},
+                    metadata={"n_discard": 10, "n_map": 50},
                 )
                 out_dir = base / f"{w_display} ({ft})"
                 out_dir.mkdir(parents=True)

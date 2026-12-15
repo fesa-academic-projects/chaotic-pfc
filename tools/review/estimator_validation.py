@@ -22,7 +22,7 @@ def run(out_dir: Path) -> dict[str, float | int]:
         filter_type="lowpass",
         num_taps_grid=[1],
         cutoff_grid=[0.5],
-        n_iter=500,
+        n_discard=500,
         n_map=3000,
         n_initial=25,
         adaptive=True,

@@ -171,7 +171,7 @@ def run(out_dir: Path) -> None:
                     filter_type=sr.filter_type,
                     num_taps_grid=sr.num_taps_grid,
                     cutoff_grid=sr.cutoff_grid,
-                    n_iter=int(sr.metadata["n_iter"]),
+                    n_discard=int(sr.metadata["n_discard"]),
                     n_map=int(sr.metadata["n_map"]),
                     n_initial=int(sr.metadata["n_initial"]),
                     alpha=float(sr.metadata["alpha"]),

@@ -144,7 +144,7 @@ def run_compute(args: argparse.Namespace) -> int:
         num_taps_grid_hp = None  # → run_sweep default: np.arange(3, 43, 2)
         cutoff_grid = None  # → module default: 100 points
         params = QuickSweepConfig(
-            n_iter=500, n_map=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
+            n_discard=500, n_map=3000, n_initial=25, bandwidth=getattr(args, "bandwidth", 0.05)
         )
 
     # Adaptive parameters propagated only when the user opted in. Passing

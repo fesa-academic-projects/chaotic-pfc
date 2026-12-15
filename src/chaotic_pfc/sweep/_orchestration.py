@@ -162,7 +162,7 @@ def precompute_fir_bank(
 class QuickSweepConfig(TypedDict):
     """Parameters passed to :func:`run_sweep` in quick mode."""
 
-    n_iter: int
+    n_discard: int
     n_map: int
     n_initial: int
     bandwidth: float
@@ -201,7 +201,7 @@ def quick_sweep_params() -> QuickSweepParams:
         np.arange(2, 8),
         np.arange(3, 9, 2),
         np.linspace(0.1, 0.9, 10),
-        QuickSweepConfig(n_iter=50, n_map=200, n_initial=3, bandwidth=0.0375),
+        QuickSweepConfig(n_discard=50, n_map=200, n_initial=3, bandwidth=0.0375),
     )
 
 
@@ -361,7 +361,7 @@ def _warmup_kernel(
 
 def _sweep_metadata(
     *,
-    n_iter: int,
+    n_discard: int,
     n_map: int,
     n_initial: int,
     alpha: float,
@@ -377,7 +377,7 @@ def _sweep_metadata(
 ) -> dict[str, Any]:
     """Build the ``SweepResult.metadata`` mapping."""
     return {
-        "n_iter": n_iter,
+        "n_discard": n_discard,
         "n_map": n_map,
         "n_initial": n_initial,
         "alpha": alpha,
@@ -401,7 +401,7 @@ def run_sweep(
     *,
     num_taps_grid: Sequence[int] | NDArray[np.int64] | None = None,
     cutoff_grid: NDArray[np.float64] | None = None,
-    n_iter: int = 500,
+    n_discard: int = 500,
     n_map: int = 3000,
     n_initial: int = 25,
     alpha: float = 1.4,
@@ -433,7 +433,7 @@ def run_sweep(
     cutoff_grid
         Cutoff frequencies. Defaults to 100 points linearly spaced in
         ``(0, 1)``.
-    n_iter
+    n_discard
         Burn-in iterations applied to the map before starting the
         Lyapunov accumulation.
     n_map
@@ -538,7 +538,7 @@ def run_sweep(
         raise InvalidParameterError(f"warmup must be a bool, got {warmup!r}")
     if not isinstance(per_ic, bool):
         raise InvalidParameterError(f"per_ic must be a bool, got {per_ic!r}")
-    n_iter = require_positive_int("n_iter", n_iter, min_value=0)
+    n_discard = require_positive_int("n_discard", n_discard, min_value=0)
     n_map = require_positive_int("n_map", n_map, min_value=1)
     n_initial = require_positive_int("n_initial", n_initial, min_value=1)
     alpha = require_finite("alpha", alpha)
@@ -585,7 +585,7 @@ def run_sweep(
             gains,
             perturbations,
             task_order,
-            n_iter,
+            n_discard,
             n_map,
             kernel_n_map_min,
             kernel_tol,
@@ -604,7 +604,7 @@ def run_sweep(
             gains,
             perturbations,
             task_order,
-            n_iter,
+            n_discard,
             n_map,
             kernel_n_map_min,
             kernel_tol,
@@ -621,7 +621,7 @@ def run_sweep(
         )
 
     metadata = _sweep_metadata(
-        n_iter=n_iter,
+        n_discard=n_discard,
         n_map=n_map,
         n_initial=n_initial,
         alpha=alpha,

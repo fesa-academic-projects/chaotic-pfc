@@ -69,14 +69,14 @@ def _post_burn_in(
     if Ns <= 2:
         xx[0, 0] = 0.1 * noise[0] + p1
         xx[0, 1] = 0.0 if Ns == 1 else 0.1 * noise[1] + p1
-        _burn_in_n12(xx, int(sr.metadata["n_iter"]), 1.4, 0.3, c)
+        _burn_in_n12(xx, int(sr.metadata["n_discard"]), 1.4, 0.3, c)
     else:
         xx[0, 0] = 0.1 * noise[0] + p1
         xx[0, 1] = 0.1 * noise[1] + p1
         xx[0, 2] = 0.1 * noise[2] + gain * p1
         for k in range(3, Ns):
             xx[0, k] = 0.1 * noise[k] + p1
-        _burn_in_nN(xx, Ns, int(sr.metadata["n_iter"]), 1.4, 0.3, c)
+        _burn_in_nN(xx, Ns, int(sr.metadata["n_discard"]), 1.4, 0.3, c)
     if not np.isfinite(xx[0, 0]):
         raise RuntimeError("selected cell diverged during burn-in")
     return xx, c, Ns

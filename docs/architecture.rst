@@ -169,7 +169,7 @@ optional Numba dependency:
     _precompute_perturbations()           →  noise tensor (default_rng(seed))
 
     _sweep_kernel(prange)                 ← Numba JIT (or pure-Python fallback)
-    ├── burn-in (n_iter iters)            →  state buffer
+    ├── burn-in (n_discard iters)         →  state buffer
     ├── Lyapunov (n_map iters, MGS)        →  λ_max per IC
     └── aggregate (n_initial ICs)         →  mean, std
 
@@ -252,11 +252,11 @@ dataclasses:
     from chaotic_pfc.config import DEFAULT_CONFIG as cfg
 
     # Hénon map parameters
-    alpha = cfg.comm.henon.a              # 1.4
-    beta  = cfg.comm.henon.b              # 0.3
+    alpha = cfg.comm.henon.alpha          # 1.4
+    beta  = cfg.comm.henon.beta           # 0.3
 
     # Communication pipeline
-    N_samples = cfg.comm.N                # 1_000_000
+    n_samples = cfg.comm.n_samples        # 1_000_000
     modulation_depth = cfg.comm.mu        # 0.01
 
     # Channel model

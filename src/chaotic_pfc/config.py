@@ -23,7 +23,7 @@ import numpy as np
 class HenonConfig:
     """Parameters of the base Hénon map.
 
-    The default ``(a, b) = (1.4, 0.3)`` is the canonical chaotic
+    The default ``(alpha, beta) = (1.4, 0.3)`` is the canonical chaotic
     regime. Deviating from these requires care; the communication
     pipeline assumes a strange attractor.
     """
@@ -38,7 +38,7 @@ class CommConfig:
 
     Attributes
     ----------
-    N
+    n_samples
         Default number of samples in a transmitted sequence.
     mu
         Modulation depth used by the transmitter and receiver. Must
@@ -54,10 +54,10 @@ class CommConfig:
         computing the MSE metric. Lets the local oscillator lock into
         synchronisation.
     henon
-        Nested Hénon parameters (a, b).
+        Nested Hénon parameters (alpha, beta).
     """
 
-    N: int = 1_000_000
+    n_samples: int = 1_000_000
     mu: float = 0.01
     message_period: int = 20
     message_text: str = "hello"
@@ -193,7 +193,7 @@ class SweepConfig:
 
     Attributes
     ----------
-    n_iter
+    n_discard
         Burn-in iterations applied before computing the estimator.
     n_map
         Iterations accumulated into the Lyapunov estimator.
@@ -217,7 +217,7 @@ class SweepConfig:
         (used for bandpass/bandstop filter types).
     """
 
-    n_iter: int = 500
+    n_discard: int = 500
     n_map: int = 3000
     n_initial: int = 25
     n_bootstrap: int = 1000
@@ -260,7 +260,7 @@ class ExperimentConfig:
         from :data:`DEFAULT_CONFIG`.
         """
         return argparse.Namespace(
-            n_samples=self.comm.N,
+            n_samples=self.comm.n_samples,
             mu=self.comm.mu,
             period=self.comm.message_period,
             text=self.comm.message_text,
@@ -286,7 +286,7 @@ DEFAULT_CONFIG = ExperimentConfig()
 """The project-wide singleton.
 
 Import this, do not instantiate a new one. Treat as read-only
-at runtime; mutating a sub-config field (e.g. ``cfg.comm.N = 100``)
+at runtime; mutating a sub-config field (e.g. ``cfg.comm.n_samples = 100``)
 will affect all subsequent experiments in the same process. If a test
 needs a modified copy, use :func:`dataclasses.replace` on the relevant
 sub-dataclass.

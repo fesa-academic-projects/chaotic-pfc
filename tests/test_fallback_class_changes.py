@@ -45,7 +45,7 @@ def _sweep(filter_type: str, kaiser_beta: float, fallback_mode: int):
         kaiser_beta=kaiser_beta,
         num_taps_grid=num_taps_grid,
         cutoff_grid=CUTOFFS,
-        n_iter=100,
+        n_discard=100,
         n_map=800,
         n_initial=6,
         adaptive=False,

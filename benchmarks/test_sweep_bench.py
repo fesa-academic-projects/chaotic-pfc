@@ -17,7 +17,7 @@ def test_mini_sweep_30_points(benchmark):
         filter_type="lowpass",
         num_taps_grid=orders,
         cutoff_grid=cutoffs,
-        n_iter=50,
+        n_discard=50,
         n_map=200,
         n_initial=3,
         seed=42,

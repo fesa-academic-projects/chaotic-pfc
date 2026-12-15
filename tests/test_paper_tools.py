@@ -159,7 +159,7 @@ def test_seed_cache_key_invalidates_when_npz_changes(
 
     tree = tmp_path / "sweeps"
     metadata = {
-        "n_iter": 1,
+        "n_discard": 1,
         "n_map": 2,
         "n_initial": 1,
         "kaiser_beta": 5.0,

@@ -832,7 +832,7 @@ def check_tables(tex_text: str) -> CheckResult:
 CONFIG_EXPECTATIONS: tuple[tuple[str, str, float, tuple[str, ...] | None, tuple[str, ...]], ...] = (
     ("sub:grid", "Hénon alpha", 1.4, ("comm", "henon", "alpha"), ()),
     ("sub:grid", "Hénon beta", 0.3, ("comm", "henon", "beta"), ()),
-    ("sub:ensemble", "burn-in iterations", 500.0, ("sweep", "n_iter"), ()),
+    ("sub:ensemble", "burn-in iterations", 500.0, ("sweep", "n_discard"), ()),
     ("sub:ensemble", "accumulation iterations", 3000.0, ("sweep", "n_map"), ()),
     ("sub:ensemble", "initial conditions per point", 25.0, ("sweep", "n_initial"), ()),
     ("sub:grid", "normalised cutoff_grid", 100.0, ("sweep", "n_cutoffs"), ()),

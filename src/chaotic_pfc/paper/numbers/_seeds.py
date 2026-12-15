@@ -185,7 +185,7 @@ def _seed_one(
         num_taps_grid=sr.num_taps_grid,
         cutoff_grid=sr.cutoff_grid,
         bandwidth=float(m.get("bandwidth", BANDWIDTH)),
-        n_iter=int(m["n_iter"]),
+        n_discard=int(m["n_discard"]),
         n_map=int(m["n_map"]),
         n_initial=int(m["n_initial"]),
         alpha=float(m["alpha"]),

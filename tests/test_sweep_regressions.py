@@ -61,7 +61,7 @@ def test_mode1_bitexact_baseline(window, filter_type, kaiser_beta):
         filter_type=filter_type,
         kaiser_beta=kaiser_beta,
         bandwidth=0.05,
-        n_iter=meta["n_iter"],
+        n_discard=meta["n_discard"],
         n_map=meta["n_map"],
         n_initial=meta["n_initial"],
         seed=meta["seed"],

@@ -44,7 +44,7 @@ def _simulate(
     gain = float(gains[i, j])
     p = fixed_point_positive(gain, 1.4, 0.3)
     dim = 2 if Ns <= 2 else max(Ns, 4)
-    nitera = int(sr.metadata["n_iter"])
+    nitera = int(sr.metadata["n_discard"])
     nmap = int(sr.metadata["n_map"])
     nmap_min = int(sr.metadata.get("n_map_min") or 500)
     tol = float(sr.metadata.get("tol") or 1e-3)

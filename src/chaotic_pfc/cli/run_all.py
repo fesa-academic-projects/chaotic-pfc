@@ -197,7 +197,7 @@ def _run_all_sweeps(
         num_taps_grid_lp = None  # → run_sweep default (np.arange(2, 42))
         num_taps_grid_hp = None  # → run_sweep default (np.arange(3, 43, 2))
         cutoff_grid = None
-        params = QuickSweepConfig(n_iter=500, n_map=3000, n_initial=25, bandwidth=0.05)
+        params = QuickSweepConfig(n_discard=500, n_map=3000, n_initial=25, bandwidth=0.05)
 
     # Adaptive parameters propagated only when the user opted in.
     adaptive_kwargs: dict[str, Any] = {"adaptive": adaptive}

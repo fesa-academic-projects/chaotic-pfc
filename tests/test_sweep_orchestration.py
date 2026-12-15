@@ -34,7 +34,7 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            n_iter=30,
+            n_discard=30,
             n_map=150,
             n_initial=3,
             seed=42,
@@ -51,7 +51,7 @@ class TestRunSweep(unittest.TestCase):
 
     def test_metadata_populated(self):
         meta = self.result.metadata
-        self.assertEqual(meta["n_iter"], 30)
+        self.assertEqual(meta["n_discard"], 30)
         self.assertEqual(meta["n_map"], 150)
         self.assertEqual(meta["n_initial"], 3)
         self.assertEqual(meta["seed"], 42)
@@ -77,7 +77,7 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            n_iter=30,
+            n_discard=30,
             n_map=150,
             n_initial=3,
             seed=42,
@@ -111,7 +111,7 @@ class TestRunSweep(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 5),
             cutoff_grid=np.linspace(0.2, 0.8, 4),
-            n_iter=30,
+            n_discard=30,
             n_map=150,
             n_initial=3,
             seed=99,  # different from self.result's seed=42
@@ -151,7 +151,7 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            n_iter=100,
+            n_discard=100,
             n_map=500,
             n_initial=4,
             seed=42,
@@ -165,7 +165,7 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            n_iter=100,
+            n_discard=100,
             n_map=500,
             n_initial=4,
             seed=42,
@@ -229,7 +229,7 @@ class TestAdaptive(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.arange(2, 8),
             cutoff_grid=np.linspace(0.1, 0.9, 6),
-            n_iter=100,
+            n_discard=100,
             n_map=500,
             n_initial=4,
             seed=42,
@@ -247,7 +247,7 @@ class TestAdaptive(unittest.TestCase):
         kw = dict(
             num_taps_grid=np.arange(2, 4),
             cutoff_grid=np.linspace(0.2, 0.8, 3),
-            n_iter=20,
+            n_discard=20,
             n_map=200,
             n_initial=2,
             warmup=False,
@@ -275,7 +275,7 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3]),
                 cutoff_grid=cutoffs,
-                n_iter=20,
+                n_discard=20,
                 n_map=50,
                 n_initial=2,
                 seed=42,
@@ -286,7 +286,7 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3]),
                 cutoff_grid=cutoffs,
-                n_iter=20,
+                n_discard=20,
                 n_map=50,
                 n_initial=2,
                 seed=42,
@@ -314,7 +314,7 @@ class TestWarmupKernel(unittest.TestCase):
                 "lowpass",
                 num_taps_grid=np.array([2, 3, 4]),
                 cutoff_grid=np.array([0.25, 0.5]),
-                n_iter=10,
+                n_discard=10,
                 n_map=50,
                 n_initial=2,
                 seed=42,
@@ -347,7 +347,7 @@ class TestThreadDeterminism(unittest.TestCase):
             filter_type="lowpass",
             num_taps_grid=np.array([2, 3, 4, 5]),
             cutoff_grid=np.linspace(0.2, 0.8, 5),
-            n_iter=30,
+            n_discard=30,
             n_map=150,
             n_initial=2,
             seed=42,

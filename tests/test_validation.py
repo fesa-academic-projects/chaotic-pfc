@@ -190,7 +190,7 @@ class TestBoundaryValidation(unittest.TestCase):
         with self.assertRaises(InvalidParameterError):
             run_sweep(num_taps_grid=[3.7], cutoff_grid=np.array([0.3]), warmup=False)
         with self.assertRaises(InvalidParameterError):
-            run_sweep(num_taps_grid=[3], cutoff_grid=np.array([0.3]), n_iter=-1, warmup=False)
+            run_sweep(num_taps_grid=[3], cutoff_grid=np.array([0.3]), n_discard=-1, warmup=False)
 
     def test_maps_and_comms_reject_invalid_inputs(self):
         for map_fn in (henon_standard, henon_generalised, henon_filtered):
@@ -289,7 +289,7 @@ class TestOnDivergencePolicy(unittest.TestCase):
                 num_taps_grid=[3],
                 cutoff_grid=np.array([0.5]),
                 alpha=10.0,
-                n_iter=20,
+                n_discard=20,
                 n_map=50,
                 n_initial=2,
                 warmup=False,
@@ -300,7 +300,7 @@ class TestOnDivergencePolicy(unittest.TestCase):
                 num_taps_grid=[3],
                 cutoff_grid=np.array([0.5]),
                 alpha=10.0,
-                n_iter=20,
+                n_discard=20,
                 n_map=50,
                 n_initial=2,
                 warmup=False,

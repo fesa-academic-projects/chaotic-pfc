@@ -56,7 +56,9 @@ def summary(name: str, error: np.ndarray, start: int) -> float:
 
 def main() -> int:
     """Measure the state error of the three links and the threshold sensitivity."""
-    message = text_message(CFG.comm.message_text, CFG.comm.N, bit_period=CFG.comm.message_period)
+    message = text_message(
+        CFG.comm.message_text, CFG.comm.n_samples, bit_period=CFG.comm.message_period
+    )
 
     sent = transmit(message, mu=CFG.comm.mu, alpha=1.4, beta=0.3, x0=0.0, y0=0.0)
     rng = np.random.default_rng(CFG.seed)
@@ -86,7 +88,7 @@ def main() -> int:
     err_fir = np.abs(state_t[2, :-DELAY] - state_r[2, DELAY:])
     err_msg = CFG.comm.mu * np.abs(recovered_f[DELAY:] - message[:-DELAY])
 
-    print(f"amostras {CFG.comm.N}, n0 {N0}, mu {CFG.comm.mu}, semente {CFG.seed}")
+    print(f"amostras {CFG.comm.n_samples}, n0 {N0}, mu {CFG.comm.mu}, semente {CFG.seed}")
     maxima = {
         "sem filtro, canal ideal": summary("sem filtro, canal ideal", err_ideal, N0),
         "sem filtro, banda limitada": summary("sem filtro, banda limitada", err_2d, N0),
