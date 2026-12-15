@@ -19,8 +19,8 @@ from matplotlib.image import AxesImage
 from chaotic_pfc.plotting.sweep import (
     _YTICKS,
     COLOR_CHAOTIC,
-    COLOR_PERIODIC,
-    COLOR_UNBOUNDED,
+    COLOR_DIVERGENT,
+    COLOR_NON_CHAOTIC,
     DIFFICULTY_FIGURE_FILENAME,
     FIGURE_FILENAMES,
     _interleaved_expand,
@@ -275,7 +275,7 @@ class TestDifficultyMap(unittest.TestCase):
         import matplotlib.colors as mcolors
         from matplotlib.collections import QuadMesh
 
-        from chaotic_pfc.plotting.sweep._common import COLOR_UNBOUNDED
+        from chaotic_pfc.plotting.sweep._common import COLOR_DIVERGENT
 
         result = _adaptive_result()
         with warnings.catch_warnings():
@@ -284,7 +284,7 @@ class TestDifficultyMap(unittest.TestCase):
         meshes = [c for c in fig.axes[0].collections if isinstance(c, QuadMesh)]
         self.assertEqual(len(meshes), 1)
         cmap = meshes[0].get_cmap()
-        np.testing.assert_allclose(cmap.get_bad(), mcolors.to_rgba(COLOR_UNBOUNDED))
+        np.testing.assert_allclose(cmap.get_bad(), mcolors.to_rgba(COLOR_DIVERGENT))
         np.testing.assert_allclose(cmap.get_under(), mcolors.to_rgba("white"))
         fig.clear()
 
@@ -541,7 +541,7 @@ class TestFig2PolyCollection(unittest.TestCase):
         h_color = classify(h)
 
         # Build expected colors per polygon using the same RLE as the code
-        class_colors = {-1.0: COLOR_PERIODIC, 0.0: COLOR_CHAOTIC, 2.0: COLOR_UNBOUNDED}
+        class_colors = {-1.0: COLOR_NON_CHAOTIC, 0.0: COLOR_CHAOTIC, 2.0: COLOR_DIVERGENT}
         expected_fcs: list[tuple[float, float, float, float]] = []
         for i in range(h.shape[0]):
             col = h_color[i, :]

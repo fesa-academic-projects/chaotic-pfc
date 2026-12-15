@@ -28,9 +28,9 @@ def test_classify_uses_the_threshold_not_zero() -> None:
     classes = classify(h)
     assert classes.tolist() == [
         int(OrbitClass.DIVERGENT),
-        int(OrbitClass.PERIODIC),
-        int(OrbitClass.PERIODIC),
-        int(OrbitClass.PERIODIC),
+        int(OrbitClass.NON_CHAOTIC),
+        int(OrbitClass.NON_CHAOTIC),
+        int(OrbitClass.NON_CHAOTIC),
         int(OrbitClass.CHAOTIC),
         int(OrbitClass.CHAOTIC),
     ]

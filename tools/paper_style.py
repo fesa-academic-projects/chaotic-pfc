@@ -301,11 +301,11 @@ def install_sweep_palette() -> None:
     from chaotic_pfc.plotting.sweep import _classification, _common
 
     _common.COLOR_CHAOTIC = CLASS_COLORS["chaotic"]
-    _common.COLOR_PERIODIC = CLASS_COLORS["nonchaotic"]
-    _common.COLOR_UNBOUNDED = CLASS_COLORS["divergent"]
+    _common.COLOR_NON_CHAOTIC = CLASS_COLORS["nonchaotic"]
+    _common.COLOR_DIVERGENT = CLASS_COLORS["divergent"]
     _classification.COLOR_CHAOTIC = CLASS_COLORS["chaotic"]
-    _classification.COLOR_PERIODIC = CLASS_COLORS["nonchaotic"]
-    _classification.COLOR_UNBOUNDED = CLASS_COLORS["divergent"]
+    _classification.COLOR_NON_CHAOTIC = CLASS_COLORS["nonchaotic"]
+    _classification.COLOR_DIVERGENT = CLASS_COLORS["divergent"]
     _classification._CLASS_COLORS.update(
         {
             -1.0: CLASS_COLORS["nonchaotic"],

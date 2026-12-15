@@ -25,16 +25,16 @@ from chaotic_pfc.sweep import LAMBDA_CHAOS_THRESHOLD, SweepResult, load_sweep
 # Palette and discrete classification
 # ═══════════════════════════════════════════════════════════════════════════
 
-COLOR_PERIODIC: str = "#21918c"
+COLOR_NON_CHAOTIC: str = "#21918c"
 COLOR_CHAOTIC: str = "#440154"
-COLOR_UNBOUNDED: str = "#d9d9d9"
+COLOR_DIVERGENT: str = "#d9d9d9"
 COLOR_GAP: str = "white"
 
 _cmap_disc = mcolors.ListedColormap(
     [
-        COLOR_PERIODIC,
+        COLOR_NON_CHAOTIC,
         COLOR_CHAOTIC,
-        COLOR_UNBOUNDED,
+        COLOR_DIVERGENT,
         COLOR_GAP,
     ]
 )
@@ -46,9 +46,9 @@ def _build_legend_handles(lang: str = "pt") -> list[Any]:
     """Build the discrete-classification legend in the requested language."""
     return [
         Patch(
-            facecolor=COLOR_PERIODIC,
+            facecolor=COLOR_NON_CHAOTIC,
             edgecolor="gray",
-            label=t("sweep.legend.periodic", lang=lang),
+            label=t("sweep.legend.non_chaotic", lang=lang),
         ),
         Patch(
             facecolor=COLOR_CHAOTIC,
@@ -56,9 +56,9 @@ def _build_legend_handles(lang: str = "pt") -> list[Any]:
             label=t("sweep.legend.chaotic", lang=lang),
         ),
         Patch(
-            facecolor=COLOR_UNBOUNDED,
+            facecolor=COLOR_DIVERGENT,
             edgecolor="gray",
-            label=t("sweep.legend.unbounded", lang=lang),
+            label=t("sweep.legend.divergent", lang=lang),
         ),
     ]
 
@@ -79,7 +79,7 @@ class OrbitClass(IntEnum):
     classification figures are byte-identical.
     """
 
-    PERIODIC = -1
+    NON_CHAOTIC = -1
     CHAOTIC = 0
     DIVERGENT = 2
 
@@ -98,7 +98,7 @@ def classify(lambda_max: NDArray[np.float64]) -> NDArray[np.int64]:
         Array of the same shape as ``lambda_max`` where each entry is an
         :class:`OrbitClass` value:
 
-        * :attr:`OrbitClass.PERIODIC`: non-chaotic orbit
+        * :attr:`OrbitClass.NON_CHAOTIC`: non-chaotic orbit
           (:math:`\lambda_{max} \le` ``LAMBDA_CHAOS_THRESHOLD``)
         * :attr:`OrbitClass.CHAOTIC`: chaotic orbit
           (:math:`\lambda_{max} >` ``LAMBDA_CHAOS_THRESHOLD``)
@@ -149,7 +149,7 @@ def classify(lambda_max: NDArray[np.float64]) -> NDArray[np.int64]:
     mask_chaotic = (~mask_diverged) & (h_arr > LAMBDA_CHAOS_THRESHOLD)
 
     out[mask_diverged] = int(OrbitClass.DIVERGENT)
-    out[mask_periodic] = int(OrbitClass.PERIODIC)
+    out[mask_periodic] = int(OrbitClass.NON_CHAOTIC)
     out[mask_chaotic] = int(OrbitClass.CHAOTIC)
     return out
 

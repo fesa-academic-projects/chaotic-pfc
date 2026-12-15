@@ -90,13 +90,13 @@ from chaotic_pfc.plotting.sweep._common import (
     COLOR_CHAOTIC as COLOR_CHAOTIC,
 )
 from chaotic_pfc.plotting.sweep._common import (
+    COLOR_DIVERGENT as COLOR_DIVERGENT,
+)
+from chaotic_pfc.plotting.sweep._common import (
     COLOR_GAP as COLOR_GAP,
 )
 from chaotic_pfc.plotting.sweep._common import (
-    COLOR_PERIODIC as COLOR_PERIODIC,
-)
-from chaotic_pfc.plotting.sweep._common import (
-    COLOR_UNBOUNDED as COLOR_UNBOUNDED,
+    COLOR_NON_CHAOTIC as COLOR_NON_CHAOTIC,
 )
 from chaotic_pfc.plotting.sweep._common import (
     OrbitClass as OrbitClass,

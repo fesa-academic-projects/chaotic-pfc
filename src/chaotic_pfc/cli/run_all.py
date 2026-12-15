@@ -98,7 +98,7 @@ def add_parser(subparsers: argparse._SubParsersAction[Any]) -> None:
     p.add_argument(
         "--quick-sweep",
         action="store_true",
-        help="Run the sweep compute step in quick mode (seconds instead of hours).",
+        help="Run the sweep compute step in quick mode (seconds instead of minutes).",
     )
     p.add_argument(
         "--dry-run",

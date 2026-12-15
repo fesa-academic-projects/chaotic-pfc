@@ -15,8 +15,8 @@ from chaotic_pfc._i18n import t
 from chaotic_pfc.plotting.sweep._common import (
     _YTICKS,
     COLOR_CHAOTIC,
-    COLOR_PERIODIC,
-    COLOR_UNBOUNDED,
+    COLOR_DIVERGENT,
+    COLOR_NON_CHAOTIC,
     _build_legend_handles,
     _draw_panel_label,
     _interleaved_expand,
@@ -160,9 +160,9 @@ def _cutoff_edges(cut: NDArray[np.float64]) -> NDArray[np.float64]:
 
 
 _CLASS_COLORS: dict[float, str] = {
-    -1.0: COLOR_PERIODIC,
+    -1.0: COLOR_NON_CHAOTIC,
     0.0: COLOR_CHAOTIC,
-    2.0: COLOR_UNBOUNDED,
+    2.0: COLOR_DIVERGENT,
 }
 
 
@@ -411,7 +411,7 @@ def plot_difficulty_map(
     spectrum estimate converged quickly (strongly chaotic or strongly
     stable points), high values mean the running estimate stayed within
     the convergence tolerance only after many iterations (typically
-    fronteira points where \\|λ_max\\| ≈ 0). Diverged grid points are shown
+    boundary points where \\|λ_max\\| ≈ 0). Diverged grid points are shown
     in the same light grey used for divergent orbits in the
     classification figures, so the two layers can be visually overlaid.
 
@@ -485,7 +485,7 @@ def plot_difficulty_map(
     n_expanded = _interleaved_expand(n_iters, data_slots, gap_slots, fill_value=sentinel)
     x_exp = np.arange(n_expanded.shape[0])
 
-    cmap_obj = plt.get_cmap(cmap).with_extremes(bad=COLOR_UNBOUNDED, under="white")
+    cmap_obj = plt.get_cmap(cmap).with_extremes(bad=COLOR_DIVERGENT, under="white")
 
     fig, ax = plt.subplots(figsize=(12, 5))
     fig.patch.set_facecolor("white")
