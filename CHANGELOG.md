@@ -173,9 +173,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `chaotic-pfc checkpoints regenerate` and verified by an always-on test.
 - `data/analysis_output/tables/en/`: the English reference tables, alongside
   the existing `pt/` set.
-- `articles/`: the JCIS manuscript under `articles/jcis/` and the frozen
-  VIII SIMAC record (its PDFs, the reconstructed `.docx` files, and an errata)
-  under `articles/simac/`.
+- `articles/`: the JCIS manuscript under `articles/jcis/`, the PFC manuscript
+  under `articles/pfc/`, the FTT manuscript under `articles/ftt/`, and the
+  frozen VIII SIMAC record (its PDFs, the reconstructed `.docx` files, and an
+  errata) under `articles/simac/`.
 - CI: a `paper-check` job (`make check-paper` on push and PR), a weekly
   `linkcheck` workflow, and a `build` job whose wheel/sdist is reused by every
   other job and by the release.
@@ -308,12 +309,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `export_consolidated_*`) and `export_summary_json` from the top-level
   namespace. They remain in `chaotic_pfc.stats.latex` and
   `chaotic_pfc.stats`.
-- The 0.8 keyword names `a=`/`b=` on `henon_standard` and
-  `orders=`/`cutoffs=` on `run_sweep`. Pass `alpha=`/`beta=` and
-  `num_taps_grid=`/`cutoff_grid=` instead.
-- The legacy-pickle escape hatch: `trust_legacy_pickle`, the compiled
-  `_trusted_checkpoints` anchor, the `coef`/`wcorte` key fallbacks and
-  `UntrustedDataError`.
 - `henon_fir_sequence`, deprecated since 0.8. Use `henon_order_n` with
   pre-computed FIR coefficients.
 - The unused `SweepConfig` fields `order_lo`, `order_hi`, `default_window`,
@@ -409,9 +404,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The README documents the project scope, the global CLI flags and the 0.9
   migration table (linked to this changelog), corrects the `paper numbers`
   example, documents the `CHAOTIC_PFC_RUN_BASELINE` baseline, `python3`, the
-  LaTeX/Inkscape toolchain and the badges, and restores the Markdown blank
-  lines and Read the Docs links. `docs/usage.rst` gains the same CLI/API
-  sections.
+  LaTeX/Inkscape toolchain and the badges, and restores the Read the Docs
+  links. `docs/usage.rst` gains the same CLI/API sections.
 - The API reference lists packages (`chaotic_pfc.dynamics`, `comms`, `sweep`,
   `stats`, `plotting`, `config`, `errors`, `cli`) recursively, with package
   landing pages that do not duplicate the submodule reference.
@@ -420,8 +414,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Docs, and run the doctests and pt-BR catalogue checks.
 - `docs/conf.py`: `nitpick_ignore_regex` covers external libraries and
   NumPy-style type/`shape` tokens; references to project symbols are qualified
-  in the source, and the `n_initial` special case was removed by writing the
-  shape as a literal.
+  in the source.
 - Replaced the remaining em dashes in the consolidated full-ranking table
   captions with colons and regenerated the `pt`/`en` reference tables.
 
