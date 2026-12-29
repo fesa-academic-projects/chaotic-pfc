@@ -722,9 +722,9 @@ fastjsonschema==2.22.3 \
     --hash=sha256:8330c91b027dcf941efcb7b1f0998515ff95d177ea15bbabdfe8671965620901 \
     --hash=sha256:f670b443830b75aca3f00b75949efa20f4b2a80302ec7a21505c28dd54cffd43
     # via nbformat
-filelock==4.5.1 \
-    --hash=sha256:12898bdcbcf55f9e8aaca891edb9d8005cec14e6526e5f8e76d35046e168d405 \
-    --hash=sha256:45cc800b5371a30a688357e39462584ea36dfacc1409aa6e9fc384de395922aa
+filelock==4.7.0 \
+    --hash=sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b \
+    --hash=sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076
     # via
     #   python-discovery
     #   virtualenv
